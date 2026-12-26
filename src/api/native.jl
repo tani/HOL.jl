@@ -1186,7 +1186,7 @@ function _signature(t::_Ty)
 end
 
 # Define the worker and the checked public method in `mod`.
-function _install_function(mod::Module, name::Symbol, clauses, argtys, retty)
+function _install_function(mod::Module, name::Symbol, holname, clauses, argtys, retty)
     worker = gensym(Symbol(:hol_, name))
     params = Symbol[gensym(Symbol(:a, i)) for i in eachindex(argtys)]
     body = Expr(:block)
@@ -1215,6 +1215,11 @@ function _install_function(mod::Module, name::Symbol, clauses, argtys, retty)
         Expr(:function, Expr(:call, worker, params...), body),
         Expr(:function, Expr(:call, name, signature...), Expr(:block, Expr(:return, result))),
         Expr(:tuple, worker, name))
+    if !isempty(params)
+        symbolic = Expr(:call, name, (Expr(:(::), a, Term) for a in params)...)
+        call = Expr(:call, _symbolic_call, holname, params...)
+        insert!(definitions_.args, 3, Expr(:function, symbolic, Expr(:block, call)))
+    end
     return Core.eval(mod, definitions_)
 end
 
@@ -1229,6 +1234,33 @@ end
 # -----------------------------------------------------------------------------
 # Function declarations
 # -----------------------------------------------------------------------------
+
+# Lower a unary natural-number zero test to constructor equations. Do this
+# after typing, so subtraction is known to be natural subtraction, and before
+# the usual coverage and structural descent checks.
+function _lower_nat_guard(clauses)
+    length(clauses) == 1 || return clauses
+    cl = only(clauses)
+    length(cl.pats) == 1 && cl.rhs.op === :if || return clauses
+    n = only(cl.pats)
+    n.op === :var && _resolve(n.ty).head === :num || return clauses
+    guard, base, step = cl.rhs.args
+    guard.op === :eq || return clauses
+    x, z = guard.args
+    x.op === :var && z.op === :lit && iszero(z.data) || return clauses
+
+    successor = _Node(:suc, n.ty, n)
+    function replace_n(t, value)
+        t.op === :var && return value
+        if value === successor && t.op === :sub
+            a, b = t.args
+            a.op === :var && b.op === :lit && isone(b.data) && return n
+        end
+        _Node(t.op, _Node[replace_n(a, value) for a in t.args], t.ty, t.data)
+    end
+    [_Clause([_Node(:zero, n.ty)], replace_n(base, z), empty(cl.vars)),
+     _Clause([successor], replace_n(step, successor), cl.vars)]
+end
 
 """
     declare_function!(mod, expr) -> Theorem
@@ -1249,10 +1281,11 @@ function declare_function!(mod::Module, expr::Expr)
     _check_hol_constant(name)
 
     clauses, argtys, retty = _parse_clauses(mod, name, equations)
+    clauses = _lower_nat_guard(clauses)
     candidates = _validate_equations(name, clauses, argtys)
     holname = String(name)
     th = _define_hol(holname, clauses, argtys, retty, candidates)
-    worker, fn = _install_function(mod, name, clauses, argtys, retty)
+    worker, fn = _install_function(mod, name, holname, clauses, argtys, retty)
     _register_function!(mod, name, key, holname, worker, fn, argtys, retty, th, th)
     return th
 end
@@ -1450,7 +1483,7 @@ function native_function!(mod::Module, name::Symbol, equations::Theorem)
     isempty(hypotheses(equations)) || _bad("the equations must not have hypotheses")
     head, clauses, argtys, retty = _theorem_clauses(equations)
     _validate_equations(name, clauses, argtys)
-    worker, fn = _install_function(mod, name, clauses, argtys, retty)
+    worker, fn = _install_function(mod, name, head.name, clauses, argtys, retty)
     _register_function!(mod, name, equations, head.name, worker, fn, argtys, retty,
                         equations, fn)
     return fn

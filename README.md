@@ -20,31 +20,99 @@ Pkg.add(url="https://github.com/tani/HOL.jl")
 
 ## Quick start
 
+Declare typed variables in the current Julia scope. Write propositions as
+expressions and use ordinary functions to build proofs.
+
 ```julia
 using HOL
+@variables p::Bool q::Bool r::Bool
 
-p = variable("p", parse_type("bool"))
-
-direct = prove(implies(p, p), disch_tac, first_assum(accept_tac))
-
-block = @prove hol"p ==> p" begin
-    disch_tac
-    first_assum(accept_tac)
+swap = imply(p ∧ q) do h
+    hp, hq = destruct(h)
+    conj(hq, hp)
 end
+@assert isempty(hypotheses(swap))
+@assert conclusion(swap) == ((p ∧ q) ⟹ (q ∧ p))
 
-@assert isempty(hypotheses(direct))
-@assert alpha_equivalent(conclusion(block), implies(p, p))
+composition = imply(p ⟹ q) do f
+    imply(q ⟹ r) do g
+        imply(p) do x
+            g(f(x))
+        end
+    end
+end
+@assert isempty(hypotheses(composition))
 ```
 
-HOL literals are parsed when evaluated, so notation and overloads registered at
-that point are visible:
+`imply` discharges its argument from the theorem returned by the callback.
+Other hypotheses remain visible through `hypotheses`. Applying a theorem to a
+theorem uses modus ponens. Applying it to a term specializes a universal
+quantifier. Calling a function term builds an application.
+
+### Local proofs
+
+Use a `do` block to work backwards from a target. Each handle tracks one
+branch. You can solve siblings in either order.
 
 ```julia
-holtype"bool -> bool" == type_of(hol"\x:bool. x")
-parse_term("[1;2;3]:num list") |> show
+checked = prove((p ∧ q) ⟹ (q ∧ p)) do goal
+    hp, hq = destruct(intro!(goal))
+    left, right = split!(goal)
+    exact!(right, hp)
+    exact!(left, hq)
+end
+@assert conclusion(checked) == conclusion(swap)
+
+@variables n::Nat
+add_zero = prove(∀(n, n + 0 ≐ n)) do goal
+    intro!(goal)
+    simp!(goal, theorem("ADD_CLAUSES"))
+end
+@assert conclusion(add_zero(n)) == (n + 0 ≐ n)
 ```
 
-Malformed syntax and failed logical operations raise `HolError`.
+| Operation | Effect |
+| --- | --- |
+| `intro!(g)` | Advance past an implication or universal quantifier and return the assumption theorem or fresh variable |
+| `split!(g)` | Consume a conjunction goal and return two handles |
+| `exact!(g, th)` | Close the goal with a theorem |
+| `simp!(g, ths...)`, `rewrite!(g, ths...)` | Simplify or rewrite, keeping the handle for a remaining goal |
+| `arith!(g)`, `meson!(g, ths...)`, `solve!(g, tac)` | Require the tactic to close the goal |
+
+The callback's return value is ignored. The proof tree reconstructs the
+theorem using tactic justifications. Unfinished branches, reused handles and
+undischarged hypotheses are rejected. Local proofs leave the interactive
+stack untouched.
+
+### Expressions and definitions
+
+Use `∧`, `∨`, `¬`, `⟹`, `∀(x, body)`, `∃(x, body)` and `≐` for HOL.
+Julia's `==` compares kernel structures. Use `alpha_equivalent` to ignore
+bound variable names. Parenthesize nested implications and avoid chained
+comparisons. Natural terms support `+`, truncated `-`, `*`, `^` and order
+comparisons with terms or nonnegative integer literals.
+
+```julia
+@define function fact_nat(n::Nat)::Nat
+    if n == 0
+        1
+    else
+        n * fact_nat(n - 1)
+    end
+end
+
+@assert fact_nat(5) == 120
+@assert fact_nat(n) == parse(Term, "fact_nat n")
+@assert definition(fact_nat) isa Theorem
+@assert Variable(:n, parse(HolType, "num")) == n
+```
+
+A unary natural definition guarded by `if n == 0` is lowered to zero and
+successor equations before checking structural descent. Inside `@define`,
+`==` is parsed as logical equality. Calls with all HOL term arguments build
+a type-checked symbolic application. Calls on Julia values run generated
+Julia code. For raw HOL syntax, `hol"..."` and `holtype"..."` parse at
+execution time with the currently registered notation.
 
 ## Public API
 
@@ -70,9 +138,9 @@ Constructors and inference rules:
   `deduct_antisym`, `sym`, `beta_conv`, `mp`, `gen`, `spec`, `rewrite`
 - `define_type!`, `define!`
 
-### Tactics and goal stack
+### Compatibility API and interactive goal stack
 
-Tactics are ordinary callables with signature `Goal -> GoalState`.
+Existing tactic scripts and `@prove` blocks remain supported. Tactics are ordinary callables with signature `Goal -> GoalState`.
 `prove(goal, first, rest...)` composes tactics and validates the resulting
 theorem without modifying the interactive goal stack.
 
