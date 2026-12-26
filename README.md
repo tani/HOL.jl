@@ -2,7 +2,7 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tani/HOL.jl/blob/main/HOL.ipynb)
 
-To try HOL.jl without a local installation, open the notebook and select **Runtime → Run all**. Use the default Python CPU runtime. The notebook starts a shared Julia 1.13.5 session for `%%julia` cells. The first theory load can take 30–40 minutes or longer.
+Open the notebook with the **Julia** CPU runtime and select **Runtime → Run all**. The first theory load can take 45 minutes or longer.
 
 A native Julia implementation of the [HOL Light](https://github.com/jrh13/hol-light)
 standard stack through `define.ml`.
@@ -224,7 +224,7 @@ The initial theory axioms are checked to be exactly `ETA_AX`, `SELECT_AX`, and
 
 The repository pins its toolchains through mise:
 
-- Julia 1.13.5 (required at runtime and for tests)
+- Julia 1.12 or 1.13 (tested with 1.12.6 and 1.13.5)
 - opam 2.6.1 and a local OCaml 5.5.2 switch (only for generating and parity
   checks against upstream HOL Light)
 
@@ -261,7 +261,7 @@ and take about one second.
 The accelerated exception path resolves `throw_internal` by parsing ELF symbol
 tables and is therefore Linux-only. On macOS and Windows it falls back to
 `Core.throw`, which is prohibitively slow for exception-heavy proof search.
-This release targets Julia 1.13 (`~1.13`).
+This release supports Julia 1.12 and 1.13.
 
 Generated code is loaded in a minimized-compilation module so that loading the
 full proof stack does not compile thousands of one-shot functions. At runtime
