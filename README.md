@@ -1,5 +1,9 @@
 # HOL.jl
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tani/HOL.jl/blob/main/HOL.ipynb)
+
+To try HOL.jl without a local installation, open the notebook and select **Runtime → Run all**. Use the default Python CPU runtime. The notebook starts a shared Julia 1.13.5 session for `%%julia` cells. The first theory load can take 30–40 minutes or longer.
+
 A native Julia implementation of the [HOL Light](https://github.com/jrh13/hol-light)
 standard stack through `define.ml`.
 
