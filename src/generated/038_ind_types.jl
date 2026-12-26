@@ -1,6 +1,6 @@
 # Generated from HOL Light source `ind_types.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source ind_types.ml:16:1407047
+# source ind_types.ml:16:0
 const t52910_g = let
     t52911_ar = (((t301_g))(t9224_g))(rand)
     t52912_ar = (((t301_g))(t52911_ar))(ml_snd)
@@ -33,12 +33,12 @@ const t52910_g = let
     t52939_ar = (t52938_tp, t52937_tp)
     t9927_g(t52939_ar)
 end
-# source ind_types.ml:32:1407823
+# source ind_types.ml:32:0
 const t52940_g = let
     t52941_ar = t5809_g("NUMPAIR x y = (2 EXP x) * (2 * y + 1)")
     ((t41122_g))(t52941_ar)
 end
-# source ind_types.ml:35:1407897
+# source ind_types.ml:35:0
 const t52942_g = let
     t52943_ar = t11320_g(PCons(t44809_g, PCons(t44786_g, PCons(t48349_g, NIL))))
     t52944_ar = t5809_g("EVEN")
@@ -65,7 +65,7 @@ const t52942_g = let
     t52965_ar = (t52964_tp, t52963_tp)
     t9927_g(t52965_ar)
 end
-# source ind_types.ml:43:1408251
+# source ind_types.ml:43:0
 const t52966_g = let
     t52967_ar = t11320_g(PCons(t43869_g, PCons(t43764_g, PCons(t43916_g, PCons(t48349_g, NIL)))))
     t52968_ar = t11320_g(PCons(t52940_g, NIL))
@@ -86,17 +86,17 @@ const t52966_g = let
     t52983_ar = (t52982_tp, t52981_tp)
     t9927_g(t52983_ar)
 end
-# source ind_types.ml:50:1408606
+# source ind_types.ml:50:0
 const t52984_g = let
     t52985_ar = (((t8160_g))(t52910_g))(t52966_g)
     (((t43363_g))(PCons("NUMFST", PCons("NUMSND", NIL))))(t52985_ar)
 end
-# source ind_types.ml:58:1408948
+# source ind_types.ml:58:0
 const t52986_g = let
     t52987_ar = t5809_g("NUMSUM b x = if b then SUC(2 * x) else 2 * x")
     ((t41122_g))(t52987_ar)
 end
-# source ind_types.ml:61:1409028
+# source ind_types.ml:61:0
 const t52988_g = let
     t52989_ar = t11320_g(PCons(t42965_g, PCons(t43869_g, PCons(t48349_g, NIL))))
     t52990_ar = t11320_g(PCons(t44754_g, PCons(t44868_g, NIL)))
@@ -126,17 +126,17 @@ end)
     t53012_ar = (t53011_tp, t53010_tp)
     t9927_g(t53012_ar)
 end
-# source ind_types.ml:69:1409433
+# source ind_types.ml:69:0
 const t53013_g = let
     t53014_ar = (((t8160_g))(t52910_g))(t52988_g)
     (((t43363_g))(PCons("NUMLEFT", PCons("NUMRIGHT", NIL))))(t53014_ar)
 end
-# source ind_types.ml:77:1409776
+# source ind_types.ml:77:0
 const t53015_g = let
     t53016_ar = t5809_g("INJN (m:num) = \\(n:num) (a:A). n = m")
     ((t41122_g))(t53016_ar)
 end
-# source ind_types.ml:80:1409845
+# source ind_types.ml:80:0
 const t53017_g = let
     t53018_ar = t11320_g(PCons(t11487_g, NIL))
     t53019_ar = t5809_g("a:A")
@@ -161,12 +161,12 @@ const t53017_g = let
     t53038_ar = (t53037_tp, t53036_tp)
     t9927_g(t53038_ar)
 end
-# source ind_types.ml:90:1410375
+# source ind_types.ml:90:0
 const t53039_g = let
     t53040_ar = t5809_g("INJA (a:A) = \\(n:num) b. b = a")
     ((t41122_g))(t53040_ar)
 end
-# source ind_types.ml:93:1410438
+# source ind_types.ml:93:0
 const t53041_g = let
     t53042_ar = t11320_g(NIL)
     t53043_ar = t9477_g(t8981_g)
@@ -188,12 +188,12 @@ const t53041_g = let
     t53059_ar = (t53058_tp, t53057_tp)
     t9927_g(t53059_ar)
 end
-# source ind_types.ml:103:1410926
+# source ind_types.ml:103:0
 const t53060_g = let
     t53061_ar = t5809_g("INJF (f:num->(num->A->bool)) = \\n. f (NUMFST n) (NUMSND n)")
     ((t41122_g))(t53061_ar)
 end
-# source ind_types.ml:106:1411018
+# source ind_types.ml:106:0
 const t53062_g = let
     t53063_ar = t11320_g(PCons(t52984_g, NIL))
     t53064_ar = t5809_g("NUMPAIR n m")
@@ -228,12 +228,12 @@ const t53062_g = let
     t53093_ar = (t53092_tp, t53091_tp)
     t9927_g(t53093_ar)
 end
-# source ind_types.ml:119:1411643
+# source ind_types.ml:119:0
 const t53094_g = let
     t53095_ar = t5809_g("INJP f1 f2:num->A->bool =\n        \\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a")
     ((t41122_g))(t53095_ar)
 end
-# source ind_types.ml:123:1411775
+# source ind_types.ml:123:0
 const t53096_g = let
     t53097_ar = ((t11397_g))(PCons(t53013_g, PCons(t13483_g, NIL)))
     t53105_ar = t9477_g((t53098_a) -> begin
@@ -276,24 +276,24 @@ end)
     t53133_ar = (t53132_tp, t53131_tp)
     t9927_g(t53133_ar)
 end
-# source ind_types.ml:137:1412527
+# source ind_types.ml:137:0
 const t53134_g = let
     t53135_ar = t5809_g("ZCONSTR c i r :num->A->bool\n     = INJP (INJN (SUC c)) (INJP (INJA i) (INJF r))")
     ((t41122_g))(t53135_ar)
 end
-# source ind_types.ml:141:1412643
+# source ind_types.ml:141:0
 const t53136_g = let
     t53137_ar = t5809_g("ZBOT = INJP (INJN 0) (@z:num->A->bool. T)")
     ((t41122_g))(t53137_ar)
 end
-# source ind_types.ml:144:1412718
+# source ind_types.ml:144:0
 const t53138_g = let
     t53139_tp = t11320_g(PCons(t53134_g, PCons(t53136_g, PCons(t53096_g, PCons(t53017_g, PCons(t43185_g, NIL))))))
     t53140_tp = t5809_g("!c i r. ~(ZCONSTR c i r :num->A->bool = ZBOT)")
     t53141_ar = (t53140_tp, t53139_tp)
     t9927_g(t53141_ar)
 end
-# source ind_types.ml:152:1413097
+# source ind_types.ml:152:0
 const t53142_initres = let
     t53143_ar = t5809_g("ZRECSPACE (ZBOT:num->A->bool) /\\\n    (!c i r. (!n. ZRECSPACE (r n)) ==> ZRECSPACE (ZCONSTR c i r))")
     t53144_lv = ((t13173_g))(t53143_ar)
@@ -305,22 +305,22 @@ end
 const t53148_g = getfield(t53142_initres, 1)
 const t53149_g = getfield(t53142_initres, 2)
 const t53150_g = getfield(t53142_initres, 3)
-# source ind_types.ml:157:1413286
+# source ind_types.ml:157:0
 const t53151_g = let
     t53152_ar = ((t6550_g))(t53148_g)
     new_basic_type_definition("recspace", ("_mk_rec", "_dest_rec"), t53152_ar)
 end
-# source ind_types.ml:165:1413644
+# source ind_types.ml:165:0
 const t53153_g = let
     t53154_ar = t5809_g("BOTTOM = _mk_rec (ZBOT:num->A->bool)")
     ((t41122_g))(t53154_ar)
 end
-# source ind_types.ml:168:1413716
+# source ind_types.ml:168:0
 const t53155_g = let
     t53156_ar = t5809_g("CONSTR c i r :(A)recspace\n     = _mk_rec (ZCONSTR c i (\\n. _dest_rec(r n)))")
     ((t41122_g))(t53156_ar)
 end
-# source ind_types.ml:176:1414068
+# source ind_types.ml:176:0
 const t53157_g = let
     t53158_ar = ((t11330_g))(NIL)
     t53162_ar = t9477_g((t53159_a) -> begin
@@ -341,7 +341,7 @@ end)
     t53172_ar = (t53171_tp, t53170_tp)
     t9927_g(t53172_ar)
 end
-# source ind_types.ml:184:1414348
+# source ind_types.ml:184:0
 const t53173_g = let
     t53174_c = ml_fst(t53151_g)
     t53175_ar = PCons(t53174_c, NIL)
@@ -361,7 +361,7 @@ const t53173_g = let
     t53189_ar = (t53188_tp, t53187_tp)
     t9927_g(t53189_ar)
 end
-# source ind_types.ml:195:1414864
+# source ind_types.ml:195:0
 const t53190_g = let
     t53191_c = ml_snd(t53151_g)
     t53192_c = PCons(t53191_c, NIL)
@@ -385,7 +385,7 @@ const t53190_g = let
     t53210_ar = (t53209_tp, t53208_tp)
     t9927_g(t53210_ar)
 end
-# source ind_types.ml:203:1415196
+# source ind_types.ml:203:0
 const t53211_g = let
     t53212_ar = t11320_g(PCons(t42965_g, PCons(t53173_g, NIL)))
     t53213_ar = t11326_g(PCons(t13527_g, NIL))
@@ -432,7 +432,7 @@ const t53211_g = let
     t53254_ar = (t53253_tp, t53252_tp)
     t9927_g(t53254_ar)
 end
-# source ind_types.ml:217:1415914
+# source ind_types.ml:217:0
 const t53255_g = let
     t53256_c = ml_snd(t53151_g)
     t53257_c = PCons(t53256_c, NIL)
@@ -504,7 +504,7 @@ const t53255_g = let
     t53323_ar = (t53322_tp, t53321_tp)
     t9927_g(t53323_ar)
 end
-# source ind_types.ml:244:1417130
+# source ind_types.ml:244:0
 const t53324_g = let
     t53325_ar = t11320_g(PCons(t11487_g, NIL))
     t53329_ar = ((t8739_g))((t53326_a) -> begin
@@ -643,12 +643,12 @@ end)
     t53453_ar = (t53452_tp, t53451_tp)
     t9927_g(t53453_ar)
 end
-# source ind_types.ml:285:1419488
+# source ind_types.ml:285:0
 const t53454_g = let
     t53455_ar = t5809_g("(!a f. FCONS (a:A) f 0 = a) /\\\n  (!a f n. FCONS (a:A) f (SUC n) = f n)")
     (((t43648_g))(t43194_g))(t53455_ar)
 end
-# source ind_types.ml:289:1419616
+# source ind_types.ml:289:0
 const t53456_g = let
     t53457_ar = t11320_g(PCons(t53454_g, PCons(t14248_g, NIL)))
     t53458_ar = t11320_g(PCons(t13527_g, NIL))
@@ -659,12 +659,12 @@ const t53456_g = let
     t53463_ar = (t53462_tp, t53461_tp)
     t9927_g(t53463_ar)
 end
-# source ind_types.ml:294:1419773
+# source ind_types.ml:294:0
 const t53464_g = let
     t53465_ar = t5809_g("FNIL (n:num) = @x:A. T")
     ((t41122_g))(t53465_ar)
 end
-# source ind_types.ml:302:1420150
+# source ind_types.ml:302:0
 const t53466_g = let
     l53467_zero = t5809_g("0")
     l53468_suc = t5809_g("SUC")
@@ -2173,7 +2173,7 @@ end))(l54541_condefs)
     return (l54549_fth, l54551_kth)
 end
 end
-# source ind_types.ml:826:1446689
+# source ind_types.ml:826:0
 const t54552_g = let
     l54558_parse_type_loc = (t54553_a) -> begin
     @nospecialize t54553_a
@@ -2266,7 +2266,7 @@ end
     return t54598_ifr
 end
 end
-# source ind_types.ml:855:1447869
+# source ind_types.ml:855:0
 const t54599_initres = let
     t54600_ar = ((t54552_g))("sum = INL A | INR B")
     t54601_lv = ((t53466_g))(t54600_ar)
@@ -2276,17 +2276,17 @@ const t54599_initres = let
 end
 const t54604_g = getfield(t54599_initres, 1)
 const t54605_g = getfield(t54599_initres, 2)
-# source ind_types.ml:858:1447980
+# source ind_types.ml:858:0
 const t54606_g = let
     t54607_ar = t5809_g("OUTL (INL x :A+B) = x")
     (((t43648_g))(t54605_g))(t54607_ar)
 end
-# source ind_types.ml:861:1448059
+# source ind_types.ml:861:0
 const t54608_g = let
     t54609_ar = t5809_g("OUTR (INR y :A+B) = y")
     (((t43648_g))(t54605_g))(t54609_ar)
 end
-# source ind_types.ml:872:1448699
+# source ind_types.ml:872:0
 const t54610_g = let
     l54611_ELIM_OUTCOMBS = t11261_g(t6264_g, PCons(t54606_g, PCons(t54608_g, NIL)))
     t54612_cell = MLRef(nothing)
@@ -2608,7 +2608,7 @@ end
     return (l54832_ith, t54834_tp)
 end
 end
-# source ind_types.ml:970:1453159
+# source ind_types.ml:970:0
 const t54835_initres = let
     t54836_ar = ((t54552_g))("option = NONE | SOME A")
     t54837_lv = ((t54610_g))(t54836_ar)
@@ -2618,7 +2618,7 @@ const t54835_initres = let
 end
 const t54840_g = getfield(t54835_initres, 1)
 const t54841_g = getfield(t54835_initres, 2)
-# source ind_types.ml:974:1453282
+# source ind_types.ml:974:0
 const t54842_initres = let
     t54843_ar = ((t54552_g))("list = NIL | CONS A list")
     t54844_lv = ((t54610_g))(t54843_ar)
@@ -2628,7 +2628,7 @@ const t54842_initres = let
 end
 const t54847_g = getfield(t54842_initres, 1)
 const t54848_g = getfield(t54842_initres, 2)
-# source ind_types.ml:978:1453403
+# source ind_types.ml:978:0
 const t54849_g = let
     t54850_ar = t11388_g(NIL)
     t54851_ar = t11320_g(PCons(t54840_g, NIL))
@@ -2639,7 +2639,7 @@ const t54849_g = let
     t54856_ar = (t54855_tp, t54854_tp)
     t9927_g(t54856_ar)
 end
-# source ind_types.ml:982:1453569
+# source ind_types.ml:982:0
 const t54857_g = let
     t54858_ar = t17435_g(NIL)
     t54859_ar = t11320_g(PCons(t54849_g, NIL))
@@ -2654,7 +2654,7 @@ const t54857_g = let
     t54868_ar = (t54867_tp, t54866_tp)
     t9927_g(t54868_ar)
 end
-# source ind_types.ml:1011:1455622
+# source ind_types.ml:1011:0
 const t54869_initres = let
     t54870_cell = MLRef(nothing)
     t54870_cell[] = (t54871_a) -> begin
@@ -3877,7 +3877,7 @@ end
 const t55646_g = getfield(t54869_initres, 1)
 const t55647_g = getfield(t54869_initres, 2)
 const t55648_g = getfield(t54869_initres, 3)
-# source ind_types.ml:1301:1469511
+# source ind_types.ml:1301:0
 const t55649_g = let
     l55659_mk_exclauses = (t55650_a) -> begin
     @nospecialize t55650_a
@@ -4075,22 +4075,22 @@ end))(l55737_preds)
     return EQ_MP(t55773_ar, l55764_th1)
 end
 end
-# source ind_types.ml:1363:1472282
+# source ind_types.ml:1363:0
 const t55774_evalres = let
     t55775_ar = ml_deref(t14241_g)
     t55776_ar = ml_append_list(PCons(("list", (2, t54847_g, t54848_g)), PCons(("option", (2, t54840_g, t54841_g)), PCons(("sum", (2, t54604_g, t54605_g)), NIL))), t55775_ar)
     t55777_d = ml_assign!(t14241_g, t55776_ar)
     nothing
 end
-# source ind_types.ml:1381:1473343
+# source ind_types.ml:1381:0
 const t55778_g = let
     ml_ref(t2471_g)
 end
-# source ind_types.ml:1382:1473383
+# source ind_types.ml:1382:0
 const t55779_g = let
     ml_ref(t2471_g)
 end
-# source ind_types.ml:1383:1473431
+# source ind_types.ml:1383:0
 const t55780_g = let
     t55781_ar = t5809_g("(T <=> F) <=> F")
     l55782_th = ((t14044_g))(t55781_ar)
@@ -4099,11 +4099,11 @@ const t55780_g = let
     return l55782_th
 end), NIL))
 end
-# source ind_types.ml:1385:1473523
+# source ind_types.ml:1385:0
 const t55784_g = let
     ml_ref(NIL)
 end
-# source ind_types.ml:1387:1473557
+# source ind_types.ml:1387:0
 function t55785_g(t55786_a)
     @nospecialize t55786_a
     l55787_tyname = getfield((t55786_a), 1)
@@ -4233,25 +4233,25 @@ end))(l55793_ths)
     t55840_ar = t450_g(t55839_ar, l55818_canon_thl, t55838_ar)
     return ml_assign!(t55778_g, t55840_ar)
 end
-# source ind_types.ml:1407:1474598
+# source ind_types.ml:1407:0
 const t55841_evalres = let
     t55842_ar = ml_deref(t14241_g)
     t55843_d = t878_g(t55785_g, t55842_ar)
     nothing
 end
-# source ind_types.ml:1413:1474893
+# source ind_types.ml:1413:0
 function t55844_g(t55845_a)
     @nospecialize t55845_a
     t55846_ar = ml_deref(t55780_g)
     return ((((t816_g))(t55845_a))(t55846_ar))(nothing)
 end
-# source ind_types.ml:1415:1474952
+# source ind_types.ml:1415:0
 function t55847_g(t55848_a)
     @nospecialize t55848_a
     t55849_ar = ml_deref(t55784_g)
     return t816_g(t55848_a, t55849_ar)
 end
-# source ind_types.ml:1421:1475247
+# source ind_types.ml:1421:0
 function t55850_g(t55851_a)
     @nospecialize t55851_a
     t55852_tryr = nothing
@@ -4271,7 +4271,7 @@ function t55850_g(t55851_a)
     end
     return t55852_tryr
 end
-# source ind_types.ml:1425:1475410
+# source ind_types.ml:1425:0
 function t55856_g(t55857_a)
     @nospecialize t55857_a
     t55858_ifr = nothing
@@ -4285,7 +4285,7 @@ function t55856_g(t55857_a)
     end
     return t55858_ifr
 end
-# source ind_types.ml:1429:1475536
+# source ind_types.ml:1429:0
 const t55862_g = let
     t55863_c = t55844_g("option")
     t55864_ar = PCons(t55863_c, NIL)
@@ -4294,7 +4294,7 @@ const t55862_g = let
     t55867_ar = (t55866_tp, t55865_tp)
     t9927_g(t55867_ar)
 end
-# source ind_types.ml:1433:1475633
+# source ind_types.ml:1433:0
 const t55868_g = let
     t55869_c = t55847_g("option")
     t55870_ar = PCons(t55869_c, NIL)
@@ -4303,19 +4303,19 @@ const t55868_g = let
     t55873_ar = (t55872_tp, t55871_tp)
     t9927_g(t55873_ar)
 end
-# source ind_types.ml:1441:1475976
+# source ind_types.ml:1441:0
 const t55874_g = let
     t55875_ar = t5809_g("ISO (f:A->B) (g:B->A) <=> (!x. f(g x) = x) /\\ (!y. g(f y) = y)")
     ((t41122_g))(t55875_ar)
 end
-# source ind_types.ml:1444:1476071
+# source ind_types.ml:1444:0
 const t55876_g = let
     t55877_tp = t11320_g(PCons(t55874_g, NIL))
     t55878_tp = t5809_g("ISO (\\x:A. x) (\\x. x)")
     t55879_ar = (t55878_tp, t55877_tp)
     t9927_g(t55879_ar)
 end
-# source ind_types.ml:1448:1476142
+# source ind_types.ml:1448:0
 const t55880_g = let
     t55881_ar = t17435_g(NIL)
     t55882_ar = t11320_g(PCons(t55874_g, PCons(t13527_g, NIL)))
@@ -4324,7 +4324,7 @@ const t55880_g = let
     t55885_ar = (t55884_tp, t55883_tp)
     t9927_g(t55885_ar)
 end
-# source ind_types.ml:1453:1476307
+# source ind_types.ml:1453:0
 const t55886_g = let
     t55887_ar = t17435_g(NIL)
     t55888_ar = t11320_g(PCons(t55874_g, PCons(t13527_g, NIL)))
@@ -4333,7 +4333,7 @@ const t55886_g = let
     t55891_ar = (t55890_tp, t55889_tp)
     t9927_g(t55891_ar)
 end
-# source ind_types.ml:1464:1476768
+# source ind_types.ml:1464:0
 const t55892_g = let
     l55907_TRIV_IMP_CONV = (t55893_a) -> begin
     @nospecialize t55893_a
@@ -5796,11 +5796,11 @@ end
     return (l56830_ith1, l56835_rth1)
 end
 end
-# source ind_types.ml:1905:1498406
+# source ind_types.ml:1905:0
 const t56863_g = let
     ml_ref(PCons(("list = NIL | CONS A list", (t54847_g, t54848_g)), PCons(("option = NONE | SOME A", (t54840_g, t54841_g)), PCons(("sum = INL A | INR B", (t54604_g, t54605_g)), NIL))))
 end
-# source ind_types.ml:1910:1498611
+# source ind_types.ml:1910:0
 function t56864_g(t56865_a)
     @nospecialize t56865_a
     t56866_tryr = nothing
@@ -5876,7 +5876,7 @@ function t56864_g(t56865_a)
     end
     return t56866_tryr
 end
-# source ind_types.ml:1935:1499967
+# source ind_types.ml:1935:0
 const t56906_initres = let
     t56907_ar = t17435_g(NIL)
     t56908_ar = ((t11330_g))(PCons(t13999_g, NIL))
@@ -6161,7 +6161,7 @@ end
 end
 const t57108_g = getfield(t56906_initres, 1)
 const t57109_g = getfield(t56906_initres, 2)
-# source ind_types.ml:2054:1504946
+# source ind_types.ml:2054:0
 const t57110_g = let
     l57111_econv = ((t10225_g))(t11663_g)
     t57112_cell = MLRef(nothing)
@@ -6297,7 +6297,7 @@ end, l57144_eqs)
 end
     t57134_cell[]
 end
-# source ind_types.ml:2096:1506911
+# source ind_types.ml:2096:0
 const t57191_g = let
     l57197_conv = (t57192_a) -> begin
     @nospecialize t57192_a
@@ -6584,11 +6584,11 @@ end, l57297_ths)
 end
 end
 end
-# source ind_types.ml:2144:1508888
+# source ind_types.ml:2144:0
 const t57305_evalres = let
     t57306_ar = ml_deref(t40576_g)
     t57307_ar = ml_append_list(t57306_ar, PCons(("constructors", t57191_g), NIL))
     t57308_d = ml_assign!(t40576_g, t57307_ar)
     nothing
 end
-# source ind_types.ml:2146:1508978
+# source ind_types.ml:2146:0

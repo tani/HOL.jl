@@ -1,13 +1,13 @@
 # Generated from HOL Light source `theorems.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source theorems.ml:17:333057
+# source theorems.ml:17:0
 const t11452_g = let
     t11453_tp = (((t8548_g))(t9225_g))(t8893_g)
     t11454_tp = t5809_g("!x:A. x = x")
     t11455_ar = (t11454_tp, t11453_tp)
     t9927_g(t11455_ar)
 end
-# source theorems.ml:21:333122
+# source theorems.ml:21:0
 const t11456_g = let
     t11457_ar = ((t6839_g))(t11452_g)
     t11458_ar = ((t6490_g))(t11457_ar)
@@ -17,7 +17,7 @@ const t11456_g = let
     t11462_ar = (t11461_tp, t11460_tp)
     t9927_g(t11462_ar)
 end
-# source theorems.ml:25:333236
+# source theorems.ml:25:0
 const t11463_g = let
     t11464_ar = (((t301_g))(t8859_g))(t5870_g)
     t11465_ar = t9477_g(t11464_ar)
@@ -27,7 +27,7 @@ const t11463_g = let
     t11469_ar = (t11468_tp, t11467_tp)
     t9927_g(t11469_ar)
 end
-# source theorems.ml:29:333345
+# source theorems.ml:29:0
 const t11470_g = let
     t11471_ar = ((t9342_g))(t11463_g)
     t11472_ar = ((t8574_g))(t9225_g)
@@ -37,7 +37,7 @@ const t11470_g = let
     t11476_ar = (t11475_tp, t11474_tp)
     t9927_g(t11476_ar)
 end
-# source theorems.ml:33:333464
+# source theorems.ml:33:0
 const t11477_g = let
     t11478_ar = ((t11329_g))(NIL)
     t11479_ar = ((t8574_g))(t9550_g)
@@ -47,13 +47,13 @@ const t11477_g = let
     t11483_ar = (t11482_tp, t11481_tp)
     t9927_g(t11483_ar)
 end
-# source theorems.ml:41:333839
+# source theorems.ml:41:0
 function t11484_g(t11485_a)
     @nospecialize t11485_a
     t11486_ar = t11251_g(PCons(t11485_a, PCons(t11456_g, NIL)))
     return (((t301_g))(t6484_g))(t11486_ar)
 end
-# source theorems.ml:47:334151
+# source theorems.ml:47:0
 const t11487_g = let
     t11488_ar = ((t8574_g))(t9225_g)
     t11489_ar = (((t8548_g))(t11488_ar))(t8989_g)
@@ -62,7 +62,7 @@ const t11487_g = let
     t11492_ar = (t11491_tp, t11490_tp)
     t9927_g(t11492_ar)
 end
-# source theorems.ml:51:334264
+# source theorems.ml:51:0
 const t11493_g = let
     t11494_ar = t11320_g(PCons(t11487_g, PCons(t11456_g, NIL)))
     t11495_ar = ((t8574_g))(t9225_g)
@@ -71,118 +71,118 @@ const t11493_g = let
     t11498_ar = (t11497_tp, t11496_tp)
     t9927_g(t11498_ar)
 end
-# source theorems.ml:59:334625
+# source theorems.ml:59:0
 const t11499_g = let
     t11500_tp = t5809_g("!t1 t2 t3. t1 /\\ t2 /\\ t3 <=> (t1 /\\ t2) /\\ t3")
     t11501_ar = (t11500_tp, t10103_g)
     t9927_g(t11501_ar)
 end
-# source theorems.ml:63:334716
+# source theorems.ml:63:0
 const t11502_g = let
     t11503_tp = t5809_g("!t1 t2. t1 /\\ t2 <=> t2 /\\ t1")
     t11504_ar = (t11503_tp, t10103_g)
     t9927_g(t11504_ar)
 end
-# source theorems.ml:67:334788
+# source theorems.ml:67:0
 const t11505_g = let
     t11506_tp = t5809_g("(p /\\ q <=> q /\\ p) /\\\n   ((p /\\ q) /\\ r <=> p /\\ (q /\\ r)) /\\\n   (p /\\ (q /\\ r) <=> q /\\ (p /\\ r)) /\\\n   (p /\\ p <=> p) /\\\n   (p /\\ (p /\\ q) <=> p /\\ q)")
     t11507_ar = (t11506_tp, t10103_g)
     t9927_g(t11507_ar)
 end
-# source theorems.ml:75:334984
+# source theorems.ml:75:0
 const t11508_g = let
     t11509_tp = t5809_g("!t1 t2 t3. t1 \\/ t2 \\/ t3 <=> (t1 \\/ t2) \\/ t3")
     t11510_ar = (t11509_tp, t10103_g)
     t9927_g(t11510_ar)
 end
-# source theorems.ml:79:335075
+# source theorems.ml:79:0
 const t11511_g = let
     t11512_tp = t5809_g("!t1 t2. t1 \\/ t2 <=> t2 \\/ t1")
     t11513_ar = (t11512_tp, t10103_g)
     t9927_g(t11513_ar)
 end
-# source theorems.ml:83:335147
+# source theorems.ml:83:0
 const t11514_g = let
     t11515_tp = t5809_g("(p \\/ q <=> q \\/ p) /\\\n   ((p \\/ q) \\/ r <=> p \\/ (q \\/ r)) /\\\n   (p \\/ (q \\/ r) <=> q \\/ (p \\/ r)) /\\\n   (p \\/ p <=> p) /\\\n   (p \\/ (p \\/ q) <=> p \\/ q)")
     t11516_ar = (t11515_tp, t10103_g)
     t9927_g(t11516_ar)
 end
-# source theorems.ml:91:335343
+# source theorems.ml:91:0
 const t11517_g = let
     t11518_tp = t5809_g("p /\\ q ==> r <=> p ==> q ==> r")
     t11519_ar = (t11518_tp, t10103_g)
     t9927_g(t11519_ar)
 end
-# source theorems.ml:95:335416
+# source theorems.ml:95:0
 const t11520_g = let
     ((t6377_g))(t11517_g)
 end
-# source theorems.ml:97:335447
+# source theorems.ml:97:0
 const t11521_g = let
     t11522_tp = t5809_g("p /\\ q ==> r <=> q ==> p ==> r")
     t11523_ar = (t11522_tp, t10103_g)
     t9927_g(t11523_ar)
 end
-# source theorems.ml:105:335765
+# source theorems.ml:105:0
 const t11524_g = let
     t11525_tp = t5809_g("!p q r. p /\\ (q \\/ r) <=> p /\\ q \\/ p /\\ r")
     t11526_ar = (t11525_tp, t10103_g)
     t9927_g(t11526_ar)
 end
-# source theorems.ml:109:335857
+# source theorems.ml:109:0
 const t11527_g = let
     t11528_tp = t5809_g("!p q r. (p \\/ q) /\\ r <=> p /\\ r \\/ q /\\ r")
     t11529_ar = (t11528_tp, t10103_g)
     t9927_g(t11529_ar)
 end
-# source theorems.ml:117:336191
+# source theorems.ml:117:0
 const t11530_g = let
     t11531_tp = t5809_g("!t. (!x:A. t) = t")
     t11532_ar = (t11531_tp, t10103_g)
     t9927_g(t11532_ar)
 end
-# source theorems.ml:121:336254
+# source theorems.ml:121:0
 const t11533_g = let
     t11534_tp = t5809_g("!t. (?x:A. t) = t")
     t11535_ar = (t11534_tp, t10103_g)
     t9927_g(t11535_ar)
 end
-# source theorems.ml:129:336558
+# source theorems.ml:129:0
 const t11536_g = let
     t11537_ar = t5809_g("(a <=> b) ==> a ==> b")
     t10223_g(t11537_ar)
 end
-# source theorems.ml:135:336845
+# source theorems.ml:135:0
 const t11538_g = let
     t11539_tp = t5809_g("!t. ((T <=> t) <=> t) /\\ ((t <=> T) <=> t) /\\\n       ((F <=> t) <=> ~t) /\\ ((t <=> F) <=> ~t)")
     t11540_ar = (t11539_tp, t10103_g)
     t9927_g(t11540_ar)
 end
-# source theorems.ml:140:336983
+# source theorems.ml:140:0
 const t11541_g = let
     t11542_tp = t5809_g("(~T <=> F) /\\ (~F <=> T)")
     t11543_ar = (t11542_tp, t10103_g)
     t9927_g(t11543_ar)
 end
-# source theorems.ml:144:337058
+# source theorems.ml:144:0
 const t11544_g = let
     t11545_tp = t5809_g("!t. (T /\\ t <=> t) /\\ (t /\\ T <=> t) /\\ (F /\\ t <=> F) /\\\n       (t /\\ F <=> F) /\\ (t /\\ t <=> t)")
     t11546_ar = (t11545_tp, t10103_g)
     t9927_g(t11546_ar)
 end
-# source theorems.ml:149:337201
+# source theorems.ml:149:0
 const t11547_g = let
     t11548_tp = t5809_g("!t. (T \\/ t <=> T) /\\ (t \\/ T <=> T) /\\ (F \\/ t <=> t) /\\\n       (t \\/ F <=> t) /\\ (t \\/ t <=> t)")
     t11549_ar = (t11548_tp, t10103_g)
     t9927_g(t11549_ar)
 end
-# source theorems.ml:154:337343
+# source theorems.ml:154:0
 const t11550_g = let
     t11551_tp = t5809_g("!t. (T ==> t <=> t) /\\ (t ==> T <=> T) /\\ (F ==> t <=> T) /\\\n       (t ==> t <=> T) /\\ (t ==> F <=> ~t)")
     t11552_ar = (t11551_tp, t10103_g)
     t9927_g(t11552_ar)
 end
-# source theorems.ml:159:337492
+# source theorems.ml:159:0
 const t11553_evalres = let
     t11554_ar = ((t6839_g))(t11452_g)
     t11555_c = ((t6490_g))(t11554_ar)
@@ -205,7 +205,7 @@ const t11553_evalres = let
     t11572_d = ((t11212_g))(t11571_ar)
     nothing
 end
-# source theorems.ml:174:337801
+# source theorems.ml:174:0
 const t11573_evalres = let
     t11574_ar = t5809_g("(p <=> p') ==> (p' ==> (q <=> q')) ==> (p ==> q <=> p' ==> q')")
     t11575_c = t10223_g(t11574_ar)
@@ -213,7 +213,7 @@ const t11573_evalres = let
     t11577_d = ((t11230_g))(t11576_ar)
     nothing
 end
-# source theorems.ml:181:338139
+# source theorems.ml:181:0
 const t11578_g = let
     t11579_ar = t11320_g(PCons(t7259_g, NIL))
     t11580_tp = (((t8548_g))(t9225_g))(t11579_ar)
@@ -221,7 +221,7 @@ const t11578_g = let
     t11582_ar = (t11581_tp, t11580_tp)
     t9927_g(t11582_ar)
 end
-# source theorems.ml:189:338533
+# source theorems.ml:189:0
 const t11583_g = let
     t11584_ar = t5809_g("a:A")
     t11585_ar = ((t9224_g))(t11584_ar)
@@ -231,7 +231,7 @@ const t11583_g = let
     t11589_ar = (t11588_tp, t11587_tp)
     t9927_g(t11589_ar)
 end
-# source theorems.ml:193:338628
+# source theorems.ml:193:0
 const t11590_g = let
     t11591_c = ((t11330_g))(NIL)
     t11592_c = PCons(t11591_c, NIL)
@@ -249,7 +249,7 @@ const t11590_g = let
     t11604_ar = (t11603_tp, t11602_tp)
     t9927_g(t11604_ar)
 end
-# source theorems.ml:204:339074
+# source theorems.ml:204:0
 const t11605_g = let
     t11606_ar = ((t8739_g))(t9342_g)
     t11607_ar = t8572_g(t11606_ar)
@@ -271,7 +271,7 @@ const t11605_g = let
     t11623_ar = (t11622_tp, t11621_tp)
     t9927_g(t11623_ar)
 end
-# source theorems.ml:212:339360
+# source theorems.ml:212:0
 const t11624_g = let
     t11625_ar = ((t9342_g))(t11605_g)
     t11626_ar = ((t6261_g))(t6323_g)
@@ -284,7 +284,7 @@ const t11624_g = let
     t11633_ar = (t11632_tp, t11631_tp)
     t9927_g(t11633_ar)
 end
-# source theorems.ml:217:339534
+# source theorems.ml:217:0
 const t11634_g = let
     t11635_ar = ((t11330_g))(NIL)
     t11636_ar = t9477_g(t8981_g)
@@ -306,7 +306,7 @@ const t11634_g = let
     t11652_ar = (t11651_tp, t11650_tp)
     t9927_g(t11652_ar)
 end
-# source theorems.ml:224:339785
+# source theorems.ml:224:0
 const t11653_g = let
     t11654_ar = ((t9342_g))(t11634_g)
     t11655_ar = ((t6261_g))(t6323_g)
@@ -319,171 +319,171 @@ const t11653_g = let
     t11662_ar = (t11661_tp, t11660_tp)
     t9927_g(t11662_ar)
 end
-# source theorems.ml:233:340215
+# source theorems.ml:233:0
 const t11663_g = let
     t11664_tp = t5809_g("!P:A->B->bool. (!x y. P x y) <=> (!y x. P x y)")
     t11665_ar = (t11664_tp, t10103_g)
     t9927_g(t11665_ar)
 end
-# source theorems.ml:237:340311
+# source theorems.ml:237:0
 const t11666_g = let
     t11667_tp = t5809_g("!P:A->B->bool. (?x y. P x y) <=> (?y x. P x y)")
     t11668_ar = (t11667_tp, t10103_g)
     t9927_g(t11668_ar)
 end
-# source theorems.ml:245:340648
+# source theorems.ml:245:0
 const t11669_g = let
     t11670_tp = t5809_g("!P Q. (!x:A. P x /\\ Q x) <=> (!x. P x) /\\ (!x. Q x)")
     t11671_ar = (t11670_tp, t10103_g)
     t9927_g(t11671_ar)
 end
-# source theorems.ml:249:340748
+# source theorems.ml:249:0
 const t11672_g = let
     t11673_tp = t5809_g("!P Q. (!x. P x) /\\ (!x. Q x) <=> (!x:A. P x /\\ Q x)")
     t11674_ar = (t11673_tp, t10103_g)
     t9927_g(t11674_ar)
 end
-# source theorems.ml:253:340848
+# source theorems.ml:253:0
 const t11675_g = let
     t11676_tp = t5809_g("!P Q. (!x:A. P x) /\\ Q <=> (!x:A. P x /\\ Q)")
     t11677_ar = (t11676_tp, t10103_g)
     t9927_g(t11677_ar)
 end
-# source theorems.ml:257:340945
+# source theorems.ml:257:0
 const t11678_g = let
     t11679_tp = t5809_g("!P Q. P /\\ (!x:A. Q x) <=> (!x. P /\\ Q x)")
     t11680_ar = (t11679_tp, t10103_g)
     t9927_g(t11680_ar)
 end
-# source theorems.ml:265:341282
+# source theorems.ml:265:0
 const t11681_g = let
     t11682_tp = t5809_g("!P Q. (?x:A. P x \\/ Q x) <=> (?x. P x) \\/ (?x. Q x)")
     t11683_ar = (t11682_tp, t10103_g)
     t9927_g(t11683_ar)
 end
-# source theorems.ml:269:341381
+# source theorems.ml:269:0
 const t11684_g = let
     t11685_tp = t5809_g("!P Q. (?x. P x) \\/ (?x. Q x) <=> (?x:A. P x \\/ Q x)")
     t11686_ar = (t11685_tp, t10103_g)
     t9927_g(t11686_ar)
 end
-# source theorems.ml:273:341480
+# source theorems.ml:273:0
 const t11687_g = let
     t11688_tp = t5809_g("!P Q. (?x. P x) \\/ Q <=> (?x:A. P x \\/ Q)")
     t11689_ar = (t11688_tp, t10103_g)
     t9927_g(t11689_ar)
 end
-# source theorems.ml:277:341574
+# source theorems.ml:277:0
 const t11690_g = let
     t11691_tp = t5809_g("!P Q. P \\/ (?x. Q x) <=> (?x:A. P \\/ Q x)")
     t11692_ar = (t11691_tp, t10103_g)
     t9927_g(t11692_ar)
 end
-# source theorems.ml:285:341910
+# source theorems.ml:285:0
 const t11693_g = let
     t11694_tp = t5809_g("!P Q. (?x:A. P x /\\ Q) <=> (?x:A. P x) /\\ Q")
     t11695_ar = (t11694_tp, t10103_g)
     t9927_g(t11695_ar)
 end
-# source theorems.ml:289:342007
+# source theorems.ml:289:0
 const t11696_g = let
     t11697_tp = t5809_g("!P Q. (?x:A. P /\\ Q x) <=> P /\\ (?x:A. Q x)")
     t11698_ar = (t11697_tp, t10103_g)
     t9927_g(t11698_ar)
 end
-# source theorems.ml:293:342105
+# source theorems.ml:293:0
 const t11699_g = let
     t11700_tp = t5809_g("!P Q. (?x:A. P /\\ Q) <=> (?x:A. P) /\\ (?x:A. Q)")
     t11701_ar = (t11700_tp, t10103_g)
     t9927_g(t11701_ar)
 end
-# source theorems.ml:297:342206
+# source theorems.ml:297:0
 const t11702_g = let
     t11703_tp = t5809_g("!P Q. (?x:A. P x) /\\ Q <=> (?x:A. P x /\\ Q)")
     t11704_ar = (t11703_tp, t10103_g)
     t9927_g(t11704_ar)
 end
-# source theorems.ml:301:342303
+# source theorems.ml:301:0
 const t11705_g = let
     t11706_tp = t5809_g("!P Q. P /\\ (?x:A. Q x) <=> (?x:A. P /\\ Q x)")
     t11707_ar = (t11706_tp, t10103_g)
     t9927_g(t11707_ar)
 end
-# source theorems.ml:305:342401
+# source theorems.ml:305:0
 const t11708_g = let
     t11709_tp = t5809_g("!P Q. (?x:A. P) /\\ (?x:A. Q) <=> (?x:A. P /\\ Q)")
     t11710_ar = (t11709_tp, t10103_g)
     t9927_g(t11710_ar)
 end
-# source theorems.ml:313:342743
+# source theorems.ml:313:0
 const t11711_g = let
     t11712_tp = t5809_g("!P Q. (!x:A. P \\/ Q) <=> (!x:A. P) \\/ (!x:A. Q)")
     t11713_ar = (t11712_tp, t10103_g)
     t9927_g(t11713_ar)
 end
-# source theorems.ml:317:342843
+# source theorems.ml:317:0
 const t11714_g = let
     t11715_tp = t5809_g("!P Q. (!x:A. P) \\/ (!x:A. Q) <=> (!x:A. P \\/ Q)")
     t11716_ar = (t11715_tp, t10103_g)
     t9927_g(t11716_ar)
 end
-# source theorems.ml:325:343184
+# source theorems.ml:325:0
 const t11717_g = let
     t11718_tp = t5809_g("!P Q. (P ==> !x:A. Q x) <=> (!x. P ==> Q x)")
     t11719_ar = (t11718_tp, t10103_g)
     t9927_g(t11719_ar)
 end
-# source theorems.ml:329:343282
+# source theorems.ml:329:0
 const t11720_g = let
     t11721_tp = t5809_g("!P Q. (!x. P ==> Q x) <=> (P ==> !x:A. Q x)")
     t11722_ar = (t11721_tp, t10103_g)
     t9927_g(t11722_ar)
 end
-# source theorems.ml:333:343380
+# source theorems.ml:333:0
 const t11723_g = let
     t11724_tp = t5809_g("!P Q. ((?x:A. P x) ==> Q) <=> (!x. P x ==> Q)")
     t11725_ar = (t11724_tp, t10103_g)
     t9927_g(t11725_ar)
 end
-# source theorems.ml:337:343479
+# source theorems.ml:337:0
 const t11726_g = let
     t11727_tp = t5809_g("!P Q. (!x. P x ==> Q) <=> ((?x:A. P x) ==> Q)")
     t11728_ar = (t11727_tp, t10103_g)
     t9927_g(t11728_ar)
 end
-# source theorems.ml:341:343578
+# source theorems.ml:341:0
 const t11729_g = let
     t11730_tp = t5809_g("!P Q. (!x:A. P ==> Q) <=> ((?x:A. P) ==> (!x:A. Q))")
     t11731_ar = (t11730_tp, t10103_g)
     t9927_g(t11731_ar)
 end
-# source theorems.ml:345:343683
+# source theorems.ml:345:0
 const t11732_g = let
     t11733_tp = t5809_g("!P Q. (?x:A. P ==> Q) <=> ((!x:A. P) ==> (?x:A. Q))")
     t11734_ar = (t11733_tp, t10103_g)
     t9927_g(t11734_ar)
 end
-# source theorems.ml:353:344029
+# source theorems.ml:353:0
 const t11735_g = let
     t11736_ar = t5809_g("(A ==> B) /\\ (C ==> D) ==> (A /\\ C ==> B /\\ D)")
     t10223_g(t11736_ar)
 end
-# source theorems.ml:355:344102
+# source theorems.ml:355:0
 const t11737_g = let
     t11738_ar = t5809_g("(A ==> B) /\\ (C ==> D) ==> (A \\/ C ==> B \\/ D)")
     t10223_g(t11738_ar)
 end
-# source theorems.ml:357:344174
+# source theorems.ml:357:0
 const t11739_g = let
     t11740_ar = t5809_g("(B ==> A) /\\ (C ==> D) ==> ((A ==> C) ==> (B ==> D))")
     t10223_g(t11740_ar)
 end
-# source theorems.ml:359:344253
+# source theorems.ml:359:0
 const t11741_g = let
     t11742_ar = t5809_g("(B ==> A) ==> (~A ==> ~B)")
     t10223_g(t11742_ar)
 end
-# source theorems.ml:361:344305
+# source theorems.ml:361:0
 const t11743_g = let
     t11744_ar = ((t11330_g))(NIL)
     t11745_ar = ((t8739_g))(t9360_g)
@@ -494,7 +494,7 @@ const t11743_g = let
     t11750_ar = (t11749_tp, t11748_tp)
     t9927_g(t11750_ar)
 end
-# source theorems.ml:366:344462
+# source theorems.ml:366:0
 const t11751_g = let
     t11752_ar = ((t11330_g))(NIL)
     t11753_ar = ((t8739_g))(t9360_g)
@@ -511,7 +511,7 @@ const t11751_g = let
     t11764_ar = (t11763_tp, t11762_tp)
     t9927_g(t11764_ar)
 end
-# source theorems.ml:376:344913
+# source theorems.ml:376:0
 const t11765_g = let
     t11766_ar = ((t11397_g))(NIL)
     t11767_ar = t9360_g(t11743_g)
@@ -529,7 +529,7 @@ const t11765_g = let
     t11779_ar = (t11778_tp, t11777_tp)
     t9927_g(t11779_ar)
 end
-# source theorems.ml:390:345508
+# source theorems.ml:390:0
 const t11780_g = let
     t11781_ar = (((t301_g))(t8981_g))(t5870_g)
     t11782_ar = ((t9463_g))(t11781_ar)
@@ -575,7 +575,7 @@ const t11780_g = let
     t11822_ar = (t11821_tp, t11820_tp)
     t9927_g(t11822_ar)
 end
-# source theorems.ml:401:346094
+# source theorems.ml:401:0
 const t11823_g = let
     t11824_ar = t11320_g(PCons(t11505_g, NIL))
     t11825_ar = t11320_g(PCons(t11726_g, PCons(t11583_g, NIL)))
@@ -602,7 +602,7 @@ const t11823_g = let
     t11846_ar = (t11845_tp, t11844_tp)
     t9927_g(t11846_ar)
 end
-# source theorems.ml:418:346965
+# source theorems.ml:418:0
 const t11847_initres = let
     l11861_PURE_GEN_TAC = (t11848_a) -> begin
     @nospecialize t11848_a
@@ -1147,7 +1147,7 @@ const t12104_g = getfield(t11847_initres, 1)
 const t12105_g = getfield(t11847_initres, 2)
 const t12106_g = getfield(t11847_initres, 3)
 const t12107_g = getfield(t11847_initres, 4)
-# source theorems.ml:545:352670
+# source theorems.ml:545:0
 function t12108_g(t12109_a, t12110_a)
     @nospecialize t12109_a
     @nospecialize t12110_a
@@ -1161,4 +1161,4 @@ function t12108_g(t12112_a)
         return t12108_g(t12112_a, t12113_a)
 end
 end
-# source theorems.ml:547:352746
+# source theorems.ml:547:0

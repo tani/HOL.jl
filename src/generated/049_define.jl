@@ -1,18 +1,18 @@
 # Generated from HOL Light source `define.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source define.ml:13:2337524
+# source define.ml:13:0
 const t90994_g = let
     t90995_ar = t5809_g("(CASEWISE [] f x = @y. T) /\\\n  (CASEWISE (CONS h t) f x =\n        if ?y. FST h y = x then SND h f (@y. FST h y = x)\n        else CASEWISE t f x)")
     (((t43648_g))(t54848_g))(t90995_ar)
 end
-# source define.ml:19:2337734
+# source define.ml:19:0
 const t90996_g = let
     t90997_tp = t11320_g(PCons(t90994_g, NIL))
     t90998_tp = t5809_g("(CASEWISE [] f x = @y. T) /\\\n   (CASEWISE (CONS (s,t) clauses) f x =\n        if ?y. s y = x then t f (@y. s y = x) else CASEWISE clauses f x)")
     t90999_ar = (t90998_tp, t90997_tp)
     t9927_g(t90999_ar)
 end
-# source define.ml:29:2338175
+# source define.ml:29:0
 const t91000_g = let
     t91001_ar = ((t40975_g))(NIL)
     t91002_ar = ((t8574_g))(t9550_g)
@@ -26,7 +26,7 @@ const t91000_g = let
     t91010_ar = (t91009_tp, t91008_tp)
     t9927_g(t91010_ar)
 end
-# source define.ml:39:2338554
+# source define.ml:39:0
 const t91011_g = let
     t91012_ar = ((t40967_g))(PCons(t91000_g, NIL))
     t91013_c = ((t6377_g))(t57627_g)
@@ -37,22 +37,22 @@ const t91011_g = let
     t91018_ar = (t91017_tp, t91016_tp)
     t9927_g(t91018_ar)
 end
-# source define.ml:51:2339120
+# source define.ml:51:0
 const t91019_g = let
     t91020_ar = t5809_g("admissible(<<) p s t <=>\n        !f g a. p f a /\\ p g a /\\ (!z. z << s(a) ==> (f z = g z))\n                ==> (t f a = t g a)")
     ((t41122_g))(t91020_ar)
 end
-# source define.ml:56:2339285
+# source define.ml:56:0
 const t91021_g = let
     t91022_ar = t5809_g("tailadmissible(<<) p s t <=>\n        ?P G H. (!f a y. P f a /\\ y << G f a ==> y << s a) /\\\n                (!f g a. (!z. z << s(a) ==> (f z = g z))\n                         ==> (P f a = P g a) /\\\n                             (G f a = G g a) /\\ (H f a = H g a)) /\\\n                (!f a:P. p f a ==> (t (f:A->B) a =\n                                    if P f a then f(G f a) else H f a))")
     ((t41122_g))(t91022_ar)
 end
-# source define.ml:65:2339714
+# source define.ml:65:0
 const t91023_g = let
     t91024_ar = t5809_g("superadmissible(<<) p s t <=>\n        admissible(<<) (\\f a. T) s p ==> tailadmissible(<<) p s t")
     ((t41122_g))(t91024_ar)
 end
-# source define.ml:73:2340094
+# source define.ml:73:0
 const t91025_g = let
     t91026_ar = t17435_g(NIL)
     t91027_ar = t11320_g(PCons(t40999_g, PCons(t40993_g, NIL)))
@@ -61,14 +61,14 @@ const t91025_g = let
     t91030_ar = (t91029_tp, t91028_tp)
     t9927_g(t91030_ar)
 end
-# source define.ml:82:2340502
+# source define.ml:82:0
 const t91031_g = let
     t91032_tp = t11320_g(PCons(t91019_g, NIL))
     t91033_tp = t5809_g("!p s c. admissible(<<) p s (\\f. c)")
     t91034_ar = (t91033_tp, t91032_tp)
     t9927_g(t91034_ar)
 end
-# source define.ml:86:2340601
+# source define.ml:86:0
 const t91035_g = let
     t91036_ar = t17435_g(NIL)
     t91037_ar = t11320_g(PCons(t91019_g, NIL))
@@ -77,21 +77,21 @@ const t91035_g = let
     t91040_ar = (t91039_tp, t91038_tp)
     t9927_g(t91040_ar)
 end
-# source define.ml:92:2340797
+# source define.ml:92:0
 const t91041_g = let
     t91042_tp = ((t40967_g))(PCons(t91019_g, NIL))
     t91043_tp = t5809_g("!(<<) p s:P->A g:(A->B)->P->C->D y:(A->B)->P->C.\n        admissible(<<) p s g /\\ admissible(<<) p s y\n        ==> admissible(<<) p s (\\f x. (g f x) (y f x))")
     t91044_ar = (t91043_tp, t91042_tp)
     t9927_g(t91044_ar)
 end
-# source define.ml:98:2341013
+# source define.ml:98:0
 const t91045_g = let
     t91046_tp = ((t40967_g))(PCons(t91019_g, NIL))
     t91047_tp = t5809_g("!(<<) p s:P->A g:P->C->D y:(A->B)->P->C.\n        admissible(<<) p s y\n        ==> admissible(<<) p s (\\f x. (g x) (y f x))")
     t91048_ar = (t91047_tp, t91046_tp)
     t9927_g(t91048_ar)
 end
-# source define.ml:104:2341195
+# source define.ml:104:0
 const t91049_g = let
     t91050_ar = t17435_g(NIL)
     t91051_ar = t11320_g(PCons(t91019_g, PCons(t13527_g, PCons(t41529_g, NIL))))
@@ -100,7 +100,7 @@ const t91049_g = let
     t91054_ar = (t91053_tp, t91052_tp)
     t9927_g(t91054_ar)
 end
-# source define.ml:110:2341463
+# source define.ml:110:0
 const t91055_g = let
     t91056_ar = t17435_g(NIL)
     t91057_ar = t11320_g(PCons(t91019_g, NIL))
@@ -109,14 +109,14 @@ const t91055_g = let
     t91060_ar = (t91059_tp, t91058_tp)
     t9927_g(t91060_ar)
 end
-# source define.ml:117:2341695
+# source define.ml:117:0
 const t91061_g = let
     t91062_tp = ((t40967_g))(PCons(t91019_g, NIL))
     t91063_tp = t5809_g("!(<<) p P s h k.\n        admissible(<<) p s P /\\\n        admissible(<<) (\\f x. p f x /\\ P f x) s h /\\\n        admissible(<<) (\\f x. p f x /\\ ~P f x) s k\n        ==> admissible(<<) p s (\\f x:P. if P f x then h f x else k f x)")
     t91064_ar = (t91063_tp, t91062_tp)
     t9927_g(t91064_ar)
 end
-# source define.ml:125:2341979
+# source define.ml:125:0
 const t91065_g = let
     t91066_ar = ((t40975_g))(NIL)
     t91067_ar = ((t8574_g))(t14101_g)
@@ -129,7 +129,7 @@ const t91065_g = let
     t91074_ar = (t91073_tp, t91072_tp)
     t9927_g(t91074_ar)
 end
-# source define.ml:132:2342273
+# source define.ml:132:0
 const t91075_g = let
     t91076_ar = ((t40967_g))(NIL)
     t91077_ar = t11320_g(PCons(t40993_g, PCons(t91019_g, NIL)))
@@ -138,14 +138,14 @@ const t91075_g = let
     t91080_ar = (t91079_tp, t91078_tp)
     t9927_g(t91080_ar)
 end
-# source define.ml:142:2342751
+# source define.ml:142:0
 const t91081_g = let
     t91082_tp = ((t40967_g))(PCons(t40991_g, PCons(t40995_g, PCons(t91019_g, NIL))))
     t91083_tp = t5809_g("!(<<) p s pat e t y.\n      admissible (<<) p s pat /\\\n      admissible (<<) p s e /\\\n      admissible (<<) (\\f x. p f x /\\ pat f x = e f x) s t /\\\n      admissible (<<) (\\f x. p f x /\\ pat f x = e f x) s y\n        ==> admissible(<<) p s\n             (\\f x:P. _UNGUARDED_PATTERN (GEQ (pat f x) (e f x))\n                                         (GEQ (t f x) (y f x)))")
     t91084_ar = (t91083_tp, t91082_tp)
     t9927_g(t91084_ar)
 end
-# source define.ml:153:2343218
+# source define.ml:153:0
 const t91085_g = let
     t91086_ar = ((t40975_g))(NIL)
     t91087_ar = t5809_g("x = x' /\\ y = y' ==> (x = y <=> x' = y')")
@@ -172,7 +172,7 @@ const t91085_g = let
     t91108_ar = (t91107_tp, t91106_tp)
     t9927_g(t91108_ar)
 end
-# source define.ml:173:2344148
+# source define.ml:173:0
 const t91109_g = let
     t91110_ar = ((t40975_g))(NIL)
     t91111_ar = t9360_g(t87779_g)
@@ -185,7 +185,7 @@ const t91109_g = let
     t91118_ar = (t91117_tp, t91116_tp)
     t9927_g(t91118_ar)
 end
-# source define.ml:181:2344525
+# source define.ml:181:0
 const t91119_g = let
     t91120_ar = ((t40975_g))(NIL)
     t91121_ar = t9360_g(t89160_g)
@@ -198,7 +198,7 @@ const t91119_g = let
     t91128_ar = (t91127_tp, t91126_tp)
     t9927_g(t91128_ar)
 end
-# source define.ml:189:2344899
+# source define.ml:189:0
 const t91129_g = let
     t91130_ar = ((t17434_g))(NIL)
     t91131_ar = ((t11330_g))(PCons(t41529_g, NIL))
@@ -229,14 +229,14 @@ const t91129_g = let
     t91156_ar = (t91155_tp, t91154_tp)
     t9927_g(t91156_ar)
 end
-# source define.ml:202:2345530
+# source define.ml:202:0
 const t91157_g = let
     t91158_tp = t11320_g(PCons(t91025_g, PCons(t91061_g, NIL)))
     t91159_tp = t5809_g("!(<<) p s c1 c2 e.\n        admissible(<<) p s (\\f x. ?y. c1 f x (e f x) y) /\\\n        admissible(<<) (\\f x. p f x /\\ ?y. c1 f x (e f x) y) s\n                       (\\f x. _MATCH (e f x) (c1 f x)) /\\\n        admissible(<<) (\\f x. p f x /\\ ~(?y. c1 f x (e f x) y)) s\n                       (\\f x. _MATCH (e f x) (c2 f x))\n        ==> admissible(<<) p s\n              (\\f x:P. _MATCH (e f x) (_SEQPATTERN (c1 f x) (c2 f x)))")
     t91160_ar = (t91159_tp, t91158_tp)
     t9927_g(t91160_ar)
 end
-# source define.ml:224:2346851
+# source define.ml:224:0
 const t91161_g = let
     t91162_ar = ((t17434_g))(NIL)
     t91163_ar = ((t11330_g))(NIL)
@@ -257,7 +257,7 @@ const t91161_g = let
     t91178_ar = (t91177_tp, t91176_tp)
     t9927_g(t91178_ar)
 end
-# source define.ml:235:2347251
+# source define.ml:235:0
 const t91179_g = let
     t91180_ar = t11320_g(PCons(t91031_g, NIL))
     t91181_ar = t9360_g(t91161_g)
@@ -268,7 +268,7 @@ const t91179_g = let
     t91186_ar = (t91185_tp, t91184_tp)
     t9927_g(t91186_ar)
 end
-# source define.ml:241:2347439
+# source define.ml:241:0
 const t91187_g = let
     t91188_ar = ((t17434_g))(NIL)
     t91189_ar = ((t11330_g))(NIL)
@@ -289,7 +289,7 @@ const t91187_g = let
     t91204_ar = (t91203_tp, t91202_tp)
     t9927_g(t91204_ar)
 end
-# source define.ml:253:2347899
+# source define.ml:253:0
 const t91205_g = let
     t91206_ar = ((t40975_g))(NIL)
     t91207_ar = ((t11330_g))(NIL)
@@ -385,14 +385,14 @@ end)
     t91289_ar = (t91288_tp, t91287_tp)
     t9927_g(t91289_ar)
 end
-# source define.ml:286:2349531
+# source define.ml:286:0
 const t91290_g = let
     t91291_tp = t11320_g(PCons(t91025_g, PCons(t91205_g, NIL)))
     t91292_tp = t5809_g("!(<<) p s c1 c2 e.\n        admissible(<<) p s (\\f x. ?y. c1 f x (e f x) y) /\\\n        superadmissible(<<) (\\f x. p f x /\\ ?y. c1 f x (e f x) y) s\n                            (\\f x. _MATCH (e f x) (c1 f x)) /\\\n        superadmissible(<<) (\\f x. p f x /\\ ~(?y. c1 f x (e f x) y)) s\n                            (\\f x. _MATCH (e f x) (c2 f x))\n        ==> superadmissible(<<) p s\n              (\\f x:P. _MATCH (e f x) (_SEQPATTERN (c1 f x) (c2 f x)))")
     t91293_ar = (t91292_tp, t91291_tp)
     t9927_g(t91293_ar)
 end
-# source define.ml:297:2350086
+# source define.ml:297:0
 const t91294_g = let
     t91295_ar = ((t17434_g))(NIL)
     t91296_ar = t11388_g(NIL)
@@ -431,7 +431,7 @@ end)
     t91327_ar = (t91326_tp, t91325_tp)
     t9927_g(t91327_ar)
 end
-# source define.ml:321:2351159
+# source define.ml:321:0
 const t91328_g = let
     t91329_ar = ((t17434_g))(NIL)
     t91330_ar = t11388_g(NIL)
@@ -470,7 +470,7 @@ end)
     t91361_ar = (t91360_tp, t91359_tp)
     t9927_g(t91361_ar)
 end
-# source define.ml:351:2352601
+# source define.ml:351:0
 const t91362_g = let
     t91363_ar = ((t40975_g))(NIL)
     t91364_ar = t9360_g(t47948_g)
@@ -483,7 +483,7 @@ const t91362_g = let
     t91371_ar = (t91370_tp, t91369_tp)
     t9927_g(t91371_ar)
 end
-# source define.ml:363:2353074
+# source define.ml:363:0
 const t91372_g = let
     t91373_ar = ((t40975_g))(NIL)
     t91374_ar = t5809_g("\\f:A->B x:A. if ?y:P. s y = x\n                           then H2 f (@y. s y = x) else H1 f x:B")
@@ -578,14 +578,14 @@ end)
     t91461_ar = (t91460_tp, t91459_tp)
     t9927_g(t91461_ar)
 end
-# source define.ml:403:2354971
+# source define.ml:403:0
 const t91462_g = let
     t91463_tp = t11320_g(PCons(t91372_g, PCons(t91021_g, NIL)))
     t91464_tp = t5809_g("!(<<) clauses.\n        WF((<<):A->A->bool) /\\\n        ALL (\\(s,t). tailadmissible(<<) (\\f a. T) s t) clauses\n        ==> ?f:A->B. !x. f x = CASEWISE clauses f x")
     t91465_ar = (t91464_tp, t91463_tp)
     t9927_g(t91465_ar)
 end
-# source define.ml:410:2355211
+# source define.ml:410:0
 const t91466_g = let
     t91467_ar = ((t40975_g))(PCons(t91011_g, NIL))
     t91468_ar = ((t11330_g))(NIL)
@@ -610,7 +610,7 @@ const t91466_g = let
     t91487_ar = (t91486_tp, t91485_tp)
     t9927_g(t91487_ar)
 end
-# source define.ml:423:2355824
+# source define.ml:423:0
 const t91488_g = let
     t91489_ar = ((t40975_g))(NIL)
     t91490_c = ((t6377_g))(t57627_g)
@@ -654,20 +654,20 @@ const t91488_g = let
     t91528_ar = (t91527_tp, t91526_tp)
     t9927_g(t91528_ar)
 end
-# source define.ml:447:2356982
+# source define.ml:447:0
 const t91529_g = let
     t91530_tp = t11320_g(PCons(t91023_g, PCons(t91019_g, NIL)))
     t91531_tp = t5809_g("superadmissible(<<) (\\f x. T) s t <=> tailadmissible(<<) (\\f x. T) s t")
     t91532_ar = (t91531_tp, t91530_tp)
     t9927_g(t91532_ar)
 end
-# source define.ml:451:2357135
+# source define.ml:451:0
 const t91533_g = let
     t91534_c = ((t6377_g))(t91529_g)
     t91535_ar = PCons(t91534_c, NIL)
     (((t11270_g))(t91535_ar))(t91488_g)
 end
-# source define.ml:458:2357484
+# source define.ml:458:0
 const t91536_initres = let
     t91537_ar = ((t6261_g))(t6323_g)
     t91538_ar = ((t5990_g))(t91537_ar)
@@ -2061,7 +2061,7 @@ end
 const t92464_g = getfield(t91536_initres, 1)
 const t92465_g = getfield(t91536_initres, 2)
 const t92466_g = getfield(t91536_initres, 3)
-# source define.ml:960:2381158
+# source define.ml:960:0
 const t92467_g = let
     l92505_close_definition_clauses = (t92468_a) -> begin
     @nospecialize t92468_a
@@ -2235,4 +2235,4 @@ end, t92534_ar)
     return t92531_tryr
 end
 end
-# source define.ml:1033:2384515
+# source define.ml:1033:0

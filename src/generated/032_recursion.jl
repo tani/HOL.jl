@@ -1,6 +1,6 @@
 # Generated from HOL Light source `recursion.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source recursion.ml:18:1168412
+# source recursion.ml:18:0
 const t43467_g = let
     l43532_prove_raw_recursive_functions_exist = (t43468_a) -> begin
     @nospecialize t43468_a
@@ -238,7 +238,7 @@ end
 end
 end
 end
-# source recursion.ml:100:1172289
+# source recursion.ml:100:0
 const t43648_g = let
     l43649_the_recursive_definitions = ml_ref(NIL)
     l43656_find_redefinition = (t43650_a) -> begin
@@ -320,4 +320,4 @@ end))(l43674_rawcls)
 end
 end
 end
-# source recursion.ml:124:1173450
+# source recursion.ml:124:0

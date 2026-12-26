@@ -1,8 +1,8 @@
 # Generated from HOL Light source `system.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source system.ml:7:2830
-# source system.ml:13:3127
-# source system.ml:19:3392
+# source system.ml:7:0
+# source system.ml:13:0
+# source system.ml:19:0
 function t257_g(t258_a, t259_a)
     @nospecialize t258_a
     @nospecialize t259_a
@@ -18,8 +18,8 @@ function t257_g(t263_a)
         return t257_g(t263_a, t264_a)
 end
 end
-# source system.ml:24:3527
+# source system.ml:24:0
 const t265_g = let
     ((t257_g))(ml_format_std_formatter())
 end
-# source system.ml:26:3599
+# source system.ml:26:0

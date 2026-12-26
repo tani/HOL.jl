@@ -1,6 +1,6 @@
 # Generated from HOL Light source `basics.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source basics.ml:17:67006
+# source basics.ml:17:0
 const t1674_g = let
     l1675_gcounter = ml_ref(1)
     (t1676_a) -> begin
@@ -14,7 +14,7 @@ const t1674_g = let
     return mk_var(t1682_ar)
 end
 end
-# source basics.ml:37:68215
+# source basics.ml:37:0
 function t1683_g(t1684_a)
     @nospecialize t1684_a
     l1685_n = getfield((t1684_a), 1)
@@ -24,7 +24,7 @@ function t1683_g(t1684_a)
     t1689_ar = (t1688_tp, l1686_ty)
     return mk_var(t1689_ar)
 end
-# source basics.ml:39:68274
+# source basics.ml:39:0
 const t1690_g = let
     t1691_cell = MLRef(nothing)
     t1691_cell[] = (t1692_a) -> begin
@@ -180,7 +180,7 @@ end
 end, t1739_a, 1)
 end
 end
-# source basics.ml:60:69062
+# source basics.ml:60:0
 function t1742_g(t1743_a, t1744_a)
     @nospecialize t1743_a
     @nospecialize t1744_a
@@ -233,7 +233,7 @@ function t1742_g(t1758_a)
         return t1742_g(t1758_a, t1759_a)
 end
 end
-# source basics.ml:67:69252
+# source basics.ml:67:0
 function t1760_g(t1761_a)
     @nospecialize t1761_a
     l1762_asl = getfield((t1761_a), 1)
@@ -252,7 +252,7 @@ function t1760_g(t1761_a)
 end
 end, l1762_asl, t1764_ar)
 end
-# source basics.ml:75:69626
+# source basics.ml:75:0
 function t1772_g(t1773_a)
     @nospecialize t1773_a
     t1774_scrut = t1773_a
@@ -277,7 +277,7 @@ function t1772_g(t1773_a)
     end
     return t1775_m
 end
-# source basics.ml:80:69738
+# source basics.ml:80:0
 function t1779_g(t1780_a, t1781_a)
     @nospecialize t1780_a
     @nospecialize t1781_a
@@ -303,7 +303,7 @@ function t1779_g(t1789_a)
         return t1779_g(t1789_a, t1790_a)
 end
 end
-# source basics.ml:84:69850
+# source basics.ml:84:0
 function t1791_g(t1792_a, t1793_a)
     @nospecialize t1792_a
     @nospecialize t1793_a
@@ -342,7 +342,7 @@ function t1791_g(t1804_a)
         return t1791_g(t1804_a, t1805_a)
 end
 end
-# source basics.ml:94:70277
+# source basics.ml:94:0
 function t1806_g(t1807_a)
     @nospecialize t1807_a
     t1808_tryr = nothing
@@ -362,7 +362,7 @@ function t1806_g(t1807_a)
     end
     return t1808_tryr
 end
-# source basics.ml:98:70377
+# source basics.ml:98:0
 function t1812_g(t1813_a)
     @nospecialize t1813_a
     t1814_tryr = nothing
@@ -382,7 +382,7 @@ function t1812_g(t1813_a)
     end
     return t1814_tryr
 end
-# source basics.ml:102:70473
+# source basics.ml:102:0
 function t1818_g(t1819_a)
     @nospecialize t1819_a
     l1820_h = getfield((t1819_a), 1)
@@ -391,7 +391,7 @@ function t1818_g(t1819_a)
     t1823_ar = ((t289_g))(t1822_ar)
     return t463_g(t1823_ar, l1821_t, l1820_h)
 end
-# source basics.ml:104:70535
+# source basics.ml:104:0
 function t1824_g(t1825_a)
     @nospecialize t1825_a
     l1826_vs = getfield((t1825_a), 1)
@@ -399,15 +399,15 @@ function t1824_g(t1825_a)
     t1828_ar = ((t268_g))(mk_abs)
     return t450_g(t1828_ar, l1826_vs, l1827_bod)
 end
-# source basics.ml:106:70593
+# source basics.ml:106:0
 const t1829_g = let
     t536_g(dest_comb)
 end
-# source basics.ml:108:70637
+# source basics.ml:108:0
 const t1830_g = let
     ((t522_g))(dest_abs)
 end
-# source basics.ml:116:71076
+# source basics.ml:116:0
 function t1831_g(t1832_a, t1833_a)
     @nospecialize t1832_a
     @nospecialize t1833_a
@@ -438,7 +438,7 @@ function t1831_g(t1838_a)
         return t1831_g(t1838_a, t1839_a)
 end
 end
-# source basics.ml:121:71173
+# source basics.ml:121:0
 function t1840_g(t1841_a, t1842_a)
     @nospecialize t1841_a
     @nospecialize t1842_a
@@ -475,7 +475,7 @@ function t1840_g(t1849_a)
         return t1840_g(t1849_a, t1850_a)
 end
 end
-# source basics.ml:126:71300
+# source basics.ml:126:0
 function t1851_g(t1852_a)
     @nospecialize t1852_a
     l1853_c = mk_const((t1852_a, NIL))
@@ -502,7 +502,7 @@ function t1851_g(t1852_a)
     return t1857_tryr
 end
 end
-# source basics.ml:135:71687
+# source basics.ml:135:0
 function t1862_g(t1863_a, t1864_a)
     @nospecialize t1863_a
     @nospecialize t1864_a
@@ -525,7 +525,7 @@ function t1862_g(t1870_a)
         return t1862_g(t1870_a, t1871_a)
 end
 end
-# source basics.ml:145:72207
+# source basics.ml:145:0
 const t1872_g = let
     t1873_cell = MLRef(nothing)
     t1873_cell[] = (t1874_a) -> begin
@@ -598,7 +598,7 @@ end
     return ml_fst(t1893_ar)
 end
 end
-# source basics.ml:160:72845
+# source basics.ml:160:0
 const t1894_g = let
     t1895_cell = MLRef(nothing)
     t1895_cell[] = (t1896_a) -> begin
@@ -718,7 +718,7 @@ end
     return t1929_ifr
 end
 end
-# source basics.ml:184:73831
+# source basics.ml:184:0
 function t1941_g(t1942_a, t1943_a)
     @nospecialize t1942_a
     @nospecialize t1943_a
@@ -770,7 +770,7 @@ function t1941_g(t1959_a)
         return t1941_g(t1959_a, t1960_a)
 end
 end
-# source basics.ml:196:74353
+# source basics.ml:196:0
 function t1961_g(t1962_a, t1963_a, t1964_a)
     @nospecialize t1962_a
     @nospecialize t1963_a
@@ -826,7 +826,7 @@ function t1961_g(t1978_a)
 end
 end
 end
-# source basics.ml:209:74945
+# source basics.ml:209:0
 function t1981_g(t1982_a)
     @nospecialize t1982_a
     l1983_c = getfield((t1982_a), 1)
@@ -857,7 +857,7 @@ function t1981_g(t1982_a)
     end
     return t1985_tryr
 end
-# source basics.ml:220:75446
+# source basics.ml:220:0
 function t1993_g(t1994_a)
     @nospecialize t1994_a
     l1995_tm1 = getfield((t1994_a), 1)
@@ -883,7 +883,7 @@ function t1993_g(t1994_a)
     end
     return t1999_m
 end
-# source basics.ml:229:75840
+# source basics.ml:229:0
 function t2006_g(t2007_a, t2008_a)
     @nospecialize t2007_a
     @nospecialize t2008_a
@@ -909,7 +909,7 @@ function t2006_g(t2018_a)
         return t2006_g(t2018_a, t2019_a)
 end
 end
-# source basics.ml:238:76297
+# source basics.ml:238:0
 function t2020_g(t2021_a)
     @nospecialize t2021_a
     t2022_lv = dest_thm(t2021_a)
@@ -919,7 +919,7 @@ function t2020_g(t2021_a)
     t2026_ar = (((t301_g))(t783_g))(frees)
     return t450_g(t2026_ar, l2023_asl, t2025_ar)
 end
-# source basics.ml:246:76628
+# source basics.ml:246:0
 function t2027_g(t2028_a, t2029_a)
     @nospecialize t2028_a
     @nospecialize t2029_a
@@ -967,7 +967,7 @@ function t2027_g(t2044_a)
         return t2027_g(t2044_a, t2045_a)
 end
 end
-# source basics.ml:259:77133
+# source basics.ml:259:0
 function t2046_g(t2047_a, t2048_a)
     @nospecialize t2047_a
     @nospecialize t2048_a
@@ -1016,7 +1016,7 @@ function t2046_g(t2059_a)
         return t2046_g(t2059_a, t2060_a)
 end
 end
-# source basics.ml:267:77364
+# source basics.ml:267:0
 const t2061_g = let
     t2062_cell = MLRef(nothing)
     t2062_cell[] = (t2063_a) -> begin
@@ -1054,7 +1054,7 @@ end
 end
     ((t2062_cell[]))(NIL)
 end
-# source basics.ml:283:78018
+# source basics.ml:283:0
 function t2074_g(t2075_a, t2076_a)
     @nospecialize t2075_a
     @nospecialize t2076_a
@@ -1085,7 +1085,7 @@ function t2074_g(t2081_a)
         return t2074_g(t2081_a, t2082_a)
 end
 end
-# source basics.ml:288:78114
+# source basics.ml:288:0
 function t2083_g(t2084_a, t2085_a)
     @nospecialize t2084_a
     @nospecialize t2085_a
@@ -1122,7 +1122,7 @@ function t2083_g(t2092_a)
         return t2083_g(t2092_a, t2093_a)
 end
 end
-# source basics.ml:293:78240
+# source basics.ml:293:0
 function t2094_g(t2095_a)
     @nospecialize t2095_a
     l2096_c = mk_const((t2095_a, NIL))
@@ -1139,7 +1139,7 @@ function t2094_g(t2095_a)
     return mk_comb(t2105_ar)
 end
 end
-# source basics.ml:301:78593
+# source basics.ml:301:0
 function t2106_g(t2107_a, t2108_a)
     @nospecialize t2107_a
     @nospecialize t2108_a
@@ -1170,7 +1170,7 @@ function t2106_g(t2113_a)
         return t2106_g(t2113_a, t2114_a)
 end
 end
-# source basics.ml:306:78684
+# source basics.ml:306:0
 function t2115_g(t2116_a, t2117_a)
     @nospecialize t2116_a
     @nospecialize t2117_a
@@ -1207,7 +1207,7 @@ function t2115_g(t2124_a)
         return t2115_g(t2124_a, t2125_a)
 end
 end
-# source basics.ml:311:78804
+# source basics.ml:311:0
 function t2126_g(t2127_a, t2128_a)
     @nospecialize t2127_a
     @nospecialize t2128_a
@@ -1224,75 +1224,75 @@ function t2126_g(t2131_a)
         return t2126_g(t2131_a, t2132_a)
 end
 end
-# source basics.ml:315:78886
+# source basics.ml:315:0
 function t2133_g(t2134_a)
     @nospecialize t2134_a
     t2135_ar = ((t2126_g))(t2134_a)
     return ((t476_g))(t2135_ar)
 end
-# source basics.ml:317:78937
+# source basics.ml:317:0
 function t2136_g(t2137_a)
     @nospecialize t2137_a
     t2138_ar = ((t2115_g))(t2137_a)
     return t548_g(t2138_ar)
 end
-# source basics.ml:323:79223
+# source basics.ml:323:0
 const t2139_g = let
     ((t1831_g))("/\\")
 end
-# source basics.ml:324:79255
+# source basics.ml:324:0
 const t2140_g = let
     ((t1840_g))("/\\")
 end
-# source basics.ml:325:79291
+# source basics.ml:325:0
 const t2141_g = let
     t548_g(t2140_g)
 end
-# source basics.ml:327:79330
+# source basics.ml:327:0
 const t2142_g = let
     ((t1831_g))("==>")
 end
-# source basics.ml:328:79361
+# source basics.ml:328:0
 const t2143_g = let
     ((t1840_g))("==>")
 end
-# source basics.ml:330:79397
+# source basics.ml:330:0
 const t2144_g = let
     ((t2074_g))("!")
 end
-# source basics.ml:331:79429
+# source basics.ml:331:0
 const t2145_g = let
     ((t2083_g))("!")
 end
-# source basics.ml:332:79465
+# source basics.ml:332:0
 const t2146_g = let
     ((t522_g))(t2145_g)
 end
-# source basics.ml:334:79509
+# source basics.ml:334:0
 const t2147_g = let
     ((t2074_g))("?")
 end
-# source basics.ml:335:79541
+# source basics.ml:335:0
 const t2148_g = let
     ((t2083_g))("?")
 end
-# source basics.ml:336:79577
+# source basics.ml:336:0
 const t2149_g = let
     ((t522_g))(t2148_g)
 end
-# source basics.ml:338:79621
+# source basics.ml:338:0
 const t2150_g = let
     ((t1831_g))("\\/")
 end
-# source basics.ml:339:79653
+# source basics.ml:339:0
 const t2151_g = let
     ((t1840_g))("\\/")
 end
-# source basics.ml:340:79689
+# source basics.ml:340:0
 const t2152_g = let
     t548_g(t2151_g)
 end
-# source basics.ml:342:79728
+# source basics.ml:342:0
 function t2153_g(t2154_a)
     @nospecialize t2154_a
     t2155_tryr = nothing
@@ -1314,7 +1314,7 @@ function t2153_g(t2154_a)
     end
     return t2155_tryr
 end
-# source basics.ml:346:79811
+# source basics.ml:346:0
 function t2161_g(t2162_a)
     @nospecialize t2162_a
     t2163_tryr = nothing
@@ -1344,23 +1344,23 @@ function t2161_g(t2162_a)
     end
     return t2163_tryr
 end
-# source basics.ml:351:79956
+# source basics.ml:351:0
 const t2172_g = let
     ((t2074_g))("?!")
 end
-# source basics.ml:352:79990
+# source basics.ml:352:0
 const t2173_g = let
     ((t2083_g))("?!")
 end
-# source basics.ml:354:80029
+# source basics.ml:354:0
 const t2174_g = let
     ((t1840_g))("CONS")
 end
-# source basics.ml:355:80066
+# source basics.ml:355:0
 const t2175_g = let
     ((t1831_g))("CONS")
 end
-# source basics.ml:356:80099
+# source basics.ml:356:0
 function t2176_g(t2177_a)
     @nospecialize t2177_a
     t2178_tryr = nothing
@@ -1390,11 +1390,11 @@ function t2176_g(t2177_a)
     end
     return t2178_tryr
 end
-# source basics.ml:360:80265
+# source basics.ml:360:0
 const t2187_g = let
     ((t416_g))(t2176_g)
 end
-# source basics.ml:366:80537
+# source basics.ml:366:0
 const t2188_g = let
     t2189_cell = MLRef(nothing)
     t2189_cell[] = (t2190_a) -> begin
@@ -1472,7 +1472,7 @@ end
     return t2207_tryr
 end
 end
-# source basics.ml:390:81818
+# source basics.ml:390:0
 const t2216_g = let
     l2217_dest_geq = ((t1840_g))("GEQ")
     (t2218_a) -> begin
@@ -1519,11 +1519,11 @@ const t2216_g = let
     return t2219_tryr
 end
 end
-# source basics.ml:400:82181
+# source basics.ml:400:0
 const t2237_g = let
     ((t416_g))(t2216_g)
 end
-# source basics.ml:402:82212
+# source basics.ml:402:0
 const t2238_g = let
     l2239_consts = ml_ref(nothing)
     l2250_get_consts = (t2240_a) -> begin
@@ -1615,7 +1615,7 @@ end
     return t2254_ifr
 end
 end
-# source basics.ml:422:83013
+# source basics.ml:422:0
 function t2298_g(t2299_a)
     @nospecialize t2299_a
     l2300_vs = getfield((t2299_a), 1)
@@ -1623,11 +1623,11 @@ function t2298_g(t2299_a)
     t2302_ar = ((t268_g))(t2238_g)
     return t450_g(t2302_ar, l2300_vs, l2301_bod)
 end
-# source basics.ml:424:83073
+# source basics.ml:424:0
 const t2303_g = let
     ((t522_g))(t2216_g)
 end
-# source basics.ml:430:83354
+# source basics.ml:430:0
 function t2304_g(t2305_a)
     @nospecialize t2305_a
     t2306_tryr = nothing
@@ -1674,11 +1674,11 @@ function t2304_g(t2305_a)
     end
     return t2306_tryr
 end
-# source basics.ml:439:83711
+# source basics.ml:439:0
 const t2327_g = let
     ((t416_g))(t2304_g)
 end
-# source basics.ml:441:83740
+# source basics.ml:441:0
 function t2328_g(t2329_a)
     @nospecialize t2329_a
     l2330_assigs = getfield((t2329_a), 1)
@@ -1701,7 +1701,7 @@ function t2328_g(t2329_a)
     l2347_ltm = mk_const(("LET", PCons((l2345_ty1, aty), PCons((l2346_ty2, bty), NIL))))
     return t1818_g((l2347_ltm, PCons(l2342_lbod, l2334_rights)))
 end
-# source basics.ml:453:84282
+# source basics.ml:453:0
 const t2348_g = let
     t2349_cell = MLRef(nothing)
     t2349_cell[] = (t2350_a) -> begin
@@ -1743,7 +1743,7 @@ end
     return t2363_ifr
 end
 end
-# source basics.ml:462:84594
+# source basics.ml:462:0
 function t2364_g(t2365_a)
     @nospecialize t2365_a
     t2366_m = nothing
@@ -1782,7 +1782,7 @@ function t2364_g(t2365_a)
     end
     return t2366_m
 end
-# source basics.ml:473:85054
+# source basics.ml:473:0
 const t2373_g = let
     t2374_cell = MLRef(nothing)
     t2374_cell[] = (t2375_a) -> begin
@@ -1835,7 +1835,7 @@ end
 end
 end
 end
-# source basics.ml:488:85613
+# source basics.ml:488:0
 const t2398_g = let
     t2399_cell = MLRef(nothing)
     t2399_cell[] = (t2400_a) -> begin
@@ -1886,7 +1886,7 @@ end
 end
 end
 end
-# source basics.ml:496:85870
+# source basics.ml:496:0
 const t2416_g = let
     t2417_cell = MLRef(nothing)
     t2417_cell[] = (t2418_a) -> begin
@@ -1944,7 +1944,7 @@ end
 end
 end
 end
-# source basics.ml:509:86356
+# source basics.ml:509:0
 const t2432_g = let
     t2433_cell = MLRef(nothing)
     t2433_cell[] = (t2434_a) -> begin
@@ -2029,4 +2029,4 @@ end))(NIL))(t2449_ar)
     return t2448_ifr
 end
 end
-# source basics.ml:522:86857
+# source basics.ml:522:0

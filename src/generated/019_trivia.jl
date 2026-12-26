@@ -1,21 +1,21 @@
 # Generated from HOL Light source `trivia.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source trivia.ml:16:406344
+# source trivia.ml:16:0
 const t14242_evalres = let
     t14243_d = ((t2905_g))(("o", (26, "right")))
     nothing
 end
-# source trivia.ml:18:406381
+# source trivia.ml:18:0
 const t14244_g = let
     t14245_ar = t5809_g("(o) (f:B->C) g = \\x:A. f(g(x))")
     t8298_g(t14245_ar)
 end
-# source trivia.ml:21:406445
+# source trivia.ml:21:0
 const t14246_g = let
     t14247_ar = t5809_g("I = \\x:A. x")
     t8298_g(t14247_ar)
 end
-# source trivia.ml:24:406490
+# source trivia.ml:24:0
 const t14248_g = let
     t14249_ar = ((t8574_g))(t9225_g)
     t14250_ar = ((t6262_g))(t5839_g)
@@ -28,7 +28,7 @@ const t14248_g = let
     t14257_ar = (t14256_tp, t14255_tp)
     t9927_g(t14257_ar)
 end
-# source trivia.ml:30:406663
+# source trivia.ml:30:0
 const t14258_g = let
     t14259_ar = ((t6263_g))(t5839_g)
     t14260_ar = ((t8871_g))(t14259_ar)
@@ -41,14 +41,14 @@ const t14258_g = let
     t14267_ar = (t14266_tp, t14265_tp)
     t9927_g(t14267_ar)
 end
-# source trivia.ml:36:406844
+# source trivia.ml:36:0
 const t14268_g = let
     t14269_tp = t11320_g(PCons(t14246_g, NIL))
     t14270_tp = t5809_g("!x:A. I x = x")
     t14271_ar = (t14270_tp, t14269_tp)
     t9927_g(t14271_ar)
 end
-# source trivia.ml:40:406907
+# source trivia.ml:40:0
 const t14272_g = let
     t14273_ar = t11320_g(PCons(t13527_g, PCons(t14244_g, PCons(t14268_g, NIL))))
     t14274_ar = ((t8574_g))(t9550_g)
@@ -57,7 +57,7 @@ const t14272_g = let
     t14277_ar = (t14276_tp, t14275_tp)
     t9927_g(t14277_ar)
 end
-# source trivia.ml:49:407276
+# source trivia.ml:49:0
 const t14278_g = let
     t14279_ar = ((t8859_g))(t6480_g)
     t14280_ar = t5809_g("T")
@@ -68,16 +68,16 @@ const t14278_g = let
     t14285_ar = (t14284_tp, t14283_tp)
     t9927_g(t14285_ar)
 end
-# source trivia.ml:54:407378
+# source trivia.ml:54:0
 const t14286_g = let
     t13641_g("1", ("one_ABS", "one_REP"), t14278_g)
 end
-# source trivia.ml:57:407460
+# source trivia.ml:57:0
 const t14287_g = let
     t14288_ar = t5809_g("one = @x:1. T")
     t8298_g(t14288_ar)
 end
-# source trivia.ml:60:407509
+# source trivia.ml:60:0
 const t14289_g = let
     t14290_ar = ((t11330_g))(NIL)
     t14291_ar = ((t6550_g))(t14286_g)
@@ -100,7 +100,7 @@ const t14289_g = let
     t14308_ar = (t14307_tp, t14306_tp)
     t9927_g(t14308_ar)
 end
-# source trivia.ml:67:407739
+# source trivia.ml:67:0
 const t14309_g = let
     t14310_ar = t11326_g(PCons(t14289_g, NIL))
     t14311_ar = t11326_g(PCons(t13527_g, NIL))
@@ -113,7 +113,7 @@ const t14309_g = let
     t14318_ar = (t14317_tp, t14316_tp)
     t9927_g(t14318_ar)
 end
-# source trivia.ml:72:407896
+# source trivia.ml:72:0
 const t14319_g = let
     t14320_ar = t11320_g(NIL)
     t14321_ar = t11326_g(PCons(t14289_g, NIL))
@@ -122,7 +122,7 @@ const t14319_g = let
     t14324_ar = (t14323_tp, t14322_tp)
     t9927_g(t14324_ar)
 end
-# source trivia.ml:76:407993
+# source trivia.ml:76:0
 const t14325_g = let
     t14326_ar = t5809_g("\\x:1. e:A")
     t14327_ar = ((t9224_g))(t14326_ar)
@@ -133,7 +133,7 @@ const t14325_g = let
     t14332_ar = (t14331_tp, t14330_tp)
     t9927_g(t14332_ar)
 end
-# source trivia.ml:80:408116
+# source trivia.ml:80:0
 const t14333_g = let
     t14334_ar = ((t11330_g))(NIL)
     t14335_ar = t11326_g(PCons(t14289_g, NIL))
@@ -149,7 +149,7 @@ const t14333_g = let
     t14345_ar = (t14344_tp, t14343_tp)
     t9927_g(t14345_ar)
 end
-# source trivia.ml:86:408342
+# source trivia.ml:86:0
 const t14346_g = let
     t14347_ar = t9477_g(t9342_g)
     t14348_ar = t11320_g(PCons(t14319_g, NIL))
@@ -159,7 +159,7 @@ const t14346_g = let
     t14352_ar = (t14351_tp, t14350_tp)
     t9927_g(t14352_ar)
 end
-# source trivia.ml:90:408469
+# source trivia.ml:90:0
 const t14353_g = let
     t14354_ar = t11320_g(PCons(t13812_g, PCons(t14346_g, NIL)))
     t14355_ar = t5809_g("(p <=> q) <=> (~p <=> ~q)")
@@ -171,7 +171,7 @@ const t14353_g = let
     t14361_ar = (t14360_tp, t14359_tp)
     t9927_g(t14361_ar)
 end
-# source trivia.ml:95:408631
+# source trivia.ml:95:0
 const t14362_g = let
     t14363_ar = t11326_g(PCons(t14289_g, NIL))
     t14364_ar = ((t8574_g))(t9225_g)
@@ -183,11 +183,11 @@ const t14362_g = let
     t14370_ar = (t14369_tp, t14368_tp)
     t9927_g(t14370_ar)
 end
-# source trivia.ml:104:409015
+# source trivia.ml:104:0
 const t14371_evalres = let
     t14372_c = ml_deref(t14241_g)
     t14373_ar = PCons(("1", (1, t14319_g, t14325_g)), t14372_c)
     t14374_d = ml_assign!(t14241_g, t14373_ar)
     nothing
 end
-# source trivia.ml:107:409123
+# source trivia.ml:107:0

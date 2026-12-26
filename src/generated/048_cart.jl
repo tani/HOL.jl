@@ -1,11 +1,11 @@
 # Generated from HOL Light source `cart.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source cart.ml:14:2307204
+# source cart.ml:14:0
 const t90092_g = let
     t90093_ar = t5809_g("dimindex(s:A->bool) = if FINITE(:A) then CARD(:A) else 1")
     ((t41122_g))(t90093_ar)
 end
-# source cart.ml:17:2307298
+# source cart.ml:17:0
 const t90094_g = let
     t90095_ar = ((t76218_g))(NIL)
     t90096_ar = ((t11397_g))(PCons(t78788_g, PCons(t48349_g, NIL)))
@@ -18,7 +18,7 @@ const t90094_g = let
     t90103_ar = (t90102_tp, t90101_tp)
     t9927_g(t90103_ar)
 end
-# source cart.ml:22:2307477
+# source cart.ml:22:0
 const t90104_g = let
     t90105_ar = t5809_g("1 <= x <=> ~(x = 0)")
     t90106_c = ((t74695_g))(t90105_ar)
@@ -28,28 +28,28 @@ const t90104_g = let
     t90110_ar = (t90109_tp, t90108_tp)
     t9927_g(t90110_ar)
 end
-# source cart.ml:26:2307607
+# source cart.ml:26:0
 const t90111_g = let
     t90112_tp = t11320_g(PCons(t90092_g, NIL))
     t90113_tp = t5809_g("!s. dimindex(s:A->bool) = dimindex(:A)")
     t90114_ar = (t90113_tp, t90112_tp)
     t9927_g(t90114_ar)
 end
-# source cart.ml:30:2307705
+# source cart.ml:30:0
 const t90115_g = let
     t90116_tp = t17435_g(PCons(t90092_g, PCons(t78852_g, NIL)))
     t90117_tp = t5809_g("(:A) HAS_SIZE n ==> dimindex(:A) = n")
     t90118_ar = (t90117_tp, t90116_tp)
     t9927_g(t90118_ar)
 end
-# source cart.ml:34:2307811
+# source cart.ml:34:0
 const t90119_g = let
     t90120_tp = t17435_g(PCons(t78852_g, PCons(t90092_g, NIL)))
     t90121_tp = t5809_g("(:N) HAS_SIZE dimindex (:N) <=> FINITE(:N)")
     t90122_ar = (t90121_tp, t90120_tp)
     t9927_g(t90122_ar)
 end
-# source cart.ml:38:2307930
+# source cart.ml:38:0
 const t90123_g = let
     t90124_c = t11388_g(PCons(t76070_g, PCons(t78852_g, PCons(t76053_g, PCons(t78651_g, PCons(t48349_g, NIL))))))
     t90125_c = PCons(t90124_c, NIL)
@@ -64,18 +64,18 @@ const t90123_g = let
     t90134_ar = (t90133_tp, t90132_tp)
     t9927_g(t90134_ar)
 end
-# source cart.ml:44:2308164
+# source cart.ml:44:0
 const t90135_g = let
     t90136_tp = t11320_g(PCons(t84916_g, PCons(t90094_g, NIL)))
     t90137_tp = t5809_g("{i | i < dimindex(:N)} = 0..dimindex(:N)-1")
     t90138_ar = (t90137_tp, t90136_tp)
     t9927_g(t90138_ar)
 end
-# source cart.ml:48:2308290
+# source cart.ml:48:0
 const t90139_g = let
     (((t8160_g))(t90115_g))(t90123_g)
 end
-# source cart.ml:54:2308587
+# source cart.ml:54:0
 const t90140_g = let
     t90141_ar = t11320_g(PCons(t84657_g, PCons(t44027_g, PCons(t90104_g, NIL))))
     t90142_ar = t5809_g("1")
@@ -86,7 +86,7 @@ const t90140_g = let
     t90147_ar = t9927_g(t90146_ar)
     t13641_g("finite_image", ("finite_index", "dest_finite_image"), t90147_ar)
 end
-# source cart.ml:60:2308803
+# source cart.ml:60:0
 const t90148_g = let
     t90149_ar = t17435_g(PCons(t90140_g, NIL))
     t90150_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76116_g, NIL))))
@@ -95,7 +95,7 @@ const t90148_g = let
     t90153_ar = (t90152_tp, t90151_tp)
     t9927_g(t90153_ar)
 end
-# source cart.ml:69:2309231
+# source cart.ml:69:0
 const t90154_g = let
     t90155_ar = t17435_g(PCons(t90140_g, NIL))
     t90156_ar = t11320_g(PCons(t84751_g, NIL))
@@ -111,28 +111,28 @@ const t90154_g = let
     t90166_ar = (t90165_tp, t90164_tp)
     t9927_g(t90166_ar)
 end
-# source cart.ml:76:2309531
+# source cart.ml:76:0
 const t90167_g = let
     t90168_tp = t17435_g(PCons(t90154_g, PCons(t78852_g, NIL)))
     t90169_tp = t5809_g("!s. CARD(UNIV:(A)finite_image->bool) = dimindex(s:A->bool)")
     t90170_ar = (t90169_tp, t90168_tp)
     t9927_g(t90170_ar)
 end
-# source cart.ml:80:2309674
+# source cart.ml:80:0
 const t90171_g = let
     t90172_tp = t17435_g(PCons(t90154_g, PCons(t78852_g, NIL)))
     t90173_tp = t5809_g("FINITE(UNIV:(A)finite_image->bool)")
     t90174_ar = (t90173_tp, t90172_tp)
     t9927_g(t90174_ar)
 end
-# source cart.ml:84:2309795
+# source cart.ml:84:0
 const t90175_g = let
     t90176_tp = ((t40967_g))(PCons(t78852_g, PCons(t90154_g, PCons(t90092_g, NIL))))
     t90177_tp = t5809_g("!s t. dimindex(s:(A)finite_image->bool) = dimindex(t:A->bool)")
     t90178_ar = (t90177_tp, t90176_tp)
     t9927_g(t90178_ar)
 end
-# source cart.ml:88:2309953
+# source cart.ml:88:0
 const t90179_g = let
     t90180_ar = t17435_g(PCons(t90140_g, NIL))
     t90181_c = ((t6377_g))(t84657_g)
@@ -144,21 +144,21 @@ const t90179_g = let
     t90187_ar = (t90186_tp, t90185_tp)
     t9927_g(t90187_ar)
 end
-# source cart.ml:93:2310155
+# source cart.ml:93:0
 const t90188_g = let
     t90189_tp = t17435_g(PCons(t90179_g, NIL))
     t90190_tp = t5809_g("!i j. 1 <= i /\\ i <= dimindex(:A) /\\\n         1 <= j /\\ j <= dimindex(:A)\n         ==> ((finite_index i :A finite_image = finite_index j) <=>\n              (i = j))")
     t90191_ar = (t90190_tp, t90189_tp)
     t9927_g(t90191_ar)
 end
-# source cart.ml:100:2310390
+# source cart.ml:100:0
 const t90192_g = let
     t90193_tp = t17435_g(PCons(t90179_g, NIL))
     t90194_tp = t5809_g("(!k:(N)finite_image. P k) =\n   (!i. 1 <= i /\\ i <= dimindex(:N) ==> P(finite_index i))")
     t90195_ar = (t90194_tp, t90193_tp)
     t9927_g(t90195_ar)
 end
-# source cart.ml:109:2310791
+# source cart.ml:109:0
 const t90196_g = let
     t90197_tp = t11320_g(NIL)
     t90198_tp = t5809_g("?f:(B)finite_image->A. T")
@@ -166,17 +166,17 @@ const t90196_g = let
     t90200_ar = t9927_g(t90199_ar)
     t13641_g("cart", ("mk_cart", "dest_cart"), t90200_ar)
 end
-# source cart.ml:113:2310917
+# source cart.ml:113:0
 const t90201_evalres = let
     t90202_d = ((t2905_g))(("\$", (25, "left")))
     nothing
 end
-# source cart.ml:115:2310952
+# source cart.ml:115:0
 const t90203_g = let
     t90204_ar = t5809_g("(x:A^N)\$i = dest_cart x (finite_index i)")
     ((t41122_g))(t90204_ar)
 end
-# source cart.ml:118:2311034
+# source cart.ml:118:0
 const t90205_g = let
     t90206_ar = t17435_g(PCons(t90196_g, NIL))
     t90207_c = ((t6377_g))(t13527_g)
@@ -194,17 +194,17 @@ const t90205_g = let
     t90219_ar = (t90218_tp, t90217_tp)
     t9927_g(t90219_ar)
 end
-# source cart.ml:124:2311282
+# source cart.ml:124:0
 const t90220_evalres = let
     t90221_d = ((t2838_g))("lambda")
     nothing
 end
-# source cart.ml:126:2311310
+# source cart.ml:126:0
 const t90222_g = let
     t90223_ar = t5809_g("(lambda) g =\n     @f:A^B. !i. 1 <= i /\\ i <= dimindex(:B) ==> (f\$i = g i)")
     ((t41122_g))(t90223_ar)
 end
-# source cart.ml:130:2311419
+# source cart.ml:130:0
 const t90224_g = let
     t90225_ar = ((t17434_g))(PCons(t90188_g, PCons(t90175_g, NIL)))
     t90226_ar = t11320_g(NIL)
@@ -231,7 +231,7 @@ const t90224_g = let
     t90247_ar = (t90246_tp, t90245_tp)
     t9927_g(t90247_ar)
 end
-# source cart.ml:141:2311929
+# source cart.ml:141:0
 const t90248_g = let
     t90249_ar = t17435_g(NIL)
     t90250_ar = t11388_g(PCons(t90205_g, PCons(t90224_g, NIL)))
@@ -240,14 +240,14 @@ const t90248_g = let
     t90253_ar = (t90252_tp, t90251_tp)
     t9927_g(t90253_ar)
 end
-# source cart.ml:147:2312111
+# source cart.ml:147:0
 const t90254_g = let
     t90255_tp = t11320_g(PCons(t90205_g, PCons(t90224_g, NIL)))
     t90256_tp = t5809_g("!g. (lambda i. g\$i):A^B = g")
     t90257_ar = (t90256_tp, t90255_tp)
     t9927_g(t90257_ar)
 end
-# source cart.ml:155:2312448
+# source cart.ml:155:0
 const t90258_g = let
     t90259_ar = t17435_g(PCons(t90179_g, NIL))
     t90260_ar = t11320_g(PCons(t90203_g, NIL))
@@ -256,7 +256,7 @@ const t90258_g = let
     t90263_ar = (t90262_tp, t90261_tp)
     t9927_g(t90263_ar)
 end
-# source cart.ml:159:2312610
+# source cart.ml:159:0
 const t90264_g = let
     t90265_ar = t17435_g(PCons(t90179_g, NIL))
     t90266_ar = t11320_g(PCons(t90203_g, NIL))
@@ -265,7 +265,7 @@ const t90264_g = let
     t90269_ar = (t90268_tp, t90267_tp)
     t9927_g(t90269_ar)
 end
-# source cart.ml:164:2312810
+# source cart.ml:164:0
 const t90270_g = let
     t90271_ar = t11388_g(PCons(t90205_g, NIL))
     t90272_ar = t11388_g(NIL)
@@ -277,7 +277,7 @@ const t90270_g = let
     t90278_ar = (t90277_tp, t90276_tp)
     t9927_g(t90278_ar)
 end
-# source cart.ml:172:2313187
+# source cart.ml:172:0
 const t90279_g = let
     t90280_ar = t5809_g("1 <= a ==> 1 <= a + b")
     t90281_c = ((t74695_g))(t90280_ar)
@@ -294,22 +294,22 @@ const t90279_g = let
     l90292_th = t9927_g(t90291_ar)
     t13641_g("finite_sum", ("mk_finite_sum", "dest_finite_sum"), l90292_th)
 end
-# source cart.ml:179:2313467
+# source cart.ml:179:0
 const t90293_g = let
     t90294_ar = t5809_g("(pastecart:A^M->A^N->A^(M,N)finite_sum) f g =\n        lambda i. if i <= dimindex(:M) then f\$i\n                  else g\$(i - dimindex(:M))")
     ((t41122_g))(t90294_ar)
 end
-# source cart.ml:184:2313643
+# source cart.ml:184:0
 const t90295_g = let
     t90296_ar = t5809_g("(fstcart:A^(M,N)finite_sum->A^M) f = lambda i. f\$i")
     ((t41122_g))(t90296_ar)
 end
-# source cart.ml:187:2313730
+# source cart.ml:187:0
 const t90297_g = let
     t90298_ar = t5809_g("(sndcart:A^(M,N)finite_sum->A^N) f =\n        lambda i. f\$(i + dimindex(:M))")
     ((t41122_g))(t90298_ar)
 end
-# source cart.ml:191:2313842
+# source cart.ml:191:0
 const t90299_g = let
     t90300_ar = t17435_g(PCons(t90279_g, NIL))
     t90301_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76116_g, NIL))))
@@ -318,7 +318,7 @@ const t90299_g = let
     t90304_ar = (t90303_tp, t90302_tp)
     t9927_g(t90304_ar)
 end
-# source cart.ml:197:2314048
+# source cart.ml:197:0
 const t90305_g = let
     t90306_ar = t17435_g(PCons(t90279_g, NIL))
     t90307_ar = t11320_g(PCons(t84751_g, NIL))
@@ -333,7 +333,7 @@ const t90305_g = let
     t90316_ar = (t90315_tp, t90314_tp)
     t9927_g(t90316_ar)
 end
-# source cart.ml:204:2314344
+# source cart.ml:204:0
 const t90317_g = let
     t90318_c = (((t11270_g))(PCons(t78852_g, NIL)))(t90305_g)
     t90319_ar = PCons(t90318_c, NIL)
@@ -344,7 +344,7 @@ const t90317_g = let
     t90324_ar = (t90323_tp, t90322_tp)
     t9927_g(t90324_ar)
 end
-# source cart.ml:209:2314553
+# source cart.ml:209:0
 const t90325_g = let
     t90326_ar = t5809_g("a <= b ==> a <= b + c")
     t90327_c = ((t74695_g))(t90326_ar)
@@ -359,70 +359,70 @@ const t90325_g = let
     t90336_ar = (t90335_tp, t90334_tp)
     t9927_g(t90336_ar)
 end
-# source cart.ml:214:2314758
+# source cart.ml:214:0
 const t90337_g = let
     t90338_tp = ((t40967_g))(PCons(t90205_g, PCons(t90317_g, PCons(t90224_g, PCons(t90293_g, PCons(t90297_g, NIL))))))
     t90339_tp = t5809_g("!x y. sndcart(pastecart (x:A^M) (y:A^N)) = y")
     t90340_ar = (t90339_tp, t90338_tp)
     t9927_g(t90340_ar)
 end
-# source cart.ml:218:2314915
+# source cart.ml:218:0
 const t90341_g = let
     t90342_tp = ((t40967_g))(PCons(t90205_g, PCons(t90317_g, PCons(t90224_g, PCons(t90295_g, PCons(t90293_g, PCons(t90297_g, NIL)))))))
     t90343_tp = t5809_g("!z. pastecart (fstcart z) (sndcart z):A^(M,N)finite_sum = z")
     t90344_ar = (t90343_tp, t90342_tp)
     t9927_g(t90344_ar)
 end
-# source cart.ml:223:2315106
+# source cart.ml:223:0
 const t90345_g = let
     t90346_tp = t17435_g(PCons(t90341_g, NIL))
     t90347_tp = t5809_g("!x y:A^(M,N)finite_sum.\n        x = y <=> fstcart x = fstcart y /\\ sndcart x = sndcart y")
     t90348_ar = (t90347_tp, t90346_tp)
     t9927_g(t90348_ar)
 end
-# source cart.ml:228:2315260
+# source cart.ml:228:0
 const t90349_g = let
     t90350_tp = t17435_g(PCons(t90341_g, PCons(t90325_g, PCons(t90337_g, NIL))))
     t90351_tp = t5809_g("(!p:A^(M,N)finite_sum. P p) <=> !x y. P (pastecart x y)")
     t90352_ar = (t90351_tp, t90350_tp)
     t9927_g(t90352_ar)
 end
-# source cart.ml:232:2315423
+# source cart.ml:232:0
 const t90353_g = let
     t90354_tp = t17435_g(PCons(t90341_g, PCons(t90325_g, PCons(t90337_g, NIL))))
     t90355_tp = t5809_g("(?p:A^(M,N)finite_sum. P p) <=> ?x y. P (pastecart x y)")
     t90356_ar = (t90355_tp, t90354_tp)
     t9927_g(t90356_ar)
 end
-# source cart.ml:236:2315586
+# source cart.ml:236:0
 const t90357_g = let
     t90358_tp = t11320_g(PCons(t90345_g, PCons(t90325_g, PCons(t90337_g, NIL))))
     t90359_tp = t5809_g("!x:A^M y:A^N w z. pastecart x y = pastecart w z <=> x = w /\\ y = z")
     t90360_ar = (t90359_tp, t90358_tp)
     t9927_g(t90360_ar)
 end
-# source cart.ml:240:2315754
+# source cart.ml:240:0
 const t90361_g = let
     t90362_tp = t11388_g(PCons(t90295_g, PCons(t90224_g, NIL)))
     t90363_tp = t5809_g("!x:A^(M,N)finite_sum i. 1 <= i /\\ i <= dimindex(:M)\n                           ==> fstcart x\$i = x\$i")
     t90364_ar = (t90363_tp, t90362_tp)
     t9927_g(t90364_ar)
 end
-# source cart.ml:245:2315927
+# source cart.ml:245:0
 const t90365_g = let
     t90366_tp = t11388_g(PCons(t90297_g, PCons(t90224_g, NIL)))
     t90367_tp = t5809_g("!x:A^(M,N)finite_sum i. 1 <= i /\\ i <= dimindex(:N)\n                           ==> sndcart x\$i = x\$(i + dimindex(:M))")
     t90368_ar = (t90367_tp, t90366_tp)
     t9927_g(t90368_ar)
 end
-# source cart.ml:250:2316117
+# source cart.ml:250:0
 const t90369_g = let
     t90370_tp = ((t40967_g))(PCons(t90317_g, PCons(t90224_g, PCons(t90293_g, NIL))))
     t90371_tp = t5809_g("(!u:A^M v:A^N i. 1 <= i /\\ i <= dimindex(:M) ==> pastecart u v\$i = u\$i) /\\\n   (!u:A^M v:A^N i. dimindex(:M) + 1 <= i /\\ i <= dimindex(:M) + dimindex(:N)\n                    ==> pastecart u v\$i = v\$(i - dimindex(:M)))")
     t90372_ar = (t90371_tp, t90370_tp)
     t9927_g(t90372_ar)
 end
-# source cart.ml:260:2316671
+# source cart.ml:260:0
 const t90373_g = let
     t90374_ar = t11320_g(PCons(t84657_g, NIL))
     t90375_ar = t5809_g("1")
@@ -434,7 +434,7 @@ const t90373_g = let
     l90381_th = t9927_g(t90380_ar)
     t13641_g("finite_diff", ("mk_finite_diff", "dest_finite_diff"), l90381_th)
 end
-# source cart.ml:267:2316968
+# source cart.ml:267:0
 const t90382_g = let
     t90383_ar = t17435_g(PCons(t90373_g, NIL))
     t90384_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76116_g, NIL))))
@@ -443,7 +443,7 @@ const t90382_g = let
     t90387_ar = (t90386_tp, t90385_tp)
     t9927_g(t90387_ar)
 end
-# source cart.ml:275:2317248
+# source cart.ml:275:0
 const t90388_g = let
     t90389_ar = ((t40967_g))(PCons(t90373_g, NIL))
     t90390_ar = t11320_g(PCons(t84751_g, NIL))
@@ -458,7 +458,7 @@ const t90388_g = let
     t90399_ar = (t90398_tp, t90397_tp)
     t9927_g(t90399_ar)
 end
-# source cart.ml:283:2317592
+# source cart.ml:283:0
 const t90400_g = let
     t90401_c = (((t11270_g))(PCons(t78852_g, NIL)))(t90388_g)
     t90402_ar = PCons(t90401_c, NIL)
@@ -469,7 +469,7 @@ const t90400_g = let
     t90407_ar = (t90406_tp, t90405_tp)
     t9927_g(t90407_ar)
 end
-# source cart.ml:293:2318093
+# source cart.ml:293:0
 const t90408_g = let
     t90409_ar = ((t40967_g))(PCons(t44246_g, PCons(t90104_g, PCons(t43863_g, NIL))))
     t90410_ar = t11320_g(PCons(t84657_g, PCons(t44027_g, NIL)))
@@ -482,7 +482,7 @@ const t90408_g = let
     l90417_th = t9927_g(t90416_ar)
     t13641_g("finite_prod", ("mk_finite_prod", "dest_finite_prod"), l90417_th)
 end
-# source cart.ml:300:2318374
+# source cart.ml:300:0
 const t90418_g = let
     t90419_ar = t17435_g(PCons(t90408_g, NIL))
     t90420_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76116_g, NIL))))
@@ -491,7 +491,7 @@ const t90418_g = let
     t90423_ar = (t90422_tp, t90421_tp)
     t9927_g(t90423_ar)
 end
-# source cart.ml:306:2318584
+# source cart.ml:306:0
 const t90424_g = let
     t90425_ar = t17435_g(PCons(t90408_g, NIL))
     t90426_ar = t11320_g(PCons(t84751_g, NIL))
@@ -506,7 +506,7 @@ const t90424_g = let
     t90435_ar = (t90434_tp, t90433_tp)
     t9927_g(t90435_ar)
 end
-# source cart.ml:313:2318884
+# source cart.ml:313:0
 const t90436_g = let
     t90437_c = (((t11270_g))(PCons(t78852_g, NIL)))(t90424_g)
     t90438_ar = PCons(t90437_c, NIL)
@@ -517,7 +517,7 @@ const t90436_g = let
     t90443_ar = (t90442_tp, t90441_tp)
     t9927_g(t90443_ar)
 end
-# source cart.ml:322:2319337
+# source cart.ml:322:0
 const t90444_initres = let
     t90445_lv = t56864_g("tybit0 = mktybit0((A,A)finite_sum)")
     l90446_tybit0_INDUCT = getfield((t90445_lv), 1)
@@ -526,7 +526,7 @@ const t90444_initres = let
 end
 const t90448_g = getfield(t90444_initres, 1)
 const t90449_g = getfield(t90444_initres, 2)
-# source cart.ml:325:2319428
+# source cart.ml:325:0
 const t90450_initres = let
     t90451_lv = t56864_g("tybit1 = mktybit1(((A,A)finite_sum,1)finite_sum)")
     l90452_tybit1_INDUCT = getfield((t90451_lv), 1)
@@ -535,7 +535,7 @@ const t90450_initres = let
 end
 const t90454_g = getfield(t90450_initres, 1)
 const t90455_g = getfield(t90450_initres, 2)
-# source cart.ml:328:2319533
+# source cart.ml:328:0
 const t90456_g = let
     t90457_c = ((t6377_g))(t43893_g)
     t90458_c = PCons(t90457_c, NIL)
@@ -572,7 +572,7 @@ const t90456_g = let
     t90489_ar = (t90488_tp, t90487_tp)
     t9927_g(t90489_ar)
 end
-# source cart.ml:341:2320050
+# source cart.ml:341:0
 const t90490_g = let
     t90491_c = ((t6377_g))(t43893_g)
     t90492_c = PCons(t90491_c, NIL)
@@ -610,7 +610,7 @@ const t90490_g = let
     t90524_ar = (t90523_tp, t90522_tp)
     t9927_g(t90524_ar)
 end
-# source cart.ml:354:2320597
+# source cart.ml:354:0
 const t90525_g = let
     t90526_ar = ((t9342_g))(t90456_g)
     t90527_ar = t9360_g(t90115_g)
@@ -619,7 +619,7 @@ const t90525_g = let
     t90530_ar = (t90529_tp, t90528_tp)
     t9927_g(t90530_ar)
 end
-# source cart.ml:358:2320743
+# source cart.ml:358:0
 const t90531_g = let
     t90532_ar = ((t9342_g))(t90490_g)
     t90533_ar = t9360_g(t90115_g)
@@ -628,42 +628,42 @@ const t90531_g = let
     t90536_ar = (t90535_tp, t90534_tp)
     t9927_g(t90536_ar)
 end
-# source cart.ml:362:2320893
+# source cart.ml:362:0
 const t90537_g = let
     t90538_tp = ((t40967_g))(PCons(t90139_g, PCons(t90115_g, PCons(t90456_g, PCons(t90490_g, NIL)))))
     t90539_tp = t5809_g("dimindex(:1) = 1 /\\\n   dimindex(:(A)tybit0) = 2 * dimindex(:A) /\\\n   dimindex(:(A)tybit1) = 2 * dimindex(:A) + 1")
     t90540_ar = (t90539_tp, t90538_tp)
     t9927_g(t90540_ar)
 end
-# source cart.ml:368:2321116
+# source cart.ml:368:0
 const t90541_g = let
     t90542_tp = t17435_g(PCons(t90123_g, PCons(t78852_g, NIL)))
     t90543_tp = t5809_g("FINITE (:1)")
     t90544_ar = (t90543_tp, t90542_tp)
     t9927_g(t90544_ar)
 end
-# source cart.ml:372:2321192
+# source cart.ml:372:0
 const t90545_g = let
     t90546_tp = t17435_g(PCons(t90456_g, PCons(t78852_g, NIL)))
     t90547_tp = t5809_g("FINITE (:A tybit0)")
     t90548_ar = (t90547_tp, t90546_tp)
     t9927_g(t90548_ar)
 end
-# source cart.ml:376:2321285
+# source cart.ml:376:0
 const t90549_g = let
     t90550_tp = t17435_g(PCons(t90490_g, PCons(t78852_g, NIL)))
     t90551_tp = t5809_g("FINITE (:A tybit1)")
     t90552_ar = (t90551_tp, t90550_tp)
     t9927_g(t90552_ar)
 end
-# source cart.ml:380:2321378
+# source cart.ml:380:0
 const t90553_g = let
     t90554_tp = t11320_g(PCons(t90541_g, PCons(t90545_g, PCons(t90549_g, NIL))))
     t90555_tp = t5809_g("FINITE(:1) /\\ FINITE(:A tybit0) /\\ FINITE(:A tybit1)")
     t90556_ar = (t90555_tp, t90554_tp)
     t9927_g(t90556_ar)
 end
-# source cart.ml:388:2321762
+# source cart.ml:388:0
 const t90557_g = let
     t90558_ar = ((t8871_g))(t47220_g)
     t90559_ar = t11320_g(PCons(t90537_g, NIL))
@@ -786,7 +786,7 @@ end
     end
     t90569_m
 end
-# source cart.ml:421:2323010
+# source cart.ml:421:0
 const t90608_g = let
     t90609_tp = t17435_g(PCons(t90119_g, PCons(t78852_g, NIL)))
     t90610_tp = t5809_g("(:A) HAS_SIZE n <=> FINITE(:A) /\\ dimindex(:A) = n")
@@ -818,48 +818,48 @@ const t90608_g = let
     return EQ_MP(t90634_ar, t90633_ar)
 end
 end
-# source cart.ml:435:2323542
+# source cart.ml:435:0
 const t90635_g = let
     t90636_ar = ((t6261_g))(t90557_g)
     ((t8871_g))(t90636_ar)
 end
-# source cart.ml:442:2323857
+# source cart.ml:442:0
 const t90637_g = let
     t90638_tp = (((t8548_g))(t90635_g))(t8893_g)
     t90639_tp = t5809_g("dimindex (:2) = 2")
     t90640_ar = (t90639_tp, t90638_tp)
     t9927_g(t90640_ar)
 end
-# source cart.ml:446:2323936
+# source cart.ml:446:0
 const t90641_g = let
     t90642_tp = (((t8548_g))(t90635_g))(t8893_g)
     t90643_tp = t5809_g("dimindex (:3) = 3")
     t90644_ar = (t90643_tp, t90642_tp)
     t9927_g(t90644_ar)
 end
-# source cart.ml:450:2324015
+# source cart.ml:450:0
 const t90645_g = let
     t90646_tp = (((t8548_g))(t90635_g))(t8893_g)
     t90647_tp = t5809_g("dimindex (:4) = 4")
     t90648_ar = (t90647_tp, t90646_tp)
     t9927_g(t90648_ar)
 end
-# source cart.ml:454:2324094
+# source cart.ml:454:0
 const t90649_g = let
     t90650_ar = t5802_g("2")
     ((t90608_g))(t90650_ar)
 end
-# source cart.ml:455:2324141
+# source cart.ml:455:0
 const t90651_g = let
     t90652_ar = t5802_g("3")
     ((t90608_g))(t90652_ar)
 end
-# source cart.ml:456:2324188
+# source cart.ml:456:0
 const t90653_g = let
     t90654_ar = t5802_g("4")
     ((t90608_g))(t90654_ar)
 end
-# source cart.ml:462:2324477
+# source cart.ml:462:0
 const t90655_g = let
     t90656_ar = t5809_g("n < i /\\ ~(i = SUC n) ==> SUC n < i")
     t90657_c = ((t74695_g))(t90656_ar)
@@ -943,7 +943,7 @@ end)
     t90733_ar = (t90732_tp, t90731_tp)
     t9927_g(t90733_ar)
 end
-# source cart.ml:507:2326744
+# source cart.ml:507:0
 const t90734_g = let
     t90735_ar = t17435_g(PCons(t90196_g, NIL))
     t90736_ar = t11320_g(PCons(t76074_g, NIL))
@@ -980,64 +980,64 @@ const t90734_g = let
     t90767_ar = (t90766_tp, t90765_tp)
     t9927_g(t90767_ar)
 end
-# source cart.ml:521:2327385
+# source cart.ml:521:0
 const t90768_g = let
     t90769_tp = t17435_g(PCons(t90734_g, PCons(t78852_g, NIL)))
     t90770_tp = t5809_g("FINITE(:A) ==> CARD(:A^N) = CARD(:A) EXP dimindex(:N)")
     t90771_ar = (t90770_tp, t90769_tp)
     t9927_g(t90771_ar)
 end
-# source cart.ml:525:2327517
+# source cart.ml:525:0
 const t90772_g = let
     t90773_tp = t17435_g(PCons(t90734_g, PCons(t78852_g, NIL)))
     t90774_tp = t5809_g("FINITE(:A) ==> FINITE(:A^N)")
     t90775_ar = (t90774_tp, t90773_tp)
     t9927_g(t90775_ar)
 end
-# source cart.ml:533:2327866
+# source cart.ml:533:0
 const t90776_g = let
     t90777_ar = t5809_g("(vector l):A^N = lambda i. EL (i - 1) l")
     ((t41122_g))(t90777_ar)
 end
-# source cart.ml:540:2328182
+# source cart.ml:540:0
 const t90778_g = let
     t90779_tp = ((t40967_g))(PCons(t90325_g, PCons(t90337_g, NIL)))
     t90780_tp = t5809_g("!P (a:A^M) (b:A^N). pastecart a b IN {pastecart x y | P x y} <=> P a b")
     t90781_ar = (t90780_tp, t90779_tp)
     t9927_g(t90781_ar)
 end
-# source cart.ml:548:2328585
+# source cart.ml:548:0
 const t90782_evalres = let
     t90783_d = ((t2905_g))(("PCROSS", (22, "right")))
     nothing
 end
-# source cart.ml:550:2328626
+# source cart.ml:550:0
 const t90784_g = let
     t90785_ar = t5809_g("s PCROSS t = {pastecart (x:A^M) (y:A^N) | x IN s /\\ y IN t}")
     ((t41122_g))(t90785_ar)
 end
-# source cart.ml:553:2328720
+# source cart.ml:553:0
 const t90786_g = let
     t90787_tp = t11320_g(PCons(t90784_g, PCons(t76162_g, NIL)))
     t90788_tp = t5809_g("(!z:A^(M,N)finite_sum. z IN s PCROSS t ==> P z) <=>\n   (!x y. x IN s /\\ y IN t ==> P(pastecart x y))")
     t90789_ar = (t90788_tp, t90787_tp)
     t9927_g(t90789_ar)
 end
-# source cart.ml:558:2328898
+# source cart.ml:558:0
 const t90790_g = let
     t90791_tp = t11320_g(PCons(t90784_g, PCons(t76168_g, PCons(t11499_g, NIL))))
     t90792_tp = t5809_g("(?z:A^(M,N)finite_sum. z IN s PCROSS t /\\ P z) <=>\n   (?x y. x IN s /\\ y IN t /\\ P(pastecart x y))")
     t90793_ar = (t90792_tp, t90791_tp)
     t9927_g(t90793_ar)
 end
-# source cart.ml:563:2329086
+# source cart.ml:563:0
 const t90794_g = let
     t90795_tp = t11320_g(PCons(t90784_g, PCons(t90778_g, NIL)))
     t90796_tp = t5809_g("!s t (x:A^M) (y:A^N). (pastecart x y) IN (s PCROSS t) <=> x IN s /\\ y IN t")
     t90797_ar = (t90796_tp, t90795_tp)
     t9927_g(t90797_ar)
 end
-# source cart.ml:567:2329247
+# source cart.ml:567:0
 const t90798_g = let
     t90799_ar = ((t76218_g))(NIL)
     t90800_ar = t11320_g(PCons(t90784_g, NIL))
@@ -1046,21 +1046,21 @@ const t90798_g = let
     t90803_ar = (t90802_tp, t90801_tp)
     t9927_g(t90803_ar)
 end
-# source cart.ml:571:2329388
+# source cart.ml:571:0
 const t90804_g = let
     t90805_tp = t11320_g(PCons(t90798_g, NIL))
     t90806_tp = t5809_g("(!s. (s PCROSS {}) :A^(M,N)finite_sum->bool = {}) /\\\n   (!t. ({} PCROSS t) :A^(M,N)finite_sum->bool = {})")
     t90807_ar = (t90806_tp, t90805_tp)
     t9927_g(t90807_ar)
 end
-# source cart.ml:576:2329559
+# source cart.ml:576:0
 const t90808_g = let
     t90809_tp = t11320_g(PCons(t75995_g, PCons(t90349_g, PCons(t76112_g, PCons(t90794_g, PCons(t90357_g, NIL))))))
     t90810_tp = t5809_g("!(x:A^M) (y:A^N). {x} PCROSS {y} = {pastecart x y}")
     t90811_ar = (t90810_tp, t90809_tp)
     t9927_g(t90811_ar)
 end
-# source cart.ml:581:2329745
+# source cart.ml:581:0
 const t90812_g = let
     t90813_ar = t17435_g(NIL)
     t90814_ar = t11388_g(PCons(t90784_g, PCons(t75995_g, PCons(t90778_g, PCons(t76039_g, PCons(t90349_g, PCons(t90794_g, PCons(t76070_g, NIL))))))))
@@ -1069,14 +1069,14 @@ const t90812_g = let
     t90817_ar = (t90816_tp, t90815_tp)
     t9927_g(t90817_ar)
 end
-# source cart.ml:588:2330048
+# source cart.ml:588:0
 const t90818_g = let
     t90819_tp = t11388_g(PCons(t90812_g, NIL))
     t90820_tp = t5809_g("!(s:A^M->bool) (t:A^N->bool) s' t'.\n        s SUBSET s' /\\ t SUBSET t' ==> s PCROSS t SUBSET s' PCROSS t'")
     t90821_ar = (t90820_tp, t90819_tp)
     t9927_g(t90821_ar)
 end
-# source cart.ml:593:2330213
+# source cart.ml:593:0
 const t90822_g = let
     t90823_ar = ((t40967_g))(NIL)
     t90824_c = ((t6377_g))(t76296_g)
@@ -1087,14 +1087,14 @@ const t90822_g = let
     t90829_ar = (t90828_tp, t90827_tp)
     t9927_g(t90829_ar)
 end
-# source cart.ml:599:2330459
+# source cart.ml:599:0
 const t90830_g = let
     t90831_tp = t11320_g(PCons(t75995_g, PCons(t90349_g, PCons(t90794_g, PCons(t76074_g, NIL)))))
     t90832_tp = t5809_g("(:A^M) PCROSS (:A^N) = (:A^(M,N)finite_sum)")
     t90833_ar = (t90832_tp, t90831_tp)
     t9927_g(t90833_ar)
 end
-# source cart.ml:603:2330614
+# source cart.ml:603:0
 const t90834_g = let
     t90835_ar = t11320_g(PCons(t90786_g, PCons(t90325_g, PCons(t90337_g, NIL))))
     t90836_ar = t11320_g(PCons(t76988_g, PCons(t90341_g, NIL)))
@@ -1127,7 +1127,7 @@ const t90834_g = let
     t90863_ar = (t90862_tp, t90861_tp)
     t9927_g(t90863_ar)
 end
-# source cart.ml:616:2331248
+# source cart.ml:616:0
 const t90864_g = let
     t90865_c = (((t11270_g))(PCons(t78852_g, NIL)))(t90834_g)
     t90866_ar = PCons(t90865_c, NIL)
@@ -1136,7 +1136,7 @@ const t90864_g = let
     t90869_ar = (t90868_tp, t90867_tp)
     t9927_g(t90869_ar)
 end
-# source cart.ml:621:2331417
+# source cart.ml:621:0
 const t90870_g = let
     t90871_ar = (((t8824_g))(t76218_g))(NIL)
     t90872_ar = t11320_g(PCons(t90794_g, PCons(t90325_g, PCons(t90337_g, NIL))))
@@ -1171,7 +1171,7 @@ const t90870_g = let
     t90901_ar = (t90900_tp, t90899_tp)
     t9927_g(t90901_ar)
 end
-# source cart.ml:635:2332113
+# source cart.ml:635:0
 const t90902_g = let
     t90903_ar = (((t8824_g))(t76218_g))(NIL)
     t90904_ar = t11320_g(PCons(t90790_g, PCons(t90325_g, NIL)))
@@ -1189,7 +1189,7 @@ const t90902_g = let
     t90916_ar = (t90915_tp, t90914_tp)
     t9927_g(t90916_ar)
 end
-# source cart.ml:643:2332485
+# source cart.ml:643:0
 const t90917_g = let
     t90918_ar = (((t8824_g))(t76218_g))(NIL)
     t90919_ar = t11320_g(PCons(t90790_g, PCons(t90337_g, NIL)))
@@ -1207,7 +1207,7 @@ const t90917_g = let
     t90931_ar = (t90930_tp, t90929_tp)
     t9927_g(t90931_ar)
 end
-# source cart.ml:651:2332857
+# source cart.ml:651:0
 const t90932_g = let
     t90933_ar = ((t8871_g))(t14044_g)
     t90934_ar = ((t8574_g))(t9550_g)
@@ -1218,7 +1218,7 @@ const t90932_g = let
     t90939_ar = (t90938_tp, t90937_tp)
     t9927_g(t90939_ar)
 end
-# source cart.ml:659:2333208
+# source cart.ml:659:0
 const t90940_g = let
     t90941_ar = ((t8871_g))(t14044_g)
     t90942_ar = ((t8574_g))(t9550_g)
@@ -1229,7 +1229,7 @@ const t90940_g = let
     t90947_ar = (t90946_tp, t90945_tp)
     t9927_g(t90947_ar)
 end
-# source cart.ml:667:2333559
+# source cart.ml:667:0
 const t90948_g = let
     t90949_ar = ((t8871_g))(t14044_g)
     t90950_ar = ((t8574_g))(t9550_g)
@@ -1240,7 +1240,7 @@ const t90948_g = let
     t90955_ar = (t90954_tp, t90953_tp)
     t9927_g(t90955_ar)
 end
-# source cart.ml:675:2333904
+# source cart.ml:675:0
 const t90956_g = let
     t90957_ar = ((t8871_g))(t14044_g)
     t90958_ar = t11320_g(PCons(t75995_g, PCons(t76086_g, PCons(t90349_g, PCons(t90794_g, NIL)))))
@@ -1249,7 +1249,7 @@ const t90956_g = let
     t90961_ar = (t90960_tp, t90959_tp)
     t9927_g(t90961_ar)
 end
-# source cart.ml:681:2334144
+# source cart.ml:681:0
 const t90962_initres = let
     t90963_ar = ((t76218_g))(NIL)
     t90964_ar = t11320_g(PCons(t76194_g, PCons(t75995_g, PCons(t90349_g, PCons(t76003_g, PCons(t90794_g, NIL))))))
@@ -1263,7 +1263,7 @@ const t90962_initres = let
 end
 const t90971_g = getfield(t90962_initres, 1)
 const t90972_g = getfield(t90962_initres, 2)
-# source cart.ml:692:2334655
+# source cart.ml:692:0
 const t90973_initres = let
     t90974_ar = (((t8824_g))(t76218_g))(NIL)
     t90975_ar = ((t11330_g))(PCons(t76204_g, PCons(t75995_g, PCons(t90349_g, PCons(t76003_g, PCons(t90794_g, PCons(t76070_g, NIL)))))))
@@ -1283,11 +1283,11 @@ const t90973_initres = let
 end
 const t90988_g = getfield(t90973_initres, 1)
 const t90989_g = getfield(t90973_initres, 2)
-# source cart.ml:706:2335456
+# source cart.ml:706:0
 const t90990_g = let
     t90991_tp = t11320_g(PCons(t76043_g, PCons(t90956_g, PCons(t90798_g, NIL))))
     t90992_tp = t5809_g("!s:A^M->bool t:A^N->bool s' t'.\n        DISJOINT (s PCROSS t) (s' PCROSS t') <=>\n        DISJOINT s s' \\/ DISJOINT t t'")
     t90993_ar = (t90992_tp, t90991_tp)
     t9927_g(t90993_ar)
 end
-# source cart.ml:712:2335687
+# source cart.ml:712:0

@@ -1,6 +1,6 @@
 # Generated from HOL Light source `calc_int.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source calc_int.ml:16:1641382
+# source calc_int.ml:16:0
 function t63661_g(t63662_a)
     @nospecialize t63662_a
     t63663_scrut = t63662_a
@@ -38,7 +38,7 @@ function t63661_g(t63662_a)
     end
     return t63664_m
 end
-# source calc_int.ml:23:1641607
+# source calc_int.ml:23:0
 function t63672_g(t63673_a)
     @nospecialize t63673_a
     t63674_scrut = t63673_a
@@ -77,7 +77,7 @@ function t63672_g(t63673_a)
     end
     return t63675_m
 end
-# source calc_int.ml:32:1641940
+# source calc_int.ml:32:0
 const t63682_g = let
     l63683_cast_tm = t5809_g("real_of_num")
     l63684_neg_tm = t5809_g("(--)")
@@ -101,7 +101,7 @@ end
     return t63690_ifr
 end
 end
-# source calc_int.ml:38:1642174
+# source calc_int.ml:38:0
 function t63694_g(t63695_a)
     @nospecialize t63695_a
     t63696_scrut = t63695_a
@@ -144,7 +144,7 @@ function t63694_g(t63695_a)
     end
     return t63697_m
 end
-# source calc_int.ml:46:1642448
+# source calc_int.ml:46:0
 function t63710_g(t63711_a)
     @nospecialize t63711_a
     t63712_scrut = t63711_a
@@ -183,7 +183,7 @@ function t63710_g(t63711_a)
     end
     return t63713_m
 end
-# source calc_int.ml:54:1642722
+# source calc_int.ml:54:0
 const t63723_g = let
     l63724_div_tm = t5809_g("(/)")
     (t63725_a) -> begin
@@ -204,21 +204,21 @@ const t63723_g = let
     return t63730_ifr
 end
 end
-# source calc_int.ml:66:1643163
+# source calc_int.ml:66:0
 const t63734_g = let
     t63735_tp = t17435_g(PCons(t63041_g, PCons(t63040_g, NIL)))
     t63736_tp = t5809_g("(m + n = n + m) /\\\n   ((m + n) + p = m + (n + p)) /\\\n   (m + (n + p) = n + (m + p))")
     t63737_ar = (t63736_tp, t63735_tp)
     t9927_g(t63737_ar)
 end
-# source calc_int.ml:72:1643322
+# source calc_int.ml:72:0
 const t63738_g = let
     t63739_tp = t17435_g(PCons(t63040_g, PCons(t63043_g, NIL)))
     t63740_tp = t5809_g("!x. x + --x = &0")
     t63741_ar = (t63740_tp, t63739_tp)
     t9927_g(t63741_ar)
 end
-# source calc_int.ml:76:1643415
+# source calc_int.ml:76:0
 const t63742_g = let
     t63743_ar = t11320_g(PCons(t63041_g, PCons(t63043_g, PCons(t63042_g, NIL))))
     t63744_ar = t5809_g("(+) (--x)")
@@ -236,49 +236,49 @@ const t63742_g = let
     t63756_ar = (t63755_tp, t63754_tp)
     t9927_g(t63756_ar)
 end
-# source calc_int.ml:82:1643670
+# source calc_int.ml:82:0
 const t63757_g = let
     t63758_tp = t17435_g(PCons(t63040_g, PCons(t63742_g, NIL)))
     t63759_tp = t5809_g("!x y z. (x + z = y + z) <=> (x = y)")
     t63760_ar = (t63759_tp, t63758_tp)
     t9927_g(t63760_ar)
 end
-# source calc_int.ml:86:1643794
+# source calc_int.ml:86:0
 const t63761_g = let
     t63762_tp = ((t40967_g))(PCons(t63757_g, PCons(t63047_g, PCons(t63042_g, NIL))))
     t63763_tp = t5809_g("!x. x * &0 = &0")
     t63764_ar = (t63763_tp, t63762_tp)
     t9927_g(t63764_ar)
 end
-# source calc_int.ml:90:1643910
+# source calc_int.ml:90:0
 const t63765_g = let
     t63766_tp = t17435_g(PCons(t63044_g, PCons(t63761_g, NIL)))
     t63767_tp = t5809_g("!x. &0 * x = &0")
     t63768_ar = (t63767_tp, t63766_tp)
     t9927_g(t63768_ar)
 end
-# source calc_int.ml:94:1644004
+# source calc_int.ml:94:0
 const t63769_g = let
     t63770_tp = t17435_g(PCons(t63757_g, PCons(t63043_g, PCons(t63040_g, PCons(t63043_g, NIL)))))
     t63771_tp = t5809_g("!x. --(--x) = x")
     t63772_ar = (t63771_tp, t63770_tp)
     t9927_g(t63772_ar)
 end
-# source calc_int.ml:99:1644135
+# source calc_int.ml:99:0
 const t63773_g = let
     t63774_tp = ((t40967_g))(PCons(t63757_g, PCons(t63047_g, PCons(t63043_g, PCons(t63761_g, NIL)))))
     t63775_tp = t5809_g("!x y. x * (--y) = -- (x * y)")
     t63776_ar = (t63775_tp, t63774_tp)
     t9927_g(t63776_ar)
 end
-# source calc_int.ml:104:1644292
+# source calc_int.ml:104:0
 const t63777_g = let
     t63778_tp = t17435_g(PCons(t63044_g, PCons(t63773_g, NIL)))
     t63779_tp = t5809_g("!x y. (--x) * y = -- (x * y)")
     t63780_ar = (t63779_tp, t63778_tp)
     t9927_g(t63780_ar)
 end
-# source calc_int.ml:108:1644397
+# source calc_int.ml:108:0
 const t63781_g = let
     t63782_ar = t11320_g(PCons(t63043_g, PCons(t63042_g, NIL)))
     t63783_ar = t5809_g("(a + b) + (c + d) = (a + c) + (b + d)")
@@ -303,21 +303,21 @@ const t63781_g = let
     t63802_ar = (t63801_tp, t63800_tp)
     t9927_g(t63802_ar)
 end
-# source calc_int.ml:116:1644739
+# source calc_int.ml:116:0
 const t63803_g = let
     t63804_tp = t17435_g(PCons(t63040_g, PCons(t63042_g, NIL)))
     t63805_tp = t5809_g("!x. x + &0 = x")
     t63806_ar = (t63805_tp, t63804_tp)
     t9927_g(t63806_ar)
 end
-# source calc_int.ml:120:1644828
+# source calc_int.ml:120:0
 const t63807_g = let
     t63808_tp = t17435_g(PCons(t63043_g, PCons(t63803_g, NIL)))
     t63809_tp = t5809_g("--(&0) = &0")
     t63810_ar = (t63809_tp, t63808_tp)
     t9927_g(t63810_ar)
 end
-# source calc_int.ml:124:1644913
+# source calc_int.ml:124:0
 const t63811_g = let
     t63812_c = (((t11276_g))(PCons(t63040_g, NIL)))(t63042_g)
     t63813_c = PCons(t63812_c, NIL)
@@ -351,7 +351,7 @@ const t63811_g = let
     t63841_ar = (t63840_tp, t63839_tp)
     t9927_g(t63841_ar)
 end
-# source calc_int.ml:134:1645332
+# source calc_int.ml:134:0
 const t63842_g = let
     t63843_ar = ((t9342_g))(t63040_g)
     t63844_ar = t11320_g(PCons(t63811_g, NIL))
@@ -368,7 +368,7 @@ const t63842_g = let
     t63855_ar = (t63854_tp, t63853_tp)
     t9927_g(t63855_ar)
 end
-# source calc_int.ml:141:1645565
+# source calc_int.ml:141:0
 const t63856_g = let
     t63857_ar = ((t9342_g))(t63040_g)
     t63858_ar = t11320_g(PCons(t63781_g, PCons(t63769_g, NIL)))
@@ -399,7 +399,7 @@ const t63856_g = let
     t63883_ar = (t63882_tp, t63881_tp)
     t9927_g(t63883_ar)
 end
-# source calc_int.ml:152:1645977
+# source calc_int.ml:152:0
 const t63884_g = let
     t63885_ar = ((t11330_g))(PCons(t63126_g, PCons(t43914_g, PCons(t63059_g, NIL))))
     t63886_ar = (((t8548_g))(t9225_g))(t43188_g)
@@ -408,7 +408,7 @@ const t63884_g = let
     t63889_ar = (t63888_tp, t63887_tp)
     t9927_g(t63889_ar)
 end
-# source calc_int.ml:157:1646125
+# source calc_int.ml:157:0
 const t63890_g = let
     t63891_ar = ((t11330_g))(PCons(t63773_g, PCons(t63777_g, PCons(t63769_g, NIL))))
     t63892_ar = t5809_g("EVEN n")
@@ -422,14 +422,14 @@ const t63890_g = let
     t63900_ar = (t63899_tp, t63898_tp)
     t9927_g(t63900_ar)
 end
-# source calc_int.ml:164:1646381
+# source calc_int.ml:164:0
 const t63901_g = let
     t63902_tp = t11320_g(PCons(t63124_g, PCons(t63057_g, PCons(t44018_g, NIL))))
     t63903_tp = t5809_g("!n. abs(&n) = &n")
     t63904_ar = (t63903_tp, t63902_tp)
     t9927_g(t63904_ar)
 end
-# source calc_int.ml:168:1646478
+# source calc_int.ml:168:0
 const t63905_g = let
     t63906_ar = t17435_g(PCons(t63051_g, PCons(t63049_g, PCons(t63807_g, NIL))))
     t63907_ar = t11320_g(PCons(t63124_g, PCons(t63856_g, PCons(t63769_g, PCons(t63042_g, NIL)))))
@@ -438,7 +438,7 @@ const t63905_g = let
     t63910_ar = (t63909_tp, t63908_tp)
     t9927_g(t63910_ar)
 end
-# source calc_int.ml:177:1646901
+# source calc_int.ml:177:0
 const t63911_initres = let
     t63912_ar = t5809_g("(F /\\ F <=> F) /\\ (F /\\ T <=> F) /\\\n          (T /\\ F <=> F) /\\ (T /\\ T <=> T)")
     l63913_tth = ((t14044_g))(t63912_ar)
@@ -647,7 +647,7 @@ const t64048_g = getfield(t63911_initres, 2)
 const t64049_g = getfield(t63911_initres, 3)
 const t64050_g = getfield(t63911_initres, 4)
 const t64051_g = getfield(t63911_initres, 5)
-# source calc_int.ml:248:1650020
+# source calc_int.ml:248:0
 const t64052_g = let
     t64053_tp = t11320_g(PCons(t63769_g, PCons(t63807_g, NIL)))
     t64054_tp = t5809_g("(--(&0) = &0) /\\\n     (--(--(&x)) = &x)")
@@ -655,7 +655,7 @@ const t64052_g = let
     l64056_pth = t9927_g(t64055_ar)
     t11246_g(t282_g, PCons(l64056_pth, NIL))
 end
-# source calc_int.ml:255:1650185
+# source calc_int.ml:255:0
 const t64057_g = let
     t64058_tp = t11320_g(PCons(t63765_g, PCons(t63761_g, NIL)))
     t64059_tp = t5809_g("(&0 * &x = &0) /\\\n     (&0 * --(&x) = &0) /\\\n     (&x * &0 = &0) /\\\n     (--(&x) * &0 = &0)")
@@ -682,7 +682,7 @@ const t64057_g = let
     t64080_ar = PCons(t64079_c, t64078_c)
     ((t5940_g))(t64080_ar)
 end
-# source calc_int.ml:274:1650841
+# source calc_int.ml:274:0
 const t64081_g = let
     l64082_neg_tm = t5809_g("(--)")
     l64083_amp_tm = t5809_g("&")
@@ -895,7 +895,7 @@ end)
     end
     t64109_m
 end
-# source calc_int.ml:348:1654093
+# source calc_int.ml:348:0
 const t64230_g = let
     t64231_ar = ((t5977_g))(t64052_g)
     t64232_ar = t5964_g(t64231_ar)
@@ -903,7 +903,7 @@ const t64230_g = let
     t64234_ar = (((t5919_g))(t64233_ar))(t64232_ar)
     (((t5919_g))(t64234_ar))(t64081_g)
 end
-# source calc_int.ml:353:1654224
+# source calc_int.ml:353:0
 const t64235_g = let
     t64236_tp = t11320_g(PCons(t63884_g, PCons(t63890_g, NIL)))
     t64237_tp = t5809_g("(&x pow n = &(x EXP n)) /\\\n     ((--(&x)) pow n = if EVEN n then &(x EXP n) else --(&(x EXP n)))")
@@ -940,7 +940,7 @@ end)
     t64261_ar = (((t5919_g))(t64260_ar))(t64259_ar)
     (((t5930_g))(t64261_ar))(t64258_ar)
 end
-# source calc_int.ml:369:1654901
+# source calc_int.ml:369:0
 const t64262_g = let
     t64263_tp = t11320_g(PCons(t63905_g, PCons(t63901_g, NIL)))
     t64264_tp = t5809_g("(abs(--(&x)) = &x) /\\\n     (abs(&x) = &x)")
@@ -948,7 +948,7 @@ const t64262_g = let
     l64266_pth = t9927_g(t64265_ar)
     t11246_g(t282_g, PCons(l64266_pth, NIL))
 end
-# source calc_int.ml:376:1655070
+# source calc_int.ml:376:0
 const t64267_g = let
     t64268_tp = t5809_g("x pow n")
     t64269_c = (t64268_tp, t64235_g)
@@ -985,18 +985,18 @@ const t64267_g = let
     t64300_c = (t64299_tp, t64047_g)
     PCons(t64300_c, t64298_c)
 end
-# source calc_int.ml:389:1655448
+# source calc_int.ml:389:0
 const t64301_g = let
     t64302_ar = ((t11217_g))(nothing)
     t64303_ar = ((t275_g))(t10366_g)
     l64304_gconv_net = t450_g(t64303_ar, t64267_g, t64302_ar)
     ((t10454_g))(l64304_gconv_net)
 end
-# source calc_int.ml:394:1655592
+# source calc_int.ml:394:0
 const t64305_g = let
     ((t6262_g))(t64301_g)
 end
-# source calc_int.ml:396:1655651
+# source calc_int.ml:396:0
 const t64306_g = let
     l64314_convlist = (((t339_g))((t64307_a) -> begin
     @nospecialize t64307_a
@@ -1019,7 +1019,7 @@ end
 end, l64314_convlist, nothing)
 end
 end
-# source calc_int.ml:403:1655925
+# source calc_int.ml:403:0
 const t64318_g = let
     l64319_cs = t42832_g(nothing)
     t64320_ar = t5809_g("COND: bool -> A -> A -> A")
@@ -1027,4 +1027,4 @@ const t64318_g = let
     t64322_disc = ((t64306_g))(l64319_cs)
     t42785_g(l64319_cs)
 end
-# source calc_int.ml:409:1656133
+# source calc_int.ml:409:0

@@ -182,6 +182,12 @@ The repository pins its toolchains through mise:
 - opam 2.6.1 and a local OCaml 5.5.2 switch (only for generating and parity
   checks against upstream HOL Light)
 
+The OCaml tooling (`setup`, `generate`, and `parity`) currently supports only
+Linux ARM64 (`Linux/aarch64`); `tools/setup.sh` exits with an explicit platform
+error elsewhere. Using the `HOL` package requires only Julia and its standard
+library; OCaml is needed only to regenerate the checked-in translation or run
+the upstream parity oracle.
+
 On a fresh checkout:
 
 ```sh

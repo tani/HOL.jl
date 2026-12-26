@@ -1,6 +1,6 @@
 # Generated from HOL Light source `ind_defs.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source ind_defs.ml:16:354835
+# source ind_defs.ml:16:0
 const t12114_g = let
     t12115_cell = MLRef(nothing)
     t12115_cell[] = (t12116_a) -> begin
@@ -29,7 +29,7 @@ end
 end
 end
 end
-# source ind_defs.ml:27:355243
+# source ind_defs.ml:27:0
 const t12128_g = let
     ((t463_g))((t12129_a) -> begin
     @nospecialize t12129_a
@@ -39,7 +39,7 @@ const t12128_g = let
     return (((t301_g))(t12132_ar))(t12130_ar)
 end)
 end
-# source ind_defs.ml:36:355734
+# source ind_defs.ml:36:0
 const t12133_g = let
     t12134_ar = ((t8739_g))(t9360_g)
     t12135_ar = t5809_g("t:A")
@@ -77,7 +77,7 @@ const t12133_g = let
 end
 end
 end
-# source ind_defs.ml:58:356643
+# source ind_defs.ml:58:0
 const t12164_initres = let
     l12172_getconcl = (t12165_a) -> begin
     @nospecialize t12165_a
@@ -1034,11 +1034,11 @@ end)
 end
 const t12885_g = getfield(t12164_initres, 1)
 const t12886_g = getfield(t12164_initres, 2)
-# source ind_defs.ml:355:370875
+# source ind_defs.ml:355:0
 const t12887_g = let
     ml_ref(PCons(t11735_g, PCons(t11737_g, PCons(t11739_g, PCons(t11741_g, PCons(t11751_g, PCons(t11743_g, NIL)))))))
 end
-# source ind_defs.ml:362:371218
+# source ind_defs.ml:362:0
 const t12888_g = let
     l12889_imp = t5809_g("(==>)")
     t12890_ar = t5809_g("!p. p ==> p")
@@ -1189,7 +1189,7 @@ end, t12956_ar, PCons(("", l12934_MONO_ABS_TAC), NIL))
     return ((((t8548_g))(t12976_ar))(t12975_ar))(t12955_a)
 end
 end
-# source ind_defs.ml:398:372881
+# source ind_defs.ml:398:0
 const t12977_g = let
     t12978_ar = ((t8574_g))(t9267_g)
     t12979_ar = (((t8648_g))(t9463_g))(t8694_g)
@@ -1211,15 +1211,15 @@ end
     return t450_g(t6468_g, l12991_mths, t12987_a)
 end
 end
-# source ind_defs.ml:411:373429
+# source ind_defs.ml:411:0
 const t12992_g = let
     ml_ref(NIL)
 end
-# source ind_defs.ml:413:373471
+# source ind_defs.ml:413:0
 const t12993_g = let
     ml_ref(NIL)
 end
-# source ind_defs.ml:415:373515
+# source ind_defs.ml:415:0
 const t12994_initres = let
     t12995_cell = MLRef(nothing)
     t12995_cell[] = (t12996_a) -> begin
@@ -1496,7 +1496,7 @@ const t13172_g = getfield(t12994_initres, 1)
 const t13173_g = getfield(t12994_initres, 2)
 const t13174_g = getfield(t12994_initres, 3)
 const t13175_g = getfield(t12994_initres, 4)
-# source ind_defs.ml:498:377347
+# source ind_defs.ml:498:0
 const t13176_g = let
     l13189_dest_ibod = (t13177_a) -> begin
     @nospecialize t13177_a
@@ -1700,7 +1700,7 @@ end, l13325_mimps)
     return (((t6920_g))(l13253_svs))(t13339_ar)
 end
 end
-# source ind_defs.ml:565:380399
+# source ind_defs.ml:565:0
 const t13340_g = let
     t13341_cell = MLRef(nothing)
     t13341_cell[] = (t13342_a) -> begin
@@ -1896,4 +1896,4 @@ end
     return (((t6920_g))(l13351_ovs))(t13482_ar)
 end
 end
-# source ind_defs.ml:620:382921
+# source ind_defs.ml:620:0

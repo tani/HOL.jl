@@ -1,6 +1,6 @@
 # Generated from HOL Light source `itab.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source itab.ml:16:289175
+# source itab.ml:16:0
 function t10049_g(t10050_a, t10051_a)
     @nospecialize t10050_a
     @nospecialize t10051_a
@@ -32,7 +32,7 @@ function t10049_g(t10061_a)
         return t10049_g(t10061_a, t10062_a)
 end
 end
-# source itab.ml:27:289558
+# source itab.ml:27:0
 function t10063_g(t10064_a)
     @nospecialize t10064_a
     l10065_asl = getfield((t10064_a), 1)
@@ -104,7 +104,7 @@ end, l10078_rargs, t10086_ar)
     end
     return t10070_ifr
 end
-# source itab.ml:66:291516
+# source itab.ml:66:0
 const t10103_g = let
     l10110_CONJUNCTS_THEN_ = (t10104_a) -> begin
     @nospecialize t10104_a
@@ -279,9 +279,9 @@ end
     return (t8330_g, l10221_gls, l10222_just)
 end
 end
-# source itab.ml:119:294278
+# source itab.ml:119:0
 function t10223_g(t10224_a)
     @nospecialize t10224_a
     return t9927_g((t10224_a, t10103_g))
 end
-# source itab.ml:121:294335
+# source itab.ml:121:0

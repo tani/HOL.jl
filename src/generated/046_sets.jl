@@ -1,98 +1,98 @@
 # Generated from HOL Light source `sets.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source sets.ml:18:1953198
+# source sets.ml:18:0
 const t75965_evalres = let
     t75966_d = ((t2905_g))(("IN", (11, "right")))
     nothing
 end
-# source sets.ml:19:1953234
+# source sets.ml:19:0
 const t75967_evalres = let
     t75968_d = ((t2905_g))(("SUBSET", (12, "right")))
     nothing
 end
-# source sets.ml:20:1953274
+# source sets.ml:20:0
 const t75969_evalres = let
     t75970_d = ((t2905_g))(("PSUBSET", (12, "right")))
     nothing
 end
-# source sets.ml:21:1953315
+# source sets.ml:21:0
 const t75971_evalres = let
     t75972_d = ((t2905_g))(("INTER", (20, "right")))
     nothing
 end
-# source sets.ml:22:1953354
+# source sets.ml:22:0
 const t75973_evalres = let
     t75974_d = ((t2905_g))(("UNION", (16, "right")))
     nothing
 end
-# source sets.ml:23:1953393
+# source sets.ml:23:0
 const t75975_evalres = let
     t75976_d = ((t2905_g))(("DIFF", (18, "left")))
     nothing
 end
-# source sets.ml:24:1953430
+# source sets.ml:24:0
 const t75977_evalres = let
     t75978_d = ((t2905_g))(("INSERT", (21, "right")))
     nothing
 end
-# source sets.ml:25:1953470
+# source sets.ml:25:0
 const t75979_evalres = let
     t75980_d = ((t2905_g))(("DELETE", (21, "left")))
     nothing
 end
-# source sets.ml:27:1953510
+# source sets.ml:27:0
 const t75981_evalres = let
     t75982_d = ((t2905_g))(("HAS_SIZE", (12, "right")))
     nothing
 end
-# source sets.ml:28:1953552
+# source sets.ml:28:0
 const t75983_evalres = let
     t75984_d = ((t2905_g))(("<=_c", (12, "right")))
     nothing
 end
-# source sets.ml:29:1953590
+# source sets.ml:29:0
 const t75985_evalres = let
     t75986_d = ((t2905_g))(("<_c", (12, "right")))
     nothing
 end
-# source sets.ml:30:1953627
+# source sets.ml:30:0
 const t75987_evalres = let
     t75988_d = ((t2905_g))((">=_c", (12, "right")))
     nothing
 end
-# source sets.ml:31:1953665
+# source sets.ml:31:0
 const t75989_evalres = let
     t75990_d = ((t2905_g))((">_c", (12, "right")))
     nothing
 end
-# source sets.ml:32:1953702
+# source sets.ml:32:0
 const t75991_evalres = let
     t75992_d = ((t2905_g))(("=_c", (12, "right")))
     nothing
 end
-# source sets.ml:38:1953981
+# source sets.ml:38:0
 const t75993_g = let
     t75994_ar = t5809_g("!P:A->bool. !x. x IN P <=> P x")
     ((t41122_g))(t75994_ar)
 end
-# source sets.ml:45:1954284
+# source sets.ml:45:0
 const t75995_g = let
     t75996_tp = t11320_g(PCons(t75993_g, PCons(t13527_g, NIL)))
     t75997_tp = t5809_g("!s t. (s = t) <=> !x:A. x IN s <=> x IN t")
     t75998_ar = (t75997_tp, t75996_tp)
     t9927_g(t75998_ar)
 end
-# source sets.ml:53:1954628
+# source sets.ml:53:0
 const t75999_g = let
     t76000_ar = t5809_g("GSPEC (p:A->bool) = p")
     ((t41122_g))(t76000_ar)
 end
-# source sets.ml:56:1954684
+# source sets.ml:56:0
 const t76001_g = let
     t76002_ar = t5809_g("SETSPEC (v:A) P t <=> P /\\ (v = t)")
     ((t41122_g))(t76002_ar)
 end
-# source sets.ml:63:1954996
+# source sets.ml:63:0
 const t76003_g = let
     t76004_ar = t17435_g(NIL)
     t76005_ar = t11320_g(PCons(t76001_g, NIL))
@@ -109,79 +109,79 @@ const t76003_g = let
     t76016_ar = (t76015_tp, t76014_tp)
     t9927_g(t76016_ar)
 end
-# source sets.ml:77:1955716
+# source sets.ml:77:0
 const t76017_g = let
     t76018_ar = t5809_g("EMPTY = (\\x:A. F)")
     ((t41122_g))(t76018_ar)
 end
-# source sets.ml:80:1955768
+# source sets.ml:80:0
 const t76019_g = let
     t76020_ar = t5809_g("x INSERT s = \\y:A. y IN s \\/ (y = x)")
     ((t41122_g))(t76020_ar)
 end
-# source sets.ml:87:1956085
+# source sets.ml:87:0
 const t76021_g = let
     t76022_ar = t5809_g("UNIV = (\\x:A. T)")
     ((t41122_g))(t76022_ar)
 end
-# source sets.ml:90:1956135
+# source sets.ml:90:0
 const t76023_g = let
     t76024_ar = t5809_g("s UNION t = {x:A | x IN s \\/ x IN t}")
     ((t41122_g))(t76024_ar)
 end
-# source sets.ml:93:1956206
+# source sets.ml:93:0
 const t76025_g = let
     t76026_ar = t5809_g("UNIONS s = {x:A | ?u. u IN s /\\ x IN u}")
     ((t41122_g))(t76026_ar)
 end
-# source sets.ml:96:1956281
+# source sets.ml:96:0
 const t76027_g = let
     t76028_ar = t5809_g("s INTER t = {x:A | x IN s /\\ x IN t}")
     ((t41122_g))(t76028_ar)
 end
-# source sets.ml:99:1956352
+# source sets.ml:99:0
 const t76029_g = let
     t76030_ar = t5809_g("INTERS s = {x:A | !u. u IN s ==> x IN u}")
     ((t41122_g))(t76030_ar)
 end
-# source sets.ml:102:1956428
+# source sets.ml:102:0
 const t76031_g = let
     t76032_ar = t5809_g("s DIFF t =  {x:A | x IN s /\\ ~(x IN t)}")
     ((t41122_g))(t76032_ar)
 end
-# source sets.ml:105:1956501
+# source sets.ml:105:0
 const t76033_g = let
     t76034_tp = t11320_g(PCons(t75995_g, PCons(t76019_g, PCons(t76003_g, NIL))))
     t76035_tp = t5809_g("x INSERT s = {y:A | y IN s \\/ (y = x)}")
     t76036_ar = (t76035_tp, t76034_tp)
     t9927_g(t76036_ar)
 end
-# source sets.ml:109:1956618
+# source sets.ml:109:0
 const t76037_g = let
     t76038_ar = t5809_g("s DELETE x = {y:A | y IN s /\\ ~(y = x)}")
     ((t41122_g))(t76038_ar)
 end
-# source sets.ml:116:1956934
+# source sets.ml:116:0
 const t76039_g = let
     t76040_ar = t5809_g("s SUBSET t <=> !x:A. x IN s ==> x IN t")
     ((t41122_g))(t76040_ar)
 end
-# source sets.ml:119:1957008
+# source sets.ml:119:0
 const t76041_g = let
     t76042_ar = t5809_g("(s:A->bool) PSUBSET t <=> s SUBSET t /\\ ~(s = t)")
     ((t41122_g))(t76042_ar)
 end
-# source sets.ml:122:1957093
+# source sets.ml:122:0
 const t76043_g = let
     t76044_ar = t5809_g("DISJOINT (s:A->bool) t <=> (s INTER t = EMPTY)")
     ((t41122_g))(t76044_ar)
 end
-# source sets.ml:125:1957177
+# source sets.ml:125:0
 const t76045_g = let
     t76046_ar = t5809_g("SING s = ?x:A. s = {x}")
     ((t41122_g))(t76046_ar)
 end
-# source sets.ml:132:1957474
+# source sets.ml:132:0
 const t76047_initres = let
     t76048_ar = t5809_g("FINITE (EMPTY:A->bool) /\\\n     !(x:A) s. FINITE s ==> FINITE (x INSERT s)")
     t76049_lv = ((t13173_g))(t76048_ar)
@@ -193,91 +193,91 @@ end
 const t76053_g = getfield(t76047_initres, 1)
 const t76054_g = getfield(t76047_initres, 2)
 const t76055_g = getfield(t76047_initres, 3)
-# source sets.ml:137:1957630
+# source sets.ml:137:0
 const t76056_g = let
     t76057_ar = t5809_g("INFINITE (s:A->bool) <=> ~(FINITE s)")
     ((t41122_g))(t76057_ar)
 end
-# source sets.ml:144:1957945
+# source sets.ml:144:0
 const t76058_g = let
     t76059_ar = t5809_g("IMAGE (f:A->B) s = { y | ?x. x IN s /\\ (y = f x)}")
     ((t41122_g))(t76059_ar)
 end
-# source sets.ml:147:1958029
+# source sets.ml:147:0
 const t76060_g = let
     t76061_ar = t5809_g("INJ (f:A->B) s t <=>\n     (!x. x IN s ==> (f x) IN t) /\\\n     (!x y. x IN s /\\ y IN s /\\ (f x = f y) ==> (x = y))")
     ((t41122_g))(t76061_ar)
 end
-# source sets.ml:152:1958175
+# source sets.ml:152:0
 const t76062_g = let
     t76063_ar = t5809_g("SURJ (f:A->B) s t <=>\n     (!x. x IN s ==> (f x) IN t) /\\\n     (!x. (x IN t) ==> ?y. y IN s /\\ (f y = x))")
     ((t41122_g))(t76063_ar)
 end
-# source sets.ml:157:1958314
+# source sets.ml:157:0
 const t76064_g = let
     t76065_ar = t5809_g("BIJ (f:A->B) s t <=> INJ f s t /\\ SURJ f s t")
     ((t41122_g))(t76065_ar)
 end
-# source sets.ml:164:1958632
+# source sets.ml:164:0
 const t76066_g = let
     t76067_ar = t5809_g("CHOICE s = @x:A. x IN s")
     ((t41122_g))(t76067_ar)
 end
-# source sets.ml:167:1958691
+# source sets.ml:167:0
 const t76068_g = let
     t76069_ar = t5809_g("REST (s:A->bool) = s DELETE (CHOICE s)")
     ((t41122_g))(t76069_ar)
 end
-# source sets.ml:174:1959004
+# source sets.ml:174:0
 const t76070_g = let
     t76071_tp = t11320_g(PCons(t75993_g, PCons(t76017_g, NIL)))
     t76072_tp = t5809_g("!x:A. ~(x IN EMPTY)")
     t76073_ar = (t76072_tp, t76071_tp)
     t9927_g(t76073_ar)
 end
-# source sets.ml:178:1959083
+# source sets.ml:178:0
 const t76074_g = let
     t76075_tp = t11320_g(PCons(t76021_g, PCons(t75993_g, NIL)))
     t76076_tp = t5809_g("!x:A. x IN UNIV")
     t76077_ar = (t76076_tp, t76075_tp)
     t9927_g(t76077_ar)
 end
-# source sets.ml:182:1959152
+# source sets.ml:182:0
 const t76078_g = let
     t76079_tp = t11320_g(PCons(t76003_g, PCons(t76023_g, NIL)))
     t76080_tp = t5809_g("!s t (x:A). x IN (s UNION t) <=> x IN s \\/ x IN t")
     t76081_ar = (t76080_tp, t76079_tp)
     t9927_g(t76081_ar)
 end
-# source sets.ml:186:1959266
+# source sets.ml:186:0
 const t76082_g = let
     t76083_tp = t11320_g(PCons(t76003_g, PCons(t76025_g, NIL)))
     t76084_tp = t5809_g("!s (x:A). x IN (UNIONS s) <=> ?t. t IN s /\\ x IN t")
     t76085_ar = (t76084_tp, t76083_tp)
     t9927_g(t76085_ar)
 end
-# source sets.ml:190:1959383
+# source sets.ml:190:0
 const t76086_g = let
     t76087_tp = t11320_g(PCons(t76003_g, PCons(t76027_g, NIL)))
     t76088_tp = t5809_g("!s t (x:A). x IN (s INTER t) <=> x IN s /\\ x IN t")
     t76089_ar = (t76088_tp, t76087_tp)
     t9927_g(t76089_ar)
 end
-# source sets.ml:194:1959497
+# source sets.ml:194:0
 const t76090_g = let
     t76091_tp = t11320_g(PCons(t76003_g, PCons(t76029_g, NIL)))
     t76092_tp = t5809_g("!s (x:A). x IN (INTERS s) <=> !t. t IN s ==> x IN t")
     t76093_ar = (t76092_tp, t76091_tp)
     t9927_g(t76093_ar)
 end
-# source sets.ml:198:1959615
+# source sets.ml:198:0
 const t76094_g = let
     t76095_tp = t11320_g(PCons(t76003_g, PCons(t76031_g, NIL)))
     t76096_tp = t5809_g("!(s:A->bool) t x. x IN (s DIFF t) <=> x IN s /\\ ~(x IN t)")
     t76097_ar = (t76096_tp, t76095_tp)
     t9927_g(t76097_ar)
 end
-# source sets.ml:202:1959735
+# source sets.ml:202:0
 const t76098_g = let
     t76099_ar = t11320_g(PCons(t76003_g, PCons(t76033_g, NIL)))
     t76100_ar = t11326_g(PCons(t11511_g, NIL))
@@ -286,31 +286,31 @@ const t76098_g = let
     t76103_ar = (t76102_tp, t76101_tp)
     t9927_g(t76103_ar)
 end
-# source sets.ml:206:1959885
+# source sets.ml:206:0
 const t76104_g = let
     t76105_tp = t11320_g(PCons(t76003_g, PCons(t76037_g, NIL)))
     t76106_tp = t5809_g("!s. !x:A. !y. x IN (s DELETE y) <=> x IN s /\\ ~(x = y)")
     t76107_ar = (t76106_tp, t76105_tp)
     t9927_g(t76107_ar)
 end
-# source sets.ml:215:1960327
+# source sets.ml:215:0
 const t76108_evalres = let
     t76109_d = t39141_g(PCons(t76003_g, NIL))
     nothing
 end
-# source sets.ml:217:1960364
+# source sets.ml:217:0
 const t76110_evalres = let
     t76111_d = t40557_g(PCons(t75995_g, PCons(t76039_g, PCons(t76070_g, PCons(t76074_g, PCons(t76098_g, PCons(t76104_g, PCons(t76078_g, PCons(t76086_g, PCons(t76094_g, NIL))))))))))
     nothing
 end
-# source sets.ml:221:1960482
+# source sets.ml:221:0
 const t76112_g = let
     t76113_tp = t11320_g(PCons(t76098_g, PCons(t76070_g, NIL)))
     t76114_tp = t5809_g("!x y. x IN {y:A} <=> (x = y)")
     t76115_ar = (t76114_tp, t76113_tp)
     t9927_g(t76115_ar)
 end
-# source sets.ml:225:1960579
+# source sets.ml:225:0
 const t76116_g = let
     t76117_ar = t11320_g(PCons(t76003_g, PCons(t76058_g, NIL)))
     t76118_ar = t11326_g(PCons(t11502_g, NIL))
@@ -319,14 +319,14 @@ const t76116_g = let
     t76121_ar = (t76120_tp, t76119_tp)
     t9927_g(t76121_ar)
 end
-# source sets.ml:229:1960736
+# source sets.ml:229:0
 const t76122_g = let
     t76123_tp = t11320_g(PCons(t76068_g, PCons(t76104_g, NIL)))
     t76124_tp = t5809_g("!x:A. !s. x IN (REST s) <=> x IN s /\\ ~(x = CHOICE s)")
     t76125_ar = (t76124_tp, t76123_tp)
     t9927_g(t76125_ar)
 end
-# source sets.ml:233:1960850
+# source sets.ml:233:0
 const t76126_g = let
     t76127_ar = t17435_g(NIL)
     t76128_ar = t11320_g(PCons(t76098_g, NIL))
@@ -335,7 +335,7 @@ const t76126_g = let
     t76131_ar = (t76130_tp, t76129_tp)
     t9927_g(t76131_ar)
 end
-# source sets.ml:237:1961004
+# source sets.ml:237:0
 const t76132_g = let
     t76133_ar = t17435_g(NIL)
     t76134_ar = t11320_g(PCons(t76098_g, NIL))
@@ -344,7 +344,7 @@ const t76132_g = let
     t76137_ar = (t76136_tp, t76135_tp)
     t9927_g(t76137_ar)
 end
-# source sets.ml:241:1961154
+# source sets.ml:241:0
 const t76138_g = let
     t76139_ar = t17435_g(NIL)
     t76140_ar = t11320_g(PCons(t76078_g, NIL))
@@ -353,7 +353,7 @@ const t76138_g = let
     t76143_ar = (t76142_tp, t76141_tp)
     t9927_g(t76143_ar)
 end
-# source sets.ml:247:1961342
+# source sets.ml:247:0
 const t76144_g = let
     t76145_ar = t17435_g(NIL)
     t76146_ar = t11320_g(PCons(t76078_g, NIL))
@@ -362,7 +362,7 @@ const t76144_g = let
     t76149_ar = (t76148_tp, t76147_tp)
     t9927_g(t76149_ar)
 end
-# source sets.ml:253:1961527
+# source sets.ml:253:0
 const t76150_g = let
     t76151_ar = t17435_g(NIL)
     t76152_ar = t11320_g(PCons(t76116_g, NIL))
@@ -371,7 +371,7 @@ const t76150_g = let
     t76155_ar = (t76154_tp, t76153_tp)
     t9927_g(t76155_ar)
 end
-# source sets.ml:257:1961675
+# source sets.ml:257:0
 const t76156_g = let
     t76157_ar = t17435_g(NIL)
     t76158_ar = t11320_g(PCons(t76116_g, NIL))
@@ -380,7 +380,7 @@ const t76156_g = let
     t76161_ar = (t76160_tp, t76159_tp)
     t9927_g(t76161_ar)
 end
-# source sets.ml:261:1961819
+# source sets.ml:261:0
 const t76162_g = let
     t76163_ar = ((t40967_g))(NIL)
     t76164_ar = t11320_g(PCons(t75999_g, PCons(t76003_g, NIL)))
@@ -389,7 +389,7 @@ const t76162_g = let
     t76167_ar = (t76166_tp, t76165_tp)
     t9927_g(t76167_ar)
 end
-# source sets.ml:274:1962341
+# source sets.ml:274:0
 const t76168_g = let
     t76169_ar = ((t40967_g))(NIL)
     t76170_ar = t11320_g(PCons(t75999_g, PCons(t76003_g, NIL)))
@@ -398,7 +398,7 @@ const t76168_g = let
     t76173_ar = (t76172_tp, t76171_tp)
     t9927_g(t76173_ar)
 end
-# source sets.ml:287:1962855
+# source sets.ml:287:0
 const t76174_g = let
     t76175_ar = t17435_g(NIL)
     t76176_ar = t11320_g(PCons(t76082_g, PCons(t76116_g, PCons(t76003_g, NIL))))
@@ -411,7 +411,7 @@ const t76174_g = let
     t76183_ar = (t76182_tp, t76181_tp)
     t9927_g(t76183_ar)
 end
-# source sets.ml:292:1963081
+# source sets.ml:292:0
 const t76184_g = let
     t76185_ar = t17435_g(NIL)
     t76186_ar = t11320_g(PCons(t76090_g, PCons(t76116_g, PCons(t76003_g, NIL))))
@@ -424,7 +424,7 @@ const t76184_g = let
     t76193_ar = (t76192_tp, t76191_tp)
     t9927_g(t76193_ar)
 end
-# source sets.ml:297:1963308
+# source sets.ml:297:0
 const t76194_g = let
     t76195_ar = t17435_g(NIL)
     t76196_ar = t11320_g(PCons(t76082_g, PCons(t76003_g, NIL)))
@@ -437,7 +437,7 @@ const t76194_g = let
     t76203_ar = (t76202_tp, t76201_tp)
     t9927_g(t76203_ar)
 end
-# source sets.ml:308:1963749
+# source sets.ml:308:0
 const t76204_g = let
     t76205_ar = t17435_g(NIL)
     t76206_ar = t11320_g(PCons(t76090_g, PCons(t76003_g, NIL)))
@@ -450,14 +450,14 @@ const t76204_g = let
     t76213_ar = (t76212_tp, t76211_tp)
     t9927_g(t76213_ar)
 end
-# source sets.ml:323:1964434
+# source sets.ml:323:0
 const t76214_g = let
     t76215_tp = t11320_g(PCons(t76066_g, PCons(t75995_g, PCons(t76070_g, PCons(t13844_g, PCons(t13550_g, NIL))))))
     t76216_tp = t5809_g("!s:A->bool. ~(s = EMPTY) ==> (CHOICE s) IN s")
     t76217_ar = (t76216_tp, t76215_tp)
     t9927_g(t76217_ar)
 end
-# source sets.ml:334:1965067
+# source sets.ml:334:0
 const t76218_g = let
     t76219_ar = t11253_g(PCons(t76070_g, PCons(t76074_g, PCons(t76078_g, PCons(t76086_g, PCons(t76094_g, PCons(t76098_g, PCons(t76104_g, PCons(t76122_g, PCons(t76090_g, PCons(t76082_g, PCons(t76116_g, PCons(t76003_g, PCons(t75993_g, NIL))))))))))))))
     t76220_ar = t11253_g(PCons(t75995_g, PCons(t76039_g, PCons(t76041_g, PCons(t76043_g, PCons(t76045_g, PCons(t76064_g, PCons(t76060_g, PCons(t76062_g, NIL)))))))))
@@ -497,21 +497,21 @@ end, t76229_a)
     return (((t8548_g))(t76248_ar))(t76231_ar)
 end
 end
-# source sets.ml:350:1965843
+# source sets.ml:350:0
 function t76249_g(t76250_a)
     @nospecialize t76250_a
     t76251_tp = ((t76218_g))(NIL)
     t76252_ar = (t76250_a, t76251_tp)
     return t9927_g(t76252_ar)
 end
-# source sets.ml:356:1966125
+# source sets.ml:356:0
 const t76253_g = let
     t76254_tp = ((t76218_g))(NIL)
     t76255_tp = t5809_g("!s:A->bool. !t. ~(s = t) <=> ?x. x IN t <=> ~(x IN s)")
     t76256_ar = (t76255_tp, t76254_tp)
     t9927_g(t76256_ar)
 end
-# source sets.ml:360:1966227
+# source sets.ml:360:0
 const t76257_g = let
     t76258_ar = (((t8824_g))(t76218_g))(NIL)
     t76259_ar = ((t8574_g))(t9225_g)
@@ -521,161 +521,161 @@ const t76257_g = let
     t76263_ar = (t76262_tp, t76261_tp)
     t9927_g(t76263_ar)
 end
-# source sets.ml:366:1966443
+# source sets.ml:366:0
 const t76264_g = let
     t76265_tp = ((t76218_g))(PCons(t14289_g, NIL))
     t76266_tp = t5809_g("(:1) = {one}")
     t76267_ar = (t76266_tp, t76265_tp)
     t9927_g(t76267_ar)
 end
-# source sets.ml:374:1966740
+# source sets.ml:374:0
 const t76268_g = let
     t76269_tp = ((t76218_g))(NIL)
     t76270_tp = t5809_g("!s:A->bool. (?x. x IN s) <=> ~(s = EMPTY)")
     t76271_ar = (t76270_tp, t76269_tp)
     t9927_g(t76271_ar)
 end
-# source sets.ml:382:1967073
+# source sets.ml:382:0
 const t76272_g = let
     t76273_tp = ((t76218_g))(NIL)
     t76274_tp = t5809_g("~(UNIV:A->bool = EMPTY)")
     t76275_ar = (t76274_tp, t76273_tp)
     t9927_g(t76275_ar)
 end
-# source sets.ml:386:1967145
+# source sets.ml:386:0
 const t76276_g = let
     t76277_tp = ((t76218_g))(NIL)
     t76278_tp = t5809_g("~(EMPTY:A->bool = UNIV)")
     t76279_ar = (t76278_tp, t76277_tp)
     t9927_g(t76279_ar)
 end
-# source sets.ml:390:1967217
+# source sets.ml:390:0
 const t76280_g = let
     t76281_tp = ((t76218_g))(NIL)
     t76282_tp = t5809_g("(!x:A. x IN s) <=> (s = UNIV)")
     t76283_ar = (t76282_tp, t76281_tp)
     t9927_g(t76283_ar)
 end
-# source sets.ml:398:1967529
+# source sets.ml:398:0
 const t76284_g = let
     t76285_tp = ((t76218_g))(NIL)
     t76286_tp = t5809_g("!(s:A->bool) t u. s SUBSET t /\\ t SUBSET u ==> s SUBSET u")
     t76287_ar = (t76286_tp, t76285_tp)
     t9927_g(t76287_ar)
 end
-# source sets.ml:402:1967633
+# source sets.ml:402:0
 const t76288_g = let
     t76289_tp = ((t76218_g))(NIL)
     t76290_tp = t5809_g("!s:A->bool. s SUBSET s")
     t76291_ar = (t76290_tp, t76289_tp)
     t9927_g(t76291_ar)
 end
-# source sets.ml:406:1967701
+# source sets.ml:406:0
 const t76292_g = let
     t76293_tp = ((t76218_g))(NIL)
     t76294_tp = t5809_g("!(s:A->bool) t. s SUBSET t /\\ t SUBSET s ==> s = t")
     t76295_ar = (t76294_tp, t76293_tp)
     t9927_g(t76295_ar)
 end
-# source sets.ml:410:1967800
+# source sets.ml:410:0
 const t76296_g = let
     t76297_tp = ((t76218_g))(NIL)
     t76298_tp = t5809_g("!(s:A->bool) t. s SUBSET t /\\ t SUBSET s <=> s = t")
     t76299_ar = (t76298_tp, t76297_tp)
     t9927_g(t76299_ar)
 end
-# source sets.ml:414:1967902
+# source sets.ml:414:0
 const t76300_g = let
     t76301_tp = ((t76218_g))(NIL)
     t76302_tp = t5809_g("!s:A->bool. EMPTY SUBSET s")
     t76303_ar = (t76302_tp, t76301_tp)
     t9927_g(t76303_ar)
 end
-# source sets.ml:418:1967975
+# source sets.ml:418:0
 const t76304_g = let
     t76305_tp = ((t76218_g))(NIL)
     t76306_tp = t5809_g("!s:A->bool. s SUBSET EMPTY <=> (s = EMPTY)")
     t76307_ar = (t76306_tp, t76305_tp)
     t9927_g(t76307_ar)
 end
-# source sets.ml:422:1968064
+# source sets.ml:422:0
 const t76308_g = let
     t76309_tp = ((t76218_g))(NIL)
     t76310_tp = t5809_g("!s:A->bool. s SUBSET UNIV")
     t76311_ar = (t76310_tp, t76309_tp)
     t9927_g(t76311_ar)
 end
-# source sets.ml:426:1968135
+# source sets.ml:426:0
 const t76312_g = let
     t76313_tp = ((t76218_g))(NIL)
     t76314_tp = t5809_g("!s:A->bool. UNIV SUBSET s <=> (s = UNIV)")
     t76315_ar = (t76314_tp, t76313_tp)
     t9927_g(t76315_ar)
 end
-# source sets.ml:430:1968221
+# source sets.ml:430:0
 const t76316_g = let
     t76317_tp = ((t76218_g))(NIL)
     t76318_tp = t5809_g("!s x:A. {x} SUBSET s <=> x IN s")
     t76319_ar = (t76318_tp, t76317_tp)
     t9927_g(t76319_ar)
 end
-# source sets.ml:434:1968298
+# source sets.ml:434:0
 const t76320_g = let
     t76321_tp = t11388_g(PCons(t76039_g, PCons(t76003_g, NIL)))
     t76322_tp = t5809_g("!s P. {x:A | x IN s /\\ P x} SUBSET s")
     t76323_ar = (t76322_tp, t76321_tp)
     t9927_g(t76323_ar)
 end
-# source sets.ml:442:1968645
+# source sets.ml:442:0
 const t76324_g = let
     t76325_tp = ((t76218_g))(NIL)
     t76326_tp = t5809_g("!(s:A->bool) t u. s PSUBSET t /\\ t PSUBSET u ==> s PSUBSET u")
     t76327_ar = (t76326_tp, t76325_tp)
     t9927_g(t76327_ar)
 end
-# source sets.ml:446:1968753
+# source sets.ml:446:0
 const t76328_g = let
     t76329_tp = ((t76218_g))(NIL)
     t76330_tp = t5809_g("!(s:A->bool) t u. s PSUBSET t /\\ t SUBSET u ==> s PSUBSET u")
     t76331_ar = (t76330_tp, t76329_tp)
     t9927_g(t76331_ar)
 end
-# source sets.ml:450:1968867
+# source sets.ml:450:0
 const t76332_g = let
     t76333_tp = ((t76218_g))(NIL)
     t76334_tp = t5809_g("!(s:A->bool) t u. s SUBSET t /\\ t PSUBSET u ==> s PSUBSET u")
     t76335_ar = (t76334_tp, t76333_tp)
     t9927_g(t76335_ar)
 end
-# source sets.ml:454:1968981
+# source sets.ml:454:0
 const t76336_g = let
     t76337_tp = ((t76218_g))(NIL)
     t76338_tp = t5809_g("!s:A->bool. ~(s PSUBSET s)")
     t76339_ar = (t76338_tp, t76337_tp)
     t9927_g(t76339_ar)
 end
-# source sets.ml:458:1969056
+# source sets.ml:458:0
 const t76340_g = let
     t76341_tp = ((t76218_g))(NIL)
     t76342_tp = t5809_g("!s:A->bool. ~(s PSUBSET EMPTY)")
     t76343_ar = (t76342_tp, t76341_tp)
     t9927_g(t76343_ar)
 end
-# source sets.ml:462:1969138
+# source sets.ml:462:0
 const t76344_g = let
     t76345_tp = ((t76218_g))(NIL)
     t76346_tp = t5809_g("!s:A->bool. ~(UNIV PSUBSET s)")
     t76347_ar = (t76346_tp, t76345_tp)
     t9927_g(t76347_ar)
 end
-# source sets.ml:466:1969218
+# source sets.ml:466:0
 const t76348_g = let
     t76349_tp = ((t76218_g))(NIL)
     t76350_tp = t5809_g("!s:A->bool. s PSUBSET UNIV <=> ?x. ~(x IN s)")
     t76351_ar = (t76350_tp, t76349_tp)
     t9927_g(t76351_ar)
 end
-# source sets.ml:470:1969309
+# source sets.ml:470:0
 const t76352_g = let
     t76353_ar = ((t76218_g))(NIL)
     t76354_ar = t11320_g(PCons(t76041_g, NIL))
@@ -684,77 +684,77 @@ const t76352_g = let
     t76357_ar = (t76356_tp, t76355_tp)
     t9927_g(t76357_ar)
 end
-# source sets.ml:478:1969691
+# source sets.ml:478:0
 const t76358_g = let
     t76359_tp = ((t76218_g))(NIL)
     t76360_tp = t5809_g("!(s:A->bool) t u. (s UNION t) UNION u = s UNION (t UNION u)")
     t76361_ar = (t76360_tp, t76359_tp)
     t9927_g(t76361_ar)
 end
-# source sets.ml:482:1969796
+# source sets.ml:482:0
 const t76362_g = let
     t76363_tp = ((t76218_g))(NIL)
     t76364_tp = t5809_g("!s:A->bool. s UNION s = s")
     t76365_ar = (t76364_tp, t76363_tp)
     t9927_g(t76365_ar)
 end
-# source sets.ml:486:1969869
+# source sets.ml:486:0
 const t76366_g = let
     t76367_tp = ((t76218_g))(NIL)
     t76368_tp = t5809_g("!(s:A->bool) t. s UNION t = t UNION s")
     t76369_ar = (t76368_tp, t76367_tp)
     t9927_g(t76369_ar)
 end
-# source sets.ml:490:1969951
+# source sets.ml:490:0
 const t76370_g = let
     t76371_tp = ((t76218_g))(NIL)
     t76372_tp = t5809_g("(!s:A->bool. !t. s SUBSET (s UNION t)) /\\\n   (!s:A->bool. !t. s SUBSET (t UNION s))")
     t76373_ar = (t76372_tp, t76371_tp)
     t9927_g(t76373_ar)
 end
-# source sets.ml:495:1970081
+# source sets.ml:495:0
 const t76374_g = let
     t76375_tp = ((t76218_g))(NIL)
     t76376_tp = t5809_g("!s:A->bool. !t. s SUBSET t <=> (s UNION t = t)")
     t76377_ar = (t76376_tp, t76375_tp)
     t9927_g(t76377_ar)
 end
-# source sets.ml:499:1970185
+# source sets.ml:499:0
 const t76378_g = let
     t76379_tp = ((t76218_g))(NIL)
     t76380_tp = t5809_g("(!s:A->bool. EMPTY UNION s = s) /\\\n   (!s:A->bool. s UNION EMPTY = s)")
     t76381_ar = (t76380_tp, t76379_tp)
     t9927_g(t76381_ar)
 end
-# source sets.ml:504:1970300
+# source sets.ml:504:0
 const t76382_g = let
     t76383_tp = ((t76218_g))(NIL)
     t76384_tp = t5809_g("(!s:A->bool. UNIV UNION s = UNIV) /\\\n   (!s:A->bool. s UNION UNIV = UNIV)")
     t76385_ar = (t76384_tp, t76383_tp)
     t9927_g(t76385_ar)
 end
-# source sets.ml:509:1970418
+# source sets.ml:509:0
 const t76386_g = let
     t76387_tp = ((t76218_g))(NIL)
     t76388_tp = t5809_g("!s:A->bool. !t. (s UNION t = EMPTY) <=> (s = EMPTY) /\\ (t = EMPTY)")
     t76389_ar = (t76388_tp, t76387_tp)
     t9927_g(t76389_ar)
 end
-# source sets.ml:513:1970530
+# source sets.ml:513:0
 const t76390_g = let
     t76391_tp = ((t76218_g))(NIL)
     t76392_tp = t5809_g("!s t u:A->bool. (s UNION t) SUBSET u <=> s SUBSET u /\\ t SUBSET u")
     t76393_ar = (t76392_tp, t76391_tp)
     t9927_g(t76393_ar)
 end
-# source sets.ml:517:1970642
+# source sets.ml:517:0
 const t76394_g = let
     t76395_tp = ((t76218_g))(NIL)
     t76396_tp = t5809_g("!P s t:A->bool.\n        {x | x IN (s UNION t) /\\ P x} =\n        {x | x IN s /\\ P x} UNION {x | x IN t /\\ P x}")
     t76397_ar = (t76396_tp, t76395_tp)
     t9927_g(t76397_ar)
 end
-# source sets.ml:523:1970800
+# source sets.ml:523:0
 const t76398_g = let
     t76399_ar = (((t8824_g))(t76218_g))(NIL)
     t76400_ar = t9360_g(t11536_g)
@@ -790,7 +790,7 @@ const t76398_g = let
     t76430_ar = (t76429_tp, t76428_tp)
     t9927_g(t76430_ar)
 end
-# source sets.ml:534:1971304
+# source sets.ml:534:0
 const t76431_g = let
     t76432_ar = t17435_g(NIL)
     t76433_ar = t11320_g(PCons(t76398_g, NIL))
@@ -804,7 +804,7 @@ const t76431_g = let
     t76441_ar = (t76440_tp, t76439_tp)
     t9927_g(t76441_ar)
 end
-# source sets.ml:541:1971589
+# source sets.ml:541:0
 const t76442_g = let
     t76443_ar = t17435_g(PCons(t76378_g, NIL))
     t76444_ar = t5809_g("s SUBSET {a} <=> s = {} \\/ s = {a}")
@@ -824,7 +824,7 @@ const t76442_g = let
     t76458_ar = (t76457_tp, t76456_tp)
     t9927_g(t76458_ar)
 end
-# source sets.ml:550:1971929
+# source sets.ml:550:0
 const t76459_g = let
     t76460_ar = t17435_g(NIL)
     t76461_ar = t11320_g(PCons(t76442_g, NIL))
@@ -838,189 +838,189 @@ const t76459_g = let
     t76469_ar = (t76468_tp, t76467_tp)
     t9927_g(t76469_ar)
 end
-# source sets.ml:560:1972436
+# source sets.ml:560:0
 const t76470_g = let
     t76471_tp = ((t76218_g))(NIL)
     t76472_tp = t5809_g("!(s:A->bool) t u. (s INTER t) INTER u = s INTER (t INTER u)")
     t76473_ar = (t76472_tp, t76471_tp)
     t9927_g(t76473_ar)
 end
-# source sets.ml:564:1972541
+# source sets.ml:564:0
 const t76474_g = let
     t76475_tp = ((t76218_g))(NIL)
     t76476_tp = t5809_g("!s:A->bool. s INTER s = s")
     t76477_ar = (t76476_tp, t76475_tp)
     t9927_g(t76477_ar)
 end
-# source sets.ml:568:1972614
+# source sets.ml:568:0
 const t76478_g = let
     t76479_tp = ((t76218_g))(NIL)
     t76480_tp = t5809_g("!(s:A->bool) t. s INTER t = t INTER s")
     t76481_ar = (t76480_tp, t76479_tp)
     t9927_g(t76481_ar)
 end
-# source sets.ml:572:1972696
+# source sets.ml:572:0
 const t76482_g = let
     t76483_tp = ((t76218_g))(NIL)
     t76484_tp = t5809_g("(!s:A->bool. !t. (s INTER t) SUBSET s) /\\\n   (!s:A->bool. !t. (t INTER s) SUBSET s)")
     t76485_ar = (t76484_tp, t76483_tp)
     t9927_g(t76485_ar)
 end
-# source sets.ml:577:1972826
+# source sets.ml:577:0
 const t76486_g = let
     t76487_tp = ((t76218_g))(NIL)
     t76488_tp = t5809_g("!s:A->bool. !t. s SUBSET t <=> (s INTER t = s)")
     t76489_ar = (t76488_tp, t76487_tp)
     t9927_g(t76489_ar)
 end
-# source sets.ml:581:1972930
+# source sets.ml:581:0
 const t76490_g = let
     t76491_tp = ((t76218_g))(NIL)
     t76492_tp = t5809_g("(!s:A->bool. EMPTY INTER s = EMPTY) /\\\n   (!s:A->bool. s INTER EMPTY = EMPTY)")
     t76493_ar = (t76492_tp, t76491_tp)
     t9927_g(t76493_ar)
 end
-# source sets.ml:586:1973053
+# source sets.ml:586:0
 const t76494_g = let
     t76495_tp = ((t76218_g))(NIL)
     t76496_tp = t5809_g("(!s:A->bool. UNIV INTER s = s) /\\\n   (!s:A->bool. s INTER UNIV = s)")
     t76497_ar = (t76496_tp, t76495_tp)
     t9927_g(t76497_ar)
 end
-# source sets.ml:591:1973165
+# source sets.ml:591:0
 const t76498_g = let
     t76499_tp = ((t76218_g))(NIL)
     t76500_tp = t5809_g("!s t u:A->bool. s SUBSET (t INTER u) <=> s SUBSET t /\\ s SUBSET u")
     t76501_ar = (t76500_tp, t76499_tp)
     t9927_g(t76501_ar)
 end
-# source sets.ml:595:1973277
+# source sets.ml:595:0
 const t76502_g = let
     t76503_tp = ((t76218_g))(NIL)
     t76504_tp = t5809_g("!P s (t:A->bool).\n        {x | x IN (s INTER t) /\\ P x} =\n        {x | x IN s /\\ P x} INTER {x | x IN t /\\ P x}")
     t76505_ar = (t76504_tp, t76503_tp)
     t9927_g(t76505_ar)
 end
-# source sets.ml:605:1973678
+# source sets.ml:605:0
 const t76506_g = let
     t76507_tp = ((t76218_g))(NIL)
     t76508_tp = t5809_g("!s:A->bool. !t u. s INTER (t UNION u) = (s INTER t) UNION (s INTER u)")
     t76509_ar = (t76508_tp, t76507_tp)
     t9927_g(t76509_ar)
 end
-# source sets.ml:609:1973798
+# source sets.ml:609:0
 const t76510_g = let
     t76511_tp = ((t76218_g))(NIL)
     t76512_tp = t5809_g("!s:A->bool. !t u. s UNION (t INTER u) = (s UNION t) INTER (s UNION u)")
     t76513_ar = (t76512_tp, t76511_tp)
     t9927_g(t76513_ar)
 end
-# source sets.ml:617:1974159
+# source sets.ml:617:0
 const t76514_g = let
     t76515_tp = ((t76218_g))(NIL)
     t76516_tp = t5809_g("!s:A->bool. !t. DISJOINT s t <=> ~(?x. x IN s /\\ x IN t)")
     t76517_ar = (t76516_tp, t76515_tp)
     t9927_g(t76517_ar)
 end
-# source sets.ml:621:1974261
+# source sets.ml:621:0
 const t76518_g = let
     t76519_tp = ((t76218_g))(NIL)
     t76520_tp = t5809_g("!s:A->bool. !t. DISJOINT s t <=> DISJOINT t s")
     t76521_ar = (t76520_tp, t76519_tp)
     t9927_g(t76521_ar)
 end
-# source sets.ml:625:1974353
+# source sets.ml:625:0
 const t76522_g = let
     t76523_tp = ((t76218_g))(NIL)
     t76524_tp = t5809_g("!s:A->bool. DISJOINT EMPTY s /\\ DISJOINT s EMPTY")
     t76525_ar = (t76524_tp, t76523_tp)
     t9927_g(t76525_ar)
 end
-# source sets.ml:629:1974450
+# source sets.ml:629:0
 const t76526_g = let
     t76527_tp = ((t76218_g))(NIL)
     t76528_tp = t5809_g("!s:A->bool. (s = EMPTY) <=> (DISJOINT s s)")
     t76529_ar = (t76528_tp, t76527_tp)
     t9927_g(t76529_ar)
 end
-# source sets.ml:633:1974546
+# source sets.ml:633:0
 const t76530_g = let
     t76531_tp = ((t76218_g))(NIL)
     t76532_tp = t5809_g("!s:A->bool. !t u. DISJOINT (s UNION t) u <=> DISJOINT s u /\\ DISJOINT t u")
     t76533_ar = (t76532_tp, t76531_tp)
     t9927_g(t76533_ar)
 end
-# source sets.ml:637:1974668
+# source sets.ml:637:0
 const t76534_g = let
     t76535_tp = ((t76218_g))(NIL)
     t76536_tp = t5809_g("(!s a:A. DISJOINT s {a} <=> ~(a IN s)) /\\\n   (!s a:A. DISJOINT {a} s <=> ~(a IN s))")
     t76537_ar = (t76536_tp, t76535_tp)
     t9927_g(t76537_ar)
 end
-# source sets.ml:646:1975040
+# source sets.ml:646:0
 const t76538_g = let
     t76539_tp = ((t76218_g))(NIL)
     t76540_tp = t5809_g("!s:A->bool. s DIFF EMPTY = s")
     t76541_ar = (t76540_tp, t76539_tp)
     t9927_g(t76541_ar)
 end
-# source sets.ml:650:1975113
+# source sets.ml:650:0
 const t76542_g = let
     t76543_tp = ((t76218_g))(NIL)
     t76544_tp = t5809_g("!s:A->bool. EMPTY DIFF s = EMPTY")
     t76545_ar = (t76544_tp, t76543_tp)
     t9927_g(t76545_ar)
 end
-# source sets.ml:654:1975190
+# source sets.ml:654:0
 const t76546_g = let
     t76547_tp = ((t76218_g))(NIL)
     t76548_tp = t5809_g("!s:A->bool. s DIFF UNIV = EMPTY")
     t76549_ar = (t76548_tp, t76547_tp)
     t9927_g(t76549_ar)
 end
-# source sets.ml:658:1975265
+# source sets.ml:658:0
 const t76550_g = let
     t76551_tp = ((t76218_g))(NIL)
     t76552_tp = t5809_g("!s:A->bool. !t. (s DIFF t) DIFF t = s DIFF t")
     t76553_ar = (t76552_tp, t76551_tp)
     t9927_g(t76553_ar)
 end
-# source sets.ml:662:1975353
+# source sets.ml:662:0
 const t76554_g = let
     t76555_tp = ((t76218_g))(NIL)
     t76556_tp = t5809_g("!s:A->bool. s DIFF s = EMPTY")
     t76557_ar = (t76556_tp, t76555_tp)
     t9927_g(t76557_ar)
 end
-# source sets.ml:666:1975429
+# source sets.ml:666:0
 const t76558_g = let
     t76559_tp = ((t76218_g))(NIL)
     t76560_tp = t5809_g("!s t:A->bool. (s DIFF t) SUBSET s")
     t76561_ar = (t76560_tp, t76559_tp)
     t9927_g(t76561_ar)
 end
-# source sets.ml:670:1975508
+# source sets.ml:670:0
 const t76562_g = let
     t76563_tp = ((t76218_g))(NIL)
     t76564_tp = t5809_g("!s. (:A) DIFF ((:A) DIFF s) = s")
     t76565_ar = (t76564_tp, t76563_tp)
     t9927_g(t76565_ar)
 end
-# source sets.ml:674:1975585
+# source sets.ml:674:0
 const t76566_g = let
     t76567_tp = ((t76218_g))(NIL)
     t76568_tp = t5809_g("!P s (t:A->bool).\n        {x | x IN (s DIFF t) /\\ P x} =\n        {x | x IN s /\\ P x} DIFF {x | x IN t /\\ P x}")
     t76569_ar = (t76568_tp, t76567_tp)
     t9927_g(t76569_ar)
 end
-# source sets.ml:684:1975983
+# source sets.ml:684:0
 const t76570_g = let
     t76571_tp = ((t76218_g))(NIL)
     t76572_tp = t5809_g("!x:A. !s. x IN (x INSERT s)")
     t76573_ar = (t76572_tp, t76571_tp)
     t9927_g(t76573_ar)
 end
-# source sets.ml:688:1976054
+# source sets.ml:688:0
 const t76574_g = let
     t76575_ar = ((t76218_g))(NIL)
     t76576_ar = ((t8710_g))(t9046_g)
@@ -1038,56 +1038,56 @@ const t76574_g = let
     t76588_ar = (t76587_tp, t76586_tp)
     t9927_g(t76588_ar)
 end
-# source sets.ml:694:1976298
+# source sets.ml:694:0
 const t76589_g = let
     t76590_tp = t17435_g(PCons(t76268_g, PCons(t76574_g, NIL)))
     t76591_tp = t5809_g("!s:A->bool. (s = EMPTY) \\/ ?x:A. ?t. (s = x INSERT t) /\\ ~(x IN t)")
     t76592_ar = (t76591_tp, t76590_tp)
     t9927_g(t76592_ar)
 end
-# source sets.ml:698:1976441
+# source sets.ml:698:0
 const t76593_g = let
     t76594_tp = ((t76218_g))(NIL)
     t76595_tp = t5809_g("!x:A. !s. x IN s <=> (x INSERT s = s)")
     t76596_ar = (t76595_tp, t76594_tp)
     t9927_g(t76596_ar)
 end
-# source sets.ml:702:1976523
+# source sets.ml:702:0
 const t76597_g = let
     t76598_tp = ((t76218_g))(NIL)
     t76599_tp = t5809_g("!x:A. !s. x INSERT (x INSERT s) = x INSERT s")
     t76600_ar = (t76599_tp, t76598_tp)
     t9927_g(t76600_ar)
 end
-# source sets.ml:706:1976615
+# source sets.ml:706:0
 const t76601_g = let
     t76602_tp = ((t76218_g))(NIL)
     t76603_tp = t5809_g("!x:A. !y s. x INSERT (y INSERT s) = y INSERT (x INSERT s)")
     t76604_ar = (t76603_tp, t76602_tp)
     t9927_g(t76604_ar)
 end
-# source sets.ml:710:1976718
+# source sets.ml:710:0
 const t76605_g = let
     t76606_tp = ((t76218_g))(NIL)
     t76607_tp = t5809_g("!x:A. x INSERT UNIV = UNIV")
     t76608_ar = (t76607_tp, t76606_tp)
     t9927_g(t76608_ar)
 end
-# source sets.ml:714:1976790
+# source sets.ml:714:0
 const t76609_g = let
     t76610_tp = ((t76218_g))(NIL)
     t76611_tp = t5809_g("!x:A. !s. ~(x INSERT s = EMPTY)")
     t76612_ar = (t76611_tp, t76610_tp)
     t9927_g(t76612_ar)
 end
-# source sets.ml:718:1976872
+# source sets.ml:718:0
 const t76613_g = let
     t76614_tp = ((t76218_g))(NIL)
     t76615_tp = t5809_g("!x:A. !s. ~(EMPTY = x INSERT s)")
     t76616_ar = (t76615_tp, t76614_tp)
     t9927_g(t76616_ar)
 end
-# source sets.ml:722:1976954
+# source sets.ml:722:0
 const t76617_g = let
     t76618_ar = ((t76218_g))(NIL)
     t76619_ar = ((t8710_g))(t9046_g)
@@ -1099,14 +1099,14 @@ const t76617_g = let
     t76625_ar = (t76624_tp, t76623_tp)
     t9927_g(t76625_ar)
 end
-# source sets.ml:728:1977165
+# source sets.ml:728:0
 const t76626_g = let
     t76627_tp = ((t76218_g))(NIL)
     t76628_tp = t5809_g("!x:A. !s t. (x INSERT s) UNION t = x INSERT (s UNION t)")
     t76629_ar = (t76628_tp, t76627_tp)
     t9927_g(t76629_ar)
 end
-# source sets.ml:732:1977270
+# source sets.ml:732:0
 const t76630_g = let
     t76631_ar = ((t76218_g))(NIL)
     t76632_ar = ((t8710_g))(t9046_g)
@@ -1118,28 +1118,28 @@ const t76630_g = let
     t76638_ar = (t76637_tp, t76636_tp)
     t9927_g(t76638_ar)
 end
-# source sets.ml:738:1977481
+# source sets.ml:738:0
 const t76639_g = let
     t76640_tp = ((t76218_g))(NIL)
     t76641_tp = t5809_g("!(x:A) s t. DISJOINT (x INSERT s) t <=> (DISJOINT s t) /\\ ~(x IN t)")
     t76642_ar = (t76641_tp, t76640_tp)
     t9927_g(t76642_ar)
 end
-# source sets.ml:742:1977598
+# source sets.ml:742:0
 const t76643_g = let
     t76644_tp = ((t76218_g))(NIL)
     t76645_tp = t5809_g("!x:A. !s t. (x INSERT s) SUBSET t <=> (x IN t /\\ s SUBSET t)")
     t76646_ar = (t76645_tp, t76644_tp)
     t9927_g(t76646_ar)
 end
-# source sets.ml:746:1977706
+# source sets.ml:746:0
 const t76647_g = let
     t76648_tp = ((t76218_g))(NIL)
     t76649_tp = t5809_g("!x:A. !s. ~(x IN s) ==> !t. s SUBSET (x INSERT t) <=> s SUBSET t")
     t76650_ar = (t76649_tp, t76648_tp)
     t9927_g(t76650_ar)
 end
-# source sets.ml:750:1977818
+# source sets.ml:750:0
 const t76651_g = let
     t76652_ar = ((t76218_g))(NIL)
     t76653_ar = ((t8710_g))(t9046_g)
@@ -1151,98 +1151,98 @@ const t76651_g = let
     t76659_ar = (t76658_tp, t76657_tp)
     t9927_g(t76659_ar)
 end
-# source sets.ml:756:1978025
+# source sets.ml:756:0
 const t76660_g = let
     t76661_tp = t11320_g(PCons(t76601_g, PCons(t76597_g, NIL)))
     t76662_tp = t5809_g("(x:A) INSERT (y INSERT s) = y INSERT (x INSERT s) /\\\n   x INSERT (x INSERT s) = x INSERT s")
     t76663_ar = (t76662_tp, t76661_tp)
     t9927_g(t76663_ar)
 end
-# source sets.ml:761:1978189
+# source sets.ml:761:0
 const t76664_g = let
     t76665_tp = ((t76218_g))(NIL)
     t76666_tp = t5809_g("((p:A->bool) INTER q = q INTER p) /\\\n   ((p INTER q) INTER r = p INTER q INTER r) /\\\n   (p INTER q INTER r = q INTER p INTER r) /\\\n   (p INTER p = p) /\\\n   (p INTER p INTER q = p INTER q)")
     t76667_ar = (t76666_tp, t76665_tp)
     t9927_g(t76667_ar)
 end
-# source sets.ml:769:1978420
+# source sets.ml:769:0
 const t76668_g = let
     t76669_tp = ((t76218_g))(NIL)
     t76670_tp = t5809_g("((p:A->bool) UNION q = q UNION p) /\\\n   ((p UNION q) UNION r = p UNION q UNION r) /\\\n   (p UNION q UNION r = q UNION p UNION r) /\\\n   (p UNION p = p) /\\\n   (p UNION p UNION q = p UNION q)")
     t76671_ar = (t76670_tp, t76669_tp)
     t9927_g(t76671_ar)
 end
-# source sets.ml:777:1978651
+# source sets.ml:777:0
 const t76672_g = let
     t76673_tp = ((t76218_g))(NIL)
     t76674_tp = t5809_g("!x:A. !s. ~(x IN s) <=> (s DELETE x = s)")
     t76675_ar = (t76674_tp, t76673_tp)
     t9927_g(t76675_ar)
 end
-# source sets.ml:781:1978744
+# source sets.ml:781:0
 const t76676_g = let
     t76677_tp = ((t76218_g))(NIL)
     t76678_tp = t5809_g("!s x. !x':A.\n     (x IN s <=> x' IN s) <=> (x IN (s DELETE x') <=> x' IN (s DELETE x))")
     t76679_ar = (t76678_tp, t76677_tp)
     t9927_g(t76679_ar)
 end
-# source sets.ml:786:1978877
+# source sets.ml:786:0
 const t76680_g = let
     t76681_tp = ((t76218_g))(NIL)
     t76682_tp = t5809_g("!x:A. EMPTY DELETE x = EMPTY")
     t76683_ar = (t76682_tp, t76681_tp)
     t9927_g(t76683_ar)
 end
-# source sets.ml:790:1978952
+# source sets.ml:790:0
 const t76684_g = let
     t76685_tp = ((t76218_g))(NIL)
     t76686_tp = t5809_g("!x:A. !s. (s DELETE x) DELETE x = s DELETE x")
     t76687_ar = (t76686_tp, t76685_tp)
     t9927_g(t76687_ar)
 end
-# source sets.ml:794:1979044
+# source sets.ml:794:0
 const t76688_g = let
     t76689_tp = ((t76218_g))(NIL)
     t76690_tp = t5809_g("!x:A. !y. !s. (s DELETE x) DELETE y = (s DELETE y) DELETE x")
     t76691_ar = (t76690_tp, t76689_tp)
     t9927_g(t76691_ar)
 end
-# source sets.ml:798:1979149
+# source sets.ml:798:0
 const t76692_g = let
     t76693_tp = ((t76218_g))(NIL)
     t76694_tp = t5809_g("!x:A. !s. (s DELETE x) SUBSET s")
     t76695_ar = (t76694_tp, t76693_tp)
     t9927_g(t76695_ar)
 end
-# source sets.ml:802:1979228
+# source sets.ml:802:0
 const t76696_g = let
     t76697_tp = ((t76218_g))(NIL)
     t76698_tp = t5809_g("!x:A. !s t. s SUBSET (t DELETE x) <=> ~(x IN s) /\\ (s SUBSET t)")
     t76699_ar = (t76698_tp, t76697_tp)
     t9927_g(t76699_ar)
 end
-# source sets.ml:806:1979339
+# source sets.ml:806:0
 const t76700_g = let
     t76701_tp = ((t76218_g))(NIL)
     t76702_tp = t5809_g("!x:A. !s t. s SUBSET (x INSERT t) <=> ((s DELETE x) SUBSET t)")
     t76703_ar = (t76702_tp, t76701_tp)
     t9927_g(t76703_ar)
 end
-# source sets.ml:810:1979455
+# source sets.ml:810:0
 const t76704_g = let
     t76705_tp = ((t76218_g))(NIL)
     t76706_tp = t5809_g("!s t. !x:A. s DIFF (x INSERT t) = (s DELETE x) DIFF t")
     t76707_ar = (t76706_tp, t76705_tp)
     t9927_g(t76707_ar)
 end
-# source sets.ml:814:1979554
+# source sets.ml:814:0
 const t76708_g = let
     t76709_tp = ((t76218_g))(NIL)
     t76710_tp = t5809_g("!s t. s PSUBSET t <=> ?x:A. ~(x IN s) /\\ (x INSERT s) SUBSET t")
     t76711_ar = (t76710_tp, t76709_tp)
     t9927_g(t76711_ar)
 end
-# source sets.ml:818:1979672
+# source sets.ml:818:0
 const t76712_g = let
     t76713_ar = ((t76218_g))(NIL)
     t76714_ar = ((t8710_g))(t9046_g)
@@ -1254,77 +1254,77 @@ const t76712_g = let
     t76720_ar = (t76719_tp, t76718_tp)
     t9927_g(t76720_ar)
 end
-# source sets.ml:825:1979885
+# source sets.ml:825:0
 const t76721_g = let
     t76722_tp = ((t76218_g))(NIL)
     t76723_tp = t5809_g("!x:A. !s. x IN s ==> (x INSERT (s DELETE x) = s)")
     t76724_ar = (t76723_tp, t76722_tp)
     t9927_g(t76724_ar)
 end
-# source sets.ml:829:1979981
+# source sets.ml:829:0
 const t76725_g = let
     t76726_tp = ((t76218_g))(NIL)
     t76727_tp = t5809_g("!s t. !x:A. (s DELETE x) INTER t = (s INTER t) DELETE x")
     t76728_ar = (t76727_tp, t76726_tp)
     t9927_g(t76728_ar)
 end
-# source sets.ml:833:1980083
+# source sets.ml:833:0
 const t76729_g = let
     t76730_tp = ((t76218_g))(NIL)
     t76731_tp = t5809_g("!s t. !x:A. DISJOINT (s DELETE x) t = DISJOINT (t DELETE x) s")
     t76732_ar = (t76731_tp, t76730_tp)
     t9927_g(t76732_ar)
 end
-# source sets.ml:841:1980439
+# source sets.ml:841:0
 const t76733_g = let
     t76734_tp = ((t76218_g))(NIL)
     t76735_tp = t5809_g("UNIONS {}:A->bool = {}")
     t76736_ar = (t76735_tp, t76734_tp)
     t9927_g(t76736_ar)
 end
-# source sets.ml:845:1980504
+# source sets.ml:845:0
 const t76737_g = let
     t76738_tp = ((t76218_g))(NIL)
     t76739_tp = t5809_g("!s:A->bool. UNIONS {s} = s")
     t76740_ar = (t76739_tp, t76738_tp)
     t9927_g(t76740_ar)
 end
-# source sets.ml:849:1980573
+# source sets.ml:849:0
 const t76741_g = let
     t76742_tp = ((t76218_g))(NIL)
     t76743_tp = t5809_g("!s (t:A->bool). UNIONS {s,t} = s UNION t")
     t76744_ar = (t76743_tp, t76742_tp)
     t9927_g(t76744_ar)
 end
-# source sets.ml:853:1980656
+# source sets.ml:853:0
 const t76745_g = let
     t76746_tp = ((t76218_g))(NIL)
     t76747_tp = t5809_g("!(s:A->bool) u. UNIONS (s INSERT u) = s UNION (UNIONS u)")
     t76748_ar = (t76747_tp, t76746_tp)
     t9927_g(t76748_ar)
 end
-# source sets.ml:857:1980760
+# source sets.ml:857:0
 const t76749_g = let
     t76750_tp = ((t76218_g))(NIL)
     t76751_tp = t5809_g("!P s. (!x:A. x IN UNIONS s ==> P x) <=> !t x. t IN s /\\ x IN t ==> P x")
     t76752_ar = (t76751_tp, t76750_tp)
     t9927_g(t76752_ar)
 end
-# source sets.ml:861:1980881
+# source sets.ml:861:0
 const t76753_g = let
     t76754_tp = ((t76218_g))(NIL)
     t76755_tp = t5809_g("!P s. (?x:A. x IN UNIONS s /\\ P x) <=> (?t x. t IN s /\\ x IN t /\\ P x)")
     t76756_ar = (t76755_tp, t76754_tp)
     t9927_g(t76756_ar)
 end
-# source sets.ml:865:1981002
+# source sets.ml:865:0
 const t76757_g = let
     t76758_tp = ((t76218_g))(NIL)
     t76759_tp = t5809_g("!s. (UNIONS s = {}) <=> !t:A->bool. t IN s ==> t = {}")
     t76760_ar = (t76759_tp, t76758_tp)
     t9927_g(t76760_ar)
 end
-# source sets.ml:869:1981102
+# source sets.ml:869:0
 const t76761_g = let
     t76762_ar = t17435_g(PCons(t76086_g, NIL))
     t76763_ar = t11320_g(PCons(t76082_g, PCons(t76003_g, PCons(t76086_g, NIL))))
@@ -1335,49 +1335,49 @@ const t76761_g = let
     t76768_ar = (t76767_tp, t76766_tp)
     t9927_g(t76768_ar)
 end
-# source sets.ml:876:1981382
+# source sets.ml:876:0
 const t76769_g = let
     t76770_tp = ((t76218_g))(NIL)
     t76771_tp = t5809_g("!f (t:A->bool). UNIONS f SUBSET t <=> !s. s IN f ==> s SUBSET t")
     t76772_ar = (t76771_tp, t76770_tp)
     t9927_g(t76772_ar)
 end
-# source sets.ml:880:1981493
+# source sets.ml:880:0
 const t76773_g = let
     t76774_tp = ((t76218_g))(NIL)
     t76775_tp = t5809_g("!(f:(A->bool)->bool) g. f SUBSET g ==> UNIONS f SUBSET UNIONS g")
     t76776_ar = (t76775_tp, t76774_tp)
     t9927_g(t76776_ar)
 end
-# source sets.ml:884:1981604
+# source sets.ml:884:0
 const t76777_g = let
     t76778_tp = ((t76218_g))(NIL)
     t76779_tp = t5809_g("!s t:(A->bool)->bool. UNIONS(s UNION t) = (UNIONS s) UNION (UNIONS t)")
     t76780_ar = (t76779_tp, t76778_tp)
     t9927_g(t76780_ar)
 end
-# source sets.ml:888:1981720
+# source sets.ml:888:0
 const t76781_g = let
     t76782_tp = ((t76218_g))(NIL)
     t76783_tp = t5809_g("!s t:(A->bool)->bool. INTERS (s UNION t) = INTERS s INTER INTERS t")
     t76784_ar = (t76783_tp, t76782_tp)
     t9927_g(t76784_ar)
 end
-# source sets.ml:892:1981833
+# source sets.ml:892:0
 const t76785_g = let
     t76786_tp = ((t76218_g))(NIL)
     t76787_tp = t5809_g("!s t:(A->bool)->bool.\n    (!x. x IN s ==> ?y. y IN t /\\ x SUBSET y) ==> UNIONS s SUBSET UNIONS t")
     t76788_ar = (t76787_tp, t76786_tp)
     t9927_g(t76788_ar)
 end
-# source sets.ml:897:1981975
+# source sets.ml:897:0
 const t76789_g = let
     t76790_tp = ((t76218_g))(NIL)
     t76791_tp = t5809_g("!(f:A->B->bool) g s.\n        (!x. x IN s ==> f x SUBSET g x)\n        ==> UNIONS(IMAGE f s) SUBSET UNIONS(IMAGE g s)")
     t76792_ar = (t76791_tp, t76790_tp)
     t9927_g(t76792_ar)
 end
-# source sets.ml:903:1982142
+# source sets.ml:903:0
 const t76793_g = let
     t76794_ar = t17435_g(PCons(t76112_g, NIL))
     t76795_ar = t11320_g(PCons(t75995_g, PCons(t76082_g, PCons(t76074_g, NIL))))
@@ -1386,7 +1386,7 @@ const t76793_g = let
     t76798_ar = (t76797_tp, t76796_tp)
     t9927_g(t76798_ar)
 end
-# source sets.ml:908:1982271
+# source sets.ml:908:0
 const t76799_g = let
     t76800_ar = t17435_g(PCons(t76070_g, NIL))
     t76801_ar = t11320_g(PCons(t76082_g, PCons(t76098_g, NIL)))
@@ -1397,7 +1397,7 @@ const t76799_g = let
     t76806_ar = (t76805_tp, t76804_tp)
     t9927_g(t76806_ar)
 end
-# source sets.ml:913:1982463
+# source sets.ml:913:0
 const t76807_g = let
     t76808_ar = t17435_g(PCons(t76070_g, NIL))
     t76809_ar = t11320_g(PCons(t76082_g, PCons(t76104_g, NIL)))
@@ -1408,77 +1408,77 @@ const t76807_g = let
     t76814_ar = (t76813_tp, t76812_tp)
     t9927_g(t76814_ar)
 end
-# source sets.ml:922:1982896
+# source sets.ml:922:0
 const t76815_g = let
     t76816_tp = ((t76218_g))(NIL)
     t76817_tp = t5809_g("INTERS {} = (:A)")
     t76818_ar = (t76817_tp, t76816_tp)
     t9927_g(t76818_ar)
 end
-# source sets.ml:926:1982955
+# source sets.ml:926:0
 const t76819_g = let
     t76820_tp = ((t76218_g))(NIL)
     t76821_tp = t5809_g("!s:A->bool. INTERS {s} = s")
     t76822_ar = (t76821_tp, t76820_tp)
     t9927_g(t76822_ar)
 end
-# source sets.ml:930:1983024
+# source sets.ml:930:0
 const t76823_g = let
     t76824_tp = ((t76218_g))(NIL)
     t76825_tp = t5809_g("!s (t:A->bool). INTERS {s,t} = s INTER t")
     t76826_ar = (t76825_tp, t76824_tp)
     t9927_g(t76826_ar)
 end
-# source sets.ml:934:1983107
+# source sets.ml:934:0
 const t76827_g = let
     t76828_tp = ((t76218_g))(NIL)
     t76829_tp = t5809_g("!(s:A->bool) u. INTERS (s INSERT u) = s INTER (INTERS u)")
     t76830_ar = (t76829_tp, t76828_tp)
     t9927_g(t76830_ar)
 end
-# source sets.ml:938:1983211
+# source sets.ml:938:0
 const t76831_g = let
     t76832_tp = ((t76218_g))(NIL)
     t76833_tp = t5809_g("!(s:A->bool) f. s SUBSET INTERS f <=> (!t. t IN f ==> s SUBSET t)")
     t76834_ar = (t76833_tp, t76832_tp)
     t9927_g(t76834_ar)
 end
-# source sets.ml:942:1983324
+# source sets.ml:942:0
 const t76835_g = let
     t76836_tp = ((t76218_g))(NIL)
     t76837_tp = t5809_g("!u s:A->bool.\n    ~(u = {}) /\\ (!t. t IN u ==> t SUBSET s) ==> INTERS u SUBSET s")
     t76838_ar = (t76837_tp, t76836_tp)
     t9927_g(t76838_ar)
 end
-# source sets.ml:947:1983452
+# source sets.ml:947:0
 const t76839_g = let
     t76840_tp = ((t76218_g))(NIL)
     t76841_tp = t5809_g("!u s:A->bool. (?t. t IN u /\\ t SUBSET s) ==> INTERS u SUBSET s")
     t76842_ar = (t76841_tp, t76840_tp)
     t9927_g(t76842_ar)
 end
-# source sets.ml:951:1983569
+# source sets.ml:951:0
 const t76843_g = let
     t76844_tp = ((t76218_g))(NIL)
     t76845_tp = t5809_g("!(f:(A->bool)->bool) g. g SUBSET f ==> INTERS f SUBSET INTERS g")
     t76846_ar = (t76845_tp, t76844_tp)
     t9927_g(t76846_ar)
 end
-# source sets.ml:955:1983682
+# source sets.ml:955:0
 const t76847_g = let
     t76848_tp = ((t76218_g))(NIL)
     t76849_tp = t5809_g("!f. INTERS f = (:A) <=> !s. s IN f ==> s = (:A)")
     t76850_ar = (t76849_tp, t76848_tp)
     t9927_g(t76850_ar)
 end
-# source sets.ml:959:1983778
+# source sets.ml:959:0
 const t76851_g = let
     t76852_tp = ((t76218_g))(NIL)
     t76853_tp = t5809_g("!s (t:(A->bool)->bool).\n        (!y. y IN t ==> ?x. x IN s /\\ x SUBSET y)\n        ==> INTERS s SUBSET INTERS t")
     t76854_ar = (t76853_tp, t76852_tp)
     t9927_g(t76854_ar)
 end
-# source sets.ml:969:1984183
+# source sets.ml:969:0
 const t76855_g = let
     t76856_ar = t17435_g(NIL)
     t76857_ar = t11320_g(PCons(t76058_g, PCons(t76003_g, PCons(t76070_g, PCons(t76098_g, PCons(t75995_g, NIL))))))
@@ -1487,7 +1487,7 @@ const t76855_g = let
     t76860_ar = (t76859_tp, t76858_tp)
     t9927_g(t76860_ar)
 end
-# source sets.ml:975:1984388
+# source sets.ml:975:0
 const t76861_g = let
     t76862_ar = t17435_g(NIL)
     t76863_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t76078_g, NIL))))
@@ -1496,21 +1496,21 @@ const t76861_g = let
     t76866_ar = (t76865_tp, t76864_tp)
     t9927_g(t76866_ar)
 end
-# source sets.ml:979:1984550
+# source sets.ml:979:0
 const t76867_g = let
     t76868_tp = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t11605_g, NIL))))
     t76869_tp = t5809_g("!s:A->bool. IMAGE (\\x. x) s = s")
     t76870_ar = (t76869_tp, t76868_tp)
     t9927_g(t76870_ar)
 end
-# source sets.ml:983:1984660
+# source sets.ml:983:0
 const t76871_g = let
     t76872_tp = t11320_g(PCons(t14246_g, PCons(t76867_g, NIL)))
     t76873_tp = t5809_g("!s:A->bool. IMAGE I s = s")
     t76874_ar = (t76873_tp, t76872_tp)
     t9927_g(t76874_ar)
 end
-# source sets.ml:987:1984746
+# source sets.ml:987:0
 const t76875_g = let
     t76876_ar = t17435_g(NIL)
     t76877_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t14248_g, NIL))))
@@ -1519,7 +1519,7 @@ const t76875_g = let
     t76880_ar = (t76879_tp, t76878_tp)
     t9927_g(t76880_ar)
 end
-# source sets.ml:991:1984894
+# source sets.ml:991:0
 const t76881_g = let
     t76882_ar = t17435_g(NIL)
     t76883_ar = t11320_g(PCons(t76039_g, PCons(t76116_g, NIL)))
@@ -1528,7 +1528,7 @@ const t76881_g = let
     t76886_ar = (t76885_tp, t76884_tp)
     t9927_g(t76886_ar)
 end
-# source sets.ml:995:1985038
+# source sets.ml:995:0
 const t76887_g = let
     t76888_ar = t17435_g(NIL)
     t76889_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t76086_g, NIL))))
@@ -1537,35 +1537,35 @@ const t76887_g = let
     t76892_ar = (t76891_tp, t76890_tp)
     t9927_g(t76892_ar)
 end
-# source sets.ml:1001:1985256
+# source sets.ml:1001:0
 const t76893_g = let
     t76894_tp = ((t76218_g))(NIL)
     t76895_tp = t5809_g("!f:A->B s t.\n        (!x y. x IN s /\\ y IN t /\\ f x = f y ==> x = y)\n        ==> IMAGE f (s DIFF t) = IMAGE f s DIFF IMAGE f t")
     t76896_ar = (t76895_tp, t76894_tp)
     t9927_g(t76896_ar)
 end
-# source sets.ml:1007:1985431
+# source sets.ml:1007:0
 const t76897_g = let
     t76898_tp = ((t76218_g))(NIL)
     t76899_tp = t5809_g("!f:A->B s t.\n        (!x y. x IN s /\\ y IN s /\\ f x = f y ==> x = y) /\\ t SUBSET s\n        ==> IMAGE f (s DIFF t) = IMAGE f s DIFF IMAGE f t")
     t76900_ar = (t76899_tp, t76898_tp)
     t9927_g(t76900_ar)
 end
-# source sets.ml:1013:1985624
+# source sets.ml:1013:0
 const t76901_g = let
     t76902_tp = ((t76218_g))(NIL)
     t76903_tp = t5809_g("!f:A->B s a.\n        (!x. x IN s /\\ f x = f a ==> x = a)\n        ==> IMAGE f (s DELETE a) = IMAGE f s DELETE f a")
     t76904_ar = (t76903_tp, t76902_tp)
     t9927_g(t76904_ar)
 end
-# source sets.ml:1019:1985787
+# source sets.ml:1019:0
 const t76905_g = let
     t76906_tp = ((t76218_g))(NIL)
     t76907_tp = t5809_g("!f:A->B s a.\n        (!x y. x IN s /\\ y IN s /\\ f x = f y ==> x = y) /\\ a IN s\n        ==> IMAGE f (s DELETE a) = IMAGE f s DELETE f a")
     t76908_ar = (t76907_tp, t76906_tp)
     t9927_g(t76908_ar)
 end
-# source sets.ml:1025:1985976
+# source sets.ml:1025:0
 const t76909_g = let
     t76910_ar = t17435_g(NIL)
     t76911_ar = t11320_g(PCons(t75995_g, PCons(t76070_g, PCons(t76116_g, NIL))))
@@ -1574,14 +1574,14 @@ const t76909_g = let
     t76914_ar = (t76913_tp, t76912_tp)
     t9927_g(t76914_ar)
 end
-# source sets.ml:1029:1986121
+# source sets.ml:1029:0
 const t76915_g = let
     t76916_tp = ((t76218_g))(NIL)
     t76917_tp = t5809_g("!(f:A->B) P s. (!x y. x IN IMAGE f s /\\ y IN IMAGE f s ==> P x y) <=>\n                 (!x y. x IN s /\\ y IN s ==> P (f x) (f y))")
     t76918_ar = (t76917_tp, t76916_tp)
     t9927_g(t76918_ar)
 end
-# source sets.ml:1034:1986302
+# source sets.ml:1034:0
 const t76919_g = let
     t76920_ar = ((t17434_g))(PCons(t76268_g, NIL))
     t76921_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t76112_g, NIL))))
@@ -1595,7 +1595,7 @@ const t76919_g = let
     t76929_ar = (t76928_tp, t76927_tp)
     t9927_g(t76929_ar)
 end
-# source sets.ml:1041:1986563
+# source sets.ml:1041:0
 const t76930_g = let
     t76931_ar = t17435_g(NIL)
     t76932_ar = t11320_g(PCons(t75995_g, PCons(t76003_g, PCons(t76116_g, NIL))))
@@ -1604,14 +1604,14 @@ const t76930_g = let
     t76935_ar = (t76934_tp, t76933_tp)
     t9927_g(t76935_ar)
 end
-# source sets.ml:1045:1986702
+# source sets.ml:1045:0
 const t76936_g = let
     t76937_tp = ((t76218_g))(NIL)
     t76938_tp = t5809_g("!(f:A->B) P. {f x | P x} = IMAGE f {x | P x}")
     t76939_ar = (t76938_tp, t76937_tp)
     t9927_g(t76939_ar)
 end
-# source sets.ml:1049:1986797
+# source sets.ml:1049:0
 const t76940_g = let
     t76941_ar = t17435_g(NIL)
     t76942_c = ((t6377_g))(t11499_g)
@@ -1630,98 +1630,98 @@ const t76940_g = let
     t76955_ar = (t76954_tp, t76953_tp)
     t9927_g(t76955_ar)
 end
-# source sets.ml:1057:1987119
+# source sets.ml:1057:0
 const t76956_g = let
     t76957_tp = ((t76218_g))(NIL)
     t76958_tp = t5809_g("!(f:A->B) s x. x IN s ==> f(x) IN IMAGE f s")
     t76959_ar = (t76958_tp, t76957_tp)
     t9927_g(t76959_ar)
 end
-# source sets.ml:1061:1987209
+# source sets.ml:1061:0
 const t76960_g = let
     t76961_tp = ((t76218_g))(NIL)
     t76962_tp = t5809_g("!(f:A->B) s t.\n        (!y. y IN t ==> ?x. f x = y) /\\ (!x. (f x) IN t <=> x IN s)\n        ==> IMAGE f s = t")
     t76963_ar = (t76962_tp, t76961_tp)
     t9927_g(t76963_ar)
 end
-# source sets.ml:1067:1987371
+# source sets.ml:1067:0
 const t76964_g = let
     t76965_tp = ((t76218_g))(NIL)
     t76966_tp = t5809_g("!(f:A->B) g s. (!x. x IN s ==> f x = g x) ==> IMAGE f s = IMAGE g s")
     t76967_ar = (t76966_tp, t76965_tp)
     t9927_g(t76967_ar)
 end
-# source sets.ml:1075:1987722
+# source sets.ml:1075:0
 const t76968_g = let
     t76969_tp = ((t76218_g))(NIL)
     t76970_tp = t5809_g("{x:A | F} = {}")
     t76971_ar = (t76970_tp, t76969_tp)
     t9927_g(t76971_ar)
 end
-# source sets.ml:1079:1987782
+# source sets.ml:1079:0
 const t76972_g = let
     t76973_tp = ((t76218_g))(NIL)
     t76974_tp = t5809_g("{x | T} = (:A)")
     t76975_ar = (t76974_tp, t76973_tp)
     t9927_g(t76975_ar)
 end
-# source sets.ml:1083:1987841
+# source sets.ml:1083:0
 const t76976_g = let
     t76977_tp = ((t76218_g))(NIL)
     t76978_tp = t5809_g("(!a:A. {x | x = a} = {a}) /\\\n   (!a:A. {x | a = x} = {a})")
     t76979_ar = (t76978_tp, t76977_tp)
     t9927_g(t76979_ar)
 end
-# source sets.ml:1088:1987943
+# source sets.ml:1088:0
 const t76980_g = let
     t76981_tp = ((t76218_g))(NIL)
     t76982_tp = t5809_g("!s:A->bool. (?x. s = {x}) <=> ?!x. x IN s")
     t76983_ar = (t76982_tp, t76981_tp)
     t9927_g(t76983_ar)
 end
-# source sets.ml:1092:1988027
+# source sets.ml:1092:0
 const t76984_g = let
     t76985_tp = ((t76218_g))(NIL)
     t76986_tp = t5809_g("!s:A->bool. {x | x IN s} = s")
     t76987_ar = (t76986_tp, t76985_tp)
     t9927_g(t76987_ar)
 end
-# source sets.ml:1096:1988098
+# source sets.ml:1096:0
 const t76988_g = let
     t76989_tp = ((t40967_g))(NIL)
     t76990_tp = t5809_g("!(P:A->B->bool) a b. (a,b) IN {(x,y) | P x y} <=> P a b")
     t76991_ar = (t76990_tp, t76989_tp)
     t9927_g(t76991_ar)
 end
-# source sets.ml:1100:1988204
+# source sets.ml:1100:0
 const t76992_g = let
     t76993_tp = ((t40967_g))(NIL)
     t76994_tp = t5809_g("(!(P:A->B->C->bool) a b c. (a,b,c) IN {(x,y,z) | P x y z} <=> P a b c) /\\\n   (!(P:A->B->C->bool) a b c. ((a,b),c) IN {((x,y),z) | P x y z} <=> P a b c)")
     t76995_ar = (t76994_tp, t76993_tp)
     t9927_g(t76995_ar)
 end
-# source sets.ml:1105:1988408
+# source sets.ml:1105:0
 const t76996_g = let
     t76997_tp = ((t40967_g))(NIL)
     t76998_tp = t5809_g("(!(P:A->B->C->D->bool) a b c d.\n        (a,b,c,d) IN {w,x,y,z | P w x y z} <=> P a b c d) /\\\n   (!(P:A->B->C->D->bool) a b c d.\n        ((a,b),(c,d)) IN {(w,x),(y,z) | P w x y z} <=> P a b c d) /\\\n   (!(P:A->B->C->D->bool) a b c d.\n        (((a,b),c),d) IN {(((w,x),y),z) | P w x y z} <=> P a b c d)")
     t76999_ar = (t76998_tp, t76997_tp)
     t9927_g(t76999_ar)
 end
-# source sets.ml:1114:1988758
+# source sets.ml:1114:0
 const t77000_g = let
     t77001_tp = t11320_g(PCons(t75995_g, PCons(t41529_g, PCons(t76003_g, PCons(t76988_g, NIL)))))
     t77002_tp = t5809_g("!(P:A#B->bool). {p | P p} = {(a,b) | P(a,b)}")
     t77003_ar = (t77002_tp, t77001_tp)
     t9927_g(t77003_ar)
 end
-# source sets.ml:1118:1988910
+# source sets.ml:1118:0
 const t77004_g = let
     t77005_tp = t17435_g(PCons(t76589_g, NIL))
     t77006_tp = t5809_g("!P:(A->bool)->bool.\n       P {} /\\ (!a s. ~(a IN s) ==> P(a INSERT s))\n       ==> !s. P s")
     t77007_ar = (t77006_tp, t77005_tp)
     t9927_g(t77007_ar)
 end
-# source sets.ml:1124:1989060
+# source sets.ml:1124:0
 const t77008_g = let
     t77009_ar = ((t76218_g))(NIL)
     t77010_ar = t11320_g(PCons(t76194_g, NIL))
@@ -1730,7 +1730,7 @@ const t77008_g = let
     t77013_ar = (t77012_tp, t77011_tp)
     t9927_g(t77013_ar)
 end
-# source sets.ml:1128:1989184
+# source sets.ml:1128:0
 const t77014_g = let
     t77015_ar = ((t76218_g))(NIL)
     t77016_ar = t11320_g(PCons(t76194_g, NIL))
@@ -1739,7 +1739,7 @@ const t77014_g = let
     t77019_ar = (t77018_tp, t77017_tp)
     t9927_g(t77019_ar)
 end
-# source sets.ml:1132:1989299
+# source sets.ml:1132:0
 const t77020_g = let
     t77021_ar = ((t76218_g))(NIL)
     t77022_ar = t11320_g(PCons(t76184_g, NIL))
@@ -1748,7 +1748,7 @@ const t77020_g = let
     t77025_ar = (t77024_tp, t77023_tp)
     t9927_g(t77025_ar)
 end
-# source sets.ml:1139:1989539
+# source sets.ml:1139:0
 const t77026_g = let
     t77027_ar = ((t76218_g))(NIL)
     t77028_ar = t11320_g(PCons(t76194_g, NIL))
@@ -1757,7 +1757,7 @@ const t77026_g = let
     t77031_ar = (t77030_tp, t77029_tp)
     t9927_g(t77031_ar)
 end
-# source sets.ml:1143:1989676
+# source sets.ml:1143:0
 const t77032_g = let
     t77033_ar = ((t76218_g))(NIL)
     t77034_c = ((t6377_g))(t77026_g)
@@ -1768,7 +1768,7 @@ const t77032_g = let
     t77039_ar = (t77038_tp, t77037_tp)
     t9927_g(t77039_ar)
 end
-# source sets.ml:1147:1989815
+# source sets.ml:1147:0
 const t77040_g = let
     t77041_ar = t17435_g(NIL)
     t77042_ar = t11320_g(PCons(t76082_g, PCons(t76074_g, PCons(t76094_g, PCons(t76204_g, PCons(t76003_g, NIL))))))
@@ -1780,7 +1780,7 @@ const t77040_g = let
     t77048_ar = (t77047_tp, t77046_tp)
     t9927_g(t77048_ar)
 end
-# source sets.ml:1153:1990046
+# source sets.ml:1153:0
 const t77049_g = let
     t77050_ar = ((t76218_g))(NIL)
     t77051_ar = t11320_g(PCons(t76194_g, NIL))
@@ -1789,7 +1789,7 @@ const t77049_g = let
     t77054_ar = (t77053_tp, t77052_tp)
     t9927_g(t77054_ar)
 end
-# source sets.ml:1157:1990181
+# source sets.ml:1157:0
 const t77055_g = let
     t77056_ar = ((t76218_g))(NIL)
     t77057_ar = t11320_g(PCons(t76204_g, NIL))
@@ -1798,7 +1798,7 @@ const t77055_g = let
     t77060_ar = (t77059_tp, t77058_tp)
     t9927_g(t77060_ar)
 end
-# source sets.ml:1161:1990326
+# source sets.ml:1161:0
 const t77061_g = let
     t77062_ar = ((t76218_g))(NIL)
     t77063_ar = t11320_g(PCons(t76204_g, NIL))
@@ -1807,7 +1807,7 @@ const t77061_g = let
     t77066_ar = (t77065_tp, t77064_tp)
     t9927_g(t77066_ar)
 end
-# source sets.ml:1165:1990486
+# source sets.ml:1165:0
 const t77067_g = let
     t77068_ar = t17435_g(NIL)
     t77069_ar = t11320_g(PCons(t13922_g, PCons(t14127_g, NIL)))
@@ -1827,7 +1827,7 @@ const t77067_g = let
     t77083_ar = (t77082_tp, t77081_tp)
     t9927_g(t77083_ar)
 end
-# source sets.ml:1175:1990925
+# source sets.ml:1175:0
 const t77084_g = let
     t77085_ar = (((t8824_g))(t76218_g))(NIL)
     t77086_ar = ((t11330_g))(PCons(t76815_g, PCons(t76494_g, PCons(t76204_g, NIL))))
@@ -1839,7 +1839,7 @@ const t77084_g = let
     t77092_ar = (t77091_tp, t77090_tp)
     t9927_g(t77092_ar)
 end
-# source sets.ml:1186:1991286
+# source sets.ml:1186:0
 const t77093_g = let
     t77094_ar = t17435_g(NIL)
     t77095_c = ((t6377_g))(t14127_g)
@@ -1867,7 +1867,7 @@ const t77093_g = let
     t77117_ar = (t77116_tp, t77115_tp)
     t9927_g(t77117_ar)
 end
-# source sets.ml:1197:1991832
+# source sets.ml:1197:0
 const t77118_g = let
     t77119_ar = ((t76218_g))(NIL)
     t77120_ar = t5809_g("(?s. f = {s}) <=> ~(f = {}) /\\ !s t. s IN f /\\ t IN f ==> s = t")
@@ -1879,7 +1879,7 @@ const t77118_g = let
     t77126_ar = (t77125_tp, t77124_tp)
     t9927_g(t77126_ar)
 end
-# source sets.ml:1203:1992036
+# source sets.ml:1203:0
 const t77127_g = let
     t77128_ar = ((t76218_g))(NIL)
     t77129_ar = t11320_g(PCons(t77118_g, NIL))
@@ -1888,7 +1888,7 @@ const t77127_g = let
     t77132_ar = (t77131_tp, t77130_tp)
     t9927_g(t77132_ar)
 end
-# source sets.ml:1207:1992195
+# source sets.ml:1207:0
 const t77133_g = let
     t77134_ar = ((t76218_g))(NIL)
     t77135_ar = t11320_g(PCons(t76184_g, NIL))
@@ -1897,21 +1897,21 @@ const t77133_g = let
     t77138_ar = (t77137_tp, t77136_tp)
     t9927_g(t77138_ar)
 end
-# source sets.ml:1211:1992345
+# source sets.ml:1211:0
 const t77139_g = let
     t77140_tp = ((t76218_g))(NIL)
     t77141_tp = t5809_g("!(f:A->B) s t. IMAGE f (s INTER t) SUBSET IMAGE f s INTER IMAGE f t")
     t77142_ar = (t77141_tp, t77140_tp)
     t9927_g(t77142_ar)
 end
-# source sets.ml:1215:1992465
+# source sets.ml:1215:0
 const t77143_g = let
     t77144_tp = ((t76218_g))(NIL)
     t77145_tp = t5809_g("!f:A->B s t u.\n        {x | x IN u /\\ f(x) IN IMAGE f s} SUBSET s /\\ t SUBSET u \\/\n        {x | x IN u /\\ f(x) IN IMAGE f t} SUBSET t /\\ s SUBSET u\n        ==> IMAGE f (s INTER t) = IMAGE f s INTER IMAGE f t")
     t77146_ar = (t77145_tp, t77144_tp)
     t9927_g(t77146_ar)
 end
-# source sets.ml:1222:1992732
+# source sets.ml:1222:0
 const t77147_g = let
     t77148_ar = ((t76218_g))(NIL)
     t77149_ar = t11320_g(PCons(t11517_g, PCons(t11634_g, NIL)))
@@ -1982,14 +1982,14 @@ const t77147_g = let
     t77214_ar = (t77213_tp, t77212_tp)
     t9927_g(t77214_ar)
 end
-# source sets.ml:1256:1994303
+# source sets.ml:1256:0
 const t77215_g = let
     t77216_tp = ((t76218_g))(NIL)
     t77217_tp = t5809_g("!f:A->B s t.\n        {x | f(x) IN IMAGE f s} SUBSET s \\/ {x | f(x) IN IMAGE f t} SUBSET t\n         ==> IMAGE f (s INTER t) = IMAGE f s INTER IMAGE f t")
     t77218_ar = (t77217_tp, t77216_tp)
     t9927_g(t77218_ar)
 end
-# source sets.ml:1262:1994509
+# source sets.ml:1262:0
 const t77219_g = let
     t77220_ar = ((t11330_g))(PCons(t76074_g, PCons(t76308_g, NIL)))
     t77221_c = t5809_g("(:A)")
@@ -2006,7 +2006,7 @@ const t77219_g = let
     t77232_ar = (t77231_tp, t77230_tp)
     t9927_g(t77232_ar)
 end
-# source sets.ml:1274:1995106
+# source sets.ml:1274:0
 const t77233_g = let
     t77234_ar = ((t11330_g))(NIL)
     t77235_ar = ((t8739_g))(t9360_g)
@@ -2047,28 +2047,28 @@ end)
     t77268_ar = (t77267_tp, t77266_tp)
     t9927_g(t77268_ar)
 end
-# source sets.ml:1291:1995958
+# source sets.ml:1291:0
 const t77269_g = let
     t77270_tp = t17435_g(NIL)
     t77271_tp = t5809_g("!P f:A->B.\n        (!x y. P x /\\ P y /\\ f x = f y ==> x = y) <=>\n        (!x y. P x /\\ P y ==> (f x = f y <=> x = y))")
     t77272_ar = (t77271_tp, t77270_tp)
     t9927_g(t77272_ar)
 end
-# source sets.ml:1297:1996128
+# source sets.ml:1297:0
 const t77273_g = let
     t77274_tp = t17435_g(NIL)
     t77275_tp = t5809_g("!f:A->B. (!x y. f x = f y ==> x = y) <=> (!x y. f x = f y <=> x = y)")
     t77276_ar = (t77275_tp, t77274_tp)
     t9927_g(t77276_ar)
 end
-# source sets.ml:1301:1996246
+# source sets.ml:1301:0
 const t77277_g = let
     t77278_tp = t11320_g(PCons(t13922_g, PCons(t14127_g, NIL)))
     t77279_tp = t5809_g("!(f:A->B) t.\n        (!y. y IN t ==> ?x. x IN s /\\ (f(x) = y)) <=>\n        (?g. !y. y IN t ==> g(y) IN s /\\ (f(g(y)) = y))")
     t77280_ar = (t77279_tp, t77278_tp)
     t9927_g(t77280_ar)
 end
-# source sets.ml:1307:1996466
+# source sets.ml:1307:0
 const t77281_g = let
     t77282_ar = t5809_g("(!x. x IN s ==> (g(f(x)) = x)) <=>\n    (!y x. x IN s /\\ (y = (f:A->B) x) ==> (g y = x))")
     l77283_lemma = t17440_g(NIL, t77282_ar)
@@ -2082,7 +2082,7 @@ const t77281_g = let
     t77291_ar = (t77290_tp, t77289_tp)
     t9927_g(t77291_ar)
 end
-# source sets.ml:1315:1996799
+# source sets.ml:1315:0
 const t77292_g = let
     t77293_ar = ((t40975_g))(NIL)
     t77294_ar = t11320_g(PCons(t11517_g, PCons(t11720_g, PCons(t76150_g, NIL))))
@@ -2095,7 +2095,7 @@ const t77292_g = let
     t77301_ar = (t77300_tp, t77299_tp)
     t9927_g(t77301_ar)
 end
-# source sets.ml:1328:1997374
+# source sets.ml:1328:0
 const t77302_g = let
     t77303_ar = ((t17434_g))(NIL)
     t77304_ar = t11320_g(PCons(t11705_g, NIL))
@@ -2112,14 +2112,14 @@ const t77302_g = let
     t77315_ar = (t77314_tp, t77313_tp)
     t9927_g(t77315_ar)
 end
-# source sets.ml:1341:1997956
+# source sets.ml:1341:0
 const t77316_g = let
     t77317_tp = ((t40967_g))(NIL)
     t77318_tp = t5809_g("!f:A->B. (!y. ?x. f(x) = y) <=> (?g. !y. f(g(y)) = y)")
     t77319_ar = (t77318_tp, t77317_tp)
     t9927_g(t77319_ar)
 end
-# source sets.ml:1345:1998068
+# source sets.ml:1345:0
 const t77320_g = let
     t77321_c = t5809_g("UNIV:A->bool")
     t77322_c = PCons(t77321_c, NIL)
@@ -2132,7 +2132,7 @@ const t77320_g = let
     t77329_ar = (t77328_tp, t77327_tp)
     t9927_g(t77329_ar)
 end
-# source sets.ml:1351:1998294
+# source sets.ml:1351:0
 const t77330_g = let
     t77331_ar = t11320_g(PCons(t76074_g, NIL))
     t77332_c = t5809_g("(:B)")
@@ -2149,7 +2149,7 @@ const t77330_g = let
     t77343_ar = (t77342_tp, t77341_tp)
     t9927_g(t77343_ar)
 end
-# source sets.ml:1359:1998584
+# source sets.ml:1359:0
 const t77344_g = let
     t77345_ar = t17435_g(NIL)
     t77346_c = ((t6377_g))(t14127_g)
@@ -2165,7 +2165,7 @@ const t77344_g = let
     t77356_ar = (t77355_tp, t77354_tp)
     t9927_g(t77356_ar)
 end
-# source sets.ml:1367:1998906
+# source sets.ml:1367:0
 const t77357_g = let
     t77358_ar = t5809_g("\\x. T")
     t77359_ar = t6857_g(t77358_ar, t77344_g)
@@ -2179,7 +2179,7 @@ const t77357_g = let
     t77367_ar = (t77366_tp, t77365_tp)
     t9927_g(t77367_ar)
 end
-# source sets.ml:1372:1999119
+# source sets.ml:1372:0
 const t77368_g = let
     t77369_ar = t17435_g(NIL)
     t77370_c = ((t6377_g))(t14127_g)
@@ -2190,7 +2190,7 @@ const t77368_g = let
     t77375_ar = (t77374_tp, t77373_tp)
     t9927_g(t77375_ar)
 end
-# source sets.ml:1378:1999319
+# source sets.ml:1378:0
 const t77376_g = let
     t77377_ar = t17435_g(NIL)
     t77378_c = ((t6377_g))(t14127_g)
@@ -2203,7 +2203,7 @@ const t77376_g = let
     t77385_ar = (t77384_tp, t77383_tp)
     t9927_g(t77385_ar)
 end
-# source sets.ml:1382:1999490
+# source sets.ml:1382:0
 const t77386_g = let
     t77387_ar = t17435_g(NIL)
     t77391_ar = t9477_g((t77388_a) -> begin
@@ -2222,7 +2222,7 @@ end)
     t77399_ar = (t77398_tp, t77397_tp)
     t9927_g(t77399_ar)
 end
-# source sets.ml:1387:1999720
+# source sets.ml:1387:0
 const t77400_g = let
     t77401_ar = t17435_g(NIL)
     t77402_ar = t5809_g("\\y:B. !x:A. ~(f x = y)")
@@ -2239,7 +2239,7 @@ const t77400_g = let
     t77413_ar = (t77412_tp, t77411_tp)
     t9927_g(t77413_ar)
 end
-# source sets.ml:1392:1999953
+# source sets.ml:1392:0
 const t77414_g = let
     t77415_ar = t17435_g(NIL)
     t77416_ar = t5809_g("\\y:B. T")
@@ -2257,7 +2257,7 @@ const t77414_g = let
     t77428_ar = (t77427_tp, t77426_tp)
     t9927_g(t77428_ar)
 end
-# source sets.ml:1398:2000212
+# source sets.ml:1398:0
 const t77429_g = let
     t77430_ar = (((t8824_g))(t76218_g))(NIL)
     t77431_ar = t5809_g("IMAGE (g:B->A) (IMAGE (f:A->B) s)")
@@ -2279,14 +2279,14 @@ const t77429_g = let
     t77447_ar = (t77446_tp, t77445_tp)
     t9927_g(t77447_ar)
 end
-# source sets.ml:1414:2000894
+# source sets.ml:1414:0
 const t77448_g = let
     t77449_tp = t11320_g(PCons(t76053_g, NIL))
     t77450_tp = t5809_g("FINITE ({}:A->bool)")
     t77451_ar = (t77450_tp, t77449_tp)
     t9927_g(t77451_ar)
 end
-# source sets.ml:1418:2000976
+# source sets.ml:1418:0
 const t77452_g = let
     t77453_ar = ((t76218_g))(NIL)
     t77454_ar = t5809_g("~(x:A IN t)")
@@ -2353,14 +2353,14 @@ const t77452_g = let
     t77515_ar = (t77514_tp, t77513_tp)
     t9927_g(t77515_ar)
 end
-# source sets.ml:1437:2001896
+# source sets.ml:1437:0
 const t77516_g = let
     t77517_tp = t17435_g(PCons(t76320_g, PCons(t77452_g, NIL)))
     t77518_tp = t5809_g("!s:A->bool P. FINITE s ==> FINITE {x | x IN s /\\ P x}")
     t77519_ar = (t77518_tp, t77517_tp)
     t9927_g(t77519_ar)
 end
-# source sets.ml:1441:2002031
+# source sets.ml:1441:0
 const t77520_g = let
     t77521_c = t17435_g(PCons(t76053_g, NIL))
     t77522_c = PCons(t77521_c, NIL)
@@ -2384,7 +2384,7 @@ end)
     t77538_ar = (t77537_tp, t77536_tp)
     t9927_g(t77538_ar)
 end
-# source sets.ml:1450:2002412
+# source sets.ml:1450:0
 const t77539_g = let
     t77540_c = ((t9342_g))(t77520_g)
     t77541_c = PCons(t77540_c, NIL)
@@ -2406,14 +2406,14 @@ const t77539_g = let
     t77557_ar = (t77556_tp, t77555_tp)
     t9927_g(t77557_ar)
 end
-# source sets.ml:1457:2002715
+# source sets.ml:1457:0
 const t77558_g = let
     t77559_tp = t17435_g(PCons(t76482_g, PCons(t77452_g, NIL)))
     t77560_tp = t5809_g("!(s:A->bool) t. FINITE s \\/ FINITE t ==> FINITE (s INTER t)")
     t77561_ar = (t77560_tp, t77559_tp)
     t9927_g(t77561_ar)
 end
-# source sets.ml:1461:2002850
+# source sets.ml:1461:0
 const t77562_g = let
     t77563_ar = ((t11330_g))(NIL)
     t77564_ar = ((t6576_g))(t76053_g)
@@ -2437,14 +2437,14 @@ const t77562_g = let
     t77582_ar = (t77581_tp, t77580_tp)
     t9927_g(t77582_ar)
 end
-# source sets.ml:1469:2003158
+# source sets.ml:1469:0
 const t77583_g = let
     t77584_tp = t11320_g(PCons(t77562_g, PCons(t76053_g, NIL)))
     t77585_tp = t5809_g("!a:A. FINITE {a}")
     t77586_ar = (t77585_tp, t77584_tp)
     t9927_g(t77586_ar)
 end
-# source sets.ml:1473:2003251
+# source sets.ml:1473:0
 const t77587_g = let
     t77588_ar = (((t8824_g))(t76218_g))(NIL)
     t77589_ar = ((t11330_g))(NIL)
@@ -2457,7 +2457,7 @@ const t77587_g = let
     t77596_ar = (t77595_tp, t77594_tp)
     t9927_g(t77596_ar)
 end
-# source sets.ml:1478:2003434
+# source sets.ml:1478:0
 const t77597_g = let
     t77598_ar = ((t76218_g))(NIL)
     t77599_ar = ((t8710_g))(t9046_g)
@@ -2494,7 +2494,7 @@ end)
     t77626_ar = (t77625_tp, t77624_tp)
     t9927_g(t77626_ar)
 end
-# source sets.ml:1488:2003909
+# source sets.ml:1488:0
 const t77627_g = let
     t77628_ar = t17435_g(NIL)
     t77629_ar = t11320_g(PCons(t77539_g, PCons(t76053_g, NIL)))
@@ -2507,7 +2507,7 @@ const t77627_g = let
     t77636_ar = (t77635_tp, t77634_tp)
     t9927_g(t77636_ar)
 end
-# source sets.ml:1495:2004205
+# source sets.ml:1495:0
 const t77637_g = let
     t77638_c = t11320_g(PCons(t77539_g, PCons(t77562_g, PCons(t76053_g, NIL))))
     t77639_c = PCons(t77638_c, NIL)
@@ -2535,14 +2535,14 @@ end)
     t77659_ar = (t77658_tp, t77657_tp)
     t9927_g(t77659_ar)
 end
-# source sets.ml:1507:2004773
+# source sets.ml:1507:0
 const t77660_g = let
     t77661_tp = t11320_g(PCons(t76058_g, PCons(t77637_g, NIL)))
     t77662_tp = t5809_g("!(f:A->B) s. FINITE s ==> FINITE (IMAGE f s)")
     t77663_ar = (t77662_tp, t77661_tp)
     t9927_g(t77663_ar)
 end
-# source sets.ml:1511:2004894
+# source sets.ml:1511:0
 const t77664_g = let
     t77665_ar = (((t8824_g))(t76218_g))(NIL)
     t77666_ar = ((t11397_g))(PCons(t77660_g, NIL))
@@ -2566,7 +2566,7 @@ const t77664_g = let
     t77684_ar = (t77683_tp, t77682_tp)
     t9927_g(t77684_ar)
 end
-# source sets.ml:1522:2005338
+# source sets.ml:1522:0
 const t77685_g = let
     t77686_c = ((t11397_g))(PCons(t77627_g, PCons(t77660_g, PCons(t76150_g, NIL))))
     t77687_c = PCons(t77686_c, NIL)
@@ -2587,7 +2587,7 @@ const t77685_g = let
     t77702_ar = (t77701_tp, t77700_tp)
     t9927_g(t77702_ar)
 end
-# source sets.ml:1536:2005874
+# source sets.ml:1536:0
 const t77703_g = let
     t77704_ar = t11320_g(PCons(t76074_g, NIL))
     t77705_c = t5809_g("t:B->bool")
@@ -2605,7 +2605,7 @@ const t77703_g = let
     t77717_ar = (t77716_tp, t77715_tp)
     t9927_g(t77717_ar)
 end
-# source sets.ml:1545:2006163
+# source sets.ml:1545:0
 const t77718_g = let
     t77719_ar = ((t76218_g))(NIL)
     t77720_ar = t9360_g(t11536_g)
@@ -2628,7 +2628,7 @@ const t77718_g = let
     t77737_ar = (t77736_tp, t77735_tp)
     t9927_g(t77737_ar)
 end
-# source sets.ml:1554:2006554
+# source sets.ml:1554:0
 const t77738_g = let
     t77739_ar = t11320_g(PCons(t76074_g, NIL))
     t77740_c = t5809_g("UNIV:A->bool")
@@ -2646,7 +2646,7 @@ const t77738_g = let
     t77752_ar = (t77751_tp, t77750_tp)
     t9927_g(t77752_ar)
 end
-# source sets.ml:1562:2006823
+# source sets.ml:1562:0
 const t77753_g = let
     t77754_c = ((t17434_g))(PCons(t77660_g, PCons(t77452_g, NIL)))
     t77755_c = PCons(t77754_c, NIL)
@@ -2669,7 +2669,7 @@ const t77753_g = let
     t77772_ar = (t77771_tp, t77770_tp)
     t9927_g(t77772_ar)
 end
-# source sets.ml:1573:2007303
+# source sets.ml:1573:0
 const t77773_g = let
     t77774_ar = ((t11330_g))(NIL)
     t77775_ar = t9360_g(t77660_g)
@@ -2695,21 +2695,21 @@ const t77773_g = let
     t77795_ar = (t77794_tp, t77793_tp)
     t9927_g(t77795_ar)
 end
-# source sets.ml:1583:2007767
+# source sets.ml:1583:0
 const t77796_g = let
     t77797_tp = t17435_g(PCons(t77773_g, NIL))
     t77798_tp = t5809_g("!f:A->B. (!x y. (f x = f y) ==> (x = y))\n            ==> !s. INFINITE s ==> INFINITE(IMAGE f s)")
     t77799_ar = (t77798_tp, t77797_tp)
     t9927_g(t77799_ar)
 end
-# source sets.ml:1588:2007931
+# source sets.ml:1588:0
 const t77800_g = let
     t77801_tp = t17435_g(PCons(t76056_g, PCons(t76053_g, NIL)))
     t77802_tp = t5809_g("!s:A->bool. INFINITE(s) ==> ~(s = EMPTY)")
     t77803_ar = (t77802_tp, t77801_tp)
     t9927_g(t77803_ar)
 end
-# source sets.ml:1592:2008047
+# source sets.ml:1592:0
 const t77804_g = let
     t77805_ar = ((t76218_g))(NIL)
     t77806_ar = ((t11330_g))(PCons(t77539_g, NIL))
@@ -2732,7 +2732,7 @@ const t77804_g = let
     t77823_ar = (t77822_tp, t77821_tp)
     t9927_g(t77823_ar)
 end
-# source sets.ml:1601:2008409
+# source sets.ml:1601:0
 const t77824_g = let
     t77825_ar = (((t8824_g))(t76218_g))(NIL)
     t77826_ar = t5809_g("IMAGE (g:B->A) s")
@@ -2762,7 +2762,7 @@ const t77824_g = let
     t77850_ar = (t77849_tp, t77848_tp)
     t9927_g(t77850_ar)
 end
-# source sets.ml:1614:2008955
+# source sets.ml:1614:0
 const t77851_g = let
     t77852_ar = ((t76218_g))(NIL)
     t77853_ar = t9360_g(t11751_g)
@@ -2780,7 +2780,7 @@ const t77851_g = let
     t77865_ar = (t77864_tp, t77863_tp)
     t9927_g(t77865_ar)
 end
-# source sets.ml:1619:2009213
+# source sets.ml:1619:0
 const t77866_g = let
     t77867_ar = t17435_g(NIL)
     t77868_ar = t11320_g(PCons(t77851_g, NIL))
@@ -2789,7 +2789,7 @@ const t77866_g = let
     t77871_ar = (t77870_tp, t77869_tp)
     t9927_g(t77871_ar)
 end
-# source sets.ml:1624:2009388
+# source sets.ml:1624:0
 const t77872_g = let
     t77873_ar = t17435_g(NIL)
     t77874_ar = t11320_g(PCons(t77851_g, NIL))
@@ -2798,7 +2798,7 @@ const t77872_g = let
     t77877_ar = (t77876_tp, t77875_tp)
     t9927_g(t77877_ar)
 end
-# source sets.ml:1630:2009576
+# source sets.ml:1630:0
 const t77878_g = let
     t77879_ar = ((t40967_g))(NIL)
     t77880_ar = t11320_g(PCons(t77824_g, NIL))
@@ -2807,7 +2807,7 @@ const t77878_g = let
     t77883_ar = (t77882_tp, t77881_tp)
     t9927_g(t77883_ar)
 end
-# source sets.ml:1638:2009833
+# source sets.ml:1638:0
 const t77884_g = let
     t77885_c = ((t6377_g))(t11499_g)
     t77886_c = PCons(t77885_c, NIL)
@@ -2825,7 +2825,7 @@ const t77884_g = let
     t77898_ar = (t77897_tp, t77896_tp)
     t9927_g(t77898_ar)
 end
-# source sets.ml:1648:2010208
+# source sets.ml:1648:0
 const t77899_g = let
     t77900_ar = ((t40967_g))(PCons(t77718_g, NIL))
     t77901_ar = t11320_g(PCons(t77878_g, NIL))
@@ -2843,7 +2843,7 @@ const t77899_g = let
     t77913_ar = (t77912_tp, t77911_tp)
     t9927_g(t77913_ar)
 end
-# source sets.ml:1658:2010634
+# source sets.ml:1658:0
 const t77914_g = let
     t77915_c = ((t6377_g))(t11499_g)
     t77916_c = PCons(t77915_c, NIL)
@@ -2861,7 +2861,7 @@ const t77914_g = let
     t77928_ar = (t77927_tp, t77926_tp)
     t9927_g(t77928_ar)
 end
-# source sets.ml:1668:2011047
+# source sets.ml:1668:0
 const t77929_g = let
     t77930_c = t17435_g(PCons(t77660_g, PCons(t76881_g, NIL)))
     t77931_c = PCons(t77930_c, NIL)
@@ -2876,7 +2876,7 @@ const t77929_g = let
     t77940_ar = (t77939_tp, t77938_tp)
     t9927_g(t77940_ar)
 end
-# source sets.ml:1676:2011356
+# source sets.ml:1676:0
 const t77941_g = let
     t77942_c = ((t6377_g))(t11499_g)
     t77943_c = PCons(t77942_c, PCons(t77929_g, NIL))
@@ -2893,7 +2893,7 @@ const t77941_g = let
     t77954_ar = (t77953_tp, t77952_tp)
     t9927_g(t77954_ar)
 end
-# source sets.ml:1684:2011681
+# source sets.ml:1684:0
 const t77955_g = let
     t77956_ar = t17435_g(NIL)
     t77957_ar = t11320_g(PCons(t77941_g, NIL))
@@ -2914,21 +2914,21 @@ const t77955_g = let
     t77972_ar = (t77971_tp, t77970_tp)
     t9927_g(t77972_ar)
 end
-# source sets.ml:1693:2012035
+# source sets.ml:1693:0
 const t77973_g = let
     t77974_tp = t17435_g(PCons(t76288_g, PCons(t77955_g, NIL)))
     t77975_tp = t5809_g("!f:A->B s t.\n        FINITE(t) /\\ t SUBSET (IMAGE f s)\n        ==> ?s'. FINITE s' /\\ s' SUBSET s /\\ t SUBSET (IMAGE f s')")
     t77976_ar = (t77975_tp, t77974_tp)
     t9927_g(t77976_ar)
 end
-# source sets.ml:1699:2012248
+# source sets.ml:1699:0
 const t77977_g = let
     t77978_tp = t17435_g(PCons(t77955_g, PCons(t77660_g, PCons(t76288_g, NIL))))
     t77979_tp = t5809_g("!(f:A->B) s. FINITE(IMAGE f s) <=>\n                ?t. FINITE t /\\ t SUBSET s /\\ IMAGE f s = IMAGE f t")
     t77980_ar = (t77979_tp, t77978_tp)
     t9927_g(t77980_ar)
 end
-# source sets.ml:1704:2012448
+# source sets.ml:1704:0
 const t77981_g = let
     t77982_ar = ((t40975_g))(PCons(t77718_g, NIL))
     t77983_ar = t9360_g(t11751_g)
@@ -2956,14 +2956,14 @@ const t77981_g = let
     t78005_ar = (t78004_tp, t78003_tp)
     t9927_g(t78005_ar)
 end
-# source sets.ml:1715:2012946
+# source sets.ml:1715:0
 const t78006_g = let
     t78007_tp = t17435_g(PCons(t77452_g, PCons(t76558_g, NIL)))
     t78008_tp = t5809_g("!s t:A->bool. FINITE s ==> FINITE(s DIFF t)")
     t78009_ar = (t78008_tp, t78007_tp)
     t9927_g(t78009_ar)
 end
-# source sets.ml:1719:2013063
+# source sets.ml:1719:0
 const t78010_g = let
     t78011_ar = t17435_g(PCons(t77452_g, NIL))
     t78012_ar = t11320_g(PCons(t76056_g, NIL))
@@ -2972,7 +2972,7 @@ const t78010_g = let
     t78015_ar = (t78014_tp, t78013_tp)
     t9927_g(t78015_ar)
 end
-# source sets.ml:1723:2013210
+# source sets.ml:1723:0
 const t78016_g = let
     t78017_ar = ((t40967_g))(NIL)
     t78018_ar = t11320_g(PCons(t76070_g, NIL))
@@ -2986,7 +2986,7 @@ const t78016_g = let
     t78026_ar = (t78025_tp, t78024_tp)
     t9927_g(t78026_ar)
 end
-# source sets.ml:1734:2013558
+# source sets.ml:1734:0
 const t78027_g = let
     t78028_ar = ((t17434_g))(PCons(t76324_g, PCons(t76332_g, PCons(t76041_g, NIL))))
     t78029_c = (((t8824_g))(t76218_g))(NIL)
@@ -3032,7 +3032,7 @@ const t78027_g = let
     t78069_ar = (t78068_tp, t78067_tp)
     t9927_g(t78069_ar)
 end
-# source sets.ml:1748:2014322
+# source sets.ml:1748:0
 const t78070_g = let
     t78071_ar = (((t8824_g))(t76218_g))(NIL)
     t78072_ar = ((t11397_g))(PCons(t77660_g, PCons(t76174_g, NIL)))
@@ -3059,7 +3059,7 @@ const t78070_g = let
     t78093_ar = (t78092_tp, t78091_tp)
     t9927_g(t78093_ar)
 end
-# source sets.ml:1761:2014856
+# source sets.ml:1761:0
 const t78094_g = let
     t78095_ar = (((t8824_g))(t76218_g))(NIL)
     t78096_ar = t5809_g("s UNION t = s \\/ s UNION t = t\n    ==> t IN f ==> s UNION t = s \\/ s UNION t IN f")
@@ -3101,7 +3101,7 @@ end)
     t78130_ar = (t78129_tp, t78128_tp)
     t9927_g(t78130_ar)
 end
-# source sets.ml:1779:2015658
+# source sets.ml:1779:0
 const t78131_g = let
     t78132_ar = (((t8824_g))(t76218_g))(NIL)
     t78133_ar = t5809_g("s INTER t = s \\/ s INTER t = t\n    ==> t IN f ==> s INTER t = s \\/ s INTER t IN f")
@@ -3143,7 +3143,7 @@ end)
     t78167_ar = (t78166_tp, t78165_tp)
     t9927_g(t78167_ar)
 end
-# source sets.ml:1797:2016459
+# source sets.ml:1797:0
 const t78168_g = let
     t78169_ar = (((t8824_g))(t76218_g))(NIL)
     t78170_ar = t11388_g(PCons(t76643_g, NIL))
@@ -3159,7 +3159,7 @@ const t78168_g = let
     t78180_ar = (t78179_tp, t78178_tp)
     t9927_g(t78180_ar)
 end
-# source sets.ml:1808:2016892
+# source sets.ml:1808:0
 const t78181_g = let
     t78182_ar = ((t17434_g))(PCons(t76288_g, NIL))
     t78183_ar = t9360_g(t78168_g)
@@ -3170,19 +3170,19 @@ const t78181_g = let
     t78188_ar = (t78187_tp, t78186_tp)
     t1019_g(t9927_g, t78188_ar)
 end
-# source sets.ml:1817:2017230
+# source sets.ml:1817:0
 const t78189_g = let
     t78190_tp = ((t40967_g))(PCons(t78181_g, NIL))
     t78191_tp = t5809_g("!f s:A->bool.\n        FINITE s /\\ s SUBSET UNIONS f /\\ ~(f = {}) /\\\n        (!t u. t IN f /\\ u IN f ==> t SUBSET u \\/ u SUBSET t)\n        ==> ?t. t IN f /\\ s SUBSET t")
     t78192_ar = (t78191_tp, t78190_tp)
     t9927_g(t78192_ar)
 end
-# source sets.ml:1828:2017727
+# source sets.ml:1828:0
 const t78193_g = let
     t78194_ar = t5809_g("(FINREC (f:A->B->B) b s a 0 <=> (s = {}) /\\ (a = b)) /\\\n   (FINREC (f:A->B->B) b s a (SUC n) <=>\n                ?x c. x IN s /\\\n                      FINREC f b (s DELETE x) c n  /\\\n                      (a = f x c))")
     (((t43648_g))(t43194_g))(t78194_ar)
 end
-# source sets.ml:1835:2018004
+# source sets.ml:1835:0
 const t78195_g = let
     t78196_ar = ((t76218_g))(NIL)
     t78197_ar = ((t8574_g))(t9225_g)
@@ -3195,7 +3195,7 @@ const t78195_g = let
     t78204_ar = (t78203_tp, t78202_tp)
     t9927_g(t78204_ar)
 end
-# source sets.ml:1840:2018201
+# source sets.ml:1840:0
 const t78205_g = let
     t78206_tp = ((t76218_g))(NIL)
     t78207_tp = t5809_g("s DELETE (x:A) DELETE y = s DELETE y DELETE x")
@@ -3291,7 +3291,7 @@ const t78205_g = let
     t78297_ar = (t78296_tp, t78295_tp)
     t9927_g(t78297_ar)
 end
-# source sets.ml:1871:2019692
+# source sets.ml:1871:0
 const t78298_g = let
     t78299_ar = ((t40975_g))(NIL)
     t78300_ar = t11320_g(PCons(t78193_g, NIL))
@@ -3335,7 +3335,7 @@ end)
     t78336_ar = (t78335_tp, t78334_tp)
     t9927_g(t78336_ar)
 end
-# source sets.ml:1887:2020431
+# source sets.ml:1887:0
 const t78337_g = let
     t78338_tp = ((t76218_g))(NIL)
     t78339_tp = t5809_g("~(x IN s ) ==> ((x:A INSERT s) DELETE x = s)")
@@ -3380,14 +3380,14 @@ end)
     t78376_ar = (t78375_tp, t78374_tp)
     t9927_g(t78376_ar)
 end
-# source sets.ml:1897:2020962
+# source sets.ml:1897:0
 const t78377_g = let
     t78378_tp = ((t40967_g))(NIL)
     t78379_tp = t5809_g("!P (R:A->B->C->bool).\n       (!s. P s ==> ?a n. R s a n) /\\\n       (!n1 n2 s a1 a2. R s a1 n1 /\\ R s a2 n2 ==> (a1 = a2) /\\ (n1 = n2))\n       ==> ?f. !s a. P s ==> ((?n. R s a n) <=> (f s = a))")
     t78380_ar = (t78379_tp, t78378_tp)
     t9927_g(t78380_ar)
 end
-# source sets.ml:1904:2021206
+# source sets.ml:1904:0
 const t78381_g = let
     t78382_c = ((t11330_g))(NIL)
     t78383_c = PCons(t78382_c, NIL)
@@ -3518,7 +3518,7 @@ end)
     t78504_ar = (t78503_tp, t78502_tp)
     t9927_g(t78504_ar)
 end
-# source sets.ml:1941:2023011
+# source sets.ml:1941:0
 const t78505_g = let
     t78506_ar = ((t76218_g))(NIL)
     t78507_ar = t5809_g("~(x:A IN s)")
@@ -3573,12 +3573,12 @@ const t78505_g = let
     t78556_ar = (t78555_tp, t78554_tp)
     t9927_g(t78556_ar)
 end
-# source sets.ml:1960:2023922
+# source sets.ml:1960:0
 const t78557_g = let
     t78558_ar = t5809_g("ITSET (f:A->B->B) s b =\n        (@g. (g {} = b) /\\\n             !x s. FINITE s\n                   ==> (g (x INSERT s) = if x IN s then g s else f x (g s)))\n        s")
     ((t41122_g))(t78558_ar)
 end
-# source sets.ml:1967:2024122
+# source sets.ml:1967:0
 const t78559_g = let
     t78560_ar = ((t11330_g))(NIL)
     t78561_ar = t9360_g(t78505_g)
@@ -3594,7 +3594,7 @@ const t78559_g = let
     t78571_ar = (t78570_tp, t78569_tp)
     t9927_g(t78571_ar)
 end
-# source sets.ml:1979:2024598
+# source sets.ml:1979:0
 const t78572_g = let
     t78573_ar = ((t76218_g))(NIL)
     t78574_ar = t5809_g("~(x:A IN s)")
@@ -3655,7 +3655,7 @@ const t78572_g = let
     t78629_ar = (t78628_tp, t78627_tp)
     t9927_g(t78629_ar)
 end
-# source sets.ml:1998:2025560
+# source sets.ml:1998:0
 const t78630_g = let
     t78631_ar = ((t17434_g))(NIL)
     t78632_ar = t11270_g(PCons(t11717_g, NIL))
@@ -3677,12 +3677,12 @@ const t78630_g = let
     t78648_ar = (t78647_tp, t78646_tp)
     t9927_g(t78648_ar)
 end
-# source sets.ml:2016:2026369
+# source sets.ml:2016:0
 const t78649_g = let
     t78650_ar = t5809_g("CARD (s:A->bool) = ITSET (\\x n. SUC n) s 0")
     ((t41122_g))(t78650_ar)
 end
-# source sets.ml:2019:2026444
+# source sets.ml:2019:0
 const t78651_g = let
     t78652_ar = t11320_g(PCons(t78649_g, NIL))
     t78653_c = t5809_g("0")
@@ -3696,7 +3696,7 @@ const t78651_g = let
     t78661_ar = (t78660_tp, t78659_tp)
     t9927_g(t78661_ar)
 end
-# source sets.ml:2027:2026717
+# source sets.ml:2027:0
 const t78662_g = let
     t78663_ar = ((t76218_g))(NIL)
     t78664_ar = t5809_g("x:A INSERT s INTER t = EMPTY")
@@ -3782,7 +3782,7 @@ const t78662_g = let
     t78744_ar = (t78743_tp, t78742_tp)
     t9927_g(t78744_ar)
 end
-# source sets.ml:2053:2028063
+# source sets.ml:2053:0
 const t78745_g = let
     t78746_ar = ((t76218_g))(NIL)
     t78747_ar = t5809_g("~(x:A IN s)")
@@ -3812,14 +3812,14 @@ end)
     t78769_ar = (t78768_tp, t78767_tp)
     t9927_g(t78769_ar)
 end
-# source sets.ml:2063:2028545
+# source sets.ml:2063:0
 const t78770_g = let
     t78771_tp = t17435_g(PCons(t78662_g, PCons(t77452_g, PCons(t76370_g, NIL))))
     t78772_tp = t5809_g("!s t u:A->bool.\n        FINITE u /\\ s INTER t = {} /\\ s UNION t = u\n        ==> (CARD s + CARD t = CARD u)")
     t78773_ar = (t78772_tp, t78771_tp)
     t9927_g(t78773_ar)
 end
-# source sets.ml:2069:2028740
+# source sets.ml:2069:0
 const t78774_g = let
     t78775_ar = (((t8824_g))(t76218_g))(NIL)
     t78776_ar = ((t11397_g))(NIL)
@@ -3836,7 +3836,7 @@ const t78774_g = let
     t78787_ar = (t78786_tp, t78785_tp)
     t9927_g(t78787_ar)
 end
-# source sets.ml:2075:2028999
+# source sets.ml:2075:0
 const t78788_g = let
     t78789_ar = t11388_g(PCons(t78651_g, PCons(t76609_g, PCons(t43185_g, NIL))))
     t78790_ar = t9360_g(t77233_g)
@@ -3845,35 +3845,35 @@ const t78788_g = let
     t78793_ar = (t78792_tp, t78791_tp)
     t9927_g(t78793_ar)
 end
-# source sets.ml:2080:2029176
+# source sets.ml:2080:0
 const t78794_g = let
     t78795_tp = t11388_g(PCons(t78651_g, PCons(t77562_g, PCons(t77448_g, PCons(t76070_g, PCons(t48349_g, NIL))))))
     t78796_tp = t5809_g("!a:A. CARD {a} = 1")
     t78797_ar = (t78796_tp, t78795_tp)
     t9927_g(t78797_ar)
 end
-# source sets.ml:2084:2029301
+# source sets.ml:2084:0
 const t78798_g = let
     t78799_tp = ((t40967_g))(PCons(t78651_g, PCons(t77448_g, PCons(t77562_g, NIL))))
     t78800_tp = t5809_g("!a (b:A). CARD{a,b} <= 2")
     t78801_ar = (t78800_tp, t78799_tp)
     t9927_g(t78801_ar)
 end
-# source sets.ml:2088:2029410
+# source sets.ml:2088:0
 const t78802_g = let
     t78803_tp = ((t40967_g))(PCons(t78651_g, PCons(t77448_g, PCons(t77562_g, NIL))))
     t78804_tp = t5809_g("!a b (c:A). CARD{a,b,c} <= 3")
     t78805_ar = (t78804_tp, t78803_tp)
     t9927_g(t78805_ar)
 end
-# source sets.ml:2092:2029523
+# source sets.ml:2092:0
 const t78806_g = let
     t78807_tp = ((t40967_g))(PCons(t78651_g, PCons(t77448_g, PCons(t77562_g, NIL))))
     t78808_tp = t5809_g("!a b c (d:A). CARD{a,b,c,d} <= 4")
     t78809_ar = (t78808_tp, t78807_tp)
     t9927_g(t78809_ar)
 end
-# source sets.ml:2100:2029881
+# source sets.ml:2100:0
 const t78810_g = let
     t78811_ar = t5809_g("n - 1 < n <=> ~(n = 0)")
     t78812_c = ((t74695_g))(t78811_ar)
@@ -3918,19 +3918,19 @@ const t78810_g = let
     t78851_ar = (t78850_tp, t78849_tp)
     t9927_g(t78851_ar)
 end
-# source sets.ml:2118:2030851
+# source sets.ml:2118:0
 const t78852_g = let
     t78853_ar = t5809_g("(s:A->bool) HAS_SIZE n <=> FINITE s /\\ CARD s = n")
     ((t41122_g))(t78853_ar)
 end
-# source sets.ml:2121:2030938
+# source sets.ml:2121:0
 const t78854_g = let
     t78855_tp = t11388_g(PCons(t78852_g, NIL))
     t78856_tp = t5809_g("!(s:A->bool) n. s HAS_SIZE n ==> CARD s = n")
     t78857_ar = (t78856_tp, t78855_tp)
     t9927_g(t78857_ar)
 end
-# source sets.ml:2125:2031038
+# source sets.ml:2125:0
 const t78858_g = let
     t78859_ar = ((t11330_g))(PCons(t43185_g, NIL))
     t78864_ar = ((t8739_g))((t78860_a) -> begin
@@ -3971,7 +3971,7 @@ end)
     t78893_ar = (t78892_tp, t78891_tp)
     t9927_g(t78893_ar)
 end
-# source sets.ml:2139:2031580
+# source sets.ml:2139:0
 const t78894_g = let
     t78895_c = ((t17434_g))(NIL)
     t78896_c = PCons(t78895_c, NIL)
@@ -4050,21 +4050,21 @@ const t78894_g = let
     t78969_ar = (t78968_tp, t78967_tp)
     t9927_g(t78969_ar)
 end
-# source sets.ml:2162:2032708
+# source sets.ml:2162:0
 const t78970_g = let
     t78971_tp = t11388_g(PCons(t78852_g, PCons(t77539_g, PCons(t76043_g, PCons(t78662_g, NIL)))))
     t78972_tp = t5809_g("!(s:A->bool) t m n.\n        s HAS_SIZE m /\\ t HAS_SIZE n /\\ DISJOINT s t\n        ==> (s UNION t) HAS_SIZE (m + n)")
     t78973_ar = (t78972_tp, t78971_tp)
     t9927_g(t78973_ar)
 end
-# source sets.ml:2168:2032915
+# source sets.ml:2168:0
 const t78974_g = let
     t78975_tp = t11388_g(PCons(t78852_g, PCons(t78006_g, PCons(t78774_g, NIL))))
     t78976_tp = t5809_g("!(s:A->bool) t m n.\n        s HAS_SIZE m /\\ t HAS_SIZE n /\\ t SUBSET s\n        ==> (s DIFF t) HAS_SIZE (m - n)")
     t78977_ar = (t78976_tp, t78975_tp)
     t9927_g(t78977_ar)
 end
-# source sets.ml:2174:2033106
+# source sets.ml:2174:0
 const t78978_g = let
     t78979_ar = ((t40975_g))(PCons(t76098_g, NIL))
     t78980_ar = ((t11397_g))(PCons(t76003_g, PCons(t11723_g, NIL)))
@@ -4143,14 +4143,14 @@ const t78978_g = let
     t79053_ar = (t79052_tp, t79051_tp)
     t9927_g(t79053_ar)
 end
-# source sets.ml:2202:2034458
+# source sets.ml:2202:0
 const t79054_g = let
     t79055_tp = t11320_g(PCons(t78852_g, NIL))
     t79056_tp = t5809_g("!s:A->bool. FINITE s <=> s HAS_SIZE CARD s")
     t79057_ar = (t79056_tp, t79055_tp)
     t9927_g(t79057_ar)
 end
-# source sets.ml:2210:2034803
+# source sets.ml:2210:0
 const t79058_g = let
     t79059_ar = t5809_g("a IN s ==> (s = a INSERT (s DELETE a))")
     l79060_lemma = t76249_g(t79059_ar)
@@ -4172,7 +4172,7 @@ const t79058_g = let
     t79076_ar = (t79075_tp, t79074_tp)
     t9927_g(t79076_ar)
 end
-# source sets.ml:2224:2035501
+# source sets.ml:2224:0
 const t79077_g = let
     t79078_tp = ((t76218_g))(NIL)
     t79079_tp = t5809_g("(~((a:A) IN {}) /\\ P <=> P) /\\\n     (~(a IN {b}) /\\ P <=> ~(a = b) /\\ P) /\\\n     (~(a IN (b INSERT cs)) /\\ P <=> ~(a = b) /\\ ~(a IN cs) /\\ P)")
@@ -4246,7 +4246,7 @@ end
     return t79132_ifr
 end
 end
-# source sets.ml:2265:2037169
+# source sets.ml:2265:0
 const t79135_g = let
     t79136_ar = ((t76218_g))(NIL)
     t79137_ar = t5809_g("a:A->bool SUBSET b")
@@ -4319,7 +4319,7 @@ const t79135_g = let
     t79204_ar = (t79203_tp, t79202_tp)
     t9927_g(t79204_ar)
 end
-# source sets.ml:2286:2038173
+# source sets.ml:2286:0
 const t79205_g = let
     t79206_c = ((t76218_g))(NIL)
     t79207_c = PCons(t79206_c, NIL)
@@ -4362,28 +4362,28 @@ const t79205_g = let
     t79244_ar = (t79243_tp, t79242_tp)
     t9927_g(t79244_ar)
 end
-# source sets.ml:2302:2038808
+# source sets.ml:2302:0
 const t79245_g = let
     t79246_tp = t17435_g(PCons(t79205_g, PCons(t79135_g, PCons(t44043_g, NIL))))
     t79247_tp = t5809_g("!(a:A->bool) b. FINITE b /\\ a SUBSET b /\\ CARD b <= CARD a ==> a = b")
     t79248_ar = (t79247_tp, t79246_tp)
     t9927_g(t79248_ar)
 end
-# source sets.ml:2306:2038966
+# source sets.ml:2306:0
 const t79249_g = let
     t79250_tp = t17435_g(PCons(t79135_g, PCons(t44043_g, PCons(t79205_g, NIL))))
     t79251_tp = t5809_g("!s t:A->bool. FINITE t /\\ s SUBSET t ==> (CARD s = CARD t <=> s = t)")
     t79252_ar = (t79251_tp, t79250_tp)
     t9927_g(t79252_ar)
 end
-# source sets.ml:2310:2039124
+# source sets.ml:2310:0
 const t79253_g = let
     t79254_tp = t17435_g(PCons(t77452_g, PCons(t79205_g, PCons(t44077_g, NIL))))
     t79255_tp = t5809_g("!s (t:A->bool) n.\n        s SUBSET t /\\ FINITE t /\\ CARD t <= n\n        ==> FINITE s /\\ CARD s <= n")
     t79256_ar = (t79255_tp, t79254_tp)
     t9927_g(t79256_ar)
 end
-# source sets.ml:2316:2039317
+# source sets.ml:2316:0
 const t79257_g = let
     t79258_ar = ((t17434_g))(PCons(t78788_g, PCons(t76268_g, NIL)))
     t79259_ar = t5809_g("n - 1 < n <=> ~(n = 0)")
@@ -4417,7 +4417,7 @@ const t79257_g = let
     t79287_ar = (t79286_tp, t79285_tp)
     t9927_g(t79287_ar)
 end
-# source sets.ml:2327:2039875
+# source sets.ml:2327:0
 const t79288_g = let
     t79289_ar = t17435_g(NIL)
     t79290_ar = t11320_g(PCons(t76041_g, NIL))
@@ -4426,14 +4426,14 @@ const t79288_g = let
     t79293_ar = (t79292_tp, t79291_tp)
     t9927_g(t79293_ar)
 end
-# source sets.ml:2331:2040016
+# source sets.ml:2331:0
 const t79294_g = let
     t79295_tp = t17435_g(PCons(t79288_g, PCons(t79257_g, PCons(t44032_g, NIL))))
     t79296_tp = t5809_g("!a b:A->bool. FINITE b /\\ a SUBSET b ==> (a PSUBSET b <=> CARD a < CARD b)")
     t79297_ar = (t79296_tp, t79295_tp)
     t9927_g(t79297_ar)
 end
-# source sets.ml:2335:2040181
+# source sets.ml:2335:0
 const t79298_g = let
     t79299_ar = ((t76218_g))(NIL)
     t79300_ar = ((t11397_g))(PCons(t78006_g, NIL))
@@ -4460,14 +4460,14 @@ const t79298_g = let
     t79321_ar = (t79320_tp, t79319_tp)
     t9927_g(t79321_ar)
 end
-# source sets.ml:2345:2040648
+# source sets.ml:2345:0
 const t79322_g = let
     t79323_tp = t17435_g(PCons(t77539_g, PCons(t79298_g, PCons(t44400_g, PCons(t44077_g, NIL)))))
     t79324_tp = t5809_g("!s (t:A->bool) m n.\n        (FINITE s /\\ CARD s <= m) /\\\n        (FINITE t /\\ CARD t <= n)\n        ==> FINITE(s UNION t) /\\ CARD(s UNION t) <= m + n")
     t79325_ar = (t79324_tp, t79323_tp)
     t9927_g(t79325_ar)
 end
-# source sets.ml:2352:2040899
+# source sets.ml:2352:0
 const t79326_g = let
     t79327_ar = ((t11397_g))(PCons(t76098_g, NIL))
     t79328_ar = t5809_g("a <= n /\\ b <= x * n ==> a + b <= SUC x * n")
@@ -4533,7 +4533,7 @@ const t79326_g = let
     t79388_ar = (t79387_tp, t79386_tp)
     t9927_g(t79388_ar)
 end
-# source sets.ml:2376:2042137
+# source sets.ml:2376:0
 const t79389_g = let
     t79390_ar = ((t76218_g))(NIL)
     t79391_ar = ((t11397_g))(PCons(t78006_g, NIL))
@@ -4565,7 +4565,7 @@ const t79389_g = let
     t79417_ar = (t79416_tp, t79415_tp)
     t9927_g(t79417_ar)
 end
-# source sets.ml:2387:2042641
+# source sets.ml:2387:0
 const t79418_g = let
     t79419_ar = ((t76218_g))(NIL)
     t79420_ar = ((t11397_g))(PCons(t43753_g, PCons(t78788_g, PCons(t77558_g, NIL))))
@@ -4584,7 +4584,7 @@ const t79418_g = let
     t79433_ar = (t79432_tp, t79431_tp)
     t9927_g(t79433_ar)
 end
-# source sets.ml:2396:2042994
+# source sets.ml:2396:0
 const t79434_g = let
     t79435_c = ((t6377_g))(t79418_g)
     t79436_ar = PCons(t79435_c, NIL)
@@ -4594,7 +4594,7 @@ const t79434_g = let
     t79440_ar = (t79439_tp, t79438_tp)
     t9927_g(t79440_ar)
 end
-# source sets.ml:2406:2043441
+# source sets.ml:2406:0
 const t79441_g = let
     t79442_ar = ((t17434_g))(PCons(t76098_g, NIL))
     t79443_ar = ((t11397_g))(PCons(t78651_g, PCons(t77660_g, PCons(t76116_g, NIL))))
@@ -4616,7 +4616,7 @@ const t79441_g = let
     t79459_ar = (t79458_tp, t79457_tp)
     t9927_g(t79459_ar)
 end
-# source sets.ml:2417:2043895
+# source sets.ml:2417:0
 const t79460_g = let
     t79461_ar = ((t40967_g))(PCons(t79441_g, NIL))
     t79462_ar = t11388_g(PCons(t78852_g, PCons(t77660_g, NIL)))
@@ -4625,7 +4625,7 @@ const t79460_g = let
     t79465_ar = (t79464_tp, t79463_tp)
     t9927_g(t79465_ar)
 end
-# source sets.ml:2423:2044127
+# source sets.ml:2423:0
 const t79466_g = let
     t79467_ar = (((t301_g))(t9046_g))(t6550_g)
     t79468_ar = t9477_g(t79467_ar)
@@ -4642,14 +4642,14 @@ const t79466_g = let
     t79479_ar = (t79478_tp, t79477_tp)
     t9927_g(t79479_ar)
 end
-# source sets.ml:2430:2044426
+# source sets.ml:2430:0
 const t79480_g = let
     t79481_tp = t17435_g(PCons(t79466_g, PCons(t44077_g, PCons(t77660_g, NIL))))
     t79482_tp = t5809_g("!(f:A->B) s n.\n        FINITE s /\\ CARD s <= n ==> FINITE(IMAGE f s) /\\ CARD(IMAGE f s) <= n")
     t79483_ar = (t79482_tp, t79481_tp)
     t9927_g(t79483_ar)
 end
-# source sets.ml:2435:2044612
+# source sets.ml:2435:0
 const t79484_g = let
     t79485_ar = ((t17434_g))(NIL)
     t79486_ar = t9360_g(t79441_g)
@@ -4668,21 +4668,21 @@ const t79484_g = let
     t79499_ar = (t79498_tp, t79497_tp)
     t9927_g(t79499_ar)
 end
-# source sets.ml:2446:2044991
+# source sets.ml:2446:0
 const t79500_g = let
     t79501_tp = t17435_g(PCons(t44077_g, PCons(t77660_g, PCons(t79466_g, PCons(t79205_g, NIL)))))
     t79502_tp = t5809_g("!(f:A->B) s t. FINITE t /\\ s SUBSET IMAGE f t ==> CARD s <= CARD t")
     t79503_ar = (t79502_tp, t79501_tp)
     t9927_g(t79503_ar)
 end
-# source sets.ml:2450:2045161
+# source sets.ml:2450:0
 const t79504_g = let
     t79505_tp = ((t40967_g))(PCons(t79441_g, PCons(t77718_g, PCons(t78852_g, NIL))))
     t79506_tp = t5809_g("!(f:A->B) s n.\n        (!x y. x IN s /\\ y IN s /\\ f x = f y ==> x = y)\n        ==> ((IMAGE f s) HAS_SIZE n <=> s HAS_SIZE n)")
     t79507_ar = (t79506_tp, t79505_tp)
     t9927_g(t79507_ar)
 end
-# source sets.ml:2456:2045386
+# source sets.ml:2456:0
 const t79508_g = let
     t79509_ar = (((t8824_g))(t76218_g))(NIL)
     t79510_ar = t5809_g("n - 1 < n <=> ~(n = 0)")
@@ -4735,7 +4735,7 @@ const t79508_g = let
     t79557_ar = (t79556_tp, t79555_tp)
     t9927_g(t79557_ar)
 end
-# source sets.ml:2475:2046193
+# source sets.ml:2475:0
 const t79558_g = let
     t79559_ar = ((t40967_g))(PCons(t79441_g, PCons(t77718_g, NIL)))
     t79560_ar = t5809_g("(p ==> (q <=> s)) /\\ (p /\\ s ==> (r <=> t))\n    ==> ((p /\\ q) /\\ r <=> (p /\\ s) /\\ t)")
@@ -4759,7 +4759,7 @@ const t79558_g = let
     t79578_ar = (t79577_tp, t79576_tp)
     t9927_g(t79578_ar)
 end
-# source sets.ml:2489:2046822
+# source sets.ml:2489:0
 const t79579_g = let
     t79580_c = ((t6377_g))(t11499_g)
     t79581_c = PCons(t79580_c, NIL)
@@ -4777,7 +4777,7 @@ const t79579_g = let
     t79593_ar = (t79592_tp, t79591_tp)
     t9927_g(t79593_ar)
 end
-# source sets.ml:2499:2047248
+# source sets.ml:2499:0
 const t79594_g = let
     t79595_c = t17435_g(PCons(t77660_g, PCons(t79466_g, PCons(t44093_g, PCons(t76881_g, NIL)))))
     t79596_c = PCons(t79595_c, NIL)
@@ -4792,7 +4792,7 @@ const t79594_g = let
     t79605_ar = (t79604_tp, t79603_tp)
     t9927_g(t79605_ar)
 end
-# source sets.ml:2508:2047620
+# source sets.ml:2508:0
 const t79606_g = let
     t79607_c = ((t6377_g))(t11499_g)
     t79608_c = PCons(t79607_c, NIL)
@@ -4810,7 +4810,7 @@ const t79606_g = let
     t79620_ar = (t79619_tp, t79618_tp)
     t9927_g(t79620_ar)
 end
-# source sets.ml:2516:2047966
+# source sets.ml:2516:0
 const t79621_g = let
     t79622_ar = (((t8824_g))(t76218_g))(NIL)
     t79623_ar = t9360_g(t44233_g)
@@ -4833,7 +4833,7 @@ const t79621_g = let
     t79640_ar = (t79639_tp, t79638_tp)
     t9927_g(t79640_ar)
 end
-# source sets.ml:2527:2048453
+# source sets.ml:2527:0
 const t79641_g = let
     t79642_ar = (((t8824_g))(t76218_g))(NIL)
     t79643_ar = ((t11397_g))(PCons(t44157_g, PCons(t79466_g, PCons(t77660_g, PCons(t79508_g, NIL)))))
@@ -4856,7 +4856,7 @@ const t79641_g = let
     t79660_ar = (t79659_tp, t79658_tp)
     t9927_g(t79660_ar)
 end
-# source sets.ml:2544:2049265
+# source sets.ml:2544:0
 const t79661_g = let
     t79662_ar = (((t8824_g))(t76218_g))(NIL)
     t79663_ar = t11320_g(PCons(t45139_g, NIL))
@@ -4916,21 +4916,21 @@ const t79661_g = let
     t79717_ar = (t79716_tp, t79715_tp)
     t9927_g(t79717_ar)
 end
-# source sets.ml:2563:2050191
+# source sets.ml:2563:0
 const t79718_g = let
     t79719_tp = ((t40967_g))(PCons(t79205_g, PCons(t79661_g, PCons(t78852_g, NIL))))
     t79720_tp = t5809_g("!n s:A->bool.\n     (FINITE s ==> n <= CARD s) <=> (?t. t SUBSET s /\\ t HAS_SIZE n)")
     t79721_ar = (t79720_tp, t79719_tp)
     t9927_g(t79721_ar)
 end
-# source sets.ml:2568:2050367
+# source sets.ml:2568:0
 const t79722_g = let
     t79723_tp = t17435_g(PCons(t79661_g, NIL))
     t79724_tp = t5809_g("!s:A->bool. FINITE s ==> !n. n <= CARD s ==> ?t. t SUBSET s /\\ t HAS_SIZE n")
     t79725_ar = (t79724_tp, t79723_tp)
     t9927_g(t79725_ar)
 end
-# source sets.ml:2572:2050512
+# source sets.ml:2572:0
 const t79726_g = let
     t79727_ar = (((t8824_g))(t76218_g))(NIL)
     t79728_ar = ((t11330_g))(PCons(t78852_g, NIL))
@@ -4991,7 +4991,7 @@ const t79726_g = let
     t79783_ar = (t79782_tp, t79781_tp)
     t9927_g(t79783_ar)
 end
-# source sets.ml:2593:2051471
+# source sets.ml:2593:0
 const t79784_g = let
     t79785_ar = ((t11330_g))(NIL)
     t79786_ar = t9360_g(t78189_g)
@@ -5042,7 +5042,7 @@ const t79784_g = let
     t79831_ar = (t79830_tp, t79829_tp)
     t9927_g(t79831_ar)
 end
-# source sets.ml:2611:2052378
+# source sets.ml:2611:0
 const t79832_g = let
     t79833_ar = ((t76218_g))(NIL)
     t79834_ar = ((t6261_g))(t79077_g)
@@ -5063,7 +5063,7 @@ const t79832_g = let
     t79849_ar = (t79848_tp, t79847_tp)
     t9927_g(t79849_ar)
 end
-# source sets.ml:2621:2052887
+# source sets.ml:2621:0
 const t79850_g = let
     t79851_c = ((t40975_g))(NIL)
     t79852_c = PCons(t79851_c, NIL)
@@ -5160,7 +5160,7 @@ end, t79899_ar)
     t79941_ar = (t79940_tp, t79939_tp)
     t9927_g(t79941_ar)
 end
-# source sets.ml:2646:2054219
+# source sets.ml:2646:0
 const t79942_g = let
     t79943_ar = (((t8824_g))(t76218_g))(NIL)
     t79944_ar = ((t11397_g))(PCons(t77516_g, NIL))
@@ -5199,7 +5199,7 @@ const t79942_g = let
     t79977_ar = (t79976_tp, t79975_tp)
     t9927_g(t79977_ar)
 end
-# source sets.ml:2664:2055152
+# source sets.ml:2664:0
 const t79978_g = let
     t79979_ar = ((t40975_g))(PCons(t41022_g, NIL))
     t79980_ar = ((t8574_g))(t9550_g)
@@ -5275,7 +5275,7 @@ const t79978_g = let
     t80050_ar = (t80049_tp, t80048_tp)
     t9927_g(t80050_ar)
 end
-# source sets.ml:2692:2056532
+# source sets.ml:2692:0
 const t80051_g = let
     t80052_ar = t17435_g(NIL)
     t80053_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t76003_g, PCons(t76098_g, PCons(t76078_g, NIL))))))
@@ -5347,14 +5347,14 @@ end, t80076_ar)
     t80113_ar = (t80112_tp, t80111_tp)
     t9927_g(t80113_ar)
 end
-# source sets.ml:2719:2057851
+# source sets.ml:2719:0
 const t80114_g = let
     t80115_tp = t11388_g(PCons(t80051_g, NIL))
     t80116_tp = t5809_g("!s t. FINITE s /\\ FINITE t ==> FINITE {(x:A,y:B) | x IN s /\\ y IN t}")
     t80117_ar = (t80116_tp, t80115_tp)
     t9927_g(t80117_ar)
 end
-# source sets.ml:2723:2057993
+# source sets.ml:2723:0
 const t80118_g = let
     t80119_ar = ((t11397_g))(PCons(t78852_g, NIL))
     t80120_c = t5809_g("CARD(t:B->bool)")
@@ -5374,59 +5374,59 @@ const t80118_g = let
     t80134_ar = (t80133_tp, t80132_tp)
     t9927_g(t80134_ar)
 end
-# source sets.ml:2731:2058309
+# source sets.ml:2731:0
 const t80135_g = let
     t80136_tp = t11388_g(PCons(t78852_g, PCons(t80118_g, PCons(t80114_g, NIL))))
     t80137_tp = t5809_g("!s m t n. s HAS_SIZE m /\\ t HAS_SIZE n\n             ==> {(x:A,y:B) | x IN s /\\ y IN t} HAS_SIZE (m * n)")
     t80138_ar = (t80137_tp, t80136_tp)
     t9927_g(t80138_ar)
 end
-# source sets.ml:2740:2058743
+# source sets.ml:2740:0
 const t80139_evalres = let
     t80140_d = ((t2905_g))(("CROSS", (22, "right")))
     nothing
 end
-# source sets.ml:2742:2058783
+# source sets.ml:2742:0
 const t80141_g = let
     t80142_ar = t5809_g("(s:A->bool) CROSS (t:B->bool) = {x,y | x IN s /\\ y IN t}")
     ((t41122_g))(t80142_ar)
 end
-# source sets.ml:2745:2058873
+# source sets.ml:2745:0
 const t80143_g = let
     t80144_tp = t11320_g(PCons(t80141_g, PCons(t76988_g, NIL)))
     t80145_tp = t5809_g("!(x:A) (y:B) s t. (x,y) IN (s CROSS t) <=> x IN s /\\ y IN t")
     t80146_ar = (t80145_tp, t80144_tp)
     t9927_g(t80146_ar)
 end
-# source sets.ml:2749:2059002
+# source sets.ml:2749:0
 const t80147_g = let
     t80148_tp = t11320_g(PCons(t41529_g, PCons(t80143_g, PCons(t41064_g, PCons(t41068_g, NIL)))))
     t80149_tp = t5809_g("!(p:X#Y) s t. p IN s CROSS t <=> FST p IN s /\\ SND p IN t")
     t80150_ar = (t80149_tp, t80148_tp)
     t9927_g(t80150_ar)
 end
-# source sets.ml:2753:2059149
+# source sets.ml:2753:0
 const t80151_g = let
     t80152_tp = t11320_g(PCons(t80141_g, PCons(t80135_g, NIL)))
     t80153_tp = t5809_g("!(s:A->bool) (t:B->bool) m n.\n        s HAS_SIZE m /\\ t HAS_SIZE n ==> (s CROSS t) HAS_SIZE (m * n)")
     t80154_ar = (t80153_tp, t80152_tp)
     t9927_g(t80154_ar)
 end
-# source sets.ml:2758:2059324
+# source sets.ml:2758:0
 const t80155_g = let
     t80156_tp = t11388_g(PCons(t80141_g, PCons(t80114_g, NIL)))
     t80157_tp = t5809_g("!(s:A->bool) (t:B->bool). FINITE s /\\ FINITE t ==> FINITE(s CROSS t)")
     t80158_ar = (t80157_tp, t80156_tp)
     t9927_g(t80158_ar)
 end
-# source sets.ml:2762:2059461
+# source sets.ml:2762:0
 const t80159_g = let
     t80160_tp = t11388_g(PCons(t80141_g, PCons(t80118_g, NIL)))
     t80161_tp = t5809_g("!(s:A->bool) (t:B->bool). FINITE s /\\ FINITE t ==> CARD(s CROSS t) = CARD s * CARD t")
     t80162_ar = (t80161_tp, t80160_tp)
     t9927_g(t80162_ar)
 end
-# source sets.ml:2766:2059610
+# source sets.ml:2766:0
 const t80163_g = let
     t80164_ar = t17435_g(NIL)
     t80165_ar = t11320_g(PCons(t75995_g, PCons(t41529_g, PCons(t80143_g, PCons(t76070_g, NIL)))))
@@ -5435,28 +5435,28 @@ const t80163_g = let
     t80168_ar = (t80167_tp, t80166_tp)
     t9927_g(t80168_ar)
 end
-# source sets.ml:2771:2059793
+# source sets.ml:2771:0
 const t80169_g = let
     t80170_tp = t11320_g(PCons(t80163_g, NIL))
     t80171_tp = t5809_g("(!s:A->bool. s CROSS {} = {}) /\\ (!t:B->bool. {} CROSS t = {})")
     t80172_ar = (t80171_tp, t80170_tp)
     t9927_g(t80172_ar)
 end
-# source sets.ml:2775:2059919
+# source sets.ml:2775:0
 const t80173_g = let
     t80174_tp = t11320_g(PCons(t75995_g, PCons(t41529_g, PCons(t76112_g, PCons(t80143_g, PCons(t41022_g, NIL))))))
     t80175_tp = t5809_g("!x:A y:B. {x} CROSS {y} = {(x,y)}")
     t80176_ar = (t80175_tp, t80174_tp)
     t9927_g(t80176_ar)
 end
-# source sets.ml:2779:2060055
+# source sets.ml:2779:0
 const t80177_g = let
     t80178_tp = t11320_g(PCons(t80141_g, PCons(t75995_g, PCons(t76988_g, PCons(t41529_g, PCons(t76074_g, NIL))))))
     t80179_tp = t5809_g("(:A) CROSS (:B) = (:A#B)")
     t80180_ar = (t80179_tp, t80178_tp)
     t9927_g(t80180_ar)
 end
-# source sets.ml:2783:2060188
+# source sets.ml:2783:0
 const t80181_g = let
     t80182_ar = (((t8824_g))(t76218_g))(NIL)
     t80183_ar = t11320_g(PCons(t76039_g, PCons(t76116_g, PCons(t41533_g, PCons(t80143_g, NIL)))))
@@ -5498,7 +5498,7 @@ const t80181_g = let
     t80219_ar = (t80218_tp, t80217_tp)
     t9927_g(t80219_ar)
 end
-# source sets.ml:2798:2060869
+# source sets.ml:2798:0
 const t80220_g = let
     t80221_ar = t17435_g(PCons(t77448_g, NIL))
     t80222_ar = t11320_g(PCons(t76056_g, PCons(t80181_g, NIL)))
@@ -5507,7 +5507,7 @@ const t80220_g = let
     t80225_ar = (t80224_tp, t80223_tp)
     t9927_g(t80225_ar)
 end
-# source sets.ml:2804:2061095
+# source sets.ml:2804:0
 const t80226_g = let
     t80227_c = ((t6377_g))(t80177_g)
     t80228_ar = PCons(t80227_c, PCons(t80181_g, PCons(t76272_g, NIL)))
@@ -5516,7 +5516,7 @@ const t80226_g = let
     t80231_ar = (t80230_tp, t80229_tp)
     t9927_g(t80231_ar)
 end
-# source sets.ml:2808:2061240
+# source sets.ml:2808:0
 const t80232_g = let
     t80233_ar = t17435_g(NIL)
     t80234_c = ((t6377_g))(t80177_g)
@@ -5527,28 +5527,28 @@ const t80232_g = let
     t80239_ar = (t80238_tp, t80237_tp)
     t9927_g(t80239_ar)
 end
-# source sets.ml:2813:2061414
+# source sets.ml:2813:0
 const t80240_g = let
     t80241_tp = t11320_g(PCons(t80226_g, NIL))
     t80242_tp = t5809_g("FINITE(:A#A) <=> FINITE(:A)")
     t80243_ar = (t80242_tp, t80241_tp)
     t9927_g(t80243_ar)
 end
-# source sets.ml:2817:2061513
+# source sets.ml:2817:0
 const t80244_g = let
     t80245_tp = t11320_g(PCons(t80232_g, NIL))
     t80246_tp = t5809_g("INFINITE(:A#A) <=> INFINITE(:A)")
     t80247_ar = (t80246_tp, t80245_tp)
     t9927_g(t80247_ar)
 end
-# source sets.ml:2821:2061620
+# source sets.ml:2821:0
 const t80248_g = let
     t80249_tp = t11320_g(PCons(t41529_g, PCons(t80143_g, NIL)))
     t80250_tp = t5809_g("!P s t. (!z:A#B. z IN s CROSS t ==> P z) <=>\n           (!x y. x IN s /\\ y IN t ==> P(x,y))")
     t80251_ar = (t80250_tp, t80249_tp)
     t9927_g(t80251_ar)
 end
-# source sets.ml:2826:2061790
+# source sets.ml:2826:0
 const t80252_g = let
     t80253_c = ((t6377_g))(t11499_g)
     t80254_c = PCons(t80253_c, PCons(t80143_g, NIL))
@@ -5558,7 +5558,7 @@ const t80252_g = let
     t80258_ar = (t80257_tp, t80256_tp)
     t9927_g(t80258_ar)
 end
-# source sets.ml:2831:2061975
+# source sets.ml:2831:0
 const t80259_g = let
     t80260_ar = t17435_g(NIL)
     t80261_ar = t11388_g(PCons(t80141_g, PCons(t75995_g, PCons(t76988_g, PCons(t76039_g, PCons(t41529_g, PCons(t80143_g, PCons(t76070_g, NIL))))))))
@@ -5567,14 +5567,14 @@ const t80259_g = let
     t80264_ar = (t80263_tp, t80262_tp)
     t9927_g(t80264_ar)
 end
-# source sets.ml:2838:2062253
+# source sets.ml:2838:0
 const t80265_g = let
     t80266_tp = t11388_g(PCons(t80259_g, NIL))
     t80267_tp = t5809_g("!(s:A->bool) (t:B->bool) s' t'. s SUBSET s' /\\ t SUBSET t' ==> s CROSS t SUBSET s' CROSS t'")
     t80268_ar = (t80267_tp, t80266_tp)
     t9927_g(t80268_ar)
 end
-# source sets.ml:2842:2062402
+# source sets.ml:2842:0
 const t80269_g = let
     t80270_ar = ((t40967_g))(NIL)
     t80271_c = ((t6377_g))(t76296_g)
@@ -5585,7 +5585,7 @@ const t80269_g = let
     t80276_ar = (t80275_tp, t80274_tp)
     t9927_g(t80276_ar)
 end
-# source sets.ml:2848:2062634
+# source sets.ml:2848:0
 const t80277_g = let
     t80278_ar = (((t8824_g))(t76218_g))(NIL)
     t80279_ar = t11320_g(PCons(t80252_g, PCons(t41064_g, NIL)))
@@ -5603,7 +5603,7 @@ const t80277_g = let
     t80291_ar = (t80290_tp, t80289_tp)
     t9927_g(t80291_ar)
 end
-# source sets.ml:2856:2062970
+# source sets.ml:2856:0
 const t80292_g = let
     t80293_ar = (((t8824_g))(t76218_g))(NIL)
     t80294_ar = t11320_g(PCons(t80252_g, PCons(t41068_g, NIL)))
@@ -5621,7 +5621,7 @@ const t80292_g = let
     t80306_ar = (t80305_tp, t80304_tp)
     t9927_g(t80306_ar)
 end
-# source sets.ml:2864:2063306
+# source sets.ml:2864:0
 const t80307_g = let
     t80308_ar = t17435_g(NIL)
     t80309_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t41533_g, PCons(t80143_g, PCons(t41529_g, PCons(t41022_g, NIL)))))))
@@ -5630,7 +5630,7 @@ const t80307_g = let
     t80312_ar = (t80311_tp, t80310_tp)
     t9927_g(t80312_ar)
 end
-# source sets.ml:2871:2063568
+# source sets.ml:2871:0
 const t80313_g = let
     t80314_ar = ((t8871_g))(t14044_g)
     t80315_ar = ((t8574_g))(t9550_g)
@@ -5641,7 +5641,7 @@ const t80313_g = let
     t80320_ar = (t80319_tp, t80318_tp)
     t9927_g(t80320_ar)
 end
-# source sets.ml:2879:2063892
+# source sets.ml:2879:0
 const t80321_g = let
     t80322_ar = ((t8871_g))(t14044_g)
     t80323_ar = ((t8574_g))(t9550_g)
@@ -5652,7 +5652,7 @@ const t80321_g = let
     t80328_ar = (t80327_tp, t80326_tp)
     t9927_g(t80328_ar)
 end
-# source sets.ml:2887:2064216
+# source sets.ml:2887:0
 const t80329_g = let
     t80330_ar = ((t8871_g))(t14044_g)
     t80331_ar = ((t8574_g))(t9550_g)
@@ -5663,7 +5663,7 @@ const t80329_g = let
     t80336_ar = (t80335_tp, t80334_tp)
     t9927_g(t80336_ar)
 end
-# source sets.ml:2895:2064534
+# source sets.ml:2895:0
 const t80337_g = let
     t80338_ar = ((t8871_g))(t14044_g)
     t80339_ar = t11320_g(PCons(t75995_g, PCons(t76086_g, PCons(t41529_g, PCons(t80143_g, NIL)))))
@@ -5672,7 +5672,7 @@ const t80337_g = let
     t80342_ar = (t80341_tp, t80340_tp)
     t9927_g(t80342_ar)
 end
-# source sets.ml:2901:2064754
+# source sets.ml:2901:0
 const t80343_initres = let
     t80344_ar = ((t76218_g))(NIL)
     t80345_ar = t11320_g(PCons(t76194_g, PCons(t75995_g, PCons(t41529_g, PCons(t76003_g, PCons(t80143_g, NIL))))))
@@ -5686,7 +5686,7 @@ const t80343_initres = let
 end
 const t80352_g = getfield(t80343_initres, 1)
 const t80353_g = getfield(t80343_initres, 2)
-# source sets.ml:2913:2065258
+# source sets.ml:2913:0
 const t80354_initres = let
     t80355_ar = (((t8824_g))(t76218_g))(NIL)
     t80356_ar = ((t11330_g))(PCons(t76204_g, PCons(t75995_g, PCons(t41529_g, PCons(t76003_g, PCons(t80143_g, PCons(t76070_g, NIL)))))))
@@ -5706,38 +5706,38 @@ const t80354_initres = let
 end
 const t80369_g = getfield(t80354_initres, 1)
 const t80370_g = getfield(t80354_initres, 2)
-# source sets.ml:2930:2066060
+# source sets.ml:2930:0
 const t80371_g = let
     t80372_tp = t11320_g(PCons(t76043_g, PCons(t80337_g, PCons(t80163_g, NIL))))
     t80373_tp = t5809_g("!s:A->bool t:B->bool s' t'.\n        DISJOINT (s CROSS t) (s' CROSS t') <=>\n        DISJOINT s s' \\/ DISJOINT t t'")
     t80374_ar = (t80373_tp, t80372_tp)
     t9927_g(t80374_ar)
 end
-# source sets.ml:2942:2066664
+# source sets.ml:2942:0
 const t80375_g = let
     t80376_ar = t5809_g("ARB = (@x:A. F)")
     ((t41122_g))(t80376_ar)
 end
-# source sets.ml:2945:2066712
+# source sets.ml:2945:0
 const t80377_g = let
     t80378_ar = t5809_g("EXTENSIONAL s = {f:A->B | !x. ~(x IN s) ==> f x = ARB}")
     ((t41122_g))(t80378_ar)
 end
-# source sets.ml:2948:2066807
+# source sets.ml:2948:0
 const t80379_g = let
     t80380_tp = t11320_g(PCons(t80377_g, PCons(t76003_g, NIL)))
     t80381_tp = t5809_g("!s f:A->B. f IN EXTENSIONAL s <=> (!x. ~(x IN s) ==> f x = ARB)")
     t80382_ar = (t80381_tp, t80380_tp)
     t9927_g(t80382_ar)
 end
-# source sets.ml:2952:2066947
+# source sets.ml:2952:0
 const t80383_g = let
     t80384_tp = t11388_g(PCons(t80379_g, NIL))
     t80385_tp = t5809_g("!s f:A->B x. f IN EXTENSIONAL s /\\ ~(x IN s) ==> f x = ARB")
     t80386_ar = (t80385_tp, t80384_tp)
     t9927_g(t80386_ar)
 end
-# source sets.ml:2956:2067079
+# source sets.ml:2956:0
 const t80387_g = let
     t80388_ar = t11320_g(PCons(t13527_g, NIL))
     t80389_ar = t11320_g(PCons(t75995_g, PCons(t80379_g, PCons(t76112_g, PCons(t76070_g, NIL)))))
@@ -5746,61 +5746,61 @@ const t80387_g = let
     t80392_ar = (t80391_tp, t80390_tp)
     t9927_g(t80392_ar)
 end
-# source sets.ml:2961:2067244
+# source sets.ml:2961:0
 const t80393_g = let
     t80394_tp = t11320_g(PCons(t80377_g, PCons(t76074_g, PCons(t76003_g, NIL))))
     t80395_tp = t5809_g("!f:A->B. EXTENSIONAL (:A) f")
     t80396_ar = (t80395_tp, t80394_tp)
     t9927_g(t80396_ar)
 end
-# source sets.ml:2965:2067359
+# source sets.ml:2965:0
 const t80397_g = let
     t80398_tp = ((t40967_g))(PCons(t13527_g, PCons(t80383_g, NIL)))
     t80399_tp = t5809_g("!s f g:A->B.\n     f IN EXTENSIONAL s /\\ g IN EXTENSIONAL s /\\ (!x. x IN s ==> f x = g x)\n     ==> f = g")
     t80400_ar = (t80399_tp, t80398_tp)
     t9927_g(t80400_ar)
 end
-# source sets.ml:2975:2067788
+# source sets.ml:2975:0
 const t80401_g = let
     t80402_ar = t5809_g("RESTRICTION s (f:A->B) x = if x IN s then f x else ARB")
     ((t41122_g))(t80402_ar)
 end
-# source sets.ml:2978:2067883
+# source sets.ml:2978:0
 const t80403_g = let
     t80404_tp = t11320_g(PCons(t13527_g, PCons(t80401_g, NIL)))
     t80405_tp = t5809_g("!s (f:A->B). RESTRICTION s f = \\x. if x IN s then f x else ARB")
     t80406_ar = (t80405_tp, t80404_tp)
     t9927_g(t80406_ar)
 end
-# source sets.ml:2982:2068022
+# source sets.ml:2982:0
 const t80407_g = let
     t80408_tp = t11388_g(PCons(t80401_g, NIL))
     t80409_tp = t5809_g("!s f:A->B x. x IN s ==> RESTRICTION s f x = f x")
     t80410_ar = (t80409_tp, t80408_tp)
     t9927_g(t80410_ar)
 end
-# source sets.ml:2986:2068135
+# source sets.ml:2986:0
 const t80411_g = let
     t80412_tp = t11388_g(PCons(t80401_g, NIL))
     t80413_tp = t5809_g("!s f:A->B x. ~(x IN s) ==> RESTRICTION s f x = ARB")
     t80414_ar = (t80413_tp, t80412_tp)
     t9927_g(t80414_ar)
 end
-# source sets.ml:2990:2068253
+# source sets.ml:2990:0
 const t80415_g = let
     t80416_tp = t11388_g(PCons(t80407_g, NIL))
     t80417_tp = t5809_g("!s f:A->B x y. x IN s /\\ f x = y ==> RESTRICTION s f x = y")
     t80418_ar = (t80417_tp, t80416_tp)
     t9927_g(t80418_ar)
 end
-# source sets.ml:2994:2068380
+# source sets.ml:2994:0
 const t80419_g = let
     t80420_tp = t11388_g(PCons(t80379_g, PCons(t80401_g, NIL)))
     t80421_tp = t5809_g("!s f:A->B. RESTRICTION s f IN EXTENSIONAL s")
     t80422_ar = (t80421_tp, t80420_tp)
     t9927_g(t80422_ar)
 end
-# source sets.ml:2998:2068512
+# source sets.ml:2998:0
 const t80423_g = let
     t80424_ar = t17435_g(NIL)
     t80425_ar = t11320_g(PCons(t80401_g, PCons(t13527_g, NIL)))
@@ -5811,7 +5811,7 @@ const t80423_g = let
     t80430_ar = (t80429_tp, t80428_tp)
     t9927_g(t80430_ar)
 end
-# source sets.ml:3003:2068725
+# source sets.ml:3003:0
 const t80431_g = let
     t80432_ar = t17435_g(NIL)
     t80433_ar = t11320_g(PCons(t80379_g, PCons(t13527_g, PCons(t80401_g, NIL))))
@@ -5820,14 +5820,14 @@ const t80431_g = let
     t80436_ar = (t80435_tp, t80434_tp)
     t9927_g(t80436_ar)
 end
-# source sets.ml:3007:2068893
+# source sets.ml:3007:0
 const t80437_g = let
     t80438_tp = t11320_g(PCons(t13527_g, PCons(t80401_g, PCons(t76074_g, NIL))))
     t80439_tp = t5809_g("!f:A->B. RESTRICTION UNIV f = f")
     t80440_ar = (t80439_tp, t80438_tp)
     t9927_g(t80440_ar)
 end
-# source sets.ml:3011:2069011
+# source sets.ml:3011:0
 const t80441_g = let
     t80442_ar = ((t76218_g))(NIL)
     t80443_ar = t11320_g(PCons(t13527_g, PCons(t80401_g, NIL)))
@@ -5836,14 +5836,14 @@ const t80441_g = let
     t80446_ar = (t80445_tp, t80444_tp)
     t9927_g(t80446_ar)
 end
-# source sets.ml:3016:2069196
+# source sets.ml:3016:0
 const t80447_g = let
     t80448_tp = t11320_g(PCons(t80431_g, PCons(t80419_g, NIL)))
     t80449_tp = t5809_g("!s f:A->B. RESTRICTION s (RESTRICTION s f) = RESTRICTION s f")
     t80450_ar = (t80449_tp, t80448_tp)
     t9927_g(t80450_ar)
 end
-# source sets.ml:3020:2069360
+# source sets.ml:3020:0
 const t80451_g = let
     t80452_ar = ((t76218_g))(NIL)
     t80453_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t80401_g, NIL))))
@@ -5852,7 +5852,7 @@ const t80451_g = let
     t80456_ar = (t80455_tp, t80454_tp)
     t9927_g(t80456_ar)
 end
-# source sets.ml:3024:2069528
+# source sets.ml:3024:0
 const t80457_g = let
     t80458_ar = ((t76218_g))(NIL)
     t80459_ar = t11388_g(PCons(t76039_g, PCons(t76150_g, NIL)))
@@ -5863,7 +5863,7 @@ const t80457_g = let
     t80464_ar = (t80463_tp, t80462_tp)
     t9927_g(t80464_ar)
 end
-# source sets.ml:3031:2069771
+# source sets.ml:3031:0
 const t80465_g = let
     t80466_ar = ((t76218_g))(NIL)
     t80467_ar = t11388_g(PCons(t76039_g, PCons(t76150_g, NIL)))
@@ -5874,14 +5874,14 @@ const t80465_g = let
     t80472_ar = (t80471_tp, t80470_tp)
     t9927_g(t80472_ar)
 end
-# source sets.ml:3039:2070050
+# source sets.ml:3039:0
 const t80473_g = let
     t80474_tp = t11388_g(PCons(t80465_g, PCons(t80457_g, NIL)))
     t80475_tp = t5809_g("!f:A->B g:B->C s t.\n        IMAGE f s SUBSET t\n        ==> RESTRICTION s (RESTRICTION t g o RESTRICTION s f) =\n            RESTRICTION s (g o f)")
     t80476_ar = (t80475_tp, t80474_tp)
     t9927_g(t80476_ar)
 end
-# source sets.ml:3046:2070300
+# source sets.ml:3046:0
 const t80477_g = let
     t80478_ar = t17435_g(NIL)
     t80479_ar = t11320_g(PCons(t13527_g, PCons(t80401_g, PCons(t80377_g, PCons(t76003_g, NIL)))))
@@ -5890,7 +5890,7 @@ const t80477_g = let
     t80482_ar = (t80481_tp, t80480_tp)
     t9927_g(t80482_ar)
 end
-# source sets.ml:3052:2070515
+# source sets.ml:3052:0
 const t80483_g = let
     t80484_ar = t17435_g(NIL)
     t80485_ar = t11320_g(PCons(t13527_g, PCons(t80401_g, PCons(t80377_g, PCons(t76003_g, NIL)))))
@@ -5899,19 +5899,19 @@ const t80483_g = let
     t80488_ar = (t80487_tp, t80486_tp)
     t9927_g(t80488_ar)
 end
-# source sets.ml:3062:2070975
+# source sets.ml:3062:0
 const t80489_g = let
     t80490_ar = t5809_g("cartesian_product k s =\n        {f:K->A | EXTENSIONAL k f /\\ !i. i IN k ==> f i IN s i}")
     ((t41122_g))(t80490_ar)
 end
-# source sets.ml:3066:2071108
+# source sets.ml:3066:0
 const t80491_g = let
     t80492_tp = t11320_g(PCons(t80489_g, PCons(t76003_g, NIL)))
     t80493_tp = t5809_g("!k s (x:K->A).\n        x IN cartesian_product k s <=>\n        EXTENSIONAL k x /\\ (!i. i IN k ==> x i IN s i)")
     t80494_ar = (t80493_tp, t80492_tp)
     t9927_g(t80494_ar)
 end
-# source sets.ml:3072:2071305
+# source sets.ml:3072:0
 const t80495_g = let
     t80496_ar = t17435_g(PCons(t76112_g, NIL))
     t80497_ar = t11320_g(PCons(t80489_g, PCons(t76003_g, PCons(t80377_g, NIL))))
@@ -5924,7 +5924,7 @@ const t80495_g = let
     t80504_ar = (t80503_tp, t80502_tp)
     t9927_g(t80504_ar)
 end
-# source sets.ml:3079:2071579
+# source sets.ml:3079:0
 const t80505_g = let
     t80506_ar = ((t76218_g))(NIL)
     t80507_ar = t11320_g(PCons(t80401_g, PCons(t80489_g, PCons(t80377_g, PCons(t76003_g, NIL)))))
@@ -5933,7 +5933,7 @@ const t80505_g = let
     t80510_ar = (t80509_tp, t80508_tp)
     t9927_g(t80510_ar)
 end
-# source sets.ml:3086:2071828
+# source sets.ml:3086:0
 const t80511_g = let
     t80512_ar = ((t17434_g))(NIL)
     t80513_ar = ((t11330_g))(PCons(t13527_g, PCons(t80401_g, NIL)))
@@ -5959,7 +5959,7 @@ const t80511_g = let
     t80533_ar = (t80532_tp, t80531_tp)
     t9927_g(t80533_ar)
 end
-# source sets.ml:3098:2072325
+# source sets.ml:3098:0
 const t80534_g = let
     t80535_ar = t11388_g(NIL)
     t80536_ar = t11320_g(PCons(t80377_g, PCons(t76003_g, NIL)))
@@ -5991,7 +5991,7 @@ const t80534_g = let
     t80562_ar = (t80561_tp, t80560_tp)
     t9927_g(t80562_ar)
 end
-# source sets.ml:3110:2072909
+# source sets.ml:3110:0
 const t80563_g = let
     t80564_ar = t11320_g(PCons(t13527_g, NIL))
     t80565_ar = t11320_g(PCons(t76003_g, PCons(t76112_g, NIL)))
@@ -6002,7 +6002,7 @@ const t80563_g = let
     t80570_ar = (t80569_tp, t80568_tp)
     t9927_g(t80570_ar)
 end
-# source sets.ml:3115:2073136
+# source sets.ml:3115:0
 const t80571_g = let
     t80572_ar = ((t11330_g))(PCons(t75993_g, NIL))
     t80573_ar = t5809_g("k:K->bool")
@@ -6018,14 +6018,14 @@ const t80571_g = let
     t80583_ar = (t80582_tp, t80581_tp)
     t9927_g(t80583_ar)
 end
-# source sets.ml:3124:2073480
+# source sets.ml:3124:0
 const t80584_g = let
     t80585_tp = ((t40967_g))(PCons(t80571_g, NIL))
     t80586_tp = t5809_g("!k s x y:K->A.\n        x IN cartesian_product k s /\\\n        y IN cartesian_product k s\n        ==> (x = y <=> !i. i IN k ==> x i = y i)")
     t80587_ar = (t80586_tp, t80585_tp)
     t9927_g(t80587_ar)
 end
-# source sets.ml:3131:2073710
+# source sets.ml:3131:0
 const t80588_g = let
     t80589_ar = ((t17434_g))(NIL)
     t80590_ar = t11388_g(NIL)
@@ -6079,7 +6079,7 @@ const t80588_g = let
     t80638_ar = (t80637_tp, t80636_tp)
     t9927_g(t80638_ar)
 end
-# source sets.ml:3151:2074675
+# source sets.ml:3151:0
 const t80639_g = let
     t80640_ar = (((t8824_g))(t76218_g))(NIL)
     t80641_c = ((t6377_g))(t76296_g)
@@ -6110,7 +6110,7 @@ const t80639_g = let
     t80666_ar = (t80665_tp, t80664_tp)
     t9927_g(t80666_ar)
 end
-# source sets.ml:3167:2075343
+# source sets.ml:3167:0
 const t80667_g = let
     t80668_ar = ((t76218_g))(NIL)
     t80669_ar = t11320_g(PCons(t75995_g, PCons(t80489_g, PCons(t76086_g, PCons(t76003_g, NIL)))))
@@ -6119,7 +6119,7 @@ const t80667_g = let
     t80672_ar = (t80671_tp, t80670_tp)
     t9927_g(t80672_ar)
 end
-# source sets.ml:3174:2075603
+# source sets.ml:3174:0
 const t80673_g = let
     t80674_ar = t11320_g(PCons(t80393_g, NIL))
     t80675_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t80489_g, PCons(t76003_g, NIL)))))
@@ -6128,7 +6128,7 @@ const t80673_g = let
     t80678_ar = (t80677_tp, t80676_tp)
     t9927_g(t80678_ar)
 end
-# source sets.ml:3179:2075794
+# source sets.ml:3179:0
 const t80679_g = let
     t80680_ar = t17435_g(NIL)
     t80681_ar = t11320_g(PCons(t13527_g, NIL))
@@ -6141,7 +6141,7 @@ const t80679_g = let
     t80688_ar = (t80687_tp, t80686_tp)
     t9927_g(t80688_ar)
 end
-# source sets.ml:3185:2076063
+# source sets.ml:3185:0
 const t80689_g = let
     t80690_ar = t17435_g(NIL)
     t80691_ar = t11320_g(PCons(t13527_g, PCons(t80401_g, NIL)))
@@ -6154,7 +6154,7 @@ const t80689_g = let
     t80698_ar = (t80697_tp, t80696_tp)
     t9927_g(t80698_ar)
 end
-# source sets.ml:3191:2076345
+# source sets.ml:3191:0
 const t80699_g = let
     t80700_ar = ((t40975_g))(PCons(t76112_g, NIL))
     t80701_ar = ((t11330_g))(NIL)
@@ -6200,7 +6200,7 @@ const t80699_g = let
     t80741_ar = (t80740_tp, t80739_tp)
     t9927_g(t80741_ar)
 end
-# source sets.ml:3212:2077283
+# source sets.ml:3212:0
 const t80742_g = let
     t80743_ar = ((t17434_g))(NIL)
     t80744_ar = ((t11330_g))(PCons(t80377_g, PCons(t76003_g, NIL)))
@@ -6253,14 +6253,14 @@ const t80742_g = let
     t80791_ar = (t80790_tp, t80789_tp)
     t9927_g(t80791_ar)
 end
-# source sets.ml:3232:2078221
+# source sets.ml:3232:0
 const t80792_g = let
     t80793_tp = t11388_g(PCons(t80742_g, NIL))
     t80794_tp = t5809_g("!P k (s:K->A->bool).\n        ~(cartesian_product k s = {})\n        ==> ((!i x. i IN k /\\ x IN s i ==> P i x) <=>\n             !z i. z IN cartesian_product k s /\\ i IN k ==> P i (z i))")
     t80795_ar = (t80794_tp, t80793_tp)
     t9927_g(t80795_ar)
 end
-# source sets.ml:3239:2078509
+# source sets.ml:3239:0
 const t80796_g = let
     t80797_ar = t17435_g(NIL)
     t80798_ar = t11388_g(PCons(t80401_g, NIL))
@@ -6273,19 +6273,19 @@ const t80796_g = let
     t80805_ar = (t80804_tp, t80803_tp)
     t9927_g(t80805_ar)
 end
-# source sets.ml:3251:2079081
+# source sets.ml:3251:0
 const t80806_g = let
     t80807_ar = t5809_g("product_map k (f:K->A->B) = \\x. RESTRICTION k (\\i. f i (x i))")
     ((t41122_g))(t80807_ar)
 end
-# source sets.ml:3254:2079182
+# source sets.ml:3254:0
 const t80808_g = let
     t80809_tp = t11388_g(PCons(t80806_g, PCons(t80401_g, PCons(t14248_g, PCons(t13527_g, NIL)))))
     t80810_tp = t5809_g("!(f:K->A->B) k x.\n        product_map k f (RESTRICTION k x) = RESTRICTION k (\\i. f i (x i))")
     t80811_ar = (t80810_tp, t80809_tp)
     t9927_g(t80811_ar)
 end
-# source sets.ml:3259:2079375
+# source sets.ml:3259:0
 const t80812_g = let
     t80813_ar = (((t8824_g))(t76218_g))(NIL)
     t80814_ar = ((t11330_g))(PCons(t80423_g, NIL))
@@ -6314,12 +6314,12 @@ const t80812_g = let
     t80837_ar = (t80836_tp, t80835_tp)
     t9927_g(t80837_ar)
 end
-# source sets.ml:3276:2080159
+# source sets.ml:3276:0
 const t80838_g = let
     t80839_ar = t5809_g("disjoint_union (k:K->bool) (s:K->A->bool) = { (i,x) | i IN k /\\ x IN s i}")
     ((t41122_g))(t80839_ar)
 end
-# source sets.ml:3279:2080275
+# source sets.ml:3279:0
 const t80840_g = let
     t80841_ar = ((t76218_g))(NIL)
     t80842_ar = t11320_g(PCons(t76988_g, NIL))
@@ -6330,7 +6330,7 @@ const t80840_g = let
     t80847_ar = (t80846_tp, t80845_tp)
     t9927_g(t80847_ar)
 end
-# source sets.ml:3286:2080541
+# source sets.ml:3286:0
 const t80848_g = let
     t80849_ar = ((t76218_g))(NIL)
     t80850_c = ((t6377_g))(t76296_g)
@@ -6341,7 +6341,7 @@ const t80848_g = let
     t80855_ar = (t80854_tp, t80853_tp)
     t9927_g(t80855_ar)
 end
-# source sets.ml:3293:2080764
+# source sets.ml:3293:0
 const t80856_g = let
     t80857_ar = ((t76218_g))(NIL)
     t80858_ar = t11320_g(PCons(t80838_g, PCons(t41529_g, PCons(t76988_g, NIL))))
@@ -6364,7 +6364,7 @@ const t80856_g = let
     t80875_ar = (t80874_tp, t80873_tp)
     t9927_g(t80875_ar)
 end
-# source sets.ml:3304:2081227
+# source sets.ml:3304:0
 const t80876_g = let
     t80877_ar = t17435_g(PCons(t41022_g, NIL))
     t80878_ar = t11320_g(PCons(t75995_g, PCons(t80838_g, PCons(t76086_g, PCons(t76003_g, NIL)))))
@@ -6375,7 +6375,7 @@ const t80876_g = let
     t80883_ar = (t80882_tp, t80881_tp)
     t9927_g(t80883_ar)
 end
-# source sets.ml:3312:2081503
+# source sets.ml:3312:0
 const t80884_g = let
     t80885_ar = t17435_g(PCons(t41022_g, NIL))
     t80886_ar = t11320_g(PCons(t75995_g, PCons(t80838_g, PCons(t76078_g, PCons(t76003_g, NIL)))))
@@ -6386,7 +6386,7 @@ const t80884_g = let
     t80891_ar = (t80890_tp, t80889_tp)
     t9927_g(t80891_ar)
 end
-# source sets.ml:3320:2081779
+# source sets.ml:3320:0
 const t80892_g = let
     t80893_ar = ((t76218_g))(NIL)
     t80894_ar = t11320_g(PCons(t75995_g, PCons(t41529_g, PCons(t80838_g, PCons(t76988_g, PCons(t76070_g, NIL))))))
@@ -6395,7 +6395,7 @@ const t80892_g = let
     t80897_ar = (t80896_tp, t80895_tp)
     t9927_g(t80897_ar)
 end
-# source sets.ml:3327:2082022
+# source sets.ml:3327:0
 const t80898_g = let
     t80899_ar = t11320_g(PCons(t76043_g, PCons(t80876_g, PCons(t80892_g, NIL))))
     t80900_ar = ((t8574_g))(t9225_g)
@@ -6404,7 +6404,7 @@ const t80898_g = let
     t80903_ar = (t80902_tp, t80901_tp)
     t9927_g(t80903_ar)
 end
-# source sets.ml:3338:2082525
+# source sets.ml:3338:0
 const t80904_g = let
     t80905_ar = ((t40975_g))(NIL)
     t80906_ar = t5809_g("x:A")
@@ -6525,21 +6525,21 @@ const t80904_g = let
     t81021_ar = (t81020_tp, t81019_tp)
     t9927_g(t81021_ar)
 end
-# source sets.ml:3382:2084663
+# source sets.ml:3382:0
 const t81022_g = let
     t81023_tp = t17435_g(PCons(t80904_g, PCons(t78852_g, NIL)))
     t81024_tp = t5809_g("!s t. FINITE s /\\ FINITE t\n         ==> (CARD {f:A->B | (!x. x IN s ==> f(x) IN t) /\\\n                             (!x. ~(x IN s) ==> (f x = d))} =\n             (CARD t) EXP (CARD s))")
     t81025_ar = (t81024_tp, t81023_tp)
     t9927_g(t81025_ar)
 end
-# source sets.ml:3389:2084923
+# source sets.ml:3389:0
 const t81026_g = let
     t81027_tp = t17435_g(PCons(t80904_g, PCons(t78852_g, NIL)))
     t81028_tp = t5809_g("!s t. FINITE s /\\ FINITE t\n         ==> FINITE {f:A->B | (!x. x IN s ==> f(x) IN t) /\\\n                              (!x. ~(x IN s) ==> (f x = d))}")
     t81029_ar = (t81028_tp, t81027_tp)
     t9927_g(t81029_ar)
 end
-# source sets.ml:3395:2085149
+# source sets.ml:3395:0
 const t81030_g = let
     t81031_ar = t11320_g(PCons(t76074_g, PCons(t76972_g, NIL)))
     t81032_ar = t8160_g(t80904_g)
@@ -6552,21 +6552,21 @@ const t81030_g = let
     t81039_ar = (t81038_tp, t81037_tp)
     t9927_g(t81039_ar)
 end
-# source sets.ml:3401:2085377
+# source sets.ml:3401:0
 const t81040_g = let
     t81041_tp = ((t40967_g))(PCons(t78852_g, PCons(t81030_g, NIL)))
     t81042_tp = t5809_g("FINITE(:A) /\\ FINITE(:B) ==> CARD(:A->B) = CARD(:B) EXP CARD(:A)")
     t81043_ar = (t81042_tp, t81041_tp)
     t9927_g(t81043_ar)
 end
-# source sets.ml:3405:2085526
+# source sets.ml:3405:0
 const t81044_g = let
     t81045_tp = t17435_g(PCons(t81030_g, PCons(t78852_g, NIL)))
     t81046_tp = t5809_g("FINITE(:A) /\\ FINITE(:B) ==> FINITE(:A->B)")
     t81047_ar = (t81046_tp, t81045_tp)
     t9927_g(t81047_ar)
 end
-# source sets.ml:3413:2085898
+# source sets.ml:3413:0
 const t81048_g = let
     t81049_c = t11388_g(PCons(t78852_g, PCons(t78651_g, PCons(t77562_g, PCons(t77448_g, PCons(t48349_g, PCons(t76112_g, PCons(t76070_g, NIL))))))))
     t81050_c = PCons(t81049_c, NIL)
@@ -6581,21 +6581,21 @@ const t81048_g = let
     t81059_ar = (t81058_tp, t81057_tp)
     t9927_g(t81059_ar)
 end
-# source sets.ml:3420:2086179
+# source sets.ml:3420:0
 const t81060_g = let
     t81061_tp = t17435_g(PCons(t81048_g, PCons(t78852_g, NIL)))
     t81062_tp = t5809_g("CARD(:bool) = 2")
     t81063_ar = (t81062_tp, t81061_tp)
     t9927_g(t81063_ar)
 end
-# source sets.ml:3424:2086263
+# source sets.ml:3424:0
 const t81064_g = let
     t81065_tp = t17435_g(PCons(t81048_g, PCons(t78852_g, NIL)))
     t81066_tp = t5809_g("FINITE(:bool)")
     t81067_ar = (t81066_tp, t81065_tp)
     t9927_g(t81067_ar)
 end
-# source sets.ml:3432:2086588
+# source sets.ml:3432:0
 const t81068_g = let
     t81069_ar = ((t8871_g))(t14044_g)
     t81070_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76098_g, PCons(t76070_g, NIL)))))
@@ -6624,21 +6624,21 @@ const t81068_g = let
     t81093_ar = (t81092_tp, t81091_tp)
     t9927_g(t81093_ar)
 end
-# source sets.ml:3444:2087145
+# source sets.ml:3444:0
 const t81094_g = let
     t81095_tp = t17435_g(PCons(t81068_g, PCons(t78852_g, NIL)))
     t81096_tp = t5809_g("!s:A->bool. FINITE s ==> (CARD {t | t SUBSET s} = 2 EXP (CARD s))")
     t81097_ar = (t81096_tp, t81095_tp)
     t9927_g(t81097_ar)
 end
-# source sets.ml:3448:2087287
+# source sets.ml:3448:0
 const t81098_g = let
     t81099_tp = t17435_g(PCons(t81068_g, PCons(t78852_g, NIL)))
     t81100_tp = t5809_g("!s:A->bool. FINITE s ==> FINITE {t | t SUBSET s}")
     t81101_ar = (t81100_tp, t81099_tp)
     t9927_g(t81101_ar)
 end
-# source sets.ml:3452:2087414
+# source sets.ml:3452:0
 const t81102_g = let
     t81103_ar = ((t76218_g))(NIL)
     t81104_ar = t9360_g(t77718_g)
@@ -6665,7 +6665,7 @@ const t81102_g = let
     t81125_ar = (t81124_tp, t81123_tp)
     t9927_g(t81125_ar)
 end
-# source sets.ml:3462:2087875
+# source sets.ml:3462:0
 const t81126_g = let
     t81127_ar = ((t76218_g))(NIL)
     t81128_ar = ((t11397_g))(PCons(t81098_g, NIL))
@@ -6681,7 +6681,7 @@ const t81126_g = let
     t81138_ar = (t81137_tp, t81136_tp)
     t9927_g(t81138_ar)
 end
-# source sets.ml:3468:2088128
+# source sets.ml:3468:0
 const t81139_g = let
     t81140_ar = ((t76218_g))(NIL)
     t81141_ar = (((t11270_g))(PCons(t11521_g, NIL)))(t77452_g)
@@ -6705,7 +6705,7 @@ const t81139_g = let
     t81159_ar = (t81158_tp, t81157_tp)
     t9927_g(t81159_ar)
 end
-# source sets.ml:3477:2088535
+# source sets.ml:3477:0
 const t81160_g = let
     t81161_ar = ((t11330_g))(PCons(t78852_g, NIL))
     t81162_ar = t9360_g(t79326_g)
@@ -6725,7 +6725,7 @@ const t81160_g = let
     t81176_ar = (t81175_tp, t81174_tp)
     t9927_g(t81176_ar)
 end
-# source sets.ml:3489:2089057
+# source sets.ml:3489:0
 const t81177_g = let
     t81178_ar = (((t8824_g))(t76218_g))(NIL)
     t81179_ar = t5809_g("s DELETE (a:A)")
@@ -6770,7 +6770,7 @@ const t81177_g = let
     t81218_ar = (t81217_tp, t81216_tp)
     t9927_g(t81218_ar)
 end
-# source sets.ml:3505:2089785
+# source sets.ml:3505:0
 const t81219_g = let
     t81220_ar = ((t11397_g))(PCons(t81139_g, PCons(t76930_g, PCons(t77660_g, PCons(t76150_g, NIL)))))
     t81221_ar = ((t76218_g))(NIL)
@@ -6802,7 +6802,7 @@ const t81219_g = let
     t81247_ar = (t81246_tp, t81245_tp)
     t9927_g(t81247_ar)
 end
-# source sets.ml:3517:2090378
+# source sets.ml:3517:0
 const t81248_g = let
     t81249_ar = ((t11397_g))(PCons(t44246_g, NIL))
     t81250_ar = ((t11330_g))(PCons(t76316_g, PCons(t77583_g, PCons(t78794_g, NIL))))
@@ -6874,7 +6874,7 @@ const t81248_g = let
     t81316_ar = (t81315_tp, t81314_tp)
     t9927_g(t81316_ar)
 end
-# source sets.ml:3541:2091591
+# source sets.ml:3541:0
 const t81317_g = let
     t81318_ar = ((t11330_g))(NIL)
     t81319_ar = t5809_g("(f:A->B) x = k x")
@@ -6926,7 +6926,7 @@ const t81317_g = let
     t81365_ar = (t81364_tp, t81363_tp)
     t9927_g(t81365_ar)
 end
-# source sets.ml:3563:2092614
+# source sets.ml:3563:0
 const t81366_g = let
     t81367_ar = t17435_g(NIL)
     t81368_ar = t11320_g(PCons(t76039_g, PCons(t80491_g, PCons(t76003_g, PCons(t76082_g, PCons(t76156_g, PCons(t80377_g, PCons(t76003_g, NIL))))))))
@@ -6948,7 +6948,7 @@ const t81366_g = let
     t81384_ar = (t81383_tp, t81382_tp)
     t9927_g(t81384_ar)
 end
-# source sets.ml:3581:2093484
+# source sets.ml:3581:0
 const t81385_g = let
     t81386_ar = ((t76218_g))(NIL)
     t81387_ar = t11320_g(PCons(t43984_g, NIL))
@@ -6957,7 +6957,7 @@ const t81385_g = let
     t81390_ar = (t81389_tp, t81388_tp)
     t9927_g(t81390_ar)
 end
-# source sets.ml:3586:2093624
+# source sets.ml:3586:0
 const t81391_g = let
     t81392_ar = ((t11397_g))(PCons(t81385_g, PCons(t77448_g, PCons(t78651_g, PCons(t77562_g, PCons(t76003_g, PCons(t44032_g, NIL)))))))
     t81393_ar = t11320_g(PCons(t78852_g, NIL))
@@ -6967,7 +6967,7 @@ const t81391_g = let
     t81397_ar = (t81396_tp, t81395_tp)
     t9927_g(t81397_ar)
 end
-# source sets.ml:3592:2093850
+# source sets.ml:3592:0
 const t81398_g = let
     t81399_c = (((t11270_g))(PCons(t78852_g, NIL)))(t81391_g)
     t81400_ar = PCons(t81399_c, NIL)
@@ -6976,7 +6976,7 @@ const t81398_g = let
     t81403_ar = (t81402_tp, t81401_tp)
     t9927_g(t81403_ar)
 end
-# source sets.ml:3596:2093968
+# source sets.ml:3596:0
 const t81404_g = let
     t81405_c = (((t11270_g))(PCons(t78852_g, NIL)))(t81391_g)
     t81406_ar = PCons(t81405_c, NIL)
@@ -6985,7 +6985,7 @@ const t81404_g = let
     t81409_ar = (t81408_tp, t81407_tp)
     t9927_g(t81409_ar)
 end
-# source sets.ml:3600:2094090
+# source sets.ml:3600:0
 const t81410_g = let
     t81411_ar = ((t76218_g))(NIL)
     t81412_ar = t11320_g(PCons(t43982_g, NIL))
@@ -6994,7 +6994,7 @@ const t81410_g = let
     t81415_ar = (t81414_tp, t81413_tp)
     t9927_g(t81415_ar)
 end
-# source sets.ml:3605:2094238
+# source sets.ml:3605:0
 const t81416_g = let
     t81417_c = ((t6377_g))(t44000_g)
     t81418_ar = PCons(t81417_c, PCons(t81391_g, PCons(t43813_g, NIL)))
@@ -7003,7 +7003,7 @@ const t81416_g = let
     t81421_ar = (t81420_tp, t81419_tp)
     t9927_g(t81421_ar)
 end
-# source sets.ml:3609:2094368
+# source sets.ml:3609:0
 const t81422_g = let
     t81423_c = (((t11270_g))(PCons(t78852_g, NIL)))(t81416_g)
     t81424_ar = PCons(t81423_c, NIL)
@@ -7012,7 +7012,7 @@ const t81422_g = let
     t81427_ar = (t81426_tp, t81425_tp)
     t9927_g(t81427_ar)
 end
-# source sets.ml:3613:2094487
+# source sets.ml:3613:0
 const t81428_g = let
     t81429_c = (((t11270_g))(PCons(t78852_g, NIL)))(t81416_g)
     t81430_ar = PCons(t81429_c, NIL)
@@ -7021,7 +7021,7 @@ const t81428_g = let
     t81433_ar = (t81432_tp, t81431_tp)
     t9927_g(t81433_ar)
 end
-# source sets.ml:3617:2094610
+# source sets.ml:3617:0
 const t81434_g = let
     t81435_ar = ((t11397_g))(PCons(t76039_g, PCons(t76003_g, NIL)))
     t81436_ar = t11320_g(PCons(t81422_g, NIL))
@@ -7053,14 +7053,14 @@ const t81434_g = let
     t81462_ar = (t81461_tp, t81460_tp)
     t9927_g(t81462_ar)
 end
-# source sets.ml:3627:2095075
+# source sets.ml:3627:0
 const t81463_g = let
     t81464_tp = t17435_g(PCons(t81434_g, PCons(t43984_g, PCons(t44202_g, NIL))))
     t81465_tp = t5809_g("!s:num->bool. FINITE(s) ==> ?a. ~(a IN s)")
     t81466_ar = (t81465_tp, t81464_tp)
     t9927_g(t81466_ar)
 end
-# source sets.ml:3631:2095191
+# source sets.ml:3631:0
 const t81467_g = let
     t81468_ar = t17435_g(PCons(t44179_g, PCons(t44225_g, PCons(t43994_g, NIL))))
     t81469_ar = t11320_g(PCons(t76056_g, PCons(t81434_g, NIL)))
@@ -7070,7 +7070,7 @@ const t81467_g = let
     t81473_ar = (t81472_tp, t81471_tp)
     t9927_g(t81473_ar)
 end
-# source sets.ml:3636:2095378
+# source sets.ml:3636:0
 const t81474_g = let
     t81475_ar = t17435_g(PCons(t81463_g, PCons(t76074_g, NIL)))
     t81476_ar = t11320_g(PCons(t76056_g, NIL))
@@ -7079,7 +7079,7 @@ const t81474_g = let
     t81479_ar = (t81478_tp, t81477_tp)
     t9927_g(t81479_ar)
 end
-# source sets.ml:3644:2095734
+# source sets.ml:3644:0
 const t81480_g = let
     t81481_ar = t17435_g(PCons(t57635_g, NIL))
     t81482_ar = t11320_g(PCons(t75995_g, PCons(t76074_g, PCons(t76116_g, NIL))))
@@ -7102,7 +7102,7 @@ const t81480_g = let
     t81499_ar = (t81498_tp, t81497_tp)
     t9927_g(t81499_ar)
 end
-# source sets.ml:3655:2096299
+# source sets.ml:3655:0
 const t81500_g = let
     t81501_ar = ((t11330_g))(PCons(t76968_g, PCons(t77448_g, NIL)))
     t81502_ar = t5809_g("b:real <= a")
@@ -7265,7 +7265,7 @@ const t81500_g = let
     t81659_ar = (t81658_tp, t81657_tp)
     t9927_g(t81659_ar)
 end
-# source sets.ml:3713:2099408
+# source sets.ml:3713:0
 const t81660_g = let
     t81661_ar = t11320_g(PCons(t81500_g, PCons(t76308_g, NIL)))
     t81662_ar = (((t11270_g))(PCons(t11517_g, NIL)))(t77452_g)
@@ -7282,7 +7282,7 @@ const t81660_g = let
     t81673_ar = (t81672_tp, t81671_tp)
     t9927_g(t81673_ar)
 end
-# source sets.ml:3724:2099889
+# source sets.ml:3724:0
 const t81674_g = let
     t81675_ar = ((t40975_g))(PCons(t44032_g, PCons(t76104_g, NIL)))
     t81676_ar = ((t11397_g))(NIL)
@@ -7355,7 +7355,7 @@ const t81674_g = let
     t81743_ar = (t81742_tp, t81741_tp)
     t9927_g(t81743_ar)
 end
-# source sets.ml:3746:2100981
+# source sets.ml:3746:0
 const t81744_g = let
     t81745_ar = ((t17434_g))(PCons(t44018_g, NIL))
     t81746_c = ((t6377_g))(t44202_g)
@@ -7480,7 +7480,7 @@ const t81744_g = let
     t81865_ar = (t81864_tp, t81863_tp)
     t9927_g(t81865_ar)
 end
-# source sets.ml:3782:2102849
+# source sets.ml:3782:0
 const t81866_g = let
     t81867_ar = ((t17434_g))(PCons(t44032_g, NIL))
     t81868_ar = t9360_g(t44589_g)
@@ -7504,7 +7504,7 @@ const t81866_g = let
     t81886_ar = (t81885_tp, t81884_tp)
     t9927_g(t81886_ar)
 end
-# source sets.ml:3791:2103271
+# source sets.ml:3791:0
 const t81887_g = let
     t81888_ar = ((t17434_g))(PCons(t77796_g, PCons(t81474_g, NIL)))
     t81889_ar = ((t11330_g))(PCons(t76039_g, PCons(t76150_g, NIL)))
@@ -7564,7 +7564,7 @@ const t81887_g = let
     t81943_ar = (t81942_tp, t81941_tp)
     t9927_g(t81943_ar)
 end
-# source sets.ml:3817:2104738
+# source sets.ml:3817:0
 const t81944_g = let
     t81945_ar = t5809_g("m < SUC m")
     t81946_c = ((t74695_g))(t81945_ar)
@@ -7739,7 +7739,7 @@ end)
     t82113_ar = (t82112_tp, t82111_tp)
     t9927_g(t82113_ar)
 end
-# source sets.ml:3886:2107872
+# source sets.ml:3886:0
 const t82114_g = let
     t82115_ar = ((t17434_g))(NIL)
     t82116_ar = ((t11330_g))(NIL)
@@ -7768,7 +7768,7 @@ const t82114_g = let
     t82139_ar = (t82138_tp, t82137_tp)
     t9927_g(t82139_ar)
 end
-# source sets.ml:3900:2108499
+# source sets.ml:3900:0
 const t82140_g = let
     t82141_c = ((t11397_g))(NIL)
     t82142_c = PCons(t82141_c, NIL)
@@ -7852,17 +7852,17 @@ const t82140_g = let
     t82220_ar = (t82219_tp, t82218_tp)
     t9927_g(t82220_ar)
 end
-# source sets.ml:3940:2110568
+# source sets.ml:3940:0
 const t82221_g = let
     t82222_ar = t5809_g("(set_of_list ([]:A list) = {}) /\\\n   (set_of_list (CONS (h:A) t) = h INSERT (set_of_list t))")
     (((t43648_g))(t54848_g))(t82222_ar)
 end
-# source sets.ml:3944:2110726
+# source sets.ml:3944:0
 const t82223_g = let
     t82224_ar = t5809_g("list_of_set s = @l:A list. set_of_list l = s /\\ LENGTH l = CARD s")
     ((t41122_g))(t82224_ar)
 end
-# source sets.ml:3947:2110832
+# source sets.ml:3947:0
 const t82225_g = let
     t82226_ar = ((t11330_g))(NIL)
     t82231_ar = ((t8739_g))((t82227_a) -> begin
@@ -7900,21 +7900,21 @@ end)
     t82257_ar = (t82256_tp, t82255_tp)
     t9927_g(t82257_ar)
 end
-# source sets.ml:3961:2111446
+# source sets.ml:3961:0
 const t82258_g = let
     t82259_tp = t17435_g(PCons(t82225_g, NIL))
     t82260_tp = t5809_g("!s:A->bool. FINITE(s) ==> (set_of_list(list_of_set s) = s)")
     t82261_ar = (t82260_tp, t82259_tp)
     t9927_g(t82261_ar)
 end
-# source sets.ml:3965:2111581
+# source sets.ml:3965:0
 const t82262_g = let
     t82263_tp = t17435_g(PCons(t82225_g, NIL))
     t82264_tp = t5809_g("!s:A->bool. FINITE(s) ==> (LENGTH(list_of_set s) = CARD s)")
     t82265_ar = (t82264_tp, t82263_tp)
     t9927_g(t82265_ar)
 end
-# source sets.ml:3969:2111716
+# source sets.ml:3969:0
 const t82266_g = let
     t82267_ar = ((t11330_g))(PCons(t76098_g, NIL))
     t82268_ar = t11320_g(PCons(t57346_g, PCons(t82221_g, PCons(t76070_g, NIL))))
@@ -7943,7 +7943,7 @@ end)
     t82289_ar = (t82288_tp, t82287_tp)
     t9927_g(t82289_ar)
 end
-# source sets.ml:3978:2112133
+# source sets.ml:3978:0
 const t82290_g = let
     t82291_ar = ((t11397_g))(PCons(t82221_g, PCons(t76053_g, NIL)))
     t82292_tp = (((t8548_g))(t57309_g))(t82291_ar)
@@ -7951,7 +7951,7 @@ const t82290_g = let
     t82294_ar = (t82293_tp, t82292_tp)
     t9927_g(t82294_ar)
 end
-# source sets.ml:3982:2112269
+# source sets.ml:3982:0
 const t82295_g = let
     t82296_ar = t17435_g(NIL)
     t82297_ar = t11320_g(PCons(t57324_g, PCons(t57420_g, PCons(t57386_g, NIL))))
@@ -7986,7 +7986,7 @@ const t82295_g = let
     t82326_ar = (t82325_tp, t82324_tp)
     t9927_g(t82326_ar)
 end
-# source sets.ml:3997:2112972
+# source sets.ml:3997:0
 const t82327_g = let
     t82328_ar = ((t17434_g))(NIL)
     t82329_ar = t11320_g(PCons(t76098_g, PCons(t76070_g, PCons(t57346_g, PCons(t82221_g, NIL)))))
@@ -7997,14 +7997,14 @@ const t82327_g = let
     t82334_ar = (t82333_tp, t82332_tp)
     t9927_g(t82334_ar)
 end
-# source sets.ml:4003:2113170
+# source sets.ml:4003:0
 const t82335_g = let
     t82336_tp = t11320_g(PCons(t75995_g, PCons(t82327_g, PCons(t76078_g, PCons(t57670_g, NIL)))))
     t82337_tp = t5809_g("!l1 l2:A list.\n        set_of_list(APPEND l1 l2) = set_of_list(l1) UNION set_of_list(l2)")
     t82338_ar = (t82337_tp, t82336_tp)
     t9927_g(t82338_ar)
 end
-# source sets.ml:4008:2113362
+# source sets.ml:4008:0
 const t82339_g = let
     t82340_ar = ((t11330_g))(PCons(t82221_g, PCons(t57330_g, PCons(t76855_g, NIL))))
     t82341_ar = (((t8548_g))(t9225_g))(t57309_g)
@@ -8013,7 +8013,7 @@ const t82339_g = let
     t82344_ar = (t82343_tp, t82342_tp)
     t9927_g(t82344_ar)
 end
-# source sets.ml:4013:2113546
+# source sets.ml:4013:0
 const t82345_g = let
     t82346_ar = t11320_g(PCons(t82221_g, PCons(t57386_g, PCons(t76609_g, NIL))))
     t82347_tp = (((t8548_g))(t57309_g))(t82346_ar)
@@ -8021,7 +8021,7 @@ const t82345_g = let
     t82349_ar = (t82348_tp, t82347_tp)
     t9927_g(t82349_ar)
 end
-# source sets.ml:4018:2113711
+# source sets.ml:4018:0
 const t82350_g = let
     t82351_ar = t11388_g(PCons(t82262_g, PCons(t77448_g, PCons(t78651_g, NIL))))
     t82352_c = ((t6377_g))(t57470_g)
@@ -8032,7 +8032,7 @@ const t82350_g = let
     t82357_ar = (t82356_tp, t82355_tp)
     t9927_g(t82357_ar)
 end
-# source sets.ml:4023:2113875
+# source sets.ml:4023:0
 const t82358_g = let
     t82359_ar = ((t76218_g))(NIL)
     t82360_ar = t11388_g(PCons(t57328_g, PCons(t82221_g, PCons(t57420_g, PCons(t42965_g, PCons(t57386_g, PCons(t43185_g, NIL)))))))
@@ -8057,7 +8057,7 @@ const t82358_g = let
     t82379_ar = (t82378_tp, t82377_tp)
     t9927_g(t82379_ar)
 end
-# source sets.ml:4037:2114552
+# source sets.ml:4037:0
 const t82380_g = let
     t82381_ar = ((t1840_g))("INSERT")
     l82382_fn = ((t522_g))(t82381_ar)
@@ -8082,11 +8082,11 @@ const t82380_g = let
     return t82391_ifr
 end
 end
-# source sets.ml:4043:2114787
+# source sets.ml:4043:0
 const t82392_g = let
     ((t416_g))(t82380_g)
 end
-# source sets.ml:4045:2114824
+# source sets.ml:4045:0
 const t82393_g = let
     l82394_insert_atm = t5809_g("(INSERT):A->(A->bool)->(A->bool)")
     l82395_nil_atm = t5809_g("(EMPTY):A->bool")
@@ -8100,7 +8100,7 @@ const t82393_g = let
     return t450_g(t82401_ar, l82397_l, l82400_nil_tm)
 end
 end
-# source sets.ml:4053:2115079
+# source sets.ml:4053:0
 function t82402_g(t82403_a)
     @nospecialize t82403_a
     t82404_ar = t325_g(t82403_a)
@@ -8108,12 +8108,12 @@ function t82402_g(t82403_a)
     t82406_ar = (t82403_a, t82405_tp)
     return ((t82393_g))(t82406_ar)
 end
-# source sets.ml:4059:2115367
+# source sets.ml:4059:0
 const t82407_g = let
     t82408_ar = t5809_g("pairwise r (s:A->bool) <=> !x y. x IN s /\\ y IN s /\\ ~(x = y) ==> r x y")
     ((t41122_g))(t82408_ar)
 end
-# source sets.ml:4062:2115476
+# source sets.ml:4062:0
 const t82409_g = let
     t82410_ar = t17435_g(NIL)
     t82411_ar = t11320_g(PCons(t82407_g, PCons(t76070_g, NIL)))
@@ -8122,7 +8122,7 @@ const t82409_g = let
     t82414_ar = (t82413_tp, t82412_tp)
     t9927_g(t82414_ar)
 end
-# source sets.ml:4066:2115602
+# source sets.ml:4066:0
 const t82415_g = let
     t82416_ar = t17435_g(NIL)
     t82417_ar = t11320_g(PCons(t82407_g, PCons(t76112_g, NIL)))
@@ -8131,7 +8131,7 @@ const t82415_g = let
     t82420_ar = (t82419_tp, t82418_tp)
     t9927_g(t82420_ar)
 end
-# source sets.ml:4070:2115716
+# source sets.ml:4070:0
 const t82421_g = let
     t82422_ar = ((t76218_g))(NIL)
     t82423_ar = t11320_g(PCons(t82407_g, NIL))
@@ -8140,7 +8140,7 @@ const t82421_g = let
     t82426_ar = (t82425_tp, t82424_tp)
     t9927_g(t82426_ar)
 end
-# source sets.ml:4077:2115918
+# source sets.ml:4077:0
 const t82427_g = let
     t82428_ar = ((t76218_g))(NIL)
     t82429_ar = t11320_g(PCons(t82407_g, NIL))
@@ -8149,7 +8149,7 @@ const t82427_g = let
     t82432_ar = (t82431_tp, t82430_tp)
     t9927_g(t82432_ar)
 end
-# source sets.ml:4081:2116057
+# source sets.ml:4081:0
 const t82433_g = let
     t82434_ar = ((t76218_g))(NIL)
     t82435_ar = t11320_g(PCons(t82407_g, NIL))
@@ -8158,7 +8158,7 @@ const t82433_g = let
     t82438_ar = (t82437_tp, t82436_tp)
     t9927_g(t82438_ar)
 end
-# source sets.ml:4086:2116222
+# source sets.ml:4086:0
 const t82439_g = let
     t82440_ar = t17435_g(NIL)
     t82441_ar = t11320_g(PCons(t82407_g, PCons(t76098_g, NIL)))
@@ -8167,7 +8167,7 @@ const t82439_g = let
     t82444_ar = (t82443_tp, t82442_tp)
     t9927_g(t82444_ar)
 end
-# source sets.ml:4093:2116433
+# source sets.ml:4093:0
 const t82445_g = let
     t82446_ar = t17435_g(NIL)
     t82447_ar = t11320_g(PCons(t82439_g, NIL))
@@ -8176,7 +8176,7 @@ const t82445_g = let
     t82450_ar = (t82449_tp, t82448_tp)
     t9927_g(t82450_ar)
 end
-# source sets.ml:4100:2116689
+# source sets.ml:4100:0
 const t82451_g = let
     t82452_ar = t17435_g(NIL)
     t82453_ar = t11320_g(PCons(t82407_g, PCons(t76116_g, NIL)))
@@ -8185,7 +8185,7 @@ const t82451_g = let
     t82456_ar = (t82455_tp, t82454_tp)
     t9927_g(t82456_ar)
 end
-# source sets.ml:4106:2116882
+# source sets.ml:4106:0
 const t82457_g = let
     t82458_ar = ((t76218_g))(NIL)
     t82459_ar = t11320_g(PCons(t82407_g, NIL))
@@ -8194,7 +8194,7 @@ const t82457_g = let
     t82462_ar = (t82461_tp, t82460_tp)
     t9927_g(t82462_ar)
 end
-# source sets.ml:4112:2117106
+# source sets.ml:4112:0
 const t82463_g = let
     t82464_ar = ((t76218_g))(NIL)
     t82465_ar = t11320_g(PCons(t82407_g, NIL))
@@ -8203,7 +8203,7 @@ const t82463_g = let
     t82468_ar = (t82467_tp, t82466_tp)
     t9927_g(t82468_ar)
 end
-# source sets.ml:4119:2117342
+# source sets.ml:4119:0
 const t82469_g = let
     t82470_ar = ((t17434_g))(NIL)
     t82471_c = (((t8824_g))(t76218_g))(NIL)
@@ -8242,7 +8242,7 @@ const t82469_g = let
     t82504_ar = (t82503_tp, t82502_tp)
     t9927_g(t82504_ar)
 end
-# source sets.ml:4133:2118014
+# source sets.ml:4133:0
 const t82505_g = let
     t82506_c = (((t8824_g))(t76218_g))(NIL)
     t82507_c = PCons(t82506_c, NIL)
@@ -8292,7 +8292,7 @@ const t82505_g = let
     t82551_ar = (t82550_tp, t82549_tp)
     t9927_g(t82551_ar)
 end
-# source sets.ml:4148:2118758
+# source sets.ml:4148:0
 const t82552_g = let
     t82553_ar = t17435_g(NIL)
     t82554_ar = t11320_g(PCons(t76104_g, PCons(t76094_g, NIL)))
@@ -8332,27 +8332,27 @@ const t82552_g = let
     t82588_ar = (t82587_tp, t82586_tp)
     t9927_g(t82588_ar)
 end
-# source sets.ml:4166:2119639
+# source sets.ml:4166:0
 const t82589_evalres = let
     t82590_d = ((t2905_g))(("UNION_OF", (20, "right")))
     nothing
 end
-# source sets.ml:4167:2119681
+# source sets.ml:4167:0
 const t82591_evalres = let
     t82592_d = ((t2905_g))(("INTERSECTION_OF", (20, "right")))
     nothing
 end
-# source sets.ml:4169:2119731
+# source sets.ml:4169:0
 const t82593_g = let
     t82594_ar = t5809_g("P UNION_OF Q =\n   \\s:A->bool. ?u. P u /\\ (!c. c IN u ==> Q c) /\\ UNIONS u = s")
     ((t41122_g))(t82594_ar)
 end
-# source sets.ml:4173:2119845
+# source sets.ml:4173:0
 const t82595_g = let
     t82596_ar = t5809_g("P INTERSECTION_OF Q =\n   \\s:A->bool. ?u. P u /\\ (!c. c IN u ==> Q c) /\\ INTERS u = s")
     ((t41122_g))(t82596_ar)
 end
-# source sets.ml:4177:2119973
+# source sets.ml:4177:0
 const t82597_g = let
     t82598_ar = ((t11397_g))(PCons(t76737_g, PCons(t76112_g, NIL)))
     t82599_ar = t5809_g("{s:A->bool}")
@@ -8366,7 +8366,7 @@ const t82597_g = let
     t82607_ar = (t82606_tp, t82605_tp)
     t9927_g(t82607_ar)
 end
-# source sets.ml:4182:2120172
+# source sets.ml:4182:0
 const t82608_g = let
     t82609_ar = ((t11397_g))(PCons(t76819_g, PCons(t76112_g, NIL)))
     t82610_ar = t5809_g("{s:A->bool}")
@@ -8380,7 +8380,7 @@ const t82608_g = let
     t82618_ar = (t82617_tp, t82616_tp)
     t9927_g(t82618_ar)
 end
-# source sets.ml:4187:2120392
+# source sets.ml:4187:0
 const t82619_g = let
     t82620_ar = t17435_g(NIL)
     t82621_ar = t11320_g(PCons(t82593_g, NIL))
@@ -8389,7 +8389,7 @@ const t82619_g = let
     t82624_ar = (t82623_tp, t82622_tp)
     t9927_g(t82624_ar)
 end
-# source sets.ml:4192:2120556
+# source sets.ml:4192:0
 const t82625_g = let
     t82626_ar = t17435_g(NIL)
     t82627_ar = t11320_g(PCons(t82595_g, NIL))
@@ -8398,7 +8398,7 @@ const t82625_g = let
     t82630_ar = (t82629_tp, t82628_tp)
     t9927_g(t82630_ar)
 end
-# source sets.ml:4198:2120756
+# source sets.ml:4198:0
 const t82631_g = let
     t82632_ar = t17435_g(NIL)
     t82633_ar = t11320_g(PCons(t82593_g, NIL))
@@ -8407,7 +8407,7 @@ const t82631_g = let
     t82636_ar = (t82635_tp, t82634_tp)
     t9927_g(t82636_ar)
 end
-# source sets.ml:4203:2120930
+# source sets.ml:4203:0
 const t82637_g = let
     t82638_ar = t17435_g(NIL)
     t82639_ar = t11320_g(PCons(t82595_g, NIL))
@@ -8416,7 +8416,7 @@ const t82637_g = let
     t82642_ar = (t82641_tp, t82640_tp)
     t9927_g(t82642_ar)
 end
-# source sets.ml:4208:2121125
+# source sets.ml:4208:0
 const t82643_g = let
     t82644_ar = ((t11330_g))(PCons(t76733_g, PCons(t76070_g, NIL)))
     t82645_ar = t5809_g("{}:(A->bool)->bool")
@@ -8430,7 +8430,7 @@ const t82643_g = let
     t82653_ar = (t82652_tp, t82651_tp)
     t9927_g(t82653_ar)
 end
-# source sets.ml:4214:2121342
+# source sets.ml:4214:0
 const t82654_g = let
     t82655_ar = ((t11330_g))(PCons(t76815_g, PCons(t76070_g, NIL)))
     t82656_ar = t5809_g("{}:(A->bool)->bool")
@@ -8444,12 +8444,12 @@ const t82654_g = let
     t82664_ar = (t82663_tp, t82662_tp)
     t9927_g(t82664_ar)
 end
-# source sets.ml:4224:2121823
+# source sets.ml:4224:0
 const t82665_g = let
     t82666_ar = t5809_g("ARBITRARY (s:(A->bool)->bool) <=> T")
     ((t41122_g))(t82666_ar)
 end
-# source sets.ml:4227:2121896
+# source sets.ml:4227:0
 const t82667_g = let
     t82668_ar = (((t8824_g))(t76218_g))(NIL)
     t82669_ar = t5809_g("{u:A->bool | u IN B /\\ u SUBSET s}")
@@ -8478,35 +8478,35 @@ const t82667_g = let
     t82692_ar = (t82691_tp, t82690_tp)
     t9927_g(t82692_ar)
 end
-# source sets.ml:4239:2122389
+# source sets.ml:4239:0
 const t82693_g = let
     t82694_tp = t11388_g(PCons(t82643_g, PCons(t82665_g, NIL)))
     t82695_tp = t5809_g("!P:(A->bool)->bool. (ARBITRARY UNION_OF P) {}")
     t82696_ar = (t82695_tp, t82694_tp)
     t9927_g(t82696_ar)
 end
-# source sets.ml:4243:2122519
+# source sets.ml:4243:0
 const t82697_g = let
     t82698_tp = t11388_g(PCons(t82654_g, PCons(t82665_g, NIL)))
     t82699_tp = t5809_g("!P:(A->bool)->bool. (ARBITRARY INTERSECTION_OF P) UNIV")
     t82700_ar = (t82699_tp, t82698_tp)
     t9927_g(t82700_ar)
 end
-# source sets.ml:4247:2122672
+# source sets.ml:4247:0
 const t82701_g = let
     t82702_tp = t11388_g(PCons(t82597_g, PCons(t82665_g, NIL)))
     t82703_tp = t5809_g("!P s:A->bool. P s ==> (ARBITRARY UNION_OF P) s")
     t82704_ar = (t82703_tp, t82702_tp)
     t9927_g(t82704_ar)
 end
-# source sets.ml:4251:2122799
+# source sets.ml:4251:0
 const t82705_g = let
     t82706_tp = t11388_g(PCons(t82608_g, PCons(t82665_g, NIL)))
     t82707_tp = t5809_g("!P s:A->bool. P s ==> (ARBITRARY INTERSECTION_OF P) s")
     t82708_ar = (t82707_tp, t82706_tp)
     t9927_g(t82708_ar)
 end
-# source sets.ml:4255:2122947
+# source sets.ml:4255:0
 const t82709_g = let
     t82710_ar = ((t11330_g))(PCons(t76867_g, PCons(t76562_g, NIL)))
     t82711_ar = t5809_g("{f y | y IN IMAGE g s} = IMAGE (\\x. f(g x)) s")
@@ -8534,7 +8534,7 @@ const t82709_g = let
     t82733_ar = (t82732_tp, t82731_tp)
     t9927_g(t82733_ar)
 end
-# source sets.ml:4267:2123534
+# source sets.ml:4267:0
 const t82734_g = let
     t82735_ar = t11320_g(PCons(t13483_g, PCons(t76562_g, NIL)))
     t82736_ar = t11320_g(PCons(t82709_g, NIL))
@@ -8543,7 +8543,7 @@ const t82734_g = let
     t82739_ar = (t82738_tp, t82737_tp)
     t9927_g(t82739_ar)
 end
-# source sets.ml:4273:2123784
+# source sets.ml:4273:0
 const t82740_g = let
     t82741_ar = (((t8824_g))(t76218_g))(NIL)
     t82742_ar = t11320_g(PCons(t76168_g, NIL))
@@ -8595,7 +8595,7 @@ const t82740_g = let
     t82788_ar = (t82787_tp, t82786_tp)
     t9927_g(t82788_ar)
 end
-# source sets.ml:4292:2124730
+# source sets.ml:4292:0
 const t82789_g = let
     t82790_ar = t11320_g(PCons(t82740_g, NIL))
     t82791_c = ((t6377_g))(t13527_g)
@@ -8610,7 +8610,7 @@ const t82789_g = let
     t82800_ar = (t82799_tp, t82798_tp)
     t9927_g(t82800_ar)
 end
-# source sets.ml:4300:2125077
+# source sets.ml:4300:0
 const t82801_g = let
     t82802_ar = ((t11330_g))(PCons(t82665_g, NIL))
     t82803_ar = t5809_g("u:(A->bool)->bool")
@@ -8630,7 +8630,7 @@ const t82801_g = let
     t82817_ar = (t82816_tp, t82815_tp)
     t9927_g(t82817_ar)
 end
-# source sets.ml:4308:2125439
+# source sets.ml:4308:0
 const t82818_g = let
     t82819_ar = t11320_g(PCons(t82665_g, PCons(t76070_g, NIL)))
     t82820_ar = ((t11330_g))(PCons(t82665_g, PCons(t76126_g, NIL)))
@@ -8647,7 +8647,7 @@ const t82818_g = let
     t82831_ar = (t82830_tp, t82829_tp)
     t9927_g(t82831_ar)
 end
-# source sets.ml:4317:2125802
+# source sets.ml:4317:0
 const t82832_g = let
     t82833_ar = ((t11330_g))(PCons(t82665_g, NIL))
     t82834_ar = t5809_g("u:(A->bool)->bool")
@@ -8667,7 +8667,7 @@ const t82832_g = let
     t82848_ar = (t82847_tp, t82846_tp)
     t9927_g(t82848_ar)
 end
-# source sets.ml:4326:2126201
+# source sets.ml:4326:0
 const t82849_g = let
     t82850_ar = t11320_g(PCons(t82665_g, PCons(t76070_g, NIL)))
     t82851_ar = ((t11330_g))(PCons(t82665_g, PCons(t76126_g, NIL)))
@@ -8684,7 +8684,7 @@ const t82849_g = let
     t82862_ar = (t82861_tp, t82860_tp)
     t9927_g(t82862_ar)
 end
-# source sets.ml:4335:2126599
+# source sets.ml:4335:0
 const t82863_g = let
     t82864_ar = ((t8574_g))(t9550_g)
     t82865_ar = ((t11397_g))(PCons(t76930_g, PCons(t82665_g, PCons(t76150_g, NIL))))
@@ -8713,7 +8713,7 @@ const t82863_g = let
     t82888_ar = (t82887_tp, t82886_tp)
     t9927_g(t82888_ar)
 end
-# source sets.ml:4351:2127280
+# source sets.ml:4351:0
 const t82889_g = let
     t82890_ar = t17435_g(PCons(t82701_g, NIL))
     t82891_ar = t11320_g(PCons(t82863_g, NIL))
@@ -8722,7 +8722,7 @@ const t82889_g = let
     t82894_ar = (t82893_tp, t82892_tp)
     t9927_g(t82894_ar)
 end
-# source sets.ml:4359:2127605
+# source sets.ml:4359:0
 const t82895_g = let
     t82896_ar = t11320_g(PCons(t76562_g, NIL))
     t82897_ar = t5809_g("(!s. P(UNIV DIFF s)) <=> (!s. P s)")
@@ -8753,7 +8753,7 @@ const t82895_g = let
     t82922_ar = (t82921_tp, t82920_tp)
     t9927_g(t82922_ar)
 end
-# source sets.ml:4375:2128391
+# source sets.ml:4375:0
 const t82923_g = let
     t82924_ar = t17435_g(PCons(t82705_g, NIL))
     t82925_ar = t11320_g(PCons(t82895_g, NIL))
@@ -8762,35 +8762,35 @@ const t82923_g = let
     t82928_ar = (t82927_tp, t82926_tp)
     t9927_g(t82928_ar)
 end
-# source sets.ml:4384:2128777
+# source sets.ml:4384:0
 const t82929_g = let
     t82930_tp = t11388_g(PCons(t82643_g, PCons(t77448_g, NIL)))
     t82931_tp = t5809_g("!P:(A->bool)->bool. (FINITE UNION_OF P) {}")
     t82932_ar = (t82931_tp, t82930_tp)
     t9927_g(t82932_ar)
 end
-# source sets.ml:4388:2128904
+# source sets.ml:4388:0
 const t82933_g = let
     t82934_tp = t11388_g(PCons(t82654_g, PCons(t77448_g, NIL)))
     t82935_tp = t5809_g("!P:(A->bool)->bool. (FINITE INTERSECTION_OF P) UNIV")
     t82936_ar = (t82935_tp, t82934_tp)
     t9927_g(t82936_ar)
 end
-# source sets.ml:4392:2129054
+# source sets.ml:4392:0
 const t82937_g = let
     t82938_tp = t11388_g(PCons(t82597_g, PCons(t77583_g, NIL)))
     t82939_tp = t5809_g("!P s:A->bool. P s ==> (FINITE UNION_OF P) s")
     t82940_ar = (t82939_tp, t82938_tp)
     t9927_g(t82940_ar)
 end
-# source sets.ml:4396:2129177
+# source sets.ml:4396:0
 const t82941_g = let
     t82942_tp = t11388_g(PCons(t82608_g, PCons(t77583_g, NIL)))
     t82943_tp = t5809_g("!P s:A->bool. P s ==> (FINITE INTERSECTION_OF P) s")
     t82944_ar = (t82943_tp, t82942_tp)
     t9927_g(t82944_ar)
 end
-# source sets.ml:4400:2129321
+# source sets.ml:4400:0
 const t82945_g = let
     t82946_ar = ((t11330_g))(PCons(t76867_g, PCons(t76562_g, NIL)))
     t82947_ar = t5809_g("{f y | y IN IMAGE g s} = IMAGE (\\x. f(g x)) s")
@@ -8818,7 +8818,7 @@ const t82945_g = let
     t82969_ar = (t82968_tp, t82967_tp)
     t9927_g(t82969_ar)
 end
-# source sets.ml:4412:2129902
+# source sets.ml:4412:0
 const t82970_g = let
     t82971_ar = t11320_g(PCons(t13483_g, PCons(t76562_g, NIL)))
     t82972_ar = t11320_g(PCons(t82945_g, NIL))
@@ -8827,7 +8827,7 @@ const t82970_g = let
     t82975_ar = (t82974_tp, t82973_tp)
     t9927_g(t82975_ar)
 end
-# source sets.ml:4418:2130140
+# source sets.ml:4418:0
 const t82976_g = let
     t82977_ar = (((t8824_g))(t76218_g))(NIL)
     t82978_ar = t11320_g(PCons(t76168_g, NIL))
@@ -8879,7 +8879,7 @@ const t82976_g = let
     t83024_ar = (t83023_tp, t83022_tp)
     t9927_g(t83024_ar)
 end
-# source sets.ml:4437:2131100
+# source sets.ml:4437:0
 const t83025_g = let
     t83026_ar = t11320_g(PCons(t82976_g, NIL))
     t83027_c = ((t6377_g))(t13527_g)
@@ -8894,7 +8894,7 @@ const t83025_g = let
     t83036_ar = (t83035_tp, t83034_tp)
     t9927_g(t83036_ar)
 end
-# source sets.ml:4445:2131429
+# source sets.ml:4445:0
 const t83037_g = let
     t83038_ar = ((t11330_g))(NIL)
     t83039_ar = t5809_g("u:(A->bool)->bool")
@@ -8914,7 +8914,7 @@ const t83037_g = let
     t83053_ar = (t83052_tp, t83051_tp)
     t9927_g(t83053_ar)
 end
-# source sets.ml:4453:2131782
+# source sets.ml:4453:0
 const t83054_g = let
     t83055_ar = t11320_g(PCons(t77448_g, PCons(t76070_g, NIL)))
     t83056_ar = ((t11330_g))(PCons(t77562_g, PCons(t76126_g, NIL)))
@@ -8931,7 +8931,7 @@ const t83054_g = let
     t83067_ar = (t83066_tp, t83065_tp)
     t9927_g(t83067_ar)
 end
-# source sets.ml:4462:2132137
+# source sets.ml:4462:0
 const t83068_g = let
     t83069_ar = ((t11330_g))(NIL)
     t83070_ar = t5809_g("u:(A->bool)->bool")
@@ -8951,7 +8951,7 @@ const t83068_g = let
     t83084_ar = (t83083_tp, t83082_tp)
     t9927_g(t83084_ar)
 end
-# source sets.ml:4471:2132527
+# source sets.ml:4471:0
 const t83085_g = let
     t83086_ar = t11320_g(PCons(t77448_g, PCons(t76070_g, NIL)))
     t83087_ar = ((t11330_g))(PCons(t77562_g, PCons(t76126_g, NIL)))
@@ -8968,7 +8968,7 @@ const t83085_g = let
     t83098_ar = (t83097_tp, t83096_tp)
     t9927_g(t83098_ar)
 end
-# source sets.ml:4480:2132917
+# source sets.ml:4480:0
 const t83099_g = let
     t83100_ar = ((t8574_g))(t9550_g)
     t83101_ar = ((t11397_g))(PCons(t76930_g, PCons(t77660_g, PCons(t76150_g, NIL))))
@@ -8997,7 +8997,7 @@ const t83099_g = let
     t83124_ar = (t83123_tp, t83122_tp)
     t9927_g(t83124_ar)
 end
-# source sets.ml:4496:2133584
+# source sets.ml:4496:0
 const t83125_g = let
     t83126_ar = t17435_g(PCons(t82937_g, NIL))
     t83127_ar = t11320_g(PCons(t83099_g, NIL))
@@ -9006,7 +9006,7 @@ const t83125_g = let
     t83130_ar = (t83129_tp, t83128_tp)
     t9927_g(t83130_ar)
 end
-# source sets.ml:4504:2133891
+# source sets.ml:4504:0
 const t83131_g = let
     t83132_ar = t11320_g(PCons(t76562_g, NIL))
     t83133_ar = t5809_g("(!s. P(UNIV DIFF s)) <=> (!s. P s)")
@@ -9037,7 +9037,7 @@ const t83131_g = let
     t83158_ar = (t83157_tp, t83156_tp)
     t9927_g(t83158_ar)
 end
-# source sets.ml:4520:2134656
+# source sets.ml:4520:0
 const t83159_g = let
     t83160_ar = t17435_g(PCons(t82941_g, NIL))
     t83161_ar = t11320_g(PCons(t83131_g, NIL))
@@ -9046,7 +9046,7 @@ const t83159_g = let
     t83164_ar = (t83163_tp, t83162_tp)
     t9927_g(t83164_ar)
 end
-# source sets.ml:4533:2135265
+# source sets.ml:4533:0
 const t83165_g = let
     t83166_ar = t11388_g(PCons(t57328_g, PCons(t82221_g, PCons(t78651_g, PCons(t82290_g, NIL)))))
     t83167_ar = (((t8548_g))(t57309_g))(t83166_ar)
@@ -9055,7 +9055,7 @@ const t83165_g = let
     t83170_ar = (t83169_tp, t83168_tp)
     t9927_g(t83170_ar)
 end
-# source sets.ml:4539:2135459
+# source sets.ml:4539:0
 const t83171_g = let
     t83172_ar = t5809_g("~(SUC n <= n)")
     t83173_c = ((t74695_g))(t83172_ar)
@@ -9082,7 +9082,7 @@ const t83171_g = let
     t83194_ar = (t83193_tp, t83192_tp)
     t9927_g(t83194_ar)
 end
-# source sets.ml:4551:2136136
+# source sets.ml:4551:0
 const t83195_g = let
     t83196_ar = ((t40975_g))(PCons(t79135_g, PCons(t79441_g, NIL)))
     t83197_c = ((t40975_g))(PCons(t75995_g, PCons(t76116_g, NIL)))
@@ -9138,14 +9138,14 @@ const t83195_g = let
     t83247_ar = (t83246_tp, t83245_tp)
     t9927_g(t83247_ar)
 end
-# source sets.ml:4571:2137209
+# source sets.ml:4571:0
 const t83248_g = let
     t83249_tp = t11388_g(PCons(t83195_g, NIL))
     t83250_tp = t5809_g("!s f:A->A.\n        FINITE s /\\ (IMAGE f s) SUBSET s\n        ==> ((!y. y IN s ==> ?x. x IN s /\\ (f x = y)) <=>\n             (!x y. x IN s /\\ y IN s /\\ (f x = f y) ==> (x = y)))")
     t83251_ar = (t83250_tp, t83249_tp)
     t9927_g(t83251_ar)
 end
-# source sets.ml:4578:2137472
+# source sets.ml:4578:0
 const t83252_g = let
     t83253_ar = ((t40975_g))(PCons(t75995_g, PCons(t76116_g, NIL)))
     t83254_ar = ((t11397_g))(PCons(t76288_g, PCons(t77660_g, NIL)))
@@ -9168,14 +9168,14 @@ const t83252_g = let
     t83271_ar = (t83270_tp, t83269_tp)
     t9927_g(t83271_ar)
 end
-# source sets.ml:4588:2137892
+# source sets.ml:4588:0
 const t83272_g = let
     t83273_tp = t17435_g(PCons(t83252_g, NIL))
     t83274_tp = t5809_g("!s f:A->A.\n        FINITE s /\\ IMAGE f s = s\n        ==> !x y. x IN s /\\ y IN s /\\ f x = f y ==> x = y")
     t83275_ar = (t83274_tp, t83273_tp)
     t9927_g(t83275_ar)
 end
-# source sets.ml:4594:2138073
+# source sets.ml:4594:0
 const t83276_g = let
     t83277_ar = (((t8824_g))(t76218_g))(NIL)
     t83278_ar = ((t11330_g))(NIL)
@@ -9205,7 +9205,7 @@ const t83276_g = let
     t83302_ar = (t83301_tp, t83300_tp)
     t9927_g(t83302_ar)
 end
-# source sets.ml:4615:2138943
+# source sets.ml:4615:0
 const t83303_g = let
     t83304_ar = ((t40975_g))(PCons(t76039_g, PCons(t76116_g, NIL)))
     t83305_ar = t11320_g(PCons(t76098_g, PCons(t76039_g, PCons(t76116_g, NIL))))
@@ -9264,7 +9264,7 @@ const t83303_g = let
     t83358_ar = (t83357_tp, t83356_tp)
     t9927_g(t83358_ar)
 end
-# source sets.ml:4640:2140171
+# source sets.ml:4640:0
 const t83359_g = let
     t83360_ar = t17435_g(NIL)
     t83361_ar = t11320_g(PCons(t76098_g, PCons(t76070_g, NIL)))
@@ -9273,7 +9273,7 @@ const t83359_g = let
     t83364_ar = (t83363_tp, t83362_tp)
     t9927_g(t83364_ar)
 end
-# source sets.ml:4645:2140384
+# source sets.ml:4645:0
 const t83365_g = let
     t83366_ar = t17435_g(NIL)
     t83367_ar = t11320_g(PCons(t76098_g, PCons(t76070_g, NIL)))
@@ -9282,7 +9282,7 @@ const t83365_g = let
     t83370_ar = (t83369_tp, t83368_tp)
     t9927_g(t83370_ar)
 end
-# source sets.ml:4654:2140835
+# source sets.ml:4654:0
 const t83371_g = let
     t83372_ar = ((t76218_g))(NIL)
     t83373_ar = ((t11330_g))(PCons(t76316_g, PCons(t76855_g, NIL)))
@@ -9313,7 +9313,7 @@ const t83371_g = let
     t83398_ar = (t83397_tp, t83396_tp)
     t9927_g(t83398_ar)
 end
-# source sets.ml:4663:2141251
+# source sets.ml:4663:0
 const t83399_g = let
     t83400_ar = t11320_g(PCons(t76074_g, PCons(t76308_g, NIL)))
     t83401_c = t5809_g("(:A)")
@@ -9328,7 +9328,7 @@ const t83399_g = let
     t83410_ar = (t83409_tp, t83408_tp)
     t9927_g(t83410_ar)
 end
-# source sets.ml:4669:2141482
+# source sets.ml:4669:0
 const t83411_g = let
     t83412_ar = (((t8824_g))(t76218_g))(NIL)
     t83413_ar = t5809_g("{x | x IN u /\\ (f:A->B) x IN t}")
@@ -9359,7 +9359,7 @@ const t83411_g = let
     t83438_ar = (t83437_tp, t83436_tp)
     t9927_g(t83438_ar)
 end
-# source sets.ml:4679:2141929
+# source sets.ml:4679:0
 const t83439_g = let
     t83440_ar = t11320_g(PCons(t76074_g, PCons(t76308_g, NIL)))
     t83441_c = t5809_g("(:B)")
@@ -9376,7 +9376,7 @@ const t83439_g = let
     t83452_ar = (t83451_tp, t83450_tp)
     t9927_g(t83452_ar)
 end
-# source sets.ml:4685:2142142
+# source sets.ml:4685:0
 const t83453_g = let
     t83454_ar = (((t8824_g))(t76218_g))(NIL)
     t83455_c = t5809_g("{}:B->bool")
@@ -9404,7 +9404,7 @@ const t83453_g = let
     t83477_ar = (t83476_tp, t83475_tp)
     t9927_g(t83477_ar)
 end
-# source sets.ml:4695:2142574
+# source sets.ml:4695:0
 const t83478_g = let
     t83479_ar = (((t8824_g))(t76218_g))(NIL)
     t83480_ar = t5809_g("IMAGE (f:A->B) k")
@@ -9452,7 +9452,7 @@ const t83478_g = let
     t83522_ar = (t83521_tp, t83520_tp)
     t9927_g(t83522_ar)
 end
-# source sets.ml:4710:2143253
+# source sets.ml:4710:0
 const t83523_g = let
     t83524_ar = ((t76218_g))(NIL)
     t83525_ar = t11320_g(PCons(t76074_g, PCons(t76308_g, NIL)))
@@ -9472,7 +9472,7 @@ const t83523_g = let
     t83539_ar = (t83538_tp, t83537_tp)
     t9927_g(t83539_ar)
 end
-# source sets.ml:4719:2143547
+# source sets.ml:4719:0
 const t83540_g = let
     t83541_ar = ((t76218_g))(NIL)
     t83542_ar = t11320_g(PCons(t76074_g, PCons(t76308_g, NIL)))
@@ -9492,14 +9492,14 @@ const t83540_g = let
     t83556_ar = (t83555_tp, t83554_tp)
     t9927_g(t83556_ar)
 end
-# source sets.ml:4730:2144052
+# source sets.ml:4730:0
 const t83557_g = let
     t83558_tp = ((t40967_g))(PCons(t83303_g, PCons(t76116_g, PCons(t44027_g, PCons(t83195_g, NIL)))))
     t83559_tp = t5809_g("!s t. FINITE s /\\ FINITE t /\\ CARD s = CARD t\n   ==> ?f:A->B. (!x. x IN s ==> f(x) IN t) /\\\n                (!y. y IN t ==> ?x. x IN s /\\ f x = y) /\\\n                !x y. x IN s /\\ y IN s /\\ (f x = f y) ==> (x = y)")
     t83560_ar = (t83559_tp, t83558_tp)
     t9927_g(t83560_ar)
 end
-# source sets.ml:4737:2144379
+# source sets.ml:4737:0
 const t83561_g = let
     t83562_ar = t17435_g(NIL)
     t83563_ar = t9360_g(t11751_g)
@@ -9521,7 +9521,7 @@ const t83561_g = let
     t83579_ar = (t83578_tp, t83577_tp)
     t9927_g(t83579_ar)
 end
-# source sets.ml:4746:2144858
+# source sets.ml:4746:0
 const t83580_g = let
     t83581_ar = ((t40975_g))(NIL)
     t83582_ar = t5809_g("\\y. if y = b then a else (g:B->A) y")
@@ -9552,7 +9552,7 @@ const t83580_g = let
     t83607_ar = (t83606_tp, t83605_tp)
     t9927_g(t83607_ar)
 end
-# source sets.ml:4761:2145538
+# source sets.ml:4761:0
 const t83608_g = let
     t83609_ar = ((t40975_g))(NIL)
     t83610_ar = t11320_g(NIL)
@@ -9586,7 +9586,7 @@ const t83608_g = let
     t83638_ar = (t83637_tp, t83636_tp)
     t9927_g(t83638_ar)
 end
-# source sets.ml:4783:2146565
+# source sets.ml:4783:0
 const t83639_g = let
     t83640_ar = ((t17434_g))(NIL)
     t83641_ar = t9360_g(t79460_g)
@@ -9603,7 +9603,7 @@ const t83639_g = let
     t83652_ar = (t83651_tp, t83650_tp)
     t9927_g(t83652_ar)
 end
-# source sets.ml:4793:2146928
+# source sets.ml:4793:0
 const t83653_g = let
     t83654_ar = ((t17434_g))(NIL)
     t83655_c = t5809_g("f:A->B")
@@ -9632,7 +9632,7 @@ const t83653_g = let
     t83678_ar = (t83677_tp, t83676_tp)
     t9927_g(t83678_ar)
 end
-# source sets.ml:4805:2147399
+# source sets.ml:4805:0
 const t83679_g = let
     t83680_ar = t17435_g(PCons(t78852_g, NIL))
     t83681_ar = t8160_g(t83653_g)
@@ -9646,7 +9646,7 @@ const t83679_g = let
     t83689_ar = (t83688_tp, t83687_tp)
     t9927_g(t83689_ar)
 end
-# source sets.ml:4819:2147988
+# source sets.ml:4819:0
 const t83690_g = let
     t83691_ar = ((t17434_g))(PCons(t44023_g, NIL))
     t83692_ar = t11320_g(PCons(t76003_g, NIL))
@@ -9698,7 +9698,7 @@ const t83690_g = let
     t83738_ar = (t83737_tp, t83736_tp)
     t9927_g(t83738_ar)
 end
-# source sets.ml:4837:2148867
+# source sets.ml:4837:0
 const t83739_g = let
     t83740_ar = ((t76218_g))(NIL)
     t83741_ar = ((t11397_g))(PCons(t81098_g, NIL))
@@ -9725,32 +9725,32 @@ const t83739_g = let
     t83762_ar = (t83761_tp, t83760_tp)
     t9927_g(t83762_ar)
 end
-# source sets.ml:4848:2149466
+# source sets.ml:4848:0
 const t83763_g = let
     t83764_ar = t5809_g("s <=_c t <=>\n   ?f:A->B. (!x. x IN s ==> f(x) IN t) /\\\n            (!x y. x IN s /\\ y IN s /\\ f(x) = f(y) ==> x = y)")
     ((t41122_g))(t83764_ar)
 end
-# source sets.ml:4853:2149616
+# source sets.ml:4853:0
 const t83765_g = let
     t83766_ar = t5809_g("(s:A->bool) <_c (t:B->bool) <=> s <=_c t /\\ ~(t <=_c s)")
     ((t41122_g))(t83766_ar)
 end
-# source sets.ml:4856:2149705
+# source sets.ml:4856:0
 const t83767_g = let
     t83768_ar = t5809_g("(s:A->bool) =_c (t:B->bool) <=>\n   ?f. (!x. x IN s ==> f(x) IN t) /\\\n       !y. y IN t ==> ?!x. x IN s /\\ (f x = y)")
     ((t41122_g))(t83768_ar)
 end
-# source sets.ml:4861:2149854
+# source sets.ml:4861:0
 const t83769_g = let
     t83770_ar = t5809_g("(s:A->bool) >=_c (t:B->bool) <=> t <=_c s")
     ((t41122_g))(t83770_ar)
 end
-# source sets.ml:4864:2149928
+# source sets.ml:4864:0
 const t83771_g = let
     t83772_ar = t5809_g("(s:A->bool) >_c (t:B->bool) <=> t <_c s")
     ((t41122_g))(t83772_ar)
 end
-# source sets.ml:4867:2150000
+# source sets.ml:4867:0
 const t83773_g = let
     t83774_ar = t17435_g(NIL)
     t83775_ar = t11320_g(PCons(t83763_g, PCons(t77281_g, PCons(t77277_g, PCons(t13922_g, PCons(t14127_g, PCons(t11705_g, NIL)))))))
@@ -9759,7 +9759,7 @@ const t83773_g = let
     t83778_ar = (t83777_tp, t83776_tp)
     t9927_g(t83778_ar)
 end
-# source sets.ml:4873:2150256
+# source sets.ml:4873:0
 const t83779_g = let
     t83780_ar = t17435_g(NIL)
     t83781_ar = t11320_g(PCons(t83769_g, PCons(t83773_g, NIL)))
@@ -9768,24 +9768,24 @@ const t83779_g = let
     t83784_ar = (t83783_tp, t83782_tp)
     t9927_g(t83784_ar)
 end
-# source sets.ml:4877:2150392
+# source sets.ml:4877:0
 const t83785_g = let
     t83786_ar = t5809_g("COUNTABLE (t:A->bool) <=> (:num) >=_c t")
     ((t41122_g))(t83786_ar)
 end
-# source sets.ml:4884:2150711
+# source sets.ml:4884:0
 const t83787_g = let
     t83788_ar = t5809_g("sup s = @a:real. (!x. x IN s ==> x <= a) /\\\n                    !b. (!x. x IN s ==> x <= b) ==> a <= b")
     ((t41122_g))(t83788_ar)
 end
-# source sets.ml:4888:2150846
+# source sets.ml:4888:0
 const t83789_g = let
     t83790_tp = t11388_g(PCons(t83787_g, NIL))
     t83791_tp = t5809_g("!s t. (!b. (!x. x IN s ==> x <= b) <=> (!x. x IN t ==> x <= b))\n         ==> sup s = sup t")
     t83792_ar = (t83791_tp, t83790_tp)
     t9927_g(t83792_ar)
 end
-# source sets.ml:4893:2150981
+# source sets.ml:4893:0
 const t83793_g = let
     t83794_ar = ((t17434_g))(PCons(t76268_g, NIL))
     t83795_ar = t9360_g(t63430_g)
@@ -9801,7 +9801,7 @@ const t83793_g = let
     t83805_ar = (t83804_tp, t83803_tp)
     t9927_g(t83805_ar)
 end
-# source sets.ml:4901:2151304
+# source sets.ml:4901:0
 const t83806_g = let
     t83807_ar = ((t40967_g))(PCons(t63051_g, PCons(t63050_g, NIL)))
     t83808_c = ((t6377_g))(t76268_g)
@@ -9818,42 +9818,42 @@ const t83806_g = let
     t83819_ar = (t83818_tp, t83817_tp)
     t9927_g(t83819_ar)
 end
-# source sets.ml:4909:2151613
+# source sets.ml:4909:0
 const t83820_g = let
     t83821_tp = ((t40967_g))(PCons(t63049_g, PCons(t83793_g, PCons(t83806_g, NIL))))
     t83822_tp = t5809_g("!s. FINITE s /\\ ~(s = {}) ==> (sup s) IN s /\\ !x. x IN s ==> x <= sup s")
     t83823_ar = (t83822_tp, t83821_tp)
     t9927_g(t83823_ar)
 end
-# source sets.ml:4913:2151767
+# source sets.ml:4913:0
 const t83824_g = let
     t83825_tp = t17435_g(PCons(t83820_g, PCons(t63050_g, NIL)))
     t83826_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (a <= sup s <=> ?x. x IN s /\\ a <= x)")
     t83827_ar = (t83826_tp, t83825_tp)
     t9927_g(t83827_ar)
 end
-# source sets.ml:4917:2151916
+# source sets.ml:4917:0
 const t83828_g = let
     t83829_tp = t17435_g(PCons(t83820_g, PCons(t63050_g, NIL)))
     t83830_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (sup s <= a <=> !x. x IN s ==> x <= a)")
     t83831_ar = (t83830_tp, t83829_tp)
     t9927_g(t83831_ar)
 end
-# source sets.ml:4921:2152066
+# source sets.ml:4921:0
 const t83832_g = let
     t83833_tp = t17435_g(PCons(t83820_g, PCons(t64339_g, NIL)))
     t83834_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (a < sup s <=> ?x. x IN s /\\ a < x)")
     t83835_ar = (t83834_tp, t83833_tp)
     t9927_g(t83835_ar)
 end
-# source sets.ml:4925:2152214
+# source sets.ml:4925:0
 const t83836_g = let
     t83837_tp = t17435_g(PCons(t83820_g, PCons(t64343_g, NIL)))
     t83838_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (sup s < a <=> !x. x IN s ==> x < a)")
     t83839_ar = (t83838_tp, t83837_tp)
     t9927_g(t83839_ar)
 end
-# source sets.ml:4929:2152363
+# source sets.ml:4929:0
 const t83840_g = let
     t83841_ar = ((t17434_g))(PCons(t65471_g, PCons(t63049_g, NIL)))
     t83842_ar = t9360_g(t13627_g)
@@ -9866,14 +9866,14 @@ const t83840_g = let
     t83849_ar = (t83848_tp, t83847_tp)
     t9927_g(t83849_ar)
 end
-# source sets.ml:4936:2152628
+# source sets.ml:4936:0
 const t83850_g = let
     t83851_tp = t17435_g(PCons(t83793_g, NIL))
     t83852_tp = t5809_g("!b. ~(s = {}) /\\ (!x. x IN s ==> x <= b) ==> sup s <= b")
     t83853_ar = (t83852_tp, t83851_tp)
     t9927_g(t83853_ar)
 end
-# source sets.ml:4940:2152734
+# source sets.ml:4940:0
 const t83854_g = let
     t83855_ar = (((t8824_g))(t76218_g))(NIL)
     t83856_ar = t5809_g("t:real->bool")
@@ -9888,14 +9888,14 @@ const t83854_g = let
     t83865_ar = (t83864_tp, t83863_tp)
     t9927_g(t83865_ar)
 end
-# source sets.ml:4946:2152970
+# source sets.ml:4946:0
 const t83866_g = let
     t83867_tp = ((t40967_g))(PCons(t83793_g, NIL))
     t83868_tp = t5809_g("!s a b. ~(s = {}) /\\ (!x. x IN s ==> a <= x /\\ x <= b)\n           ==> a <= sup s /\\ sup s <= b")
     t83869_ar = (t83868_tp, t83867_tp)
     t9927_g(t83869_ar)
 end
-# source sets.ml:4951:2153117
+# source sets.ml:4951:0
 const t83870_g = let
     t83871_c = ((t6377_g))(t65725_g)
     t83872_ar = PCons(t83871_c, PCons(t83866_g, NIL))
@@ -9904,7 +9904,7 @@ const t83870_g = let
     t83875_ar = (t83874_tp, t83873_tp)
     t9927_g(t83875_ar)
 end
-# source sets.ml:4955:2153274
+# source sets.ml:4955:0
 const t83876_g = let
     t83877_ar = t11320_g(PCons(t83866_g, NIL))
     t83878_ar = t5809_g("abs(x - l):real <= e <=> l - e <= x /\\ x <= l + e")
@@ -9916,7 +9916,7 @@ const t83876_g = let
     t83884_ar = (t83883_tp, t83882_tp)
     t9927_g(t83884_ar)
 end
-# source sets.ml:4961:2153512
+# source sets.ml:4961:0
 const t83885_g = let
     t83886_ar = t17435_g(PCons(t63048_g, PCons(t63050_g, PCons(t63049_g, NIL))))
     t83887_c = ((t6377_g))(t63049_g)
@@ -9927,7 +9927,7 @@ const t83885_g = let
     t83892_ar = (t83891_tp, t83890_tp)
     t9927_g(t83892_ar)
 end
-# source sets.ml:4968:2153840
+# source sets.ml:4968:0
 const t83893_g = let
     t83894_ar = ((t17434_g))(PCons(t83820_g, PCons(t63051_g, PCons(t63050_g, NIL))))
     t83895_ar = ((t11397_g))(PCons(t83820_g, PCons(t76098_g, PCons(t63048_g, NIL))))
@@ -9946,14 +9946,14 @@ const t83893_g = let
     t83908_ar = (t83907_tp, t83906_tp)
     t9927_g(t83908_ar)
 end
-# source sets.ml:4978:2154336
+# source sets.ml:4978:0
 const t83909_g = let
     t83910_tp = t11388_g(PCons(t83893_g, PCons(t77448_g, NIL)))
     t83911_tp = t5809_g("!a. sup {a} = a")
     t83912_ar = (t83911_tp, t83910_tp)
     t9927_g(t83912_ar)
 end
-# source sets.ml:4982:2154426
+# source sets.ml:4982:0
 const t83913_g = let
     t83914_ar = ((t11330_g))(NIL)
     t83915_ar = t5809_g("!x:real. x IN s ==> x <= c")
@@ -9973,21 +9973,21 @@ const t83913_g = let
     t83929_ar = (t83928_tp, t83927_tp)
     t9927_g(t83929_ar)
 end
-# source sets.ml:4989:2154722
+# source sets.ml:4989:0
 const t83930_g = let
     t83931_tp = ((t40967_g))(PCons(t83793_g, NIL))
     t83932_tp = t5809_g("!s a b y. y IN s /\\ a <= y /\\ (!x. x IN s ==> x <= b) ==> a <= sup s")
     t83933_ar = (t83932_tp, t83931_tp)
     t9927_g(t83933_ar)
 end
-# source sets.ml:4993:2154839
+# source sets.ml:4993:0
 const t83934_g = let
     t83935_tp = ((t40967_g))(PCons(t83793_g, NIL))
     t83936_tp = t5809_g("!s y. ~(s = {}) /\\ (?b. !x. x IN s ==> x <= b)\n         ==> (sup s <= y <=> !x. x IN s ==> x <= y)")
     t83937_ar = (t83936_tp, t83935_tp)
     t9927_g(t83937_ar)
 end
-# source sets.ml:4998:2154989
+# source sets.ml:4998:0
 const t83938_g = let
     t83939_ar = (((t8824_g))(t76218_g))(NIL)
     t83940_ar = t9360_g(t83789_g)
@@ -10002,7 +10002,7 @@ const t83938_g = let
     t83949_ar = (t83948_tp, t83947_tp)
     t9927_g(t83949_ar)
 end
-# source sets.ml:5003:2155194
+# source sets.ml:5003:0
 const t83950_g = let
     t83951_ar = ((t40975_g))(PCons(t83793_g, PCons(t63050_g, NIL)))
     t83952_ar = t11320_g(PCons(t76138_g, PCons(t65761_g, NIL)))
@@ -10015,14 +10015,14 @@ const t83950_g = let
     t83959_ar = (t83958_tp, t83957_tp)
     t9927_g(t83959_ar)
 end
-# source sets.ml:5011:2155511
+# source sets.ml:5011:0
 const t83960_g = let
     t83961_tp = t17435_g(PCons(t83930_g, PCons(t63048_g, NIL)))
     t83962_tp = t5809_g("!s a. (?b. !x. x IN s ==> x <= b) /\\ a IN s ==> a <= sup s")
     t83963_ar = (t83962_tp, t83961_tp)
     t9927_g(t83963_ar)
 end
-# source sets.ml:5015:2155645
+# source sets.ml:5015:0
 const t83964_g = let
     t83965_ar = ((t17434_g))(NIL)
     t83966_ar = (((t8779_g))("sup"))(t9360_g)
@@ -10050,7 +10050,7 @@ const t83964_g = let
     t83988_ar = (t83987_tp, t83986_tp)
     t9927_g(t83988_ar)
 end
-# source sets.ml:5026:2156119
+# source sets.ml:5026:0
 const t83989_g = let
     t83990_ar = t17435_g(PCons(t63051_g, NIL))
     t83991_ar = t11320_g(PCons(t76098_g, PCons(t76070_g, NIL)))
@@ -10063,19 +10063,19 @@ const t83989_g = let
     t83998_ar = (t83997_tp, t83996_tp)
     t9927_g(t83998_ar)
 end
-# source sets.ml:5032:2156395
+# source sets.ml:5032:0
 const t83999_g = let
     t84000_ar = t5809_g("inf s = @a:real. (!x. x IN s ==> a <= x) /\\\n                    !b. (!x. x IN s ==> b <= x) ==> b <= a")
     ((t41122_g))(t84000_ar)
 end
-# source sets.ml:5036:2156530
+# source sets.ml:5036:0
 const t84001_g = let
     t84002_tp = t11388_g(PCons(t83999_g, NIL))
     t84003_tp = t5809_g("!s t. (!a. (!x. x IN s ==> a <= x) <=> (!x. x IN t ==> a <= x))\n         ==> inf s = inf t")
     t84004_ar = (t84003_tp, t84002_tp)
     t9927_g(t84004_ar)
 end
-# source sets.ml:5041:2156665
+# source sets.ml:5041:0
 const t84005_g = let
     t84006_ar = ((t17434_g))(PCons(t63769_g, PCons(t76268_g, PCons(t63842_g, NIL))))
     t84007_c = ((t6377_g))(t76268_g)
@@ -10109,7 +10109,7 @@ const t84005_g = let
     t84035_ar = (t84034_tp, t84033_tp)
     t9927_g(t84035_ar)
 end
-# source sets.ml:5055:2157256
+# source sets.ml:5055:0
 const t84036_g = let
     t84037_ar = ((t40967_g))(PCons(t63051_g, PCons(t63050_g, NIL)))
     t84038_c = ((t6377_g))(t76268_g)
@@ -10126,42 +10126,42 @@ const t84036_g = let
     t84049_ar = (t84048_tp, t84047_tp)
     t9927_g(t84049_ar)
 end
-# source sets.ml:5063:2157565
+# source sets.ml:5063:0
 const t84050_g = let
     t84051_tp = ((t40967_g))(PCons(t84005_g, PCons(t84036_g, PCons(t63049_g, NIL))))
     t84052_tp = t5809_g("!s. FINITE s /\\ ~(s = {}) ==> (inf s) IN s /\\ !x. x IN s ==> inf s <= x")
     t84053_ar = (t84052_tp, t84051_tp)
     t9927_g(t84053_ar)
 end
-# source sets.ml:5067:2157719
+# source sets.ml:5067:0
 const t84054_g = let
     t84055_tp = t17435_g(PCons(t84050_g, PCons(t63050_g, NIL)))
     t84056_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (a <= inf s <=> !x. x IN s ==> a <= x)")
     t84057_ar = (t84056_tp, t84055_tp)
     t9927_g(t84057_ar)
 end
-# source sets.ml:5071:2157868
+# source sets.ml:5071:0
 const t84058_g = let
     t84059_tp = t17435_g(PCons(t84050_g, PCons(t63050_g, NIL)))
     t84060_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (inf s <= a <=> ?x. x IN s /\\ x <= a)")
     t84061_ar = (t84060_tp, t84059_tp)
     t9927_g(t84061_ar)
 end
-# source sets.ml:5075:2158017
+# source sets.ml:5075:0
 const t84062_g = let
     t84063_tp = t17435_g(PCons(t84050_g, PCons(t64339_g, NIL)))
     t84064_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (a < inf s <=> !x. x IN s ==> a < x)")
     t84065_ar = (t84064_tp, t84063_tp)
     t9927_g(t84065_ar)
 end
-# source sets.ml:5079:2158166
+# source sets.ml:5079:0
 const t84066_g = let
     t84067_tp = t17435_g(PCons(t84050_g, PCons(t64343_g, NIL)))
     t84068_tp = t5809_g("!s a. FINITE s /\\ ~(s = {}) ==> (inf s < a <=> ?x. x IN s /\\ x < a)")
     t84069_ar = (t84068_tp, t84067_tp)
     t9927_g(t84069_ar)
 end
-# source sets.ml:5083:2158314
+# source sets.ml:5083:0
 const t84070_g = let
     t84071_ar = ((t17434_g))(PCons(t65471_g, PCons(t63049_g, NIL)))
     t84072_ar = t9360_g(t13627_g)
@@ -10174,14 +10174,14 @@ const t84070_g = let
     t84079_ar = (t84078_tp, t84077_tp)
     t9927_g(t84079_ar)
 end
-# source sets.ml:5090:2158579
+# source sets.ml:5090:0
 const t84080_g = let
     t84081_tp = t17435_g(PCons(t84005_g, NIL))
     t84082_tp = t5809_g("!b. ~(s = {}) /\\ (!x. x IN s ==> b <= x) ==> b <= inf s")
     t84083_ar = (t84082_tp, t84081_tp)
     t9927_g(t84083_ar)
 end
-# source sets.ml:5094:2158685
+# source sets.ml:5094:0
 const t84084_g = let
     t84085_ar = (((t8824_g))(t76218_g))(NIL)
     t84086_ar = t5809_g("s:real->bool")
@@ -10196,14 +10196,14 @@ const t84084_g = let
     t84095_ar = (t84094_tp, t84093_tp)
     t9927_g(t84095_ar)
 end
-# source sets.ml:5100:2158921
+# source sets.ml:5100:0
 const t84096_g = let
     t84097_tp = ((t40967_g))(PCons(t84005_g, NIL))
     t84098_tp = t5809_g("!s a b. ~(s = {}) /\\ (!x. x IN s ==> a <= x /\\ x <= b)\n           ==> a <= inf s /\\ inf s <= b")
     t84099_ar = (t84098_tp, t84097_tp)
     t9927_g(t84099_ar)
 end
-# source sets.ml:5105:2159068
+# source sets.ml:5105:0
 const t84100_g = let
     t84101_c = ((t6377_g))(t65725_g)
     t84102_ar = PCons(t84101_c, PCons(t84096_g, NIL))
@@ -10212,7 +10212,7 @@ const t84100_g = let
     t84105_ar = (t84104_tp, t84103_tp)
     t9927_g(t84105_ar)
 end
-# source sets.ml:5109:2159225
+# source sets.ml:5109:0
 const t84106_g = let
     t84107_ar = t11320_g(PCons(t84096_g, NIL))
     t84108_ar = t5809_g("abs(x - l):real <= e <=> l - e <= x /\\ x <= l + e")
@@ -10224,14 +10224,14 @@ const t84106_g = let
     t84114_ar = (t84113_tp, t84112_tp)
     t9927_g(t84114_ar)
 end
-# source sets.ml:5115:2159463
+# source sets.ml:5115:0
 const t84115_g = let
     t84116_tp = ((t40967_g))(PCons(t84058_g, PCons(t84054_g, NIL)))
     t84117_tp = t5809_g("!s. FINITE s /\\ ~(s = {})\n       ==> (inf s = a <=> a IN s /\\ !y. y IN s ==> a <= y)")
     t84118_ar = (t84117_tp, t84116_tp)
     t9927_g(t84118_ar)
 end
-# source sets.ml:5120:2159638
+# source sets.ml:5120:0
 const t84119_g = let
     t84120_ar = ((t17434_g))(PCons(t84050_g, PCons(t63051_g, PCons(t63050_g, NIL))))
     t84121_ar = ((t11397_g))(PCons(t84050_g, PCons(t76098_g, PCons(t63048_g, NIL))))
@@ -10250,14 +10250,14 @@ const t84119_g = let
     t84134_ar = (t84133_tp, t84132_tp)
     t9927_g(t84134_ar)
 end
-# source sets.ml:5130:2160134
+# source sets.ml:5130:0
 const t84135_g = let
     t84136_tp = t11388_g(PCons(t84119_g, PCons(t77448_g, NIL)))
     t84137_tp = t5809_g("!a. inf {a} = a")
     t84138_ar = (t84137_tp, t84136_tp)
     t9927_g(t84138_ar)
 end
-# source sets.ml:5134:2160224
+# source sets.ml:5134:0
 const t84139_g = let
     t84140_ar = ((t11330_g))(NIL)
     t84141_ar = t5809_g("!x:real. x IN s ==> c <= x")
@@ -10277,7 +10277,7 @@ const t84139_g = let
     t84155_ar = (t84154_tp, t84153_tp)
     t9927_g(t84155_ar)
 end
-# source sets.ml:5141:2160520
+# source sets.ml:5141:0
 const t84156_g = let
     t84157_ar = ((t11397_g))(PCons(t83893_g, PCons(t84119_g, PCons(t77448_g, NIL))))
     t84158_c = (((t8548_g))(t9550_g))(t84157_ar)
@@ -10303,21 +10303,21 @@ const t84156_g = let
     t84178_ar = (t84177_tp, t84176_tp)
     t9927_g(t84178_ar)
 end
-# source sets.ml:5152:2160996
+# source sets.ml:5152:0
 const t84179_g = let
     t84180_tp = ((t40967_g))(PCons(t84005_g, NIL))
     t84181_tp = t5809_g("!s a b y. y IN s /\\ y <= b /\\ (!x. x IN s ==> a <= x) ==> inf s <= b")
     t84182_ar = (t84181_tp, t84180_tp)
     t9927_g(t84182_ar)
 end
-# source sets.ml:5156:2161113
+# source sets.ml:5156:0
 const t84183_g = let
     t84184_tp = ((t40967_g))(PCons(t84005_g, NIL))
     t84185_tp = t5809_g("!s y. ~(s = {}) /\\ (?b. !x. x IN s ==> b <= x)\n         ==> (y <= inf s <=> !x. x IN s ==> y <= x)")
     t84186_ar = (t84185_tp, t84184_tp)
     t9927_g(t84186_ar)
 end
-# source sets.ml:5161:2161263
+# source sets.ml:5161:0
 const t84187_g = let
     t84188_ar = (((t8824_g))(t76218_g))(NIL)
     t84189_ar = t9360_g(t84001_g)
@@ -10332,7 +10332,7 @@ const t84187_g = let
     t84198_ar = (t84197_tp, t84196_tp)
     t9927_g(t84198_ar)
 end
-# source sets.ml:5166:2161468
+# source sets.ml:5166:0
 const t84199_g = let
     t84200_ar = ((t40975_g))(PCons(t84005_g, PCons(t63050_g, NIL)))
     t84201_ar = t11320_g(PCons(t76138_g, PCons(t65752_g, NIL)))
@@ -10345,14 +10345,14 @@ const t84199_g = let
     t84208_ar = (t84207_tp, t84206_tp)
     t9927_g(t84208_ar)
 end
-# source sets.ml:5174:2161785
+# source sets.ml:5174:0
 const t84209_g = let
     t84210_tp = t17435_g(PCons(t84179_g, PCons(t63048_g, NIL)))
     t84211_tp = t5809_g("!s a. (?b. !x. x IN s ==> b <= x) /\\ a IN s ==> inf s <= a")
     t84212_ar = (t84211_tp, t84210_tp)
     t9927_g(t84212_ar)
 end
-# source sets.ml:5178:2161919
+# source sets.ml:5178:0
 const t84213_g = let
     t84214_ar = ((t17434_g))(NIL)
     t84215_ar = (((t8779_g))("inf"))(t9360_g)
@@ -10380,7 +10380,7 @@ const t84213_g = let
     t84237_ar = (t84236_tp, t84235_tp)
     t9927_g(t84237_ar)
 end
-# source sets.ml:5189:2162393
+# source sets.ml:5189:0
 const t84238_g = let
     t84239_ar = t17435_g(PCons(t63051_g, NIL))
     t84240_ar = t11320_g(PCons(t76098_g, PCons(t76070_g, NIL)))
@@ -10393,27 +10393,27 @@ const t84238_g = let
     t84247_ar = (t84246_tp, t84245_tp)
     t9927_g(t84247_ar)
 end
-# source sets.ml:5199:2162910
+# source sets.ml:5199:0
 const t84248_evalres = let
     t84249_d = ((t2905_g))(("has_inf", (12, "right")))
     nothing
 end
-# source sets.ml:5200:2162952
+# source sets.ml:5200:0
 const t84250_evalres = let
     t84251_d = ((t2905_g))(("has_sup", (12, "right")))
     nothing
 end
-# source sets.ml:5202:2162995
+# source sets.ml:5202:0
 const t84252_g = let
     t84253_ar = t5809_g("s has_inf b <=> (!c. (!x:real. x IN s ==> c <= x) <=> c <= b)")
     ((t41122_g))(t84253_ar)
 end
-# source sets.ml:5205:2163093
+# source sets.ml:5205:0
 const t84254_g = let
     t84255_ar = t5809_g("s has_sup b <=> (!c. (!x:real. x IN s ==> x <= c) <=> b <= c)")
     ((t41122_g))(t84255_ar)
 end
-# source sets.ml:5208:2163191
+# source sets.ml:5208:0
 const t84256_g = let
     t84257_ar = t17435_g(PCons(t63048_g, NIL))
     t84258_ar = t11320_g(PCons(t84252_g, NIL))
@@ -10424,7 +10424,7 @@ const t84256_g = let
     t84263_ar = (t84262_tp, t84261_tp)
     t9927_g(t84263_ar)
 end
-# source sets.ml:5212:2163340
+# source sets.ml:5212:0
 const t84264_g = let
     t84265_ar = t17435_g(PCons(t63048_g, NIL))
     t84266_ar = t11320_g(PCons(t84254_g, NIL))
@@ -10435,7 +10435,7 @@ const t84264_g = let
     t84271_ar = (t84270_tp, t84269_tp)
     t9927_g(t84271_ar)
 end
-# source sets.ml:5216:2163489
+# source sets.ml:5216:0
 const t84272_g = let
     t84273_ar = ((t11397_g))(NIL)
     t84274_ar = t5809_g("l:real")
@@ -10493,7 +10493,7 @@ const t84272_g = let
     t84326_ar = (t84325_tp, t84324_tp)
     t9927_g(t84326_ar)
 end
-# source sets.ml:5237:2164329
+# source sets.ml:5237:0
 const t84327_g = let
     t84328_ar = ((t11397_g))(NIL)
     t84329_ar = t5809_g("l:real")
@@ -10551,21 +10551,21 @@ const t84327_g = let
     t84381_ar = (t84380_tp, t84379_tp)
     t9927_g(t84381_ar)
 end
-# source sets.ml:5259:2165173
+# source sets.ml:5259:0
 const t84382_g = let
     t84383_tp = t17435_g(PCons(t84272_g, NIL))
     t84384_tp = t5809_g("!s. (?l. s has_inf l) <=> ~(s = {}) /\\ (?b. !x. x IN s ==> b <= x)")
     t84385_ar = (t84384_tp, t84383_tp)
     t9927_g(t84385_ar)
 end
-# source sets.ml:5263:2165297
+# source sets.ml:5263:0
 const t84386_g = let
     t84387_tp = t17435_g(PCons(t84327_g, NIL))
     t84388_tp = t5809_g("!s. (?l. s has_sup l) <=> ~(s = {}) /\\ (?b. !x. x IN s ==> x <= b)")
     t84389_ar = (t84388_tp, t84387_tp)
     t9927_g(t84389_ar)
 end
-# source sets.ml:5267:2165421
+# source sets.ml:5267:0
 const t84390_g = let
     t84391_ar = ((t40967_g))(PCons(t84213_g, NIL))
     t84392_ar = t11320_g(PCons(t84272_g, NIL))
@@ -10574,14 +10574,14 @@ const t84390_g = let
     t84395_ar = (t84394_tp, t84393_tp)
     t9927_g(t84395_ar)
 end
-# source sets.ml:5271:2165566
+# source sets.ml:5271:0
 const t84396_g = let
     t84397_tp = ((t40967_g))(PCons(t84327_g, PCons(t83964_g, NIL)))
     t84398_tp = t5809_g("!s l c. s has_sup l /\\ c < l ==> ?x. x IN s /\\ c < x")
     t84399_ar = (t84398_tp, t84397_tp)
     t9927_g(t84399_ar)
 end
-# source sets.ml:5275:2165694
+# source sets.ml:5275:0
 const t84400_g = let
     t84401_ar = ((t11397_g))(NIL)
     t84402_ar = t5809_g("l:real")
@@ -10643,7 +10643,7 @@ const t84400_g = let
     t84458_ar = (t84457_tp, t84456_tp)
     t9927_g(t84458_ar)
 end
-# source sets.ml:5296:2166571
+# source sets.ml:5296:0
 const t84459_g = let
     t84460_ar = ((t11397_g))(NIL)
     t84461_ar = t5809_g("l:real")
@@ -10705,21 +10705,21 @@ const t84459_g = let
     t84517_ar = (t84516_tp, t84515_tp)
     t9927_g(t84517_ar)
 end
-# source sets.ml:5317:2167448
+# source sets.ml:5317:0
 const t84518_g = let
     t84519_tp = ((t40967_g))(PCons(t84400_g, PCons(t65471_g, NIL)))
     t84520_tp = t5809_g("!s t l m. s has_inf l /\\ t has_inf m /\\\n             (!y. y IN t ==> ?x. x IN s /\\ x <= y)\n             ==> l <= m")
     t84521_ar = (t84520_tp, t84519_tp)
     t9927_g(t84521_ar)
 end
-# source sets.ml:5323:2167627
+# source sets.ml:5323:0
 const t84522_g = let
     t84523_tp = ((t40967_g))(PCons(t84459_g, PCons(t65471_g, NIL)))
     t84524_tp = t5809_g("!s t l m. s has_sup l /\\ t has_sup m /\\\n             (!y. y IN t ==> ?x. x IN s /\\ y <= x)\n             ==> m <= l")
     t84525_ar = (t84524_tp, t84523_tp)
     t9927_g(t84525_ar)
 end
-# source sets.ml:5334:2168126
+# source sets.ml:5334:0
 const t84526_initres = let
     l84531_const_of_var = (t84527_a) -> begin
     @nospecialize t84527_a
@@ -10853,4 +10853,4 @@ end
 end
 const t84610_g = getfield(t84526_initres, 1)
 const t84611_g = getfield(t84526_initres, 2)
-# source sets.ml:5369:2169675
+# source sets.ml:5369:0

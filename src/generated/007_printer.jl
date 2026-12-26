@@ -1,6 +1,6 @@
 # Generated from HOL Light source `printer.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source printer.ml:18:98582
+# source printer.ml:18:0
 const t2715_initres = let
     l2718_charcode = (t2716_a) -> begin
     @nospecialize t2716_a
@@ -117,7 +117,7 @@ const t2797_g = getfield(t2715_initres, 4)
 const t2798_g = getfield(t2715_initres, 5)
 const t2799_g = getfield(t2715_initres, 6)
 const t2800_g = getfield(t2715_initres, 7)
-# source printer.ml:48:100163
+# source printer.ml:48:0
 const t2801_initres = let
     l2802_reswords = ml_ref(PCons("(", PCons(")", PCons("[", PCons("]", PCons("{", PCons("}", PCons(":", PCons(";", PCons(".", PCons("|", PCons("let", PCons("in", PCons("and", PCons("if", PCons("then", PCons("else", PCons("match", PCons("with", PCons("function", PCons("->", PCons("when", NIL))))))))))))))))))))))
     t2812_lv = ((t2803_a) -> begin
@@ -148,7 +148,7 @@ const t2817_g = getfield(t2801_initres, 1)
 const t2818_g = getfield(t2801_initres, 2)
 const t2819_g = getfield(t2801_initres, 3)
 const t2820_g = getfield(t2801_initres, 4)
-# source printer.ml:71:101588
+# source printer.ml:71:0
 const t2821_initres = let
     l2822_binder_list = ml_ref(NIL)
     t2832_lv = ((t2823_a) -> begin
@@ -179,7 +179,7 @@ const t2837_g = getfield(t2821_initres, 1)
 const t2838_g = getfield(t2821_initres, 2)
 const t2839_g = getfield(t2821_initres, 3)
 const t2840_g = getfield(t2821_initres, 4)
-# source printer.ml:78:101876
+# source printer.ml:78:0
 const t2841_initres = let
     l2842_prefix_list = ml_ref(NIL)
     t2852_lv = ((t2843_a) -> begin
@@ -210,7 +210,7 @@ const t2857_g = getfield(t2841_initres, 1)
 const t2858_g = getfield(t2841_initres, 2)
 const t2859_g = getfield(t2841_initres, 3)
 const t2860_g = getfield(t2841_initres, 4)
-# source printer.ml:85:102158
+# source printer.ml:85:0
 const t2861_initres = let
     l2880_cmp = (t2862_a) -> begin
     @nospecialize t2862_a
@@ -287,49 +287,49 @@ const t2904_g = getfield(t2861_initres, 1)
 const t2905_g = getfield(t2861_initres, 2)
 const t2906_g = getfield(t2861_initres, 3)
 const t2907_g = getfield(t2861_initres, 4)
-# source printer.ml:99:102852
+# source printer.ml:99:0
 const t2908_g = let
     ml_ref(NIL)
 end
-# source printer.ml:101:102921
+# source printer.ml:101:0
 const t2909_g = let
     ml_ref(NIL)
 end
-# source printer.ml:107:103230
-# source printer.ml:109:103248
+# source printer.ml:107:0
+# source printer.ml:109:0
 const t2910_evalres = let
     t2911_d = ml_format_set_max_boxes(100)
     nothing
 end
-# source printer.ml:115:103510
+# source printer.ml:115:0
 const t2912_g = let
     ml_ref(true)
 end
-# source printer.ml:121:103795
+# source printer.ml:121:0
 const t2913_g = let
     ml_ref(PCons(",", PCons("..", PCons("\$", NIL))))
 end
-# source printer.ml:127:104082
+# source printer.ml:127:0
 const t2914_g = let
     ml_ref(PCons("==>", NIL))
 end
-# source printer.ml:133:104361
+# source printer.ml:133:0
 const t2915_g = let
     ml_ref(false)
 end
-# source printer.ml:139:104654
+# source printer.ml:139:0
 const t2916_g = let
     ml_ref(true)
 end
-# source printer.ml:145:104934
+# source printer.ml:145:0
 const t2917_g = let
     ml_ref(true)
 end
-# source printer.ml:154:105447
+# source printer.ml:154:0
 const t2918_g = let
     ml_ref(1)
 end
-# source printer.ml:160:105727
+# source printer.ml:160:0
 function t2919_g(t2920_a)
     @nospecialize t2920_a
     t2921_scrut = t2920_a
@@ -361,39 +361,39 @@ function t2919_g(t2920_a)
     end
     return t2922_m
 end
-# source printer.ml:171:106103
+# source printer.ml:171:0
 const t2926_g = let
     ml_ref(Some("32"))
 end
-# source printer.ml:173:106223
+# source printer.ml:173:0
 const t2927_g = let
     ml_ref(Some("34"))
 end
-# source printer.ml:175:106312
+# source printer.ml:175:0
 const t2928_g = let
     ml_ref(Some("35"))
 end
-# source printer.ml:177:106402
+# source printer.ml:177:0
 const t2929_g = let
     ml_ref(nothing)
 end
-# source printer.ml:179:106472
+# source printer.ml:179:0
 const t2930_g = let
     ml_ref(nothing)
 end
-# source printer.ml:181:106540
+# source printer.ml:181:0
 const t2931_g = let
     ml_ref(Some("36"))
 end
-# source printer.ml:183:106639
+# source printer.ml:183:0
 const t2932_g = let
     ml_ref(Some("34"))
 end
-# source printer.ml:185:106744
+# source printer.ml:185:0
 const t2933_g = let
     ml_ref(Some("31"))
 end
-# source printer.ml:187:106820
+# source printer.ml:187:0
 function t2934_g(t2935_a, t2936_a, t2937_a)
     @nospecialize t2935_a
     @nospecialize t2936_a
@@ -435,7 +435,7 @@ function t2934_g(t2947_a)
 end
 end
 end
-# source printer.ml:199:107325
+# source printer.ml:199:0
 const t2950_initres = let
     t2971_lv = ((t2951_a) -> begin
     @nospecialize t2951_a
@@ -501,7 +501,7 @@ const t2980_g = getfield(t2950_initres, 3)
 const t2981_g = getfield(t2950_initres, 4)
 const t2982_g = getfield(t2950_initres, 5)
 const t2983_g = getfield(t2950_initres, 6)
-# source printer.ml:214:108249
+# source printer.ml:214:0
 const t2984_initres = let
     l2995_soc = (t2985_a) -> begin
     @nospecialize t2985_a
@@ -677,7 +677,7 @@ end)
 end
 const t3054_g = getfield(t2984_initres, 1)
 const t3055_g = getfield(t2984_initres, 2)
-# source printer.ml:235:109191
+# source printer.ml:235:0
 const t3056_initres = let
     l3060_color_print_str = (t3057_a) -> begin
     @nospecialize t3057_a
@@ -892,7 +892,7 @@ end)
 end
 const t3140_g = getfield(t3056_initres, 1)
 const t3141_g = getfield(t3056_initres, 2)
-# source printer.ml:269:110733
+# source printer.ml:269:0
 const t3142_initres = let
     l3143_user_printers = ml_ref(NIL)
     l3144_user_color_printers = ml_ref(NIL)
@@ -963,7 +963,7 @@ const t3182_g = getfield(t3142_initres, 3)
 const t3183_g = getfield(t3142_initres, 4)
 const t3184_g = getfield(t3142_initres, 5)
 const t3185_g = getfield(t3142_initres, 6)
-# source printer.ml:288:111817
+# source printer.ml:288:0
 const t3186_initres = let
     l3204_reverse_interface = (t3187_a) -> begin
     @nospecialize t3187_a
@@ -2713,7 +2713,7 @@ end
 end
 const t3958_g = getfield(t3186_initres, 1)
 const t3959_g = getfield(t3186_initres, 2)
-# source printer.ml:686:128001
+# source printer.ml:686:0
 const t3960_initres = let
     l3968_fn = (t3961_a) -> begin
     @nospecialize t3961_a
@@ -2743,7 +2743,7 @@ end
 end
 const t3974_g = getfield(t3960_initres, 1)
 const t3975_g = getfield(t3960_initres, 2)
-# source printer.ml:697:128471
+# source printer.ml:697:0
 const t3976_initres = let
     l4003_fn = (t3977_a) -> begin
     @nospecialize t3977_a
@@ -2812,27 +2812,27 @@ end
 end
 const t4009_g = getfield(t3976_initres, 1)
 const t4010_g = getfield(t3976_initres, 2)
-# source printer.ml:724:129440
+# source printer.ml:724:0
 const t4011_g = let
     ((t3054_g))(ml_format_std_formatter())
 end
-# source printer.ml:725:129487
+# source printer.ml:725:0
 const t4012_g = let
     ((t3055_g))(ml_format_std_formatter())
 end
-# source printer.ml:726:129536
+# source printer.ml:726:0
 const t4013_g = let
     ((t3958_g))(ml_format_std_formatter())
 end
-# source printer.ml:727:129583
+# source printer.ml:727:0
 const t4014_g = let
     ((t3974_g))(ml_format_std_formatter())
 end
-# source printer.ml:728:129632
+# source printer.ml:728:0
 const t4015_g = let
     ((t4009_g))(ml_format_std_formatter())
 end
-# source printer.ml:734:129919
+# source printer.ml:734:0
 function t4016_g(t4017_a)
     @nospecialize t4017_a
     l4018_buf = ml_buffer_create(16)
@@ -2896,19 +2896,19 @@ end
     end
     return t4021_m
 end
-# source printer.ml:748:130311
+# source printer.ml:748:0
 const t4040_g = let
     t4016_g(t3054_g)
 end
-# source printer.ml:749:130364
+# source printer.ml:749:0
 const t4041_g = let
     t4016_g(t3958_g)
 end
-# source printer.ml:750:130417
+# source printer.ml:750:0
 const t4042_g = let
     t4016_g(t4009_g)
 end
-# source printer.ml:760:131030
+# source printer.ml:760:0
 const t4043_g = let
     t4044_cell = MLRef(nothing)
     t4044_cell[] = (t4045_a) -> begin
@@ -2969,4 +2969,4 @@ end
     return t4059_ifr
 end
 end
-# source printer.ml:770:131324
+# source printer.ml:770:0

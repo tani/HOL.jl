@@ -1,101 +1,101 @@
 # Generated from HOL Light source `pair.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source pair.ml:17:1097880
+# source pair.ml:17:0
 const t40985_g = let
     t40986_ar = t5809_g("LET (f:A->B) x = f x")
     t8298_g(t40986_ar)
 end
-# source pair.ml:20:1097936
+# source pair.ml:20:0
 const t40987_g = let
     t40988_ar = t5809_g("LET_END (t:A) = t")
     t8298_g(t40988_ar)
 end
-# source pair.ml:23:1097993
+# source pair.ml:23:0
 const t40989_g = let
     t40990_ar = t5809_g("GABS (P:A->bool) = (@) P")
     t8298_g(t40990_ar)
 end
-# source pair.ml:26:1098054
+# source pair.ml:26:0
 const t40991_g = let
     t40992_ar = t5809_g("GEQ a b = (a:A = b)")
     t8298_g(t40992_ar)
 end
-# source pair.ml:29:1098109
+# source pair.ml:29:0
 const t40993_g = let
     t40994_ar = t5809_g("_SEQPATTERN = \\(r:A->B->bool) s x. if ?y. r x y then r x else s x")
     t8298_g(t40994_ar)
 end
-# source pair.ml:32:1098214
+# source pair.ml:32:0
 const t40995_g = let
     t40996_ar = t5809_g("_UNGUARDED_PATTERN = \\p r. p /\\ r")
     t8298_g(t40996_ar)
 end
-# source pair.ml:35:1098294
+# source pair.ml:35:0
 const t40997_g = let
     t40998_ar = t5809_g("_GUARDED_PATTERN = \\p g r. p /\\ g /\\ r")
     t8298_g(t40998_ar)
 end
-# source pair.ml:38:1098377
+# source pair.ml:38:0
 const t40999_g = let
     t41000_ar = t5809_g("_MATCH =  \\e (r:A->B->bool). if (?!) (r e) then (@) (r e) else @z. F")
     t8298_g(t41000_ar)
 end
-# source pair.ml:41:1098480
+# source pair.ml:41:0
 const t41001_g = let
     t41002_ar = t5809_g("_FUNCTION = \\(r:A->B->bool) x. if (?!) (r x) then (@) (r x) else @z. F")
     t8298_g(t41002_ar)
 end
-# source pair.ml:48:1098829
+# source pair.ml:48:0
 const t41003_g = let
     t41004_ar = t5809_g("mk_pair (x:A) (y:B) = \\a b. (a = x) /\\ (b = y)")
     t8298_g(t41004_ar)
 end
-# source pair.ml:51:1098916
+# source pair.ml:51:0
 const t41005_g = let
     t41006_tp = t17435_g(NIL)
     t41007_tp = t5809_g("?x. ?(a:A) (b:B). x = mk_pair a b")
     t41008_ar = (t41007_tp, t41006_tp)
     t9927_g(t41008_ar)
 end
-# source pair.ml:55:1099001
+# source pair.ml:55:0
 const t41009_g = let
     t13641_g("prod", ("ABS_prod", "REP_prod"), t41005_g)
 end
-# source pair.ml:58:1099090
+# source pair.ml:58:0
 const t41010_g = let
     t41011_tp = t17435_g(PCons(t41009_g, NIL))
     t41012_tp = t5809_g("!(x:A) (y:B). REP_prod (ABS_prod (mk_pair x y)) = mk_pair x y")
     t41013_ar = (t41012_tp, t41011_tp)
     t9927_g(t41013_ar)
 end
-# source pair.ml:62:1099210
+# source pair.ml:62:0
 const t41014_evalres = let
     t41015_d = ((t2905_g))((",", (14, "right")))
     nothing
 end
-# source pair.ml:64:1099247
+# source pair.ml:64:0
 const t41016_g = let
     t41017_ar = t5809_g("(x:A),(y:B) = ABS_prod(mk_pair x y)")
     t8298_g(t41017_ar)
 end
-# source pair.ml:67:1099320
+# source pair.ml:67:0
 const t41018_g = let
     t41019_ar = t5809_g("FST (p:A#B) = @x. ?y. p = x,y")
     t8298_g(t41019_ar)
 end
-# source pair.ml:70:1099385
+# source pair.ml:70:0
 const t41020_g = let
     t41021_ar = t5809_g("SND (p:A#B) = @y. ?x. p = x,y")
     t8298_g(t41021_ar)
 end
-# source pair.ml:73:1099450
+# source pair.ml:73:0
 const t41022_g = let
     t41023_tp = ((t40967_g))(PCons(t41016_g, PCons(t41010_g, PCons(t41003_g, NIL))))
     t41024_tp = t5809_g("!(x:A) (y:B) a b. (x,y = a,b) <=> (x = a) /\\ (y = b)")
     t41025_ar = (t41024_tp, t41023_tp)
     t9927_g(t41025_ar)
 end
-# source pair.ml:77:1099580
+# source pair.ml:77:0
 const t41026_g = let
     t41027_c = t5809_g("b:B")
     t41028_c = PCons(t41027_c, NIL)
@@ -136,21 +136,21 @@ const t41026_g = let
     t41063_ar = (t41062_tp, t41061_tp)
     t9927_g(t41063_ar)
 end
-# source pair.ml:87:1100044
+# source pair.ml:87:0
 const t41064_g = let
     t41065_tp = ((t40967_g))(PCons(t41018_g, PCons(t41022_g, NIL)))
     t41066_tp = t5809_g("!(x:A) (y:B). FST(x,y) = x")
     t41067_ar = (t41066_tp, t41065_tp)
     t9927_g(t41067_ar)
 end
-# source pair.ml:91:1100124
+# source pair.ml:91:0
 const t41068_g = let
     t41069_tp = ((t40967_g))(PCons(t41022_g, PCons(t41020_g, NIL)))
     t41070_tp = t5809_g("!(x:A) (y:B). SND(x,y) = y")
     t41071_ar = (t41070_tp, t41069_tp)
     t9927_g(t41071_ar)
 end
-# source pair.ml:95:1100204
+# source pair.ml:95:0
 const t41072_g = let
     t41073_ar = t11320_g(PCons(t41064_g, PCons(t41068_g, NIL)))
     t41074_ar = t5809_g("x:A#B")
@@ -165,7 +165,7 @@ const t41072_g = let
     t41083_ar = (t41082_tp, t41081_tp)
     t9927_g(t41083_ar)
 end
-# source pair.ml:102:1100391
+# source pair.ml:102:0
 const t41084_g = let
     t41085_ar = ((t8739_g))(t9342_g)
     t41086_c = ((t6377_g))(t41072_g)
@@ -178,7 +178,7 @@ const t41084_g = let
     t41093_ar = (t41092_tp, t41091_tp)
     t9927_g(t41093_ar)
 end
-# source pair.ml:108:1100566
+# source pair.ml:108:0
 const t41094_g = let
     t41095_ar = t11320_g(PCons(t41064_g, PCons(t41068_g, NIL)))
     t41096_ar = t5809_g("\\p. (PAIR':A->B->C) (FST p) (SND p)")
@@ -189,15 +189,15 @@ const t41094_g = let
     t41101_ar = (t41100_tp, t41099_tp)
     t9927_g(t41101_ar)
 end
-# source pair.ml:117:1100989
+# source pair.ml:117:0
 const t41102_g = let
     ((t1831_g))(",")
 end
-# source pair.ml:119:1101020
+# source pair.ml:119:0
 const t41103_g = let
     ((t1840_g))(",")
 end
-# source pair.ml:121:1101055
+# source pair.ml:121:0
 const t41104_g = let
     l41105_ptm = mk_const((",", NIL))
     (t41106_a) -> begin
@@ -217,16 +217,16 @@ const t41104_g = let
     return mk_comb(t41118_ar)
 end
 end
-# source pair.ml:129:1101422
+# source pair.ml:129:0
 const t41119_evalres = let
     t41120_d = ((t11212_g))(PCons(t41064_g, PCons(t41068_g, PCons(t41072_g, NIL))))
     nothing
 end
-# source pair.ml:135:1101705
+# source pair.ml:135:0
 const t41121_g = let
     ml_ref(PCons(t41020_g, PCons(t41018_g, PCons(t41016_g, PCons(t41003_g, PCons(t40991_g, PCons(t40989_g, PCons(t40987_g, PCons(t40985_g, PCons(t14287_g, PCons(t14246_g, PCons(t14244_g, PCons(t13938_g, PCons(t8394_g, PCons(t7259_g, PCons(t7166_g, PCons(t7164_g, PCons(t7039_g, PCons(t6929_g, PCons(t6786_g, PCons(t6610_g, PCons(t6503_g, PCons(t6478_g, NIL)))))))))))))))))))))))
 end
-# source pair.ml:150:1102602
+# source pair.ml:150:0
 const t41122_g = let
     t41123_cell = MLRef(nothing)
     t41123_cell[] = (t41124_a) -> begin
@@ -435,22 +435,22 @@ end, l41205_gargs, l41190_args)
     return t41164_tryr
 end
 end
-# source pair.ml:196:1104769
+# source pair.ml:196:0
 const t41232_g = let
     t41233_ar = t5809_g("CURRY(f:A#B->C) x y = f(x,y)")
     ((t41122_g))(t41233_ar)
 end
-# source pair.ml:199:1104835
+# source pair.ml:199:0
 const t41234_g = let
     t41235_ar = t5809_g("!f x y. UNCURRY(f:A->B->C)(x,y) = f x y")
     ((t41122_g))(t41235_ar)
 end
-# source pair.ml:202:1104914
+# source pair.ml:202:0
 const t41236_g = let
     t41237_ar = t5809_g("!f x y z. PASSOC (f:(A#B)#C->D) (x,y,z) = f ((x,y),z)")
     ((t41122_g))(t41237_ar)
 end
-# source pair.ml:209:1105247
+# source pair.ml:209:0
 function t41238_g(t41239_a, t41240_a)
     @nospecialize t41239_a
     @nospecialize t41240_a
@@ -481,7 +481,7 @@ function t41238_g(t41254_a)
         return t41238_g(t41254_a, t41255_a)
 end
 end
-# source pair.ml:220:1105721
+# source pair.ml:220:0
 const t41256_g = let
     l41257_projection_cache = ml_ref(NIL)
     l41359_create_projections = (t41258_a) -> begin
@@ -854,7 +854,7 @@ end
 end
     l41510_GEN_BETA_CONV
 end
-# source pair.ml:329:1111018
+# source pair.ml:329:0
 const t41511_evalres = let
     t41512_tp = t5809_g("GABS (\\a. b) c")
     t41513_tp = (t41512_tp, t41256_g)
@@ -862,7 +862,7 @@ const t41511_evalres = let
     t41515_d = ((t11215_g))(t41514_ar)
     nothing
 end
-# source pair.ml:337:1111491
+# source pair.ml:337:0
 const t41516_evalres = let
     t41517_tp = t5809_g("GABS (\\a. b) c")
     t41518_c = (t41517_tp, t41256_g)
@@ -870,66 +870,66 @@ const t41516_evalres = let
     t41520_d = ((t39111_g))(t41519_ar)
     nothing
 end
-# source pair.ml:339:1111544
+# source pair.ml:339:0
 const t41521_evalres = let
     t41522_d = t39141_g(PCons(t40985_g, PCons(t40987_g, NIL)))
     nothing
 end
-# source pair.ml:341:1111590
+# source pair.ml:341:0
 const t41523_evalres = let
     t41524_d = t40557_g(PCons(t41072_g, NIL))
     nothing
 end
-# source pair.ml:343:1111618
+# source pair.ml:343:0
 const t41525_evalres = let
     t41526_c = ml_deref(t14241_g)
     t41527_ar = PCons(("prod", (1, t41084_g, t41094_g)), t41526_c)
     t41528_d = ml_assign!(t14241_g, t41527_ar)
     nothing
 end
-# source pair.ml:350:1111952
+# source pair.ml:350:0
 const t41529_g = let
     t41530_tp = t17435_g(PCons(t41072_g, NIL))
     t41531_tp = t5809_g("!P:A#B->bool. (!p. P p) <=> (!p1 p2. P(p1,p2))")
     t41532_ar = (t41531_tp, t41530_tp)
     t9927_g(t41532_ar)
 end
-# source pair.ml:354:1112054
+# source pair.ml:354:0
 const t41533_g = let
     t41534_tp = t17435_g(PCons(t41072_g, NIL))
     t41535_tp = t5809_g("!P:A#B->bool. (?p. P p) <=> ?p1 p2. P(p1,p2)")
     t41536_ar = (t41535_tp, t41534_tp)
     t9927_g(t41536_ar)
 end
-# source pair.ml:358:1112154
+# source pair.ml:358:0
 const t41537_g = let
     t41538_tp = t11320_g(PCons(t41529_g, PCons(t13527_g, NIL)))
     t41539_tp = t5809_g("!t:A#B->C. (\\p. t p) = (\\(x,y). t(x,y))")
     t41540_ar = (t41539_tp, t41538_tp)
     t9927_g(t41540_ar)
 end
-# source pair.ml:362:1112274
+# source pair.ml:362:0
 const t41541_g = let
     t41542_tp = t11320_g(PCons(t41537_g, NIL))
     t41543_tp = t5809_g("!f:A->B->C. (\\(x,y). f x y) = (\\p. f (FST p) (SND p))")
     t41544_ar = (t41543_tp, t41542_tp)
     t9927_g(t41544_ar)
 end
-# source pair.ml:366:1112392
+# source pair.ml:366:0
 const t41545_g = let
     t41546_tp = t11320_g(PCons(t41529_g, PCons(t13527_g, NIL)))
     t41547_tp = t5809_g("!f:A#B#C->D. (\\t. f t) = (\\(x,y,z). f(x,y,z))")
     t41548_ar = (t41547_tp, t41546_tp)
     t9927_g(t41548_ar)
 end
-# source pair.ml:370:1112520
+# source pair.ml:370:0
 const t41549_g = let
     t41550_tp = t11320_g(PCons(t41545_g, NIL))
     t41551_tp = t5809_g("!f:A->B->C->D.\n   (\\(x,y,z). f x y z) = (\\t. f (FST t) (FST(SND t)) (SND(SND t)))")
     t41552_ar = (t41551_tp, t41550_tp)
     t9927_g(t41552_ar)
 end
-# source pair.ml:375:1112670
+# source pair.ml:375:0
 const t41553_g = let
     t41554_ar = t11320_g(PCons(t13527_g, PCons(t41529_g, NIL)))
     t41555_ar = ((t8574_g))(t9550_g)
@@ -938,7 +938,7 @@ const t41553_g = let
     t41558_ar = (t41557_tp, t41556_tp)
     t9927_g(t41558_ar)
 end
-# source pair.ml:381:1112906
+# source pair.ml:381:0
 const t41559_g = let
     t41560_ar = t11388_g(PCons(t13483_g, NIL))
     t41561_ar = t5809_g("\\(a,b). (f:A->B->C) a b")
@@ -958,7 +958,7 @@ const t41559_g = let
     t41575_ar = (t41574_tp, t41573_tp)
     t9927_g(t41575_ar)
 end
-# source pair.ml:387:1113155
+# source pair.ml:387:0
 const t41576_g = let
     t41577_ar = t11320_g(PCons(t41559_g, NIL))
     t41578_ar = t5809_g("(?x. P x) <=> ~(!x. ~P x)")
@@ -970,21 +970,21 @@ const t41576_g = let
     t41584_ar = (t41583_tp, t41582_tp)
     t9927_g(t41584_ar)
 end
-# source pair.ml:392:1113331
+# source pair.ml:392:0
 const t41585_g = let
     t41586_tp = t11320_g(PCons(t41576_g, PCons(t41553_g, NIL)))
     t41587_tp = t5809_g("!P:(A#B->C)->bool. (?f. P f) <=> (?f. P (\\(a,b). f a b))")
     t41588_ar = (t41587_tp, t41586_tp)
     t9927_g(t41588_ar)
 end
-# source pair.ml:396:1113468
+# source pair.ml:396:0
 const t41589_g = let
     t41590_tp = t11320_g(PCons(t41559_g, PCons(t41553_g, NIL)))
     t41591_tp = t5809_g("!P:(A#B->C)->bool. (!f. P f) <=> (!f. P (\\(a,b). f a b))")
     t41592_ar = (t41591_tp, t41590_tp)
     t9927_g(t41592_ar)
 end
-# source pair.ml:400:1113605
+# source pair.ml:400:0
 const t41593_g = let
     t41594_ar = t17435_g(NIL)
     t41595_ar = t11320_g(PCons(t41529_g, PCons(t41064_g, PCons(t41068_g, NIL))))
@@ -993,7 +993,7 @@ const t41593_g = let
     t41598_ar = (t41597_tp, t41596_tp)
     t9927_g(t41598_ar)
 end
-# source pair.ml:404:1113757
+# source pair.ml:404:0
 const t41599_g = let
     t41600_ar = t17435_g(NIL)
     t41601_ar = t11320_g(PCons(t41533_g, PCons(t41064_g, PCons(t41068_g, NIL))))
@@ -1002,7 +1002,7 @@ const t41599_g = let
     t41604_ar = (t41603_tp, t41602_tp)
     t9927_g(t41604_ar)
 end
-# source pair.ml:408:1113909
+# source pair.ml:408:0
 const t41605_g = let
     t41606_ar = ((t11329_g))(NIL)
     t41607_c = ((t6377_g))(t41072_g)
@@ -1023,7 +1023,7 @@ const t41605_g = let
     t41622_ar = (t41621_tp, t41620_tp)
     t9927_g(t41622_ar)
 end
-# source pair.ml:414:1114193
+# source pair.ml:414:0
 const t41623_g = let
     t41624_ar = t11320_g(PCons(t41605_g, NIL))
     t41625_ar = t5809_g("(?x. P x) <=> ~(!x. ~P x)")
@@ -1035,21 +1035,21 @@ const t41623_g = let
     t41631_ar = (t41630_tp, t41629_tp)
     t9927_g(t41631_ar)
 end
-# source pair.ml:419:1114373
+# source pair.ml:419:0
 const t41632_g = let
     t41633_tp = t11320_g(PCons(t41605_g, PCons(t14244_g, PCons(t13483_g, NIL))))
     t41634_tp = t5809_g("!P:(A->B)->(A->C)->bool. (!f g. P f g) <=> (!h. P (FST o h) (SND o h))")
     t41635_ar = (t41634_tp, t41633_tp)
     t9927_g(t41635_ar)
 end
-# source pair.ml:423:1114537
+# source pair.ml:423:0
 const t41636_g = let
     t41637_tp = t11320_g(PCons(t41623_g, PCons(t14244_g, PCons(t13483_g, NIL))))
     t41638_tp = t5809_g("!P:(A->B)->(A->C)->bool. (?f g. P f g) <=> (?h. P (FST o h) (SND o h))")
     t41639_ar = (t41638_tp, t41637_tp)
     t9927_g(t41639_ar)
 end
-# source pair.ml:427:1114701
+# source pair.ml:427:0
 const t41640_g = let
     t41641_ar = ((t11330_g))(PCons(t13483_g, NIL))
     t41642_ar = t5809_g("\\b a. (f:B->A->C) a b")
@@ -1074,7 +1074,7 @@ const t41640_g = let
     t41661_ar = (t41660_tp, t41659_tp)
     t9927_g(t41661_ar)
 end
-# source pair.ml:440:1115277
+# source pair.ml:440:0
 const t41662_g = let
     t41663_ar = t11320_g(PCons(t13527_g, PCons(t41529_g, NIL)))
     t41664_ar = (((t301_g))(t5990_g))(t5966_g)
@@ -1085,7 +1085,7 @@ const t41662_g = let
     t41669_ar = (t41668_tp, t41667_tp)
     t9927_g(t41669_ar)
 end
-# source pair.ml:445:1115482
+# source pair.ml:445:0
 const t41670_g = let
     t41671_c = (((t11270_g))(PCons(t13483_g, NIL)))(t13812_g)
     t41672_ar = PCons(t41671_c, PCons(t41529_g, NIL))
@@ -1099,7 +1099,7 @@ const t41670_g = let
     t41680_ar = (t41679_tp, t41678_tp)
     t9927_g(t41680_ar)
 end
-# source pair.ml:454:1115946
+# source pair.ml:454:0
 const t41681_g = let
     t41682_ar = t11320_g(PCons(t13527_g, PCons(t41529_g, NIL)))
     t41683_ar = (((t301_g))(t5990_g))(t5966_g)
@@ -1110,7 +1110,7 @@ const t41681_g = let
     t41688_ar = (t41687_tp, t41686_tp)
     t9927_g(t41688_ar)
 end
-# source pair.ml:459:1116163
+# source pair.ml:459:0
 const t41689_g = let
     t41690_c = (((t11270_g))(PCons(t13483_g, NIL)))(t13812_g)
     t41691_ar = PCons(t41690_c, PCons(t41529_g, NIL))
@@ -1124,14 +1124,14 @@ const t41689_g = let
     t41699_ar = (t41698_tp, t41697_tp)
     t9927_g(t41699_ar)
 end
-# source pair.ml:468:1116639
+# source pair.ml:468:0
 const t41700_g = let
     t41701_tp = t11320_g(PCons(t41541_g, NIL))
     t41702_tp = t5809_g("!P. (@(x:A,y:B). P x y) = (@p. P (FST p) (SND p))")
     t41703_ar = (t41702_tp, t41701_tp)
     t9927_g(t41703_ar)
 end
-# source pair.ml:472:1116755
+# source pair.ml:472:0
 const t41704_g = let
     t41705_ar = ((t17434_g))(NIL)
     t41706_ar = t11320_g(PCons(t41533_g, NIL))
@@ -1158,7 +1158,7 @@ const t41704_g = let
     t41727_ar = (t41726_tp, t41725_tp)
     t9927_g(t41727_ar)
 end
-# source pair.ml:486:1117478
+# source pair.ml:486:0
 const t41728_g = let
     t41729_ar = ((t10225_g))(t40985_g)
     l41730_let1_CONV = (((t5919_g))(t41729_ar))(t41256_g)
@@ -1223,7 +1223,7 @@ end
     return t41752_ifr
 end
 end
-# source pair.ml:505:1118160
+# source pair.ml:505:0
 const t41761_g = let
     l41770_is_trivlet = (t41762_a) -> begin
     @nospecialize t41762_a
@@ -1359,7 +1359,7 @@ end)
     return ((((t8548_g))(t41850_ar))(t41844_ar))(l41805_gl)
 end
 end
-# source pair.ml:550:1120147
+# source pair.ml:550:0
 function t41851_g(t41852_a)
     @nospecialize t41852_a
     t41853_cell = MLRef(nothing)
@@ -1404,4 +1404,4 @@ end
     return t41861_ifr
 end
 end
-# source pair.ml:559:1120442
+# source pair.ml:559:0

@@ -1,6 +1,6 @@
 # Generated from HOL Light source `hol_lib_epilogue.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source hol_lib.ml:111:2385379
+# source hol_lib.ml:111:0
 function t92569_g(t92570_a)
     @nospecialize t92570_a
     l92571_basic_axioms = PCons(t42905_g, PCons(t13548_g, PCons(t13483_g, NIL)))
@@ -21,4 +21,4 @@ end, t92572_ar)
     end
     return t92576_ifr
 end
-# source hol_lib.ml:118:2385677
+# source hol_lib.ml:118:0

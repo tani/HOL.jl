@@ -1,6 +1,6 @@
 # Generated from HOL Light source `quot.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source quot.ml:23:893732
+# source quot.ml:23:0
 function t34012_g(t34013_a, t34014_a, t34015_a)
     @nospecialize t34013_a
     @nospecialize t34014_a
@@ -46,7 +46,7 @@ function t34012_g(t34045_a)
 end
 end
 end
-# source quot.ml:52:895487
+# source quot.ml:52:0
 const t34048_g = let
     t34049_ar = ((t9342_g))(t13618_g)
     t34050_ar = (((t301_g))(t5990_g))(t6052_g)
@@ -284,7 +284,7 @@ end
 end
 end
 end
-# source quot.ml:129:899008
+# source quot.ml:129:0
 const t34209_g = let
     t34210_ar = ((t17434_g))(NIL)
     t34211_ar = ((t8871_g))(t13592_g)
@@ -358,4 +358,4 @@ end
 end
 end
 end
-# source quot.ml:164:900477
+# source quot.ml:164:0

@@ -1,15 +1,15 @@
 # Generated from HOL Light source `tactics.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source tactics.ml:17:248154
+# source tactics.ml:17:0
 const t8329_g = let
     (NIL, NIL, NIL)
 end
-# source tactics.ml:19:248199
+# source tactics.ml:19:0
 const t8330_g = let
     (NIL, t8329_g)
 end
-# source tactics.ml:25:248486
-# source tactics.ml:27:248528
+# source tactics.ml:25:0
+# source tactics.ml:27:0
 function t8331_g(t8332_a, t8333_a)
     @nospecialize t8332_a
     @nospecialize t8333_a
@@ -47,14 +47,14 @@ function t8331_g(t8349_a)
         return t8331_g(t8349_a, t8350_a)
 end
 end
-# source tactics.ml:39:249228
-# source tactics.ml:46:249606
-# source tactics.ml:52:249923
-# source tactics.ml:60:250359
-# source tactics.ml:72:251124
-# source tactics.ml:74:251159
-# source tactics.ml:76:251194
-# source tactics.ml:82:251483
+# source tactics.ml:39:0
+# source tactics.ml:46:0
+# source tactics.ml:52:0
+# source tactics.ml:60:0
+# source tactics.ml:72:0
+# source tactics.ml:74:0
+# source tactics.ml:76:0
+# source tactics.ml:82:0
 function t8351_g(t8352_a, t8353_a)
     @nospecialize t8352_a
     @nospecialize t8353_a
@@ -73,7 +73,7 @@ function t8351_g(t8360_a)
         return t8351_g(t8360_a, t8361_a)
 end
 end
-# source tactics.ml:90:251846
+# source tactics.ml:90:0
 function t8362_g(t8363_a, t8364_a)
     @nospecialize t8363_a
     @nospecialize t8364_a
@@ -117,12 +117,12 @@ function t8362_g(t8392_a)
         return t8362_g(t8392_a, t8393_a)
 end
 end
-# source tactics.ml:102:252511
+# source tactics.ml:102:0
 const t8394_g = let
     t8395_ar = t5809_g("_FALSITY_ = F")
     t8298_g(t8395_ar)
 end
-# source tactics.ml:104:252561
+# source tactics.ml:104:0
 const t8396_g = let
     t8397_ar = ((t6735_g))(t8394_g)
     t8398_ar = ml_fst(t8397_ar)
@@ -139,7 +139,7 @@ const t8396_g = let
     return t6468_g(l8401_qth, t8407_ar)
 end
 end
-# source tactics.ml:114:253055
+# source tactics.ml:114:0
 const t8408_g = let
     l8415_fake_thm = (t8409_a) -> begin
     @nospecialize t8409_a
@@ -199,7 +199,7 @@ end, t8443_ar)
 end
 end
 end
-# source tactics.ml:134:253901
+# source tactics.ml:134:0
 const t8447_initres = let
     l8450_propagate_empty = (t8448_a) -> begin
     @nospecialize t8448_a
@@ -404,7 +404,7 @@ end
 const t8548_g = getfield(t8447_initres, 1)
 const t8549_g = getfield(t8447_initres, 2)
 const t8550_g = getfield(t8447_initres, 3)
-# source tactics.ml:167:255513
+# source tactics.ml:167:0
 function t8551_g(t8552_a, t8553_a, t8554_a)
     @nospecialize t8552_a
     @nospecialize t8553_a
@@ -435,7 +435,7 @@ function t8551_g(t8558_a)
 end
 end
 end
-# source tactics.ml:171:255622
+# source tactics.ml:171:0
 function t8561_g(t8562_a, t8563_a)
     @nospecialize t8562_a
     @nospecialize t8563_a
@@ -448,11 +448,11 @@ function t8561_g(t8564_a)
         return t8561_g(t8564_a, t8565_a)
 end
 end
-# source tactics.ml:174:255688
+# source tactics.ml:174:0
 const t8566_g = let
     ((t8561_g))("NO_TAC")
 end
-# source tactics.ml:177:255734
+# source tactics.ml:177:0
 function t8567_g(t8568_a)
     @nospecialize t8568_a
     return (t8330_g, PCons(t8568_a, NIL), (t8569_a) -> begin
@@ -469,12 +469,12 @@ function t8567_g(t8568_a)
 end
 end)
 end
-# source tactics.ml:180:255802
+# source tactics.ml:180:0
 function t8572_g(t8573_a)
     @nospecialize t8573_a
     return (((t8551_g))(t8573_a))(t8567_g)
 end
-# source tactics.ml:183:255840
+# source tactics.ml:183:0
 function t8574_g(t8575_a, t8576_a)
     @nospecialize t8575_a
     @nospecialize t8576_a
@@ -489,7 +489,7 @@ function t8574_g(t8579_a)
         return t8574_g(t8579_a, t8580_a)
 end
 end
-# source tactics.ml:186:255909
+# source tactics.ml:186:0
 function t8581_g(t8582_a)
     @nospecialize t8582_a
     return t450_g((t8583_a) -> begin
@@ -500,7 +500,7 @@ function t8581_g(t8582_a)
 end
 end, t8582_a, t8567_g)
 end
-# source tactics.ml:189:255977
+# source tactics.ml:189:0
 function t8585_g(t8586_a, t8587_a)
     @nospecialize t8586_a
     @nospecialize t8587_a
@@ -519,7 +519,7 @@ function t8585_g(t8590_a)
         return t8585_g(t8590_a, t8591_a)
 end
 end
-# source tactics.ml:192:256079
+# source tactics.ml:192:0
 function t8592_g(t8593_a, t8594_a)
     @nospecialize t8593_a
     @nospecialize t8594_a
@@ -533,7 +533,7 @@ function t8592_g(t8596_a)
         return t8592_g(t8596_a, t8597_a)
 end
 end
-# source tactics.ml:195:256130
+# source tactics.ml:195:0
 function t8598_g(t8599_a, t8600_a)
     @nospecialize t8599_a
     @nospecialize t8600_a
@@ -547,7 +547,7 @@ function t8598_g(t8602_a)
         return t8598_g(t8602_a, t8603_a)
 end
 end
-# source tactics.ml:198:256181
+# source tactics.ml:198:0
 function t8604_g(t8605_a, t8606_a)
     @nospecialize t8605_a
     @nospecialize t8606_a
@@ -582,7 +582,7 @@ function t8604_g(t8618_a)
         return t8604_g(t8618_a, t8619_a)
 end
 end
-# source tactics.ml:204:256388
+# source tactics.ml:204:0
 function t8620_g(t8621_a, t8622_a)
     @nospecialize t8621_a
     @nospecialize t8622_a
@@ -603,7 +603,7 @@ function t8620_g(t8626_a)
         return t8620_g(t8626_a, t8627_a)
 end
 end
-# source tactics.ml:211:256729
+# source tactics.ml:211:0
 function t8628_g(t8629_a, t8630_a, t8631_a)
     @nospecialize t8629_a
     @nospecialize t8630_a
@@ -621,7 +621,7 @@ function t8628_g(t8633_a)
 end
 end
 end
-# source tactics.ml:214:256842
+# source tactics.ml:214:0
 function t8636_g(t8637_a, t8638_a, t8639_a, t8640_a)
     @nospecialize t8637_a
     @nospecialize t8638_a
@@ -656,7 +656,7 @@ end
 end
 end
 end
-# source tactics.ml:218:256995
+# source tactics.ml:218:0
 function t8648_g(t8649_a, t8650_a, t8651_a)
     @nospecialize t8649_a
     @nospecialize t8650_a
@@ -675,7 +675,7 @@ function t8648_g(t8654_a)
 end
 end
 end
-# source tactics.ml:221:257091
+# source tactics.ml:221:0
 const t8657_g = let
     t8658_cell = MLRef(nothing)
     t8658_cell[] = (t8659_a) -> begin
@@ -708,11 +708,11 @@ end
 end
     t8658_cell[]
 end
-# source tactics.ml:226:257270
+# source tactics.ml:226:0
 const t8667_g = let
     t282_g
 end
-# source tactics.ml:229:257308
+# source tactics.ml:229:0
 function t8668_g(t8669_a, t8670_a)
     @nospecialize t8669_a
     @nospecialize t8670_a
@@ -725,7 +725,7 @@ function t8668_g(t8671_a)
         return t8668_g(t8671_a, t8672_a)
 end
 end
-# source tactics.ml:232:257377
+# source tactics.ml:232:0
 function t8673_g(t8674_a)
     @nospecialize t8674_a
     return t450_g((t8675_a) -> begin
@@ -736,7 +736,7 @@ function t8673_g(t8674_a)
 end
 end, t8674_a, t8667_g)
 end
-# source tactics.ml:235:257456
+# source tactics.ml:235:0
 function t8677_g(t8678_a)
     @nospecialize t8678_a
     return t476_g((t8679_a) -> begin
@@ -747,7 +747,7 @@ function t8677_g(t8678_a)
 end
 end, t8678_a)
 end
-# source tactics.ml:244:257933
+# source tactics.ml:244:0
 function t8681_g(t8682_a, t8683_a, t8684_a)
     @nospecialize t8682_a
     @nospecialize t8683_a
@@ -779,11 +779,11 @@ function t8681_g(t8691_a)
 end
 end
 end
-# source tactics.ml:249:258086
+# source tactics.ml:249:0
 const t8694_g = let
     ((t8681_g))("")
 end
-# source tactics.ml:255:258360
+# source tactics.ml:255:0
 function t8695_g(t8696_a, t8697_a, t8698_a)
     @nospecialize t8696_a
     @nospecialize t8697_a
@@ -810,7 +810,7 @@ function t8695_g(t8707_a)
 end
 end
 end
-# source tactics.ml:259:258498
+# source tactics.ml:259:0
 function t8710_g(t8711_a, t8712_a)
     @nospecialize t8711_a
     @nospecialize t8712_a
@@ -844,7 +844,7 @@ function t8710_g(t8718_a)
         return t8710_g(t8718_a, t8719_a)
 end
 end
-# source tactics.ml:264:258658
+# source tactics.ml:264:0
 function t8720_g(t8721_a, t8722_a)
     @nospecialize t8721_a
     @nospecialize t8722_a
@@ -860,7 +860,7 @@ function t8720_g(t8726_a)
         return t8720_g(t8726_a, t8727_a)
 end
 end
-# source tactics.ml:267:258767
+# source tactics.ml:267:0
 function t8728_g(t8729_a, t8730_a)
     @nospecialize t8729_a
     @nospecialize t8730_a
@@ -876,13 +876,13 @@ function t8728_g(t8734_a)
         return t8728_g(t8734_a, t8735_a)
 end
 end
-# source tactics.ml:270:258877
+# source tactics.ml:270:0
 function t8736_g(t8737_a)
     @nospecialize t8737_a
     t8738_ar = ((t8592_g))(t8737_a)
     return ((t8720_g))(t8738_ar)
 end
-# source tactics.ml:273:258964
+# source tactics.ml:273:0
 function t8739_g(t8740_a, t8741_a)
     @nospecialize t8740_a
     @nospecialize t8741_a
@@ -902,7 +902,7 @@ function t8739_g(t8747_a)
         return t8739_g(t8747_a, t8748_a)
 end
 end
-# source tactics.ml:276:259074
+# source tactics.ml:276:0
 function t8749_g(t8750_a, t8751_a)
     @nospecialize t8750_a
     @nospecialize t8751_a
@@ -927,7 +927,7 @@ function t8749_g(t8762_a)
         return t8749_g(t8762_a, t8763_a)
 end
 end
-# source tactics.ml:285:259538
+# source tactics.ml:285:0
 function t8764_g(t8765_a, t8766_a, t8767_a)
     @nospecialize t8765_a
     @nospecialize t8766_a
@@ -963,7 +963,7 @@ function t8764_g(t8776_a)
 end
 end
 end
-# source tactics.ml:291:259740
+# source tactics.ml:291:0
 function t8779_g(t8780_a, t8781_a, t8782_a)
     @nospecialize t8780_a
     @nospecialize t8781_a
@@ -1005,7 +1005,7 @@ function t8779_g(t8797_a)
 end
 end
 end
-# source tactics.ml:299:260038
+# source tactics.ml:299:0
 function t8800_g(t8801_a)
     @nospecialize t8801_a
     l8802_asl = getfield((t8801_a), 1)
@@ -1051,7 +1051,7 @@ end
 end))(l8802_asl)
     return t8567_g((l8823_asl, l8803_g))
 end
-# source tactics.ml:319:260881
+# source tactics.ml:319:0
 function t8824_g(t8825_a, t8826_a, t8827_a)
     @nospecialize t8825_a
     @nospecialize t8826_a
@@ -1073,7 +1073,7 @@ function t8824_g(t8833_a)
 end
 end
 end
-# source tactics.ml:322:261000
+# source tactics.ml:322:0
 const t8836_g = let
     l8842_ident = (t8837_a) -> begin
     @nospecialize t8837_a
@@ -1139,7 +1139,7 @@ end
 end
 end
 end
-# source tactics.ml:337:261639
+# source tactics.ml:337:0
 const t8859_g = let
     l8863_propagate_thm = (t8860_a) -> begin
     @nospecialize t8860_a
@@ -1173,7 +1173,7 @@ end
 end
 end
 end
-# source tactics.ml:350:262246
+# source tactics.ml:350:0
 const t8871_g = let
     l8872_t_tm = t5809_g("T")
     (t8873_a) -> begin
@@ -1226,7 +1226,7 @@ end)
 end
 end
 end
-# source tactics.ml:366:262903
+# source tactics.ml:366:0
 function t8893_g(t8894_a)
     @nospecialize t8894_a
     l8897_g = t8894_a
@@ -1250,7 +1250,7 @@ function t8893_g(t8894_a)
     end
     return t8898_tryr
 end
-# source tactics.ml:371:263032
+# source tactics.ml:371:0
 function t8903_g(t8904_a)
     @nospecialize t8904_a
     l8905_asl = getfield((t8904_a), 1)
@@ -1307,7 +1307,7 @@ end)
     end
     return t8907_tryr
 end
-# source tactics.ml:383:263505
+# source tactics.ml:383:0
 function t8937_g(t8938_a)
     @nospecialize t8938_a
     l8939_asl = getfield((t8938_a), 1)
@@ -1357,7 +1357,7 @@ end)
     end
     return t8941_tryr
 end
-# source tactics.ml:392:263790
+# source tactics.ml:392:0
 const t8963_g = let
     l8964_tac = (((t8549_g))(t8937_g))(PCons(t8893_g, PCons(t8567_g, NIL)))
     (t8965_a) -> begin
@@ -1379,7 +1379,7 @@ const t8963_g = let
     return t8966_tryr
 end
 end
-# source tactics.ml:396:263938
+# source tactics.ml:396:0
 const t8969_g = let
     l8970_tac = (((t8549_g))(t8937_g))(PCons(t8567_g, PCons(t8893_g, NIL)))
     (t8971_a) -> begin
@@ -1401,7 +1401,7 @@ const t8969_g = let
     return t8972_tryr
 end
 end
-# source tactics.ml:400:264084
+# source tactics.ml:400:0
 const t8975_g = let
     l8976_tac = (((t8549_g))(t8937_g))(PCons(t8963_g, PCons(t8567_g, NIL)))
     (t8977_a) -> begin
@@ -1423,13 +1423,13 @@ const t8975_g = let
     return t8978_tryr
 end
 end
-# source tactics.ml:404:264232
+# source tactics.ml:404:0
 function t8981_g(t8982_a)
     @nospecialize t8982_a
     t8983_ar = ((t6340_g))(PCons(t8982_a, NIL))
     return ((t8871_g))(t8983_ar)
 end
-# source tactics.ml:407:264303
+# source tactics.ml:407:0
 function t8984_g(t8985_a)
     @nospecialize t8985_a
     t8986_ar = t6379_g(PCons(t8985_a, NIL))
@@ -1437,12 +1437,12 @@ function t8984_g(t8985_a)
     t8988_ar = t8981_g(t8985_a)
     return (((t8548_g))(t8988_ar))(t8987_ar)
 end
-# source tactics.ml:410:264380
+# source tactics.ml:410:0
 const t8989_g = let
     t8990_ar = ((t6263_g))(t5839_g)
     ((t8871_g))(t8990_ar)
 end
-# source tactics.ml:416:264672
+# source tactics.ml:416:0
 function t8991_g(t8992_a)
     @nospecialize t8992_a
     t8993_tryr = nothing
@@ -1517,7 +1517,7 @@ function t8991_g(t8992_a)
     end
     return t8993_tryr
 end
-# source tactics.ml:432:265350
+# source tactics.ml:432:0
 const t9020_g = let
     l9021_f_tm = t5809_g("F")
     (t9022_a) -> begin
@@ -1588,7 +1588,7 @@ end)
     return t9025_tryr
 end
 end
-# source tactics.ml:446:265805
+# source tactics.ml:446:0
 function t9046_g(t9047_a, t9048_a)
     @nospecialize t9047_a
     @nospecialize t9048_a
@@ -1621,7 +1621,7 @@ function t9046_g(t9060_a)
         return t9046_g(t9060_a, t9061_a)
 end
 end
-# source tactics.ml:451:265945
+# source tactics.ml:451:0
 function t9062_g(t9063_a)
     @nospecialize t9063_a
     l9064_asl = getfield((t9063_a), 1)
@@ -1665,7 +1665,7 @@ end)
     end
     return t9066_tryr
 end
-# source tactics.ml:458:266168
+# source tactics.ml:458:0
 function t9082_g(t9083_a, t9084_a)
     @nospecialize t9083_a
     @nospecialize t9084_a
@@ -1719,7 +1719,7 @@ function t9082_g(t9104_a)
         return t9082_g(t9104_a, t9105_a)
 end
 end
-# source tactics.ml:466:266463
+# source tactics.ml:466:0
 function t9106_g(t9107_a, t9108_a)
     @nospecialize t9107_a
     @nospecialize t9108_a
@@ -1768,7 +1768,7 @@ function t9106_g(t9125_a)
         return t9106_g(t9125_a, t9126_a)
 end
 end
-# source tactics.ml:472:266671
+# source tactics.ml:472:0
 const t9127_initres = let
     l9140_tactic_type_compatibility_check = (t9128_a) -> begin
     @nospecialize t9128_a
@@ -1969,7 +1969,7 @@ end
 const t9222_g = getfield(t9127_initres, 1)
 const t9223_g = getfield(t9127_initres, 2)
 const t9224_g = getfield(t9127_initres, 3)
-# source tactics.ml:518:268984
+# source tactics.ml:518:0
 function t9225_g(t9226_a)
     @nospecialize t9226_a
     l9227_asl = getfield((t9226_a), 1)
@@ -2016,7 +2016,7 @@ end)
     end
     return t9229_tryr
 end
-# source tactics.ml:528:269349
+# source tactics.ml:528:0
 function t9249_g(t9250_a)
     @nospecialize t9250_a
     t9251_tryr = nothing
@@ -2050,7 +2050,7 @@ end
     end
     return t9251_tryr
 end
-# source tactics.ml:538:269722
+# source tactics.ml:538:0
 function t9267_g(t9268_a)
     @nospecialize t9268_a
     l9269_asl = getfield((t9268_a), 1)
@@ -2088,7 +2088,7 @@ end)
     end
     return t9271_tryr
 end
-# source tactics.ml:544:269907
+# source tactics.ml:544:0
 function t9281_g(t9282_a)
     @nospecialize t9282_a
     l9283_asl = getfield((t9282_a), 1)
@@ -2125,7 +2125,7 @@ end)
     end
     return t9285_tryr
 end
-# source tactics.ml:550:270096
+# source tactics.ml:550:0
 function t9295_g(t9296_a)
     @nospecialize t9296_a
     l9297_asl = getfield((t9296_a), 1)
@@ -2162,7 +2162,7 @@ end)
     end
     return t9299_tryr
 end
-# source tactics.ml:556:270287
+# source tactics.ml:556:0
 function t9309_g(t9310_a)
     @nospecialize t9310_a
     t9311_tryr = nothing
@@ -2207,7 +2207,7 @@ end
     end
     return t9311_tryr
 end
-# source tactics.ml:567:270660
+# source tactics.ml:567:0
 const t9328_g = let
     l9332_propagate_thm = (t9329_a) -> begin
     @nospecialize t9329_a
@@ -2249,7 +2249,7 @@ end
 end
 end
 end
-# source tactics.ml:574:270881
+# source tactics.ml:574:0
 const t9342_g = let
     l9346_propagate_thm = (t9343_a) -> begin
     @nospecialize t9343_a
@@ -2297,7 +2297,7 @@ end
     return (((t8548_g))(t9359_ar))(t9358_ar)
 end
 end
-# source tactics.ml:582:271167
+# source tactics.ml:582:0
 function t9360_g(t9361_a)
     @nospecialize t9361_a
     t9362_tryr = nothing
@@ -2383,7 +2383,7 @@ end)
     return t9394_tryr
 end
 end
-# source tactics.ml:603:272107
+# source tactics.ml:603:0
 function t9405_g(t9406_a)
     @nospecialize t9406_a
     t9407_ar = concl(t9406_a)
@@ -2419,7 +2419,7 @@ function t9405_g(t9406_a)
 end
 end
 end
-# source tactics.ml:620:272815
+# source tactics.ml:620:0
 function t9434_g(t9435_a, t9436_a, t9437_a)
     @nospecialize t9435_a
     @nospecialize t9436_a
@@ -2464,11 +2464,11 @@ function t9434_g(t9460_a)
 end
 end
 end
-# source tactics.ml:629:273216
+# source tactics.ml:629:0
 const t9463_g = let
     ((t296_g))(t9434_g)
 end
-# source tactics.ml:632:273276
+# source tactics.ml:632:0
 function t9464_g(t9465_a, t9466_a, t9467_a)
     @nospecialize t9465_a
     @nospecialize t9466_a
@@ -2490,17 +2490,17 @@ function t9464_g(t9473_a)
 end
 end
 end
-# source tactics.ml:636:273428
+# source tactics.ml:636:0
 const t9476_g = let
     ((t296_g))(t9464_g)
 end
-# source tactics.ml:639:273490
+# source tactics.ml:639:0
 function t9477_g(t9478_a)
     @nospecialize t9478_a
     t9479_ar = ((t8710_g))(t9478_a)
     return (((t8548_g))(t9020_g))(t9479_ar)
 end
-# source tactics.ml:642:273578
+# source tactics.ml:642:0
 function t9480_g(t9481_a, t9482_a, t9483_a)
     @nospecialize t9481_a
     @nospecialize t9482_a
@@ -2519,7 +2519,7 @@ function t9480_g(t9486_a)
 end
 end
 end
-# source tactics.ml:645:273682
+# source tactics.ml:645:0
 function t9489_g(t9490_a, t9491_a)
     @nospecialize t9490_a
     @nospecialize t9491_a
@@ -2534,11 +2534,11 @@ function t9489_g(t9494_a)
         return t9489_g(t9494_a, t9495_a)
 end
 end
-# source tactics.ml:652:274011
+# source tactics.ml:652:0
 const t9496_g = let
     t8677_g(PCons(t9463_g, PCons(t9476_g, PCons(t9489_g, NIL))))
 end
-# source tactics.ml:655:274094
+# source tactics.ml:655:0
 function t9497_g(t9498_a, t9499_a)
     @nospecialize t9498_a
     @nospecialize t9499_a
@@ -2565,7 +2565,7 @@ function t9497_g(t9505_a)
         return t9497_g(t9505_a, t9506_a)
 end
 end
-# source tactics.ml:663:274333
+# source tactics.ml:663:0
 function t9507_g(t9508_a, t9509_a)
     @nospecialize t9508_a
     @nospecialize t9509_a
@@ -2592,7 +2592,7 @@ function t9507_g(t9515_a)
         return t9507_g(t9515_a, t9516_a)
 end
 end
-# source tactics.ml:671:274571
+# source tactics.ml:671:0
 const t9517_g = let
     l9528_DISCARD_TAC = (t9518_a) -> begin
     @nospecialize t9518_a
@@ -2629,12 +2629,12 @@ end
     return ((t8585_g))(t9537_ar)
 end)
 end
-# source tactics.ml:681:274936
+# source tactics.ml:681:0
 function t9538_g(t9539_a)
     @nospecialize t9539_a
     return (((t8648_g))(t9496_g))(t9539_a)
 end
-# source tactics.ml:683:274999
+# source tactics.ml:683:0
 const t9540_g = let
     t9538_g((t9541_a) -> begin
     @nospecialize t9541_a
@@ -2643,7 +2643,7 @@ const t9540_g = let
     return (((t8551_g))(t9543_ar))(t9542_ar)
 end)
 end
-# source tactics.ml:686:275095
+# source tactics.ml:686:0
 function t9544_g(t9545_a)
     @nospecialize t9545_a
     t9546_c = t9477_g(t9545_a)
@@ -2652,7 +2652,7 @@ function t9544_g(t9545_a)
     t9549_ar = PCons(t9225_g, t9548_c)
     return ((t8585_g))(t9549_ar)
 end
-# source tactics.ml:688:275169
+# source tactics.ml:688:0
 function t9550_g(t9551_a)
     @nospecialize t9551_a
     t9552_tryr = nothing
@@ -2671,7 +2671,7 @@ function t9550_g(t9551_a)
     end
     return t9552_tryr
 end
-# source tactics.ml:693:275295
+# source tactics.ml:693:0
 function t9555_g(t9556_a, t9557_a, t9558_a)
     @nospecialize t9556_a
     @nospecialize t9557_a
@@ -2699,7 +2699,7 @@ function t9555_g(t9568_a)
 end
 end
 end
-# source tactics.ml:698:275466
+# source tactics.ml:698:0
 function t9571_g(t9572_a)
     @nospecialize t9572_a
     return ((t8739_g))((t9573_a) -> begin
@@ -2708,7 +2708,7 @@ function t9571_g(t9572_a)
     return (((t9555_g))(t9574_ar))(t9572_a)
 end)
 end
-# source tactics.ml:705:275791
+# source tactics.ml:705:0
 function t9575_g(t9576_a, t9577_a, t9578_a)
     @nospecialize t9576_a
     @nospecialize t9577_a
@@ -2741,7 +2741,7 @@ function t9575_g(t9591_a)
 end
 end
 end
-# source tactics.ml:710:275987
+# source tactics.ml:710:0
 function t9594_g(t9595_a, t9596_a, t9597_a)
     @nospecialize t9595_a
     @nospecialize t9596_a
@@ -2784,7 +2784,7 @@ function t9594_g(t9607_a)
 end
 end
 end
-# source tactics.ml:716:276225
+# source tactics.ml:716:0
 function t9610_g(t9611_a, t9612_a, t9613_a)
     @nospecialize t9611_a
     @nospecialize t9612_a
@@ -2816,7 +2816,7 @@ function t9610_g(t9625_a)
 end
 end
 end
-# source tactics.ml:725:276633
+# source tactics.ml:725:0
 function t9628_g(t9629_a, t9630_a)
     @nospecialize t9629_a
     @nospecialize t9630_a
@@ -2873,7 +2873,7 @@ function t9628_g(t9650_a)
         return t9628_g(t9650_a, t9651_a)
 end
 end
-# source tactics.ml:733:276941
+# source tactics.ml:733:0
 function t9652_g(t9653_a)
     @nospecialize t9653_a
     l9656_gl = t9653_a
@@ -2889,7 +2889,7 @@ function t9652_g(t9653_a)
     l9664_v_ = (((t5820_g))(l9663_avoids))(l9658_v)
     return t9628_g(l9664_v_, l9656_gl)
 end
-# source tactics.ml:739:277146
+# source tactics.ml:739:0
 function t9665_g(t9666_a, t9667_a, t9668_a)
     @nospecialize t9666_a
     @nospecialize t9667_a
@@ -2923,7 +2923,7 @@ function t9665_g(t9677_a)
 end
 end
 end
-# source tactics.ml:749:277587
+# source tactics.ml:749:0
 function t9680_g(t9681_a)
     @nospecialize t9681_a
     l9682_asl = getfield((t9681_a), 1)
@@ -2931,7 +2931,7 @@ function t9680_g(t9681_a)
     t9684_ar = t7304_g((NIL, l9683_w))
     return (((t8859_g))(t9684_ar))((l9682_asl, l9683_w))
 end
-# source tactics.ml:756:277906
+# source tactics.ml:756:0
 function t9685_g(t9686_a, t9687_a, t9688_a)
     @nospecialize t9686_a
     @nospecialize t9687_a
@@ -2949,7 +2949,7 @@ function t9685_g(t9690_a)
 end
 end
 end
-# source tactics.ml:762:278203
+# source tactics.ml:762:0
 const t9693_g = let
     l9694_tm1 = t5809_g("p /\\ (q ==> r)")
     l9695_tm2 = t5809_g("p ==> q")
@@ -2964,11 +2964,11 @@ const t9693_g = let
     t9704_ar = t9360_g(l9703_th)
     (((t8548_g))(t9704_ar))(t9267_g)
 end
-# source tactics.ml:775:278816
+# source tactics.ml:775:0
 const t9705_g = let
     ml_ref(nothing)
 end
-# source tactics.ml:777:278859
+# source tactics.ml:777:0
 const t9706_initres = let
     l9765_with_color = (t9707_a) -> begin
     @nospecialize t9707_a
@@ -3106,7 +3106,7 @@ end
 end
 const t9771_g = getfield(t9706_initres, 1)
 const t9772_g = getfield(t9706_initres, 2)
-# source tactics.ml:814:280303
+# source tactics.ml:814:0
 const t9773_initres = let
     l9802_print_goalstate = (t9774_a) -> begin
     @nospecialize t9774_a
@@ -3216,27 +3216,27 @@ end
 end
 const t9829_g = getfield(t9773_initres, 1)
 const t9830_g = getfield(t9773_initres, 2)
-# source tactics.ml:841:281338
+# source tactics.ml:841:0
 const t9831_g = let
     ((t9771_g))(ml_format_std_formatter())
 end
-# source tactics.ml:842:281392
+# source tactics.ml:842:0
 const t9832_g = let
     ((t9829_g))(ml_format_std_formatter())
 end
-# source tactics.ml:843:281456
+# source tactics.ml:843:0
 function t9833_g(t9834_a)
     @nospecialize t9834_a
     t9835_disc = ((t9831_g))(t9834_a)
     return t8567_g(t9834_a)
 end
-# source tactics.ml:844:281523
+# source tactics.ml:844:0
 function t9836_g(t9837_a)
     @nospecialize t9837_a
     t9838_disc = (((t9772_g))(ml_format_std_formatter()))(t9837_a)
     return t8567_g(t9837_a)
 end
-# source tactics.ml:846:281634
+# source tactics.ml:846:0
 function t9839_g(t9840_a)
     @nospecialize t9840_a
     return (t9841_a) -> begin
@@ -3245,7 +3245,7 @@ function t9839_g(t9840_a)
     return t8567_g(t9841_a)
 end
 end
-# source tactics.ml:852:281945
+# source tactics.ml:852:0
 function t9843_g(t9844_a, t9845_a)
     @nospecialize t9844_a
     @nospecialize t9845_a
@@ -3294,7 +3294,7 @@ function t9843_g(t9873_a)
         return t9843_g(t9873_a, t9874_a)
 end
 end
-# source tactics.ml:873:282758
+# source tactics.ml:873:0
 const t9875_g = let
     l9890_rotate_p = (t9876_a) -> begin
     @nospecialize t9876_a
@@ -3350,7 +3350,7 @@ end
     return t9907_ifr
 end
 end
-# source tactics.ml:893:283476
+# source tactics.ml:893:0
 function t9909_g(t9910_a)
     @nospecialize t9910_a
     l9911_asl = getfield((t9910_a), 1)
@@ -3376,7 +3376,7 @@ end)
     end
     return t9914_ifr
 end
-# source tactics.ml:900:283690
+# source tactics.ml:900:0
 function t9918_g(t9919_a)
     @nospecialize t9919_a
     l9920_g = getfield((t9919_a), 1)
@@ -3393,7 +3393,7 @@ function t9918_g(t9919_a)
     end
     return t9926_ifr
 end
-# source tactics.ml:907:283909
+# source tactics.ml:907:0
 function t9927_g(t9928_a)
     @nospecialize t9928_a
     l9929_t = getfield((t9928_a), 1)
@@ -3431,11 +3431,11 @@ function t9927_g(t9928_a)
     end
     return t9935_ifr
 end
-# source tactics.ml:919:284443
+# source tactics.ml:919:0
 const t9941_g = let
     ml_ref(NIL)
 end
-# source tactics.ml:921:284490
+# source tactics.ml:921:0
 function t9942_g(t9943_a)
     @nospecialize t9943_a
     l9944_l = ml_deref(t9941_g)
@@ -3451,7 +3451,7 @@ function t9942_g(t9943_a)
     end
     return t9945_ifr
 end
-# source tactics.ml:930:284725
+# source tactics.ml:930:0
 function t9950_g(t9951_a)
     @nospecialize t9951_a
     l9952_l = ml_deref(t9941_g)
@@ -3459,20 +3459,20 @@ function t9950_g(t9951_a)
     t9954_ar = PCons(t9953_c, NIL)
     return ml_assign!(t9941_g, t9954_ar)
 end
-# source tactics.ml:934:284814
+# source tactics.ml:934:0
 function t9955_g(t9956_a)
     @nospecialize t9956_a
     t9957_ar = ((t8408_g))(t9956_a)
     t9958_ar = ((t9843_g))(t9957_ar)
     return t9942_g(t9958_ar)
 end
-# source tactics.ml:936:284851
+# source tactics.ml:936:0
 function t9959_g(t9960_a)
     @nospecialize t9960_a
     t9961_ar = ((t9875_g))(t9960_a)
     return t9942_g(t9961_ar)
 end
-# source tactics.ml:944:285361
+# source tactics.ml:944:0
 function t9962_g(t9963_a)
     @nospecialize t9963_a
     l9964_e_result = t9955_g(t9963_a)
@@ -3545,7 +3545,7 @@ function t9962_g(t9963_a)
     end
     return t9980_ifr
 end
-# source tactics.ml:969:286298
+# source tactics.ml:969:0
 function t9996_g(t9997_a)
     @nospecialize t9997_a
     l9998_asl = getfield((t9997_a), 1)
@@ -3561,7 +3561,7 @@ end))(l9998_asl)
     t10006_disc = ml_assign!(t9941_g, t10005_ar)
     return ml_deref(t9941_g)
 end
-# source tactics.ml:974:286421
+# source tactics.ml:974:0
 function t10007_g(t10008_a)
     @nospecialize t10008_a
     t10009_ar = frees(t10008_a)
@@ -3584,7 +3584,7 @@ end, l10012_fvs)
     t10019_disc = t10013_ifr
     return t9996_g((NIL, t10008_a))
 end
-# source tactics.ml:982:286652
+# source tactics.ml:982:0
 function t10020_g(t10021_a)
     @nospecialize t10021_a
     l10022_l = ml_deref(t9941_g)
@@ -3599,12 +3599,12 @@ function t10020_g(t10021_a)
     t10026_disc = t10024_ifr
     return ml_deref(t9941_g)
 end
-# source tactics.ml:988:286809
+# source tactics.ml:988:0
 function t10027_g(t10028_a)
     @nospecialize t10028_a
     return ml_deref(t9941_g)
 end
-# source tactics.ml:991:286843
+# source tactics.ml:991:0
 function t10029_g(t10030_a)
     @nospecialize t10030_a
     t10031_scrut = ml_deref(t9941_g)
@@ -3625,7 +3625,7 @@ function t10029_g(t10030_a)
     end
     return t10032_m
 end
-# source tactics.ml:995:286927
+# source tactics.ml:995:0
 function t10036_g(t10037_a)
     @nospecialize t10037_a
     t10038_lv = t10029_g(nothing)
@@ -3635,7 +3635,7 @@ function t10036_g(t10037_a)
     t10042_tp = (((t339_g))(t10041_ar))(l10039_asl)
     return (t10042_tp, l10040_w)
 end
-# source tactics.ml:999:287005
+# source tactics.ml:999:0
 function t10043_g(t10044_a)
     @nospecialize t10044_a
     t10045_scrut = ml_deref(t9941_g)
@@ -3654,4 +3654,4 @@ function t10043_g(t10044_a)
     end
     return t10046_m
 end
-# source tactics.ml:1003:287102
+# source tactics.ml:1003:0

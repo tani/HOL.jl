@@ -1,7 +1,7 @@
 # Generated from HOL Light source `drule.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source drule.ml:17:221807
-# source drule.ml:24:222142
+# source drule.ml:17:0
+# source drule.ml:24:0
 function t7304_g(t7305_a)
     @nospecialize t7305_a
     l7306_asl = getfield((t7305_a), 1)
@@ -20,7 +20,7 @@ function t7304_g(t7305_a)
 end
 end, t7312_ar, l7311_ax)
 end
-# source drule.ml:32:222522
+# source drule.ml:32:0
 const t7316_g = let
     l7317_andtm = t5809_g("(/\\)")
     (t7318_a) -> begin
@@ -33,7 +33,7 @@ const t7316_g = let
 end
 end
 end
-# source drule.ml:36:222611
+# source drule.ml:36:0
 const t7322_g = let
     l7323_ortm = t5809_g("(\\/)")
     (t7324_a) -> begin
@@ -46,7 +46,7 @@ const t7322_g = let
 end
 end
 end
-# source drule.ml:40:222698
+# source drule.ml:40:0
 const t7328_g = let
     l7329_atm = mk_const(("!", NIL))
     (t7330_a) -> begin
@@ -62,7 +62,7 @@ const t7328_g = let
 end
 end
 end
-# source drule.ml:44:222809
+# source drule.ml:44:0
 const t7337_g = let
     l7338_atm = mk_const(("?", NIL))
     (t7339_a) -> begin
@@ -78,7 +78,7 @@ const t7337_g = let
 end
 end
 end
-# source drule.ml:52:223161
+# source drule.ml:52:0
 function t7346_g(t7347_a, t7348_a)
     @nospecialize t7347_a
     @nospecialize t7348_a
@@ -111,7 +111,7 @@ function t7346_g(t7358_a)
         return t7346_g(t7358_a, t7359_a)
 end
 end
-# source drule.ml:61:223543
+# source drule.ml:61:0
 function t7360_g(t7361_a)
     @nospecialize t7361_a
     t7362_scrut = t7361_a
@@ -139,7 +139,7 @@ function t7360_g(t7361_a)
     end
     return t7363_m
 end
-# source drule.ml:71:223963
+# source drule.ml:71:0
 const t7366_g = let
     l7383_betas = (t7367_a) -> begin
     @nospecialize t7367_a
@@ -317,7 +317,7 @@ end
 end
 end
 end
-# source drule.ml:101:225186
+# source drule.ml:101:0
 const t7437_g = let
     t7438_cell = MLRef(nothing)
     t7438_cell[] = (t7439_a) -> begin
@@ -497,7 +497,7 @@ end
 end
 end
 end
-# source drule.ml:136:226561
+# source drule.ml:136:0
 function t7505_g(t7506_a, t7507_a)
     @nospecialize t7506_a
     @nospecialize t7507_a
@@ -571,7 +571,7 @@ function t7505_g(t7542_a)
         return t7505_g(t7542_a, t7543_a)
 end
 end
-# source drule.ml:165:228033
+# source drule.ml:165:0
 const t7544_g = let
     l7555_safe_inserta = (t7545_a) -> begin
     @nospecialize t7545_a
@@ -1097,7 +1097,7 @@ end
 end
 end
 end
-# source drule.ml:294:233440
+# source drule.ml:294:0
 const t7784_g = let
     l7794_augment1 = (t7785_a) -> begin
     @nospecialize t7785_a
@@ -1256,7 +1256,7 @@ end
 end
 end
 end
-# source drule.ml:332:234933
+# source drule.ml:332:0
 const t7847_g = let
     l7857_augment1 = (t7848_a) -> begin
     @nospecialize t7848_a
@@ -1384,7 +1384,7 @@ end
 end
     t7871_cell[]
 end
-# source drule.ml:368:236314
+# source drule.ml:368:0
 const t7893_g = let
     l7908_augment_tyinsts = (t7894_a) -> begin
     @nospecialize t7894_a
@@ -1594,7 +1594,7 @@ end
 end
 end
 end
-# source drule.ml:419:238549
+# source drule.ml:419:0
 const t7997_g = let
     l8008_tryalpha = (t7998_a) -> begin
     @nospecialize t7998_a
@@ -1719,7 +1719,7 @@ end
 end
     t8009_cell[]
 end
-# source drule.ml:447:239615
+# source drule.ml:447:0
 const t8048_initres = let
     t8049_cell = MLRef(nothing)
     t8049_cell[] = (t8050_a) -> begin
@@ -1946,7 +1946,7 @@ end
 end
 const t8158_g = getfield(t8048_initres, 1)
 const t8159_g = getfield(t8048_initres, 2)
-# source drule.ml:501:242009
+# source drule.ml:501:0
 function t8160_g(t8161_a)
     @nospecialize t8161_a
     t8162_tryr = nothing
@@ -2011,7 +2011,7 @@ function t8160_g(t8161_a)
     return t8188_tryr
 end
 end
-# source drule.ml:520:242846
+# source drule.ml:520:0
 const t8193_g = let
     t8194_cell = MLRef(nothing)
     t8194_cell[] = (t8195_a) -> begin
@@ -2205,7 +2205,7 @@ end
 end
 end
 end
-# source drule.ml:575:245373
+# source drule.ml:575:0
 function t8298_g(t8299_a)
     @nospecialize t8299_a
     t8300_lv = ((t2146_g))(t8299_a)
@@ -2265,4 +2265,4 @@ end, l8311_largs, l8317_th1)
     t8328_ar = t450_g(t6899_g, l8301_avs, l8324_th2)
     return t450_g(t6899_g, l8327_rvs, t8328_ar)
 end
-# source drule.ml:590:245991
+# source drule.ml:590:0

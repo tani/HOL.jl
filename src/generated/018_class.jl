@@ -1,11 +1,11 @@
 # Generated from HOL Light source `class.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source class.ml:16:385000
+# source class.ml:16:0
 const t13483_g = let
     t13484_ar = t5809_g("!t:A->B. (\\x. t x) = t")
     new_axiom(t13484_ar)
 end
-# source class.ml:19:385053
+# source class.ml:19:0
 const t13485_g = let
     l13486_t = t5809_g("t:A->B")
     t13487_tp = ((t9342_g))(t13483_g)
@@ -57,7 +57,7 @@ const t13485_g = let
     return t13492_tryr
 end
 end
-# source class.ml:30:385431
+# source class.ml:30:0
 const t13513_g = let
     t13514_ar = t11320_g(PCons(t13483_g, NIL))
     t13515_ar = t5809_g("x:A")
@@ -74,7 +74,7 @@ const t13513_g = let
     t13526_ar = (t13525_tp, t13524_tp)
     t9927_g(t13526_ar)
 end
-# source class.ml:35:385591
+# source class.ml:35:0
 const t13527_g = let
     t13528_c = ((t9342_g))(t13513_g)
     t13529_c = PCons(t13528_c, NIL)
@@ -89,36 +89,36 @@ const t13527_g = let
     t13538_ar = (t13537_tp, t13536_tp)
     t9927_g(t13538_ar)
 end
-# source class.ml:45:386021
+# source class.ml:45:0
 const t13539_evalres = let
     t13540_tp = t5802_g("(A->bool)->A")
     t13541_ar = ("@", t13540_tp)
     t13542_d = new_constant(t13541_ar)
     nothing
 end
-# source class.ml:47:386058
+# source class.ml:47:0
 const t13543_evalres = let
     t13544_d = ((t2838_g))("@")
     nothing
 end
-# source class.ml:49:386081
+# source class.ml:49:0
 const t13545_g = let
     ((t2074_g))("@")
 end
-# source class.ml:50:386113
+# source class.ml:50:0
 const t13546_g = let
     ((t2083_g))("@")
 end
-# source class.ml:51:386149
+# source class.ml:51:0
 const t13547_g = let
     t2094_g("@")
 end
-# source class.ml:53:386182
+# source class.ml:53:0
 const t13548_g = let
     t13549_ar = t5809_g("!P (x:A). P x ==> P((@) P)")
     new_axiom(t13549_ar)
 end
-# source class.ml:60:386482
+# source class.ml:60:0
 const t13550_g = let
     t13551_ar = ((t8710_g))(t8859_g)
     t13552_ar = t5809_g("((@) P):A")
@@ -147,7 +147,7 @@ const t13550_g = let
     t13575_ar = (t13574_tp, t13573_tp)
     t9927_g(t13575_ar)
 end
-# source class.ml:72:387064
+# source class.ml:72:0
 const t13576_g = let
     l13577_P = t5809_g("P:A->bool")
     t13578_tp = t11388_g(PCons(t13548_g, PCons(t13483_g, NIL)))
@@ -179,7 +179,7 @@ const t13576_g = let
     return t13583_tryr
 end
 end
-# source class.ml:83:387398
+# source class.ml:83:0
 const t13592_g = let
     l13593_P = t5809_g("P:A->bool")
     t13594_ar = t11320_g(PCons(t13550_g, NIL))
@@ -226,7 +226,7 @@ end
     return t13601_tryr
 end
 end
-# source class.ml:102:388206
+# source class.ml:102:0
 const t13618_g = let
     t13619_ar = t5809_g("x:A")
     t13620_ar = ((t9224_g))(t13619_ar)
@@ -238,7 +238,7 @@ const t13618_g = let
     t13626_ar = (t13625_tp, t13624_tp)
     t9927_g(t13626_ar)
 end
-# source class.ml:107:388335
+# source class.ml:107:0
 const t13627_g = let
     t13628_ar = ((t11330_g))(PCons(t13618_g, NIL))
     t13629_c = ((t6377_g))(t13483_g)
@@ -252,16 +252,16 @@ const t13627_g = let
     t13637_ar = (t13636_tp, t13635_tp)
     t9927_g(t13637_ar)
 end
-# source class.ml:113:388530
+# source class.ml:113:0
 const t13638_evalres = let
     t13639_d = ((t11212_g))(PCons(t13618_g, NIL))
     nothing
 end
-# source class.ml:119:388810
+# source class.ml:119:0
 const t13640_g = let
     ml_ref(NIL)
 end
-# source class.ml:121:388888
+# source class.ml:121:0
 function t13641_g(t13642_a, t13643_a, t13644_a)
     @nospecialize t13642_a
     @nospecialize t13643_a
@@ -323,7 +323,7 @@ function t13641_g(t13674_a)
 end
 end
 end
-# source class.ml:140:389875
+# source class.ml:140:0
 const t13677_g = let
     t13678_ar = t5809_g("p \\/ T <=> T")
     t13679_c = t10223_g(t13678_ar)
@@ -365,7 +365,7 @@ const t13677_g = let
     t13715_ar = (t13714_tp, t13713_tp)
     t9927_g(t13715_ar)
 end
-# source class.ml:154:390407
+# source class.ml:154:0
 const t13716_g = let
     t13717_ar = ((t11330_g))(NIL)
     t13718_ar = t5809_g("t:bool")
@@ -377,19 +377,19 @@ const t13716_g = let
     t13724_ar = (t13723_tp, t13722_tp)
     t9927_g(t13724_ar)
 end
-# source class.ml:163:390796
+# source class.ml:163:0
 function t13725_g(t13726_a)
     @nospecialize t13726_a
     t13727_ar = (((t6794_g))(t13726_a))(t13716_g)
     return ((t9540_g))(t13727_ar)
 end
-# source class.ml:165:390862
+# source class.ml:165:0
 function t13728_g(t13729_a)
     @nospecialize t13729_a
     t13730_ar = (((t6794_g))(t13729_a))(t13677_g)
     return t9309_g(t13730_ar)
 end
-# source class.ml:171:391167
+# source class.ml:171:0
 const t13731_g = let
     l13732_PROP_REWRITE_TAC = t11320_g(NIL)
     l13756_RTAUT_TAC = (t13733_a) -> begin
@@ -439,34 +439,34 @@ end
     return t9927_g((t13761_a, l13760_TAUT_TAC))
 end
 end
-# source class.ml:185:391831
+# source class.ml:185:0
 const t13762_g = let
     t13763_ar = t5809_g("!t1 t2. (~(t1 /\\ t2) <=> ~t1 \\/ ~t2) /\\ (~(t1 \\/ t2) <=> ~t1 /\\ ~t2)")
     ((t13731_g))(t13763_ar)
 end
-# source class.ml:188:391932
+# source class.ml:188:0
 const t13764_g = let
     t13765_ar = t5809_g("(!t. ~ ~t <=> t) /\\ (~T <=> F) /\\ (~F <=> T)")
     ((t13731_g))(t13765_ar)
 end
-# source class.ml:191:392007
+# source class.ml:191:0
 const t13766_g = let
     t13767_ar = t5809_g("!t1 t2. ~(t1 ==> t2) <=> t1 /\\ ~t2")
     ((t13731_g))(t13767_ar)
 end
-# source class.ml:193:392066
+# source class.ml:193:0
 const t13768_g = let
     t13769_ar = t5809_g("!t1 t2. (~t1 ==> ~t2) <=> (t2 ==> t1)")
     ((t13731_g))(t13769_ar)
 end
-# source class.ml:195:392134
+# source class.ml:195:0
 const t13770_evalres = let
     t13771_c = ((t6550_g))(t13764_g)
     t13772_ar = PCons(t13771_c, NIL)
     t13773_d = ((t11212_g))(t13772_ar)
     nothing
 end
-# source class.ml:201:392424
+# source class.ml:201:0
 const t13774_g = let
     l13775_P = t5809_g("P:bool")
     t13776_ar = t5809_g("(~P ==> F) ==> P")
@@ -496,7 +496,7 @@ const t13774_g = let
 end
 end
 end
-# source class.ml:209:392631
+# source class.ml:209:0
 const t13786_g = let
     l13787_a = t5809_g("a:bool")
     l13788_b = t5809_g("b:bool")
@@ -524,7 +524,7 @@ const t13786_g = let
     return t13792_tryr
 end
 end
-# source class.ml:221:393104
+# source class.ml:221:0
 const t13798_g = let
     l13799_f_tm = t5809_g("F")
     t13800_ar = t5809_g("p <=> ~p ==> F")
@@ -555,7 +555,7 @@ const t13798_g = let
 end
 end
 end
-# source class.ml:233:393586
+# source class.ml:233:0
 const t13812_g = let
     t13813_ar = ((t11330_g))(NIL)
     t13814_ar = ((t9489_g))(t9046_g)
@@ -581,7 +581,7 @@ const t13812_g = let
     t13834_ar = (t13833_tp, t13832_tp)
     t9927_g(t13834_ar)
 end
-# source class.ml:240:393889
+# source class.ml:240:0
 const t13835_g = let
     t13836_ar = t11320_g(PCons(t13812_g, NIL))
     t13837_ar = t5809_g("(a <=> ~b) <=> (~a <=> b)")
@@ -593,7 +593,7 @@ const t13835_g = let
     t13843_ar = (t13842_tp, t13841_tp)
     t9927_g(t13843_ar)
 end
-# source class.ml:245:394047
+# source class.ml:245:0
 const t13844_g = let
     t13845_ar = ((t6377_g))(t13835_g)
     t13846_tp = ((t9342_g))(t13845_ar)
@@ -601,7 +601,7 @@ const t13844_g = let
     t13848_ar = (t13847_tp, t13846_tp)
     t9927_g(t13848_ar)
 end
-# source class.ml:249:394157
+# source class.ml:249:0
 const t13849_g = let
     t13850_ar = ((t6377_g))(t13812_g)
     t13851_tp = ((t9342_g))(t13850_ar)
@@ -609,7 +609,7 @@ const t13849_g = let
     t13853_ar = (t13852_tp, t13851_tp)
     t9927_g(t13853_ar)
 end
-# source class.ml:257:394508
+# source class.ml:257:0
 const t13854_g = let
     t13855_ar = ((t11330_g))(NIL)
     t13856_ar = t5809_g("b:bool")
@@ -624,7 +624,7 @@ const t13854_g = let
     t13865_ar = (t13864_tp, t13863_tp)
     t9927_g(t13865_ar)
 end
-# source class.ml:262:394687
+# source class.ml:262:0
 const t13866_g = let
     t13867_ar = t11320_g(PCons(t13762_g, PCons(t13812_g, PCons(t13854_g, NIL))))
     t13868_ar = t5809_g("(~p <=> ~q) ==> (p <=> q)")
@@ -635,7 +635,7 @@ const t13866_g = let
     t13873_ar = (t13872_tp, t13871_tp)
     t9927_g(t13873_ar)
 end
-# source class.ml:271:395106
+# source class.ml:271:0
 const t13874_g = let
     t13875_ar = t11320_g(PCons(t13844_g, PCons(t13762_g, PCons(t11693_g, NIL))))
     t13876_ar = t5809_g("(a <=> b) <=> (~a <=> ~b)")
@@ -649,7 +649,7 @@ const t13874_g = let
     t13884_ar = (t13883_tp, t13882_tp)
     t9927_g(t13884_ar)
 end
-# source class.ml:276:395332
+# source class.ml:276:0
 const t13885_g = let
     t13886_ar = t11320_g(PCons(t13844_g, PCons(t13762_g, PCons(t11696_g, NIL))))
     t13887_ar = t5809_g("(a <=> b) <=> (~a <=> ~b)")
@@ -663,7 +663,7 @@ const t13885_g = let
     t13895_ar = (t13894_tp, t13893_tp)
     t9927_g(t13895_ar)
 end
-# source class.ml:281:395560
+# source class.ml:281:0
 const t13896_g = let
     t13897_ar = ((t6377_g))(t13874_g)
     t13898_tp = ((t9342_g))(t13897_ar)
@@ -671,7 +671,7 @@ const t13896_g = let
     t13900_ar = (t13899_tp, t13898_tp)
     t9927_g(t13900_ar)
 end
-# source class.ml:285:395686
+# source class.ml:285:0
 const t13901_g = let
     t13902_ar = ((t6377_g))(t13885_g)
     t13903_tp = ((t9342_g))(t13902_ar)
@@ -679,7 +679,7 @@ const t13901_g = let
     t13905_ar = (t13904_tp, t13903_tp)
     t9927_g(t13905_ar)
 end
-# source class.ml:293:396055
+# source class.ml:293:0
 const t13906_g = let
     t13907_ar = t11320_g(PCons(t13812_g, PCons(t13766_g, PCons(t11675_g, NIL))))
     t13908_ar = t5809_g("(a <=> b) <=> (~a <=> ~b)")
@@ -693,7 +693,7 @@ const t13906_g = let
     t13916_ar = (t13915_tp, t13914_tp)
     t9927_g(t13916_ar)
 end
-# source class.ml:298:396280
+# source class.ml:298:0
 const t13917_g = let
     t13918_ar = ((t6377_g))(t13906_g)
     t13919_tp = ((t9342_g))(t13918_ar)
@@ -701,7 +701,7 @@ const t13917_g = let
     t13921_ar = (t13920_tp, t13919_tp)
     t9927_g(t13921_ar)
 end
-# source class.ml:302:396412
+# source class.ml:302:0
 const t13922_g = let
     t13923_ar = t11320_g(PCons(t13812_g, PCons(t13766_g, PCons(t11678_g, NIL))))
     t13924_ar = t5809_g("(a <=> b) <=> (~a <=> ~b)")
@@ -715,7 +715,7 @@ const t13922_g = let
     t13932_ar = (t13931_tp, t13930_tp)
     t9927_g(t13932_ar)
 end
-# source class.ml:307:396639
+# source class.ml:307:0
 const t13933_g = let
     t13934_ar = ((t6377_g))(t13922_g)
     t13935_tp = ((t9342_g))(t13934_ar)
@@ -723,19 +723,19 @@ const t13933_g = let
     t13937_ar = (t13936_tp, t13935_tp)
     t9927_g(t13937_ar)
 end
-# source class.ml:315:397014
+# source class.ml:315:0
 const t13938_g = let
     t13939_ar = t5809_g("COND = \\t t1 t2. @x:A. ((t <=> T) ==> (x = t1)) /\\\n                          ((t <=> F) ==> (x = t2))")
     t8298_g(t13939_ar)
 end
-# source class.ml:319:397153
+# source class.ml:319:0
 const t13940_g = let
     t13941_tp = t11320_g(PCons(t13938_g, NIL))
     t13942_tp = t5809_g("!(t1:A) t2. ((if T then t1 else t2) = t1) /\\\n               ((if F then t1 else t2) = t2)")
     t13943_ar = (t13942_tp, t13941_tp)
     t9927_g(t13943_ar)
 end
-# source class.ml:324:397301
+# source class.ml:324:0
 function t13944_g(t13945_a)
     @nospecialize t13945_a
     t13946_tryr = nothing
@@ -759,7 +759,7 @@ function t13944_g(t13945_a)
     end
     return t13946_tryr
 end
-# source class.ml:328:397403
+# source class.ml:328:0
 function t13954_g(t13955_a)
     @nospecialize t13955_a
     l13956_b = getfield((t13955_a), 1)
@@ -790,7 +790,7 @@ function t13954_g(t13955_a)
     end
     return t13959_tryr
 end
-# source class.ml:333:397558
+# source class.ml:333:0
 function t13971_g(t13972_a)
     @nospecialize t13972_a
     t13973_tryr = nothing
@@ -826,12 +826,12 @@ function t13971_g(t13972_a)
     end
     return t13973_tryr
 end
-# source class.ml:340:397786
+# source class.ml:340:0
 const t13988_evalres = let
     t13989_d = ((t11212_g))(PCons(t13940_g, NIL))
     nothing
 end
-# source class.ml:342:397826
+# source class.ml:342:0
 const t13990_g = let
     t13991_ar = t11320_g(NIL)
     t13992_ar = t5809_g("b:bool")
@@ -843,7 +843,7 @@ const t13990_g = let
     t13998_ar = (t13997_tp, t13996_tp)
     t9927_g(t13998_ar)
 end
-# source class.ml:347:397987
+# source class.ml:347:0
 const t13999_g = let
     t14000_ar = t11320_g(NIL)
     t14001_ar = t5809_g("b:bool")
@@ -855,7 +855,7 @@ const t13999_g = let
     t14007_ar = (t14006_tp, t14005_tp)
     t9927_g(t14007_ar)
 end
-# source class.ml:351:398116
+# source class.ml:351:0
 const t14008_g = let
     t14009_ar = t11320_g(NIL)
     t14010_ar = t5809_g("b:bool")
@@ -867,7 +867,7 @@ const t14008_g = let
     t14016_ar = (t14015_tp, t14014_tp)
     t9927_g(t14016_ar)
 end
-# source class.ml:355:398279
+# source class.ml:355:0
 const t14017_g = let
     t14018_ar = t11320_g(NIL)
     t14019_ar = t5809_g("b:bool")
@@ -879,7 +879,7 @@ const t14017_g = let
     t14025_ar = (t14024_tp, t14023_tp)
     t9927_g(t14025_ar)
 end
-# source class.ml:359:398444
+# source class.ml:359:0
 const t14026_g = let
     t14027_ar = t11320_g(PCons(t13483_g, NIL))
     t14028_ar = t5809_g("b:bool")
@@ -891,7 +891,7 @@ const t14026_g = let
     t14034_ar = (t14033_tp, t14032_tp)
     t9927_g(t14034_ar)
 end
-# source class.ml:363:398612
+# source class.ml:363:0
 const t14035_g = let
     t14036_ar = t11320_g(NIL)
     t14037_ar = t5809_g("p:bool")
@@ -903,7 +903,7 @@ const t14035_g = let
     t14043_ar = (t14042_tp, t14041_tp)
     t9927_g(t14043_ar)
 end
-# source class.ml:371:399004
+# source class.ml:371:0
 const t14044_g = let
     l14045_PROP_REWRITE_TAC = t11320_g(NIL)
     l14069_RTAUT_TAC = (t14046_a) -> begin
@@ -970,7 +970,7 @@ end
     return t14075_tryr
 end
 end
-# source class.ml:388:399768
+# source class.ml:388:0
 const t14081_g = let
     t14082_ar = ((t11330_g))(NIL)
     t14083_ar = t5809_g("b:bool")
@@ -981,14 +981,14 @@ const t14081_g = let
     t14088_ar = (t14087_tp, t14086_tp)
     t9927_g(t14088_ar)
 end
-# source class.ml:393:399938
+# source class.ml:393:0
 const t14089_evalres = let
     t14090_c = ml_deref(t12887_g)
     t14091_ar = PCons(t14081_g, t14090_c)
     t14092_d = ml_assign!(t12887_g, t14091_ar)
     nothing
 end
-# source class.ml:399:400243
+# source class.ml:399:0
 const t14093_g = let
     t14094_ar = t11320_g(NIL)
     t14095_ar = t5809_g("c:bool")
@@ -998,11 +998,11 @@ const t14093_g = let
     t14099_ar = (t14098_tp, t14097_tp)
     t9927_g(t14099_ar)
 end
-# source class.ml:403:400388
+# source class.ml:403:0
 const t14100_g = let
     (((t8193_g))(PCons(t14093_g, NIL)))(true)
 end
-# source class.ml:405:400452
+# source class.ml:405:0
 const t14101_g = let
     t14102_ar = t5809_g("~ ~ p <=> p")
     t14103_c = ((t14044_g))(t14102_ar)
@@ -1046,7 +1046,7 @@ end)
     t14126_ar = (((t8548_g))(t14125_ar))(t9267_g)
     (((t8549_g))(t14126_ar))(t14124_ar)
 end
-# source class.ml:418:401160
+# source class.ml:418:0
 const t14127_g = let
     t14128_ar = ((t8710_g))(t9342_g)
     t14129_ar = t5809_g("(y:A->B) x")
@@ -1067,14 +1067,14 @@ const t14127_g = let
     t14144_ar = (t14143_tp, t14142_tp)
     t9927_g(t14144_ar)
 end
-# source class.ml:426:401436
+# source class.ml:426:0
 const t14145_g = let
     t14146_tp = t11320_g(PCons(t13922_g, PCons(t14127_g, NIL)))
     t14147_tp = t5809_g("!P R. (!x:A. P x ==> ?y:B. R x y) <=> (?f. !x. P x ==> R x (f x))")
     t14148_ar = (t14147_tp, t14146_tp)
     t9927_g(t14148_ar)
 end
-# source class.ml:434:401827
+# source class.ml:434:0
 const t14149_g = let
     t14150_ar = t11320_g(PCons(t11780_g, PCons(t14127_g, NIL)))
     t14151_tp = (((t8548_g))(t9225_g))(t14150_ar)
@@ -1082,7 +1082,7 @@ const t14149_g = let
     t14153_ar = (t14152_tp, t14151_tp)
     t9927_g(t14153_ar)
 end
-# source class.ml:442:402231
+# source class.ml:442:0
 const t14154_g = let
     t14155_ar = t11320_g(NIL)
     t14156_ar = t5809_g("x:A")
@@ -1143,14 +1143,14 @@ const t14154_g = let
     t14211_ar = (t14210_tp, t14209_tp)
     t9927_g(t14211_ar)
 end
-# source class.ml:463:403311
+# source class.ml:463:0
 const t14212_evalres = let
     t14213_ar = t5809_g("(g = g') ==>\n        (g' ==> (t = t')) ==>\n        (~g' ==> (e = e')) ==>\n        ((if g then t else e) = (if g' then t' else e'))")
     l14214_COND_CONG = ((t14044_g))(t14213_ar)
     t14215_d = ((t11230_g))(PCons(l14214_COND_CONG, NIL))
     nothing
 end
-# source class.ml:470:403506
+# source class.ml:470:0
 const t14216_evalres = let
     t14217_tp = t11320_g(NIL)
     t14218_tp = t5809_g("(if x = x then y else z) = y")
@@ -1159,7 +1159,7 @@ const t14216_evalres = let
     t14221_d = ((t11212_g))(PCons(l14220_COND_EQ_CLAUSE, NIL))
     nothing
 end
-# source class.ml:479:403871
+# source class.ml:479:0
 const t14222_g = let
     t14223_ar = ((t11330_g))(NIL)
     t14224_ar = t5809_g("x:bool")
@@ -1172,7 +1172,7 @@ const t14222_g = let
     t14231_ar = (t14230_tp, t14229_tp)
     t9927_g(t14231_ar)
 end
-# source class.ml:484:404024
+# source class.ml:484:0
 const t14232_g = let
     t14233_ar = t11320_g(NIL)
     t14234_ar = t5809_g("\\x. if x then b:A else a")
@@ -1184,8 +1184,8 @@ const t14232_g = let
     t14240_ar = (t14239_tp, t14238_tp)
     t9927_g(t14240_ar)
 end
-# source class.ml:489:404172
+# source class.ml:489:0
 const t14241_g = let
     ml_ref(PCons(("bool", (2, t14222_g, t14232_g)), NIL))
 end
-# source class.ml:492:404266
+# source class.ml:492:0

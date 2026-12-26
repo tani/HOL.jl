@@ -1,16 +1,16 @@
 # Generated from HOL Light source `wf.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source wf.ml:16:1251222
+# source wf.ml:16:0
 const t47282_evalres = let
     t47283_d = ((t2905_g))(("<<", (12, "right")))
     nothing
 end
-# source wf.ml:18:1251259
+# source wf.ml:18:0
 const t47284_g = let
     t47285_ar = t5809_g("WF(<<) <=> !P:A->bool. (?x. P(x)) ==> (?x. P(x) /\\ !y. y << x ==> ~P(y))")
     ((t41122_g))(t47285_ar)
 end
-# source wf.ml:25:1251604
+# source wf.ml:25:0
 const t47286_g = let
     t47287_ar = t17435_g(NIL)
     t47288_ar = t11320_g(PCons(t47284_g, NIL))
@@ -19,7 +19,7 @@ const t47286_g = let
     t47291_ar = (t47290_tp, t47289_tp)
     t9927_g(t47291_ar)
 end
-# source wf.ml:33:1251980
+# source wf.ml:33:0
 const t47292_g = let
     t47293_ar = t17435_g(NIL)
     t47294_ar = t11320_g(NIL)
@@ -38,7 +38,7 @@ const t47292_g = let
     t47307_ar = (t47306_tp, t47305_tp)
     t9927_g(t47307_ar)
 end
-# source wf.ml:42:1252462
+# source wf.ml:42:0
 const t47308_g = let
     t47309_ar = ((t17434_g))(NIL)
     t47310_ar = t11320_g(NIL)
@@ -101,7 +101,7 @@ end)
     t47365_ar = (t47364_tp, t47363_tp)
     t9927_g(t47365_ar)
 end
-# source wf.ml:60:1253360
+# source wf.ml:60:0
 const t47366_g = let
     t47367_ar = ((t17434_g))(NIL)
     t47368_ar = t9360_g(t47164_g)
@@ -124,7 +124,7 @@ const t47366_g = let
     t47385_ar = (t47384_tp, t47383_tp)
     t9927_g(t47385_ar)
 end
-# source wf.ml:73:1254011
+# source wf.ml:73:0
 const t47386_g = let
     t47387_ar = ((t11330_g))(NIL)
     t47388_ar = ((t9497_g))(t9046_g)
@@ -143,7 +143,7 @@ const t47386_g = let
     t47401_ar = (t47400_tp, t47399_tp)
     t9927_g(t47401_ar)
 end
-# source wf.ml:82:1254412
+# source wf.ml:82:0
 const t47402_g = let
     t47403_ar = ((t17434_g))(NIL)
     t47404_ar = t11320_g(PCons(t13527_g, NIL))
@@ -184,7 +184,7 @@ end)
     t47437_ar = (t47436_tp, t47435_tp)
     t9927_g(t47437_ar)
 end
-# source wf.ml:98:1255235
+# source wf.ml:98:0
 const t47438_g = let
     t47439_ar = t5809_g("!f:A->B x. (!z. z << x ==> R z (f z)) ==> R x (H f x)")
     l47440_lemma = ((t13172_g))(t47439_ar)
@@ -218,7 +218,7 @@ end)
     t47464_ar = (t47463_tp, t47462_tp)
     t9927_g(t47464_ar)
 end
-# source wf.ml:116:1256167
+# source wf.ml:116:0
 const t47465_g = let
     t47466_ar = ((t11330_g))(NIL)
     t47467_ar = t5809_g("\\x:A y:B. T")
@@ -234,7 +234,7 @@ const t47465_g = let
     t47477_ar = (t47476_tp, t47475_tp)
     t9927_g(t47477_ar)
 end
-# source wf.ml:124:1256449
+# source wf.ml:124:0
 const t47478_g = let
     t47479_ar = ((t17434_g))(NIL)
     t47480_ar = t11320_g(NIL)
@@ -322,14 +322,14 @@ end)
     t47558_ar = (t47557_tp, t47556_tp)
     t9927_g(t47558_ar)
 end
-# source wf.ml:155:1258035
+# source wf.ml:155:0
 const t47559_g = let
     t47560_tp = ((t40967_g))(PCons(t47465_g, PCons(t47386_g, NIL)))
     t47561_tp = t5809_g("WF(<<) ==>\n       !H. (!f g x. (!z. z << x ==> (f z = g z)) ==> (H f x = H g x))\n            ==> ?!f:A->B. !x. f x = H f x")
     t47562_ar = (t47561_tp, t47560_tp)
     t9927_g(t47562_ar)
 end
-# source wf.ml:165:1258455
+# source wf.ml:165:0
 const t47563_g = let
     t47564_ar = ((t17434_g))(NIL)
     t47565_ar = t11261_g(t282_g, PCons(t47292_g, NIL))
@@ -374,12 +374,12 @@ end)
     t47602_ar = (t47601_tp, t47600_tp)
     t9927_g(t47602_ar)
 end
-# source wf.ml:186:1259453
+# source wf.ml:186:0
 const t47603_evalres = let
     t47604_d = ((t2905_g))(("<<<", (12, "right")))
     nothing
 end
-# source wf.ml:188:1259491
+# source wf.ml:188:0
 const t47605_g = let
     t47606_ar = t17435_g(NIL)
     t47607_ar = t5809_g("!(x:A) (y:A). x << y ==> x <<< y")
@@ -401,7 +401,7 @@ const t47605_g = let
     t47623_ar = (t47622_tp, t47621_tp)
     t9927_g(t47623_ar)
 end
-# source wf.ml:195:1259818
+# source wf.ml:195:0
 const t47624_g = let
     t47625_ar = t11388_g(NIL)
     t47626_ar = (((t11270_g))(PCons(t11517_g, NIL)))(t47605_g)
@@ -413,7 +413,7 @@ const t47624_g = let
     t47632_ar = (t47631_tp, t47630_tp)
     t9927_g(t47632_ar)
 end
-# source wf.ml:200:1259997
+# source wf.ml:200:0
 const t47633_g = let
     t47634_ar = t17435_g(NIL)
     t47635_ar = t11320_g(NIL)
@@ -436,7 +436,7 @@ const t47633_g = let
     t47652_ar = (t47651_tp, t47650_tp)
     t9927_g(t47652_ar)
 end
-# source wf.ml:207:1260317
+# source wf.ml:207:0
 const t47653_g = let
     t47654_ar = ((t17434_g))(NIL)
     t47655_ar = t11320_g(PCons(t41529_g, NIL))
@@ -518,14 +518,14 @@ const t47653_g = let
     t47731_ar = (t47730_tp, t47729_tp)
     t9927_g(t47731_ar)
 end
-# source wf.ml:226:1261363
+# source wf.ml:226:0
 const t47732_g = let
     t47733_tp = t11388_g(PCons(t47653_g, PCons(t13483_g, NIL)))
     t47734_tp = t5809_g("!R:A->A->bool S:B->B->bool. WF(R) /\\ WF(S)\n         ==> WF(\\(r1,s1) (r2,s2). R r1 r2 \\/ (r1 = r2) /\\ S s1 s2)")
     t47735_ar = (t47734_tp, t47733_tp)
     t9927_g(t47735_ar)
 end
-# source wf.ml:231:1261538
+# source wf.ml:231:0
 const t47736_g = let
     t47737_ar = ((t11330_g))(NIL)
     t47738_ar = t9360_g(t47732_g)
@@ -546,14 +546,14 @@ const t47736_g = let
     t47753_ar = (t47752_tp, t47751_tp)
     t9927_g(t47753_ar)
 end
-# source wf.ml:244:1262157
+# source wf.ml:244:0
 const t47754_g = let
     t47755_tp = t11320_g(PCons(t47292_g, PCons(t44597_g, NIL)))
     t47756_tp = t5809_g("WF(<)")
     t47757_ar = (t47756_tp, t47755_tp)
     t9927_g(t47757_ar)
 end
-# source wf.ml:248:1262221
+# source wf.ml:248:0
 const t47758_g = let
     t47759_ar = (((t8160_g))(t47465_g))(t47754_g)
     t47760_tp = ((t9342_g))(t47759_ar)
@@ -561,12 +561,12 @@ const t47758_g = let
     t47762_ar = (t47761_tp, t47760_tp)
     t9927_g(t47762_ar)
 end
-# source wf.ml:257:1262638
+# source wf.ml:257:0
 const t47763_g = let
     t47764_ar = t5809_g("MEASURE (m:A->num) = \\x y. m(x) < m(y)")
     ((t41122_g))(t47764_ar)
 end
-# source wf.ml:260:1262713
+# source wf.ml:260:0
 const t47765_g = let
     t47766_ar = ((t9342_g))(t47754_g)
     t47767_ar = t9360_g(t47633_g)
@@ -579,7 +579,7 @@ const t47765_g = let
     t47774_ar = (t47773_tp, t47772_tp)
     t9927_g(t47774_ar)
 end
-# source wf.ml:266:1262879
+# source wf.ml:266:0
 const t47775_g = let
     t47776_ar = t17435_g(PCons(t44179_g, PCons(t44101_g, PCons(t44032_g, NIL))))
     t47777_ar = t11320_g(PCons(t47763_g, NIL))
@@ -588,7 +588,7 @@ const t47775_g = let
     t47780_ar = (t47779_tp, t47778_tp)
     t9927_g(t47780_ar)
 end
-# source wf.ml:274:1263284
+# source wf.ml:274:0
 const t47781_g = let
     t47782_ar = ((t17434_g))(NIL)
     t47783_ar = t5809_g("\\z:A. z = x \\/ z = y")
@@ -606,21 +606,21 @@ const t47781_g = let
     t47795_ar = (t47794_tp, t47793_tp)
     t9927_g(t47795_ar)
 end
-# source wf.ml:281:1263513
+# source wf.ml:281:0
 const t47796_g = let
     t47797_tp = t17435_g(PCons(t47781_g, NIL))
     t47798_tp = t5809_g("!x:A. WF(<<) ==> ~(x << x)")
     t47799_ar = (t47798_tp, t47797_tp)
     t9927_g(t47799_ar)
 end
-# source wf.ml:289:1263834
+# source wf.ml:289:0
 const t47800_g = let
     t47801_tp = t11320_g(PCons(t47284_g, NIL))
     t47802_tp = t5809_g("WF(\\x y:A. F)")
     t47803_ar = (t47802_tp, t47801_tp)
     t9927_g(t47803_ar)
 end
-# source wf.ml:298:1264217
+# source wf.ml:298:0
 const t47804_g = let
     t47805_ar = ((t40967_g))(NIL)
     t47806_ar = t11388_g(PCons(t43984_g, NIL))
@@ -680,7 +680,7 @@ const t47804_g = let
     t47860_ar = (t47859_tp, t47858_tp)
     t9927_g(t47860_ar)
 end
-# source wf.ml:324:1265565
+# source wf.ml:324:0
 const t47861_g = let
     t47862_tp = t17435_g(PCons(t43200_g, PCons(t43185_g, NIL)))
     t47863_tp = t5809_g("~(P 0) ==> ((?n. P(SUC n)) <=> (?n. P(n)))")
@@ -770,7 +770,7 @@ const t47861_g = let
     t47947_ar = (t47946_tp, t47945_tp)
     t9927_g(t47947_ar)
 end
-# source wf.ml:359:1267323
+# source wf.ml:359:0
 const t47948_g = let
     t47949_ar = ((t40975_g))(NIL)
     t47950_ar = t5809_g("P (f:A->B) (x:A) :bool")
@@ -884,7 +884,7 @@ end)
     t48050_ar = (t48049_tp, t48048_tp)
     t9927_g(t48050_ar)
 end
-# source wf.ml:420:1270224
+# source wf.ml:420:0
 const t48051_g = let
     t48052_tp = t17435_g(NIL)
     t48053_tp = t5809_g("(!x. P x ==> !y. Q x y) <=> !y x. P x ==> Q x y")
@@ -952,4 +952,4 @@ end
 end
 end
 end
-# source wf.ml:442:1271091
+# source wf.ml:442:0

@@ -1,10 +1,10 @@
 # Generated from HOL Light source `canon.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source canon.ml:16:411198
+# source canon.ml:16:0
 const t14375_g = let
     t11246_g(t6264_g, PCons(t13764_g, PCons(t11544_g, PCons(t11547_g, PCons(t11550_g, PCons(t11538_g, PCons(t11530_g, PCons(t11533_g, PCons(t11681_g, PCons(t11669_g, PCons(t11693_g, PCons(t11696_g, PCons(t13874_g, PCons(t13885_g, NIL))))))))))))))
 end
-# source canon.ml:28:411795
+# source canon.ml:28:0
 const t14376_g = let
     t14377_cell = MLRef(nothing)
     t14378_cell = MLRef(nothing)
@@ -66,7 +66,7 @@ end
     return t14399_ifr
 end
 end
-# source canon.ml:46:412356
+# source canon.ml:46:0
 const t14408_g = let
     t14409_ar = t5809_g("~(a \\/ b) ==> ~a")
     t14410_ar = ((t14044_g))(t14409_ar)
@@ -178,7 +178,7 @@ end
     return t14471_ifr
 end
 end
-# source canon.ml:82:413837
+# source canon.ml:82:0
 function t14484_g(t14485_a)
     @nospecialize t14485_a
     t14486_ar = ((t2141_g))(t14485_a)
@@ -187,7 +187,7 @@ function t14484_g(t14485_a)
     t14489_ar = mk_eq((t14485_a, l14488_tm_))
     return ((t14376_g))(t14489_ar)
 end
-# source canon.ml:86:413946
+# source canon.ml:86:0
 function t14490_g(t14491_a)
     @nospecialize t14491_a
     t14492_ar = ((t2152_g))(t14491_a)
@@ -196,7 +196,7 @@ function t14490_g(t14491_a)
     t14495_ar = mk_eq((t14491_a, l14494_tm_))
     return ((t14408_g))(t14495_ar)
 end
-# source canon.ml:106:415256
+# source canon.ml:106:0
 const t14496_g = let
     l14497_and_tm = t5809_g("(/\\)")
     l14498_or_tm = t5809_g("(\\/)")
@@ -1062,7 +1062,7 @@ end
 end
     t14789_cell[]
 end
-# source canon.ml:348:427319
+# source canon.ml:348:0
 const t15053_g = let
     (((t14496_g))(false))((t5918_g, (t15054_a) -> begin
     @nospecialize t15054_a
@@ -1072,7 +1072,7 @@ const t15053_g = let
     return (t15057_tp, t15056_tp)
 end))
 end
-# source canon.ml:351:427408
+# source canon.ml:351:0
 const t15058_g = let
     (((t14496_g))(true))((t5918_g, (t15059_a) -> begin
     @nospecialize t15059_a
@@ -1082,17 +1082,17 @@ const t15058_g = let
     return (t15062_tp, t15061_tp)
 end))
 end
-# source canon.ml:358:427738
+# source canon.ml:358:0
 const t15063_g = let
     t15064_ar = t11246_g(t6263_g, PCons(t11705_g, PCons(t11702_g, PCons(t11684_g, PCons(t11690_g, PCons(t11687_g, PCons(t14127_g, NIL)))))))
     t15065_ar = t11246_g(t6264_g, PCons(t11681_g, PCons(t11693_g, PCons(t11696_g, PCons(t11669_g, PCons(t13874_g, PCons(t13885_g, PCons(t11530_g, PCons(t11533_g, NIL)))))))))
     (((t5919_g))(t15065_ar))(t15064_ar)
 end
-# source canon.ml:375:428360
+# source canon.ml:375:0
 const t15066_g = let
     t11246_g(t6263_g, PCons(t11672_g, PCons(t11675_g, PCons(t11678_g, PCons(t13896_g, PCons(t13901_g, PCons(t11684_g, PCons(t11687_g, PCons(t11690_g, PCons(t11702_g, PCons(t11705_g, NIL)))))))))))
 end
-# source canon.ml:392:429349
+# source canon.ml:392:0
 const t15067_initres = let
     t15068_ar = t5809_g("a /\\ (b \\/ c) <=> a /\\ b \\/ a /\\ c")
     l15069_pth1 = ((t14044_g))(t15068_ar)
@@ -1267,7 +1267,7 @@ end
 end
 const t15138_g = getfield(t15067_initres, 1)
 const t15139_g = getfield(t15067_initres, 2)
-# source canon.ml:434:431207
+# source canon.ml:434:0
 const t15140_initres = let
     t15141_ar = t5809_g("a \\/ (b /\\ c) <=> (a \\/ b) /\\ (a \\/ c)")
     l15142_pth1 = ((t14044_g))(t15141_ar)
@@ -1442,7 +1442,7 @@ end
 end
 const t15211_g = getfield(t15140_initres, 1)
 const t15212_g = getfield(t15140_initres, 2)
-# source canon.ml:476:433073
+# source canon.ml:476:0
 function t15213_g(t15214_a)
     @nospecialize t15214_a
     t15215_ar = ((t6839_g))(t15214_a)
@@ -1545,7 +1545,7 @@ end
 end
     return t15251_cell[]
 end
-# source canon.ml:502:434058
+# source canon.ml:502:0
 const t15265_g = let
     t15266_ar = t11320_g(PCons(t13550_g, NIL))
     t15267_ar = (((t8548_g))(t15266_ar))(t8989_g)
@@ -1693,7 +1693,7 @@ end
     t15371_ar = ((t8871_g))(l15292_SELECT_ELIM_CONV)
     (((t8548_g))(t15371_ar))(t15370_ar)
 end
-# source canon.ml:555:436534
+# source canon.ml:555:0
 const t15372_g = let
     t15373_tp = t11320_g(PCons(t13527_g, NIL))
     t15374_tp = t5809_g("(s = \\x. t x) <=> (!x. s x = t x)")
@@ -1893,7 +1893,7 @@ end
 end
     t15455_cell[]
 end
-# source canon.ml:606:438645
+# source canon.ml:606:0
 const t15460_initres = let
     t15461_ar = ((t11330_g))(NIL)
     t15462_ar = t5809_g("b:bool")
@@ -2111,7 +2111,7 @@ end
 end
 const t15563_g = getfield(t15460_initres, 1)
 const t15564_g = getfield(t15460_initres, 2)
-# source canon.ml:664:441308
+# source canon.ml:664:0
 const t15565_g = let
     t15566_cell = MLRef(nothing)
     t15566_cell[] = (t15567_a) -> begin
@@ -2387,7 +2387,7 @@ end
     return t8749_g(t15687_ar, l15683_gl)
 end
 end
-# source canon.ml:728:443991
+# source canon.ml:728:0
 function t15688_g(t15689_a, t15690_a)
     @nospecialize t15689_a
     @nospecialize t15690_a
@@ -2451,4 +2451,4 @@ function t15688_g(t15702_a)
         return t15688_g(t15702_a, t15703_a)
 end
 end
-# source canon.ml:739:444442
+# source canon.ml:739:0

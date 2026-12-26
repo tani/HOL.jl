@@ -1,6 +1,6 @@
 # Generated from HOL Light source `normalizer.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source normalizer.ml:9:1344512
+# source normalizer.ml:9:0
 const t50662_g = let
     t50663_ar = ((t11330_g))(PCons(t43829_g, NIL))
     t50665_ar = t5809_g("!x:A m:num n. pwr (pwr x m) n = pwr x (m * n)")
@@ -1549,7 +1549,7 @@ end
 end
 end
 end
-# source normalizer.ml:548:1368567
+# source normalizer.ml:548:0
 const t51520_g = let
     t51521_ar = t11320_g(PCons(t43749_g, PCons(t43859_g, NIL)))
     t51522_ar = t11320_g(PCons(t43914_g, PCons(t43829_g, PCons(t43735_g, PCons(t43842_g, NIL)))))
@@ -1566,4 +1566,4 @@ const t51520_g = let
     l51533_NUM_NORMALIZE_CONV = getfield((t51532_lv), 6)
     l51533_NUM_NORMALIZE_CONV
 end
-# source normalizer.ml:574:1369448
+# source normalizer.ml:574:0

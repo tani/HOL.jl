@@ -13,7 +13,7 @@ exception Gen_error of string * Location.t
 let err loc msg = raise (Gen_error (msg, loc))
 let loc_str loc =
   let p = loc.Location.loc_start in
-  Printf.sprintf "%s:%d:%d" (Filename.basename p.Lexing.pos_fname) p.Lexing.pos_lnum p.Lexing.pos_cnum
+  Printf.sprintf "%s:%d:%d" (Filename.basename p.Lexing.pos_fname) p.Lexing.pos_lnum (p.Lexing.pos_cnum - p.Lexing.pos_bol)
 
 let basename loc = Filename.basename loc.Location.loc_start.Lexing.pos_fname
 
@@ -105,7 +105,7 @@ let type_defs_by_file : (string, string list ref) Hashtbl.t = Hashtbl.create 64
 
 let loc_key (loc : Location.t) name =
   let p = loc.Location.loc_start in
-  Printf.sprintf "%s:%d:%d:%s" (Filename.basename p.Lexing.pos_fname) p.Lexing.pos_lnum p.Lexing.pos_cnum name
+  Printf.sprintf "%s:%d:%d:%s" (Filename.basename p.Lexing.pos_fname) p.Lexing.pos_lnum (p.Lexing.pos_cnum - p.Lexing.pos_bol) name
 
 let add_type_def file code =
   let r = match Hashtbl.find_opt type_defs_by_file file with
@@ -2653,7 +2653,7 @@ let () =
       if file <> "hol_lib.ml" then seen_non_hol := true;
       let seg = segment_for_file file in
       Buffer.add_string seg.seg_buf
-        (Printf.sprintf "# source %s:%d:%d\n" file p.Lexing.pos_lnum p.Lexing.pos_cnum);
+        (Printf.sprintf "# source %s:%d:%d\n" file p.Lexing.pos_lnum (p.Lexing.pos_cnum - p.Lexing.pos_bol));
       let ctx = {
         out = seg.seg_buf; ind = 0;
         locals = Hashtbl.create 4; subst_values = Hashtbl.create 4;

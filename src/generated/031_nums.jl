@@ -1,26 +1,26 @@
 # Generated from HOL Light source `nums.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source nums.ml:16:1152978
+# source nums.ml:16:0
 const t42899_evalres = let
     t42900_d = new_type(("ind", 0))
     nothing
 end
-# source nums.ml:22:1153241
+# source nums.ml:22:0
 const t42901_g = let
     t42902_ar = t5809_g("ONE_ONE(f:A->B) = !x1 x2. (f x1 = f x2) ==> (x1 = x2)")
     ((t41122_g))(t42902_ar)
 end
-# source nums.ml:25:1153331
+# source nums.ml:25:0
 const t42903_g = let
     t42904_ar = t5809_g("ONTO(f:A->B) = !y. ?x. y = f x")
     ((t41122_g))(t42904_ar)
 end
-# source nums.ml:28:1153395
+# source nums.ml:28:0
 const t42905_g = let
     t42906_ar = t5809_g("?f:ind->ind. ONE_ONE f /\\ ~(ONTO f)")
     new_axiom(t42906_ar)
 end
-# source nums.ml:35:1153707
+# source nums.ml:35:0
 const t42907_g = let
     t42908_ar = t17435_g(NIL)
     t42909_ar = t11320_g(PCons(t42901_g, PCons(t42903_g, NIL)))
@@ -37,7 +37,7 @@ const t42907_g = let
     t42920_ar = (t42919_tp, t42918_tp)
     t9927_g(t42920_ar)
 end
-# source nums.ml:40:1153960
+# source nums.ml:40:0
 const t42921_g = let
     t42922_ar = t5809_g("IND_SUC = @f:ind->ind. ?z. (!x1 x2. (f x1 = f x2) = (x1 = x2)) /\\\n                                (!x. ~(f x = z))")
     l42923_th1 = ((t41122_g))(t42922_ar)
@@ -52,7 +52,7 @@ const t42921_g = let
     t42932_ar = PCons(t42931_c, NIL)
     (((t11270_g))(t42932_ar))(t42930_ar)
 end
-# source nums.ml:50:1154387
+# source nums.ml:50:0
 const t42933_initres = let
     t42934_lv = t6602_g(t42921_g)
     l42935_IND_SUC_INJ = getfield((t42934_lv), 1)
@@ -61,7 +61,7 @@ const t42933_initres = let
 end
 const t42937_g = getfield(t42933_initres, 1)
 const t42938_g = getfield(t42933_initres, 2)
-# source nums.ml:56:1154682
+# source nums.ml:56:0
 const t42939_initres = let
     t42940_ar = t5809_g("NUM_REP IND_0 /\\\n    (!i. NUM_REP i ==> NUM_REP (IND_SUC i))")
     t42941_lv = ((t13173_g))(t42940_ar)
@@ -73,22 +73,22 @@ end
 const t42945_g = getfield(t42939_initres, 1)
 const t42946_g = getfield(t42939_initres, 2)
 const t42947_g = getfield(t42939_initres, 3)
-# source nums.ml:61:1154827
+# source nums.ml:61:0
 const t42948_g = let
     t42949_ar = ((t6550_g))(t42945_g)
     new_basic_type_definition("num", ("mk_num", "dest_num"), t42949_ar)
 end
-# source nums.ml:65:1154932
+# source nums.ml:65:0
 const t42950_g = let
     t42951_ar = t5809_g("_0 = mk_num IND_0")
     ((t41122_g))(t42951_ar)
 end
-# source nums.ml:68:1154986
+# source nums.ml:68:0
 const t42952_g = let
     t42953_ar = t5809_g("SUC n = mk_num(IND_SUC(dest_num n))")
     ((t41122_g))(t42953_ar)
 end
-# source nums.ml:75:1155298
+# source nums.ml:75:0
 const t42954_g = let
     t42955_c = ml_snd(t42948_g)
     t42956_c = PCons(t42955_c, PCons(t42938_g, NIL))
@@ -102,7 +102,7 @@ const t42954_g = let
     t42964_ar = (t42963_tp, t42962_tp)
     t9927_g(t42964_ar)
 end
-# source nums.ml:80:1155451
+# source nums.ml:80:0
 const t42965_g = let
     t42966_c = ml_fst(t42948_g)
     t42967_ar = PCons(t42966_c, NIL)
@@ -146,7 +146,7 @@ const t42965_g = let
     t43005_ar = (t43004_tp, t43003_tp)
     t9927_g(t43005_ar)
 end
-# source nums.ml:96:1156207
+# source nums.ml:96:0
 const t43006_g = let
     t43007_c = ml_snd(t42948_g)
     t43008_c = PCons(t43007_c, NIL)
@@ -211,7 +211,7 @@ end)
     t43065_ar = (t43064_tp, t43063_tp)
     t9927_g(t43065_ar)
 end
-# source nums.ml:116:1157252
+# source nums.ml:116:0
 const t43066_g = let
     t43067_ar = ((t11330_g))(NIL)
     t43068_ar = ((t8574_g))(t9550_g)
@@ -317,7 +317,7 @@ end)
     t43164_ar = (t43163_tp, t43162_tp)
     t9927_g(t43164_ar)
 end
-# source nums.ml:149:1159071
+# source nums.ml:149:0
 const t43165_g = let
     t43166_ar = concl(t42950_g)
     t43167_ar = ((t5817_g))(t43166_ar)
@@ -330,7 +330,7 @@ const t43165_g = let
     t43174_ar = mk_eq(t43173_ar)
     ((t41122_g))(t43174_ar)
 end
-# source nums.ml:156:1159318
+# source nums.ml:156:0
 const t43175_initres = let
     t43176_tp = t11320_g(PCons(t43165_g, NIL))
     t43177_tp = t5809_g("_0 = 0")
@@ -353,7 +353,7 @@ end
 const t43185_g = getfield(t43175_initres, 1)
 const t43186_g = getfield(t43175_initres, 2)
 const t43187_g = getfield(t43175_initres, 3)
-# source nums.ml:165:1159736
+# source nums.ml:165:0
 const t43188_g = let
     t43189_c = (((t8548_g))(t9225_g))(t9020_g)
     t43190_c = PCons(t43189_c, NIL)
@@ -362,7 +362,7 @@ const t43188_g = let
     t43193_ar = (((t8548_g))(t43192_ar))(t9267_g)
     (((t8549_g))(t43193_ar))(t43191_ar)
 end
-# source nums.ml:169:1159850
+# source nums.ml:169:0
 const t43194_g = let
     t43195_ar = concl(t43187_g)
     t43196_ar = ((t2146_g))(t43195_ar)
@@ -371,7 +371,7 @@ const t43194_g = let
     t43199_ar = ((t7262_g))(t43198_ar)
     (((t6920_g))(l43197_avs))(t43199_ar)
 end
-# source nums.ml:177:1160209
+# source nums.ml:177:0
 const t43200_g = let
     t43201_ar = t17435_g(NIL)
     t43202_tp = (((t8548_g))(t43188_g))(t43201_ar)
@@ -379,14 +379,14 @@ const t43200_g = let
     t43204_ar = (t43203_tp, t43202_tp)
     t9927_g(t43204_ar)
 end
-# source nums.ml:185:1160542
+# source nums.ml:185:0
 const t43205_evalres = let
     t43206_c = ml_deref(t14241_g)
     t43207_ar = PCons(("num", (2, t43186_g, t43194_g)), t43206_c)
     t43208_d = ml_assign!(t14241_g, t43207_ar)
     nothing
 end
-# source nums.ml:192:1160876
+# source nums.ml:192:0
 const t43209_g = let
     t43210_ar = concl(t43165_g)
     t43211_ar = ((t2145_g))(t43210_ar)
@@ -410,7 +410,7 @@ const t43209_g = let
     t43229_ar = PCons(t43228_c, NIL)
     (((t11270_g))(t43229_ar))(t43227_ar)
 end
-# source nums.ml:200:1161229
+# source nums.ml:200:0
 const t43230_g = let
     t43231_ar = concl(t43209_g)
     t43232_ar = ((t5817_g))(t43231_ar)
@@ -427,7 +427,7 @@ const t43230_g = let
     t43243_ar = mk_eq(t43242_ar)
     ((t41122_g))(t43243_ar)
 end
-# source nums.ml:211:1161734
+# source nums.ml:211:0
 const t43244_g = let
     l43245_pow24 = t952_g(24)
     l43246_num_0 = bn_num_of_int(0)
@@ -604,27 +604,27 @@ end
     return t43352_ifr
 end
 end
-# source nums.ml:238:1163061
+# source nums.ml:238:0
 function t43355_g(t43356_a)
     @nospecialize t43356_a
     t43357_ar = bn_num_of_int(t43356_a)
     return ((t43244_g))(t43357_ar)
 end
-# source nums.ml:240:1163107
+# source nums.ml:240:0
 function t43358_g(t43359_a)
     @nospecialize t43359_a
     t43360_ar = ((t2188_g))(t43359_a)
     return bn_int_of_num(t43360_ar)
 end
-# source nums.ml:242:1163168
+# source nums.ml:242:0
 const t43361_g = let
     ((t416_g))(t2188_g)
 end
-# source nums.ml:254:1163926
+# source nums.ml:254:0
 const t43362_g = let
     ml_ref(NIL)
 end
-# source nums.ml:256:1163961
+# source nums.ml:256:0
 const t43363_g = let
     l43367_code = (t43364_a) -> begin
     @nospecialize t43364_a
@@ -833,4 +833,4 @@ end, t43450_ar)
 end
 end
 end
-# source nums.ml:304:1166158
+# source nums.ml:304:0

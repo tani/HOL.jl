@@ -1,63 +1,63 @@
 # Generated from HOL Light source `bool.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source bool.ml:16:201313
+# source bool.ml:16:0
 const t6408_evalres = let
     t6409_d = ((t2858_g))("~")
     nothing
 end
-# source bool.ml:18:201336
+# source bool.ml:18:0
 const t6410_evalres = let
     t6411_d = ((t2838_g))("\\")
     nothing
 end
-# source bool.ml:19:201359
+# source bool.ml:19:0
 const t6412_evalres = let
     t6413_d = ((t2838_g))("!")
     nothing
 end
-# source bool.ml:20:201381
+# source bool.ml:20:0
 const t6414_evalres = let
     t6415_d = ((t2838_g))("?")
     nothing
 end
-# source bool.ml:21:201403
+# source bool.ml:21:0
 const t6416_evalres = let
     t6417_d = ((t2838_g))("?!")
     nothing
 end
-# source bool.ml:23:201427
+# source bool.ml:23:0
 const t6418_evalres = let
     t6419_d = ((t2905_g))(("==>", (4, "right")))
     nothing
 end
-# source bool.ml:24:201464
+# source bool.ml:24:0
 const t6420_evalres = let
     t6421_d = ((t2905_g))(("\\/", (6, "right")))
     nothing
 end
-# source bool.ml:25:201501
+# source bool.ml:25:0
 const t6422_evalres = let
     t6423_d = ((t2905_g))(("/\\", (8, "right")))
     nothing
 end
-# source bool.ml:31:201780
+# source bool.ml:31:0
 const t6424_evalres = let
     t6425_d = ((t2905_g))(("<=>", (2, "right")))
     nothing
 end
-# source bool.ml:32:201816
+# source bool.ml:32:0
 const t6426_evalres = let
     t6427_tp = t5809_g("(=):bool->bool->bool")
     t6428_ar = ("<=>", t6427_tp)
     t6429_d = t4096_g(t6428_ar)
     nothing
 end
-# source bool.ml:33:201868
+# source bool.ml:33:0
 const t6430_evalres = let
     t6431_d = ((t2905_g))(("=", (12, "right")))
     nothing
 end
-# source bool.ml:39:202145
+# source bool.ml:39:0
 function t6432_g(t6433_a)
     @nospecialize t6433_a
     t6434_scrut = t6433_a
@@ -82,7 +82,7 @@ function t6432_g(t6433_a)
     end
     return t6435_m
 end
-# source bool.ml:44:202268
+# source bool.ml:44:0
 function t6439_g(t6440_a)
     @nospecialize t6440_a
     t6441_scrut = t6440_a
@@ -107,7 +107,7 @@ function t6439_g(t6440_a)
     end
     return t6442_m
 end
-# source bool.ml:49:202408
+# source bool.ml:49:0
 const t6446_g = let
     l6447_eq_tm = t5809_g("(<=>)")
     (t6448_a) -> begin
@@ -119,7 +119,7 @@ const t6446_g = let
     return mk_comb(t6452_ar)
 end
 end
-# source bool.ml:57:202733
+# source bool.ml:57:0
 function t6453_g(t6454_a, t6455_a)
     @nospecialize t6454_a
     @nospecialize t6455_a
@@ -155,7 +155,7 @@ function t6453_g(t6466_a)
         return t6453_g(t6466_a, t6467_a)
 end
 end
-# source bool.ml:67:203173
+# source bool.ml:67:0
 function t6468_g(t6469_a, t6470_a)
     @nospecialize t6469_a
     @nospecialize t6470_a
@@ -178,19 +178,19 @@ function t6468_g(t6476_a)
         return t6468_g(t6476_a, t6477_a)
 end
 end
-# source bool.ml:76:203541
+# source bool.ml:76:0
 const t6478_g = let
     t6479_ar = t5809_g("T = ((\\p:bool. p) = (\\p:bool. p))")
     new_basic_definition(t6479_ar)
 end
-# source bool.ml:79:203614
+# source bool.ml:79:0
 const t6480_g = let
     t6481_ar = t5809_g("\\p:bool. p")
     t6482_ar = REFL(t6481_ar)
     t6483_ar = t5870_g(t6478_g)
     EQ_MP(t6483_ar, t6482_ar)
 end
-# source bool.ml:81:203667
+# source bool.ml:81:0
 function t6484_g(t6485_a)
     @nospecialize t6485_a
     t6486_tryr = nothing
@@ -210,7 +210,7 @@ function t6484_g(t6485_a)
     end
     return t6486_tryr
 end
-# source bool.ml:85:203755
+# source bool.ml:85:0
 const t6490_g = let
     l6491_t = t5809_g("t:bool")
     t6492_ar = ASSUME(l6491_t)
@@ -228,21 +228,21 @@ const t6490_g = let
     return EQ_MP(t6502_ar, t6498_a)
 end
 end
-# source bool.ml:97:204227
+# source bool.ml:97:0
 const t6503_g = let
     t6504_ar = t5809_g("(/\\) = \\p q. (\\f:bool->bool->bool. f p q) = (\\f. f T T)")
     new_basic_definition(t6504_ar)
 end
-# source bool.ml:100:204324
+# source bool.ml:100:0
 const t6505_g = let
     t1851_g("/\\")
 end
-# source bool.ml:101:204356
+# source bool.ml:101:0
 const t6506_g = let
     t6507_ar = ((t268_g))(t6505_g)
     ((t476_g))(t6507_ar)
 end
-# source bool.ml:103:204405
+# source bool.ml:103:0
 const t6508_g = let
     l6509_f = t5809_g("f:bool->bool->bool")
     l6510_p = t5809_g("p:bool")
@@ -291,7 +291,7 @@ const t6508_g = let
 end
 end
 end
-# source bool.ml:124:205155
+# source bool.ml:124:0
 const t6550_g = let
     l6551_P = t5809_g("P:bool")
     l6552_Q = t5809_g("Q:bool")
@@ -333,7 +333,7 @@ const t6550_g = let
     return t6567_tryr
 end
 end
-# source bool.ml:136:205631
+# source bool.ml:136:0
 const t6576_g = let
     l6577_P = t5809_g("P:bool")
     l6578_Q = t5809_g("Q:bool")
@@ -375,7 +375,7 @@ const t6576_g = let
     return t6593_tryr
 end
 end
-# source bool.ml:148:206107
+# source bool.ml:148:0
 function t6602_g(t6603_a)
     @nospecialize t6603_a
     t6604_tryr = nothing
@@ -396,20 +396,20 @@ function t6602_g(t6603_a)
     end
     return t6604_tryr
 end
-# source bool.ml:152:206221
+# source bool.ml:152:0
 const t6609_g = let
     t548_g(t6602_g)
 end
-# source bool.ml:158:206501
+# source bool.ml:158:0
 const t6610_g = let
     t6611_ar = t5809_g("(==>) = \\p q. p /\\ q <=> p")
     new_basic_definition(t6611_ar)
 end
-# source bool.ml:161:206570
+# source bool.ml:161:0
 const t6612_g = let
     t1851_g("==>")
 end
-# source bool.ml:163:206602
+# source bool.ml:163:0
 const t6613_g = let
     l6614_p = t5809_g("p:bool")
     l6615_q = t5809_g("q:bool")
@@ -458,7 +458,7 @@ const t6613_g = let
 end
 end
 end
-# source bool.ml:181:207281
+# source bool.ml:181:0
 const t6650_g = let
     l6651_p = t5809_g("p:bool")
     l6652_q = t5809_g("q:bool")
@@ -485,7 +485,7 @@ const t6650_g = let
 end
 end
 end
-# source bool.ml:192:207602
+# source bool.ml:192:0
 function t6670_g(t6671_a)
     @nospecialize t6671_a
     t6672_tryr = nothing
@@ -507,7 +507,7 @@ function t6670_g(t6671_a)
     end
     return t6672_tryr
 end
-# source bool.ml:196:207692
+# source bool.ml:196:0
 function t6678_g(t6679_a)
     @nospecialize t6679_a
     t6680_tryr = nothing
@@ -530,7 +530,7 @@ function t6678_g(t6679_a)
     end
     return t6680_tryr
 end
-# source bool.ml:200:207795
+# source bool.ml:200:0
 function t6687_g(t6688_a)
     @nospecialize t6688_a
     t6689_ar = concl(t6688_a)
@@ -543,7 +543,7 @@ function t6687_g(t6688_a)
     end
     return t6690_ifr
 end
-# source bool.ml:204:207886
+# source bool.ml:204:0
 const t6692_g = let
     l6693_p = t5809_g("p:bool")
     l6694_q = t5809_g("q:bool")
@@ -586,7 +586,7 @@ const t6692_g = let
 end
 end
 end
-# source bool.ml:217:208499
+# source bool.ml:217:0
 function t6728_g(t6729_a, t6730_a)
     @nospecialize t6729_a
     @nospecialize t6730_a
@@ -601,7 +601,7 @@ function t6728_g(t6733_a)
         return t6728_g(t6733_a, t6734_a)
 end
 end
-# source bool.ml:219:208553
+# source bool.ml:219:0
 const t6735_g = let
     l6736_peq = t5809_g("p <=> q")
     t6737_lv = t6439_g(l6736_peq)
@@ -631,7 +631,7 @@ const t6735_g = let
     return (t6759_tp, t6757_tp)
 end
 end
-# source bool.ml:227:208879
+# source bool.ml:227:0
 const t6760_g = let
     l6761_pq = t5809_g("p ==> q")
     l6762_qr = t5809_g("q ==> r")
@@ -669,16 +669,16 @@ const t6760_g = let
 end
 end
 end
-# source bool.ml:243:209514
+# source bool.ml:243:0
 const t6786_g = let
     t6787_ar = t5809_g("(!) = \\P:A->bool. P = \\x. T")
     new_basic_definition(t6787_ar)
 end
-# source bool.ml:246:209586
+# source bool.ml:246:0
 const t6788_g = let
     t2094_g("!")
 end
-# source bool.ml:247:209618
+# source bool.ml:247:0
 function t6789_g(t6790_a)
     @nospecialize t6790_a
     l6791_vs = getfield((t6790_a), 1)
@@ -686,7 +686,7 @@ function t6789_g(t6790_a)
     t6793_ar = ((t268_g))(t6788_g)
     return t450_g(t6793_ar, l6791_vs, l6792_bod)
 end
-# source bool.ml:249:209682
+# source bool.ml:249:0
 const t6794_g = let
     l6795_P = t5809_g("P:A->bool")
     l6796_x = t5809_g("x:A")
@@ -733,7 +733,7 @@ const t6794_g = let
 end
 end
 end
-# source bool.ml:263:210162
+# source bool.ml:263:0
 function t6823_g(t6824_a, t6825_a)
     @nospecialize t6824_a
     @nospecialize t6825_a
@@ -760,7 +760,7 @@ function t6823_g(t6829_a)
         return t6823_g(t6829_a, t6830_a)
 end
 end
-# source bool.ml:267:210250
+# source bool.ml:267:0
 function t6831_g(t6832_a)
     @nospecialize t6832_a
     t6833_ar = concl(t6832_a)
@@ -771,7 +771,7 @@ function t6831_g(t6832_a)
     t6838_tp = (((t6794_g))(l6837_bv))(t6832_a)
     return (l6837_bv, t6838_tp)
 end
-# source bool.ml:277:210750
+# source bool.ml:277:0
 const t6839_g = let
     t6840_cell = MLRef(nothing)
     t6840_cell[] = (t6841_a) -> begin
@@ -814,7 +814,7 @@ end
     return t6855_ifr
 end
 end
-# source bool.ml:286:211069
+# source bool.ml:286:0
 function t6857_g(t6858_a, t6859_a)
     @nospecialize t6858_a
     @nospecialize t6859_a
@@ -877,7 +877,7 @@ function t6857_g(t6877_a)
         return t6857_g(t6877_a, t6878_a)
 end
 end
-# source bool.ml:294:211461
+# source bool.ml:294:0
 function t6879_g(t6880_a, t6881_a)
     @nospecialize t6880_a
     @nospecialize t6881_a
@@ -921,7 +921,7 @@ function t6879_g(t6897_a)
         return t6879_g(t6897_a, t6898_a)
 end
 end
-# source bool.ml:302:211782
+# source bool.ml:302:0
 const t6899_g = let
     t6900_ar = t5809_g("P:A->bool")
     t6901_ar = t5860_g(t6786_g, t6900_ar)
@@ -949,11 +949,11 @@ const t6899_g = let
 end
 end
 end
-# source bool.ml:314:212162
+# source bool.ml:314:0
 const t6920_g = let
     ((t450_g))(t6899_g)
 end
-# source bool.ml:316:212187
+# source bool.ml:316:0
 function t6921_g(t6922_a)
     @nospecialize t6922_a
     t6923_lv = dest_thm(t6922_a)
@@ -964,16 +964,16 @@ function t6921_g(t6922_a)
     l6928_vars = t796_g(t6927_ar, t6926_ar)
     return (((t6920_g))(l6928_vars))(t6922_a)
 end
-# source bool.ml:325:212540
+# source bool.ml:325:0
 const t6929_g = let
     t6930_ar = t5809_g("(?) = \\P:A->bool. !q. (!x. P x ==> q) ==> q")
     new_basic_definition(t6930_ar)
 end
-# source bool.ml:328:212628
+# source bool.ml:328:0
 const t6931_g = let
     t2094_g("?")
 end
-# source bool.ml:329:212661
+# source bool.ml:329:0
 function t6932_g(t6933_a)
     @nospecialize t6933_a
     l6934_vs = getfield((t6933_a), 1)
@@ -981,7 +981,7 @@ function t6932_g(t6933_a)
     t6936_ar = ((t268_g))(t6931_g)
     return t450_g(t6936_ar, l6934_vs, l6935_bod)
 end
-# source bool.ml:331:212726
+# source bool.ml:331:0
 const t6937_g = let
     l6938_P = t5809_g("P:A->bool")
     l6939_x = t5809_g("x:A")
@@ -1036,7 +1036,7 @@ const t6937_g = let
 end
 end
 end
-# source bool.ml:345:213292
+# source bool.ml:345:0
 function t6974_g(t6975_a, t6976_a)
     @nospecialize t6975_a
     @nospecialize t6976_a
@@ -1053,7 +1053,7 @@ function t6974_g(t6981_a)
         return t6974_g(t6981_a, t6982_a)
 end
 end
-# source bool.ml:348:213358
+# source bool.ml:348:0
 const t6983_g = let
     l6984_P = t5809_g("P:A->bool")
     l6985_Q = t5809_g("Q:bool")
@@ -1116,7 +1116,7 @@ const t6983_g = let
 end
 end
 end
-# source bool.ml:365:214048
+# source bool.ml:365:0
 function t7028_g(t7029_a, t7030_a)
     @nospecialize t7029_a
     @nospecialize t7030_a
@@ -1135,21 +1135,21 @@ function t7028_g(t7037_a)
         return t7028_g(t7037_a, t7038_a)
 end
 end
-# source bool.ml:372:214365
+# source bool.ml:372:0
 const t7039_g = let
     t7040_ar = t5809_g("(\\/) = \\p q. !r. (p ==> r) ==> (q ==> r) ==> r")
     new_basic_definition(t7040_ar)
 end
-# source bool.ml:375:214452
+# source bool.ml:375:0
 const t7041_g = let
     t1851_g("\\/")
 end
-# source bool.ml:376:214484
+# source bool.ml:376:0
 const t7042_g = let
     t7043_ar = ((t268_g))(t7041_g)
     ((t476_g))(t7043_ar)
 end
-# source bool.ml:378:214533
+# source bool.ml:378:0
 const t7044_g = let
     l7045_P = t5809_g("P:bool")
     l7046_Q = t5809_g("Q:bool")
@@ -1201,7 +1201,7 @@ const t7044_g = let
 end
 end
 end
-# source bool.ml:390:215024
+# source bool.ml:390:0
 const t7078_g = let
     l7079_P = t5809_g("P:bool")
     l7080_Q = t5809_g("Q:bool")
@@ -1254,7 +1254,7 @@ const t7078_g = let
 end
 end
 end
-# source bool.ml:402:215515
+# source bool.ml:402:0
 const t7113_g = let
     l7114_P = t5809_g("P:bool")
     l7115_Q = t5809_g("Q:bool")
@@ -1318,7 +1318,7 @@ end
 end
 end
 end
-# source bool.ml:418:216212
+# source bool.ml:418:0
 function t7152_g(t7153_a, t7154_a)
     @nospecialize t7153_a
     @nospecialize t7154_a
@@ -1338,17 +1338,17 @@ function t7152_g(t7162_a)
         return t7152_g(t7162_a, t7163_a)
 end
 end
-# source bool.ml:425:216552
+# source bool.ml:425:0
 const t7164_g = let
     t7165_ar = t5809_g("F = !p:bool. p")
     new_basic_definition(t7165_ar)
 end
-# source bool.ml:428:216606
+# source bool.ml:428:0
 const t7166_g = let
     t7167_ar = t5809_g("(~) = \\p. p ==> F")
     new_basic_definition(t7167_ar)
 end
-# source bool.ml:431:216665
+# source bool.ml:431:0
 const t7168_g = let
     l7169_neg_tm = t5809_g("(~)")
     (t7170_a) -> begin
@@ -1370,7 +1370,7 @@ const t7168_g = let
     return t7171_tryr
 end
 end
-# source bool.ml:436:216788
+# source bool.ml:436:0
 const t7174_g = let
     l7175_P = t5809_g("P:bool")
     t7176_ar = t5860_g(t7166_g, l7175_P)
@@ -1400,7 +1400,7 @@ const t7174_g = let
     return t7180_tryr
 end
 end
-# source bool.ml:443:216994
+# source bool.ml:443:0
 const t7188_g = let
     l7189_P = t5809_g("P:bool")
     t7190_ar = t5860_g(t7166_g, l7189_P)
@@ -1432,7 +1432,7 @@ const t7188_g = let
     return t7195_tryr
 end
 end
-# source bool.ml:450:217214
+# source bool.ml:450:0
 const t7204_g = let
     l7205_P = t5809_g("P:bool")
     t7206_ar = t5809_g("~ P")
@@ -1470,7 +1470,7 @@ const t7204_g = let
     return t7218_tryr
 end
 end
-# source bool.ml:460:217511
+# source bool.ml:460:0
 const t7226_g = let
     l7227_P = t5809_g("P:bool")
     t7228_ar = t5809_g("P:bool")
@@ -1506,7 +1506,7 @@ const t7226_g = let
     return t7237_tryr
 end
 end
-# source bool.ml:469:217769
+# source bool.ml:469:0
 const t7246_g = let
     l7247_P = t5809_g("P:bool")
     l7248_f_tm = t5809_g("F")
@@ -1531,16 +1531,16 @@ const t7246_g = let
 end
 end
 end
-# source bool.ml:480:218233
+# source bool.ml:480:0
 const t7259_g = let
     t7260_ar = t5809_g("(?!) = \\P:A->bool. ((?) P) /\\ (!x y. P x /\\ P y ==> x = y)")
     new_basic_definition(t7260_ar)
 end
-# source bool.ml:483:218343
+# source bool.ml:483:0
 const t7261_g = let
     t2094_g("?!")
 end
-# source bool.ml:485:218378
+# source bool.ml:485:0
 const t7262_g = let
     l7263_P = t5809_g("P:A->bool")
     t7264_ar = t5860_g(t7259_g, l7263_P)
@@ -1576,7 +1576,7 @@ const t7262_g = let
     return t7273_tryr
 end
 end
-# source bool.ml:502:219094
+# source bool.ml:502:0
 function t7282_g(t7283_a)
     @nospecialize t7283_a
     t7284_disc = t878_g(t2838_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
@@ -1596,15 +1596,15 @@ function t7282_g(t7283_a)
     t7298_ar = ("existsunique", t7297_tp)
     return t4096_g(t7298_ar)
 end
-# source bool.ml:510:219427
+# source bool.ml:510:0
 function t7299_g(t7300_a)
     @nospecialize t7300_a
     t7301_disc = t878_g(t2837_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
     return t878_g(t4079_g, PCons("true", PCons("false", PCons("forall", PCons("exists", PCons("existsunique", NIL))))))
 end
-# source bool.ml:515:219612
+# source bool.ml:515:0
 const t7302_evalres = let
     t7303_d = t7282_g(nothing)
     nothing
 end
-# source bool.ml:517:219656
+# source bool.ml:517:0

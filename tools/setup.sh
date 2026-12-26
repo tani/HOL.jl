@@ -7,7 +7,7 @@ root=$PWD
 # the matching Ubuntu libgmp-dev unpacked in the project cache; never touch the
 # host package database or installation prefixes.
 if [[ $(uname -s)/$(uname -m) != Linux/aarch64 ]]; then
-    echo "Development library packages are missing and no local cache is configured" >&2
+    echo "tools/setup.sh only supports Linux ARM64 (Linux/aarch64); detected $(uname -s)/$(uname -m). Using the HOL Julia package requires only Julia." >&2
     exit 1
 fi
 fetch_deb() {

@@ -1,10 +1,10 @@
 # Generated from HOL Light source `firstorder.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source firstorder.ml:13:491555
+# source firstorder.ml:13:0
 const t17462_g = let
     ml_ref(false)
 end
-# source firstorder.ml:19:491877
+# source firstorder.ml:19:0
 function t17463_g(t17464_a, t17465_a, t17466_a)
     @nospecialize t17464_a
     @nospecialize t17465_a
@@ -712,7 +712,7 @@ function t17683_g(t17695_a)
         return t17683_g(t17695_a, t17696_a)
 end
 end
-# source firstorder.ml:136:494667
+# source firstorder.ml:136:0
 const t17697_initres = let
     l17698_vstore = ml_ref(NIL)
     l17699_vcounter = ml_ref(0)
@@ -1221,4 +1221,4 @@ end, l17945_prules)
     return l17952_srules
 end
 end
-# source firstorder.ml:274:500203
+# source firstorder.ml:274:0

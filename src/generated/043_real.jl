@@ -1,6 +1,6 @@
 # Generated from HOL Light source `real.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source real.ml:17:1689082
+# source real.ml:17:0
 const t65328_g = let
     t65329_c = ((t6377_g))(t44179_g)
     t65330_c = PCons(t65329_c, PCons(t63057_g, NIL))
@@ -10,21 +10,21 @@ const t65328_g = let
     t65334_ar = (t65333_tp, t65332_tp)
     t9927_g(t65334_ar)
 end
-# source real.ml:21:1689194
+# source real.ml:21:0
 const t65335_g = let
     t65336_tp = t11320_g(PCons(t43986_g, PCons(t63120_g, PCons(t63057_g, NIL))))
     t65337_tp = t5809_g("!m n. &m >= &n <=> m >= n")
     t65338_ar = (t65337_tp, t65336_tp)
     t9927_g(t65338_ar)
 end
-# source real.ml:25:1689299
+# source real.ml:25:0
 const t65339_g = let
     t65340_tp = t11320_g(PCons(t43988_g, PCons(t63122_g, PCons(t65328_g, NIL))))
     t65341_tp = t5809_g("!m n. &m > &n <=> m > n")
     t65342_ar = (t65341_tp, t65340_tp)
     t9927_g(t65342_ar)
 end
-# source real.ml:29:1689402
+# source real.ml:29:0
 const t65343_g = let
     t65344_c = ((t6377_g))(t14008_g)
     t65345_c = PCons(t65344_c, NIL)
@@ -36,7 +36,7 @@ const t65343_g = let
     t65351_ar = (t65350_tp, t65349_tp)
     t9927_g(t65351_ar)
 end
-# source real.ml:33:1689533
+# source real.ml:33:0
 const t65352_g = let
     t65353_c = ((t6377_g))(t14008_g)
     t65354_c = PCons(t65353_c, NIL)
@@ -48,14 +48,14 @@ const t65352_g = let
     t65360_ar = (t65359_tp, t65358_tp)
     t9927_g(t65360_ar)
 end
-# source real.ml:37:1689664
+# source real.ml:37:0
 const t65361_g = let
     t65362_tp = t11320_g(PCons(t43813_g, PCons(t63058_g, NIL)))
     t65363_tp = t5809_g("!n. &n + &1 = &(SUC n)")
     t65364_ar = (t65363_tp, t65362_tp)
     t9927_g(t65364_ar)
 end
-# source real.ml:41:1689761
+# source real.ml:41:0
 const t65365_g = let
     t65366_ar = t17435_g(PCons(t63043_g, PCons(t63040_g, PCons(t63042_g, NIL))))
     t65367_c = ((t6377_g))(t63041_g)
@@ -80,21 +80,21 @@ const t65365_g = let
     t65386_ar = (t65385_tp, t65384_tp)
     t9927_g(t65386_ar)
 end
-# source real.ml:50:1690118
+# source real.ml:50:0
 const t65387_g = let
     t65388_tp = ((t40967_g))(PCons(t44109_g, PCons(t64366_g, PCons(t65365_g, NIL))))
     t65389_tp = t5809_g("!m n. &m - &n = if n <= m then &(m - n) else -- &(n - m)")
     t65390_ar = (t65389_tp, t65388_tp)
     t9927_g(t65390_ar)
 end
-# source real.ml:54:1690269
+# source real.ml:54:0
 const t65391_g = let
     t65392_tp = t11320_g(PCons(t63056_g, PCons(t65335_g, PCons(t65339_g, PCons(t63057_g, PCons(t65328_g, PCons(t65343_g, PCons(t65352_g, PCons(t63058_g, PCons(t63059_g, PCons(t63884_g, NIL)))))))))))
     t65393_tp = t5809_g("(!m n. &m:real = &n <=> m = n) /\\\n   (!m n. &m:real >= &n <=> m >= n) /\\\n   (!m n. &m:real > &n <=> m > n) /\\\n   (!m n. &m:real <= &n <=> m <= n) /\\\n   (!m n. &m:real < &n <=> m < n) /\\\n   (!m n. max (&m) (&n):real = &(MAX m n)) /\\\n   (!m n. min (&m) (&n):real = &(MIN m n)) /\\\n   (!m n. &m + &n:real = &(m + n)) /\\\n   (!m n. &m * &n:real = &(m * n)) /\\\n   (!x n. (&x:real) pow n = &(x EXP n))")
     t65394_ar = (t65393_tp, t65392_tp)
     t9927_g(t65394_ar)
 end
-# source real.ml:74:1691166
+# source real.ml:74:0
 const t65395_g = let
     t65396_ar = ((t9342_g))(t63044_g)
     t65397_ar = ((t6839_g))(t63044_g)
@@ -109,14 +109,14 @@ const t65395_g = let
     t65406_ar = (t65405_tp, t65404_tp)
     t9927_g(t65406_ar)
 end
-# source real.ml:81:1691417
+# source real.ml:81:0
 const t65407_g = let
     t65408_tp = t17435_g(PCons(t63044_g, PCons(t63047_g, NIL)))
     t65409_tp = t5809_g("!x y z. (x + y) * z = x * z + y * z")
     t65410_ar = (t65409_tp, t65408_tp)
     t9927_g(t65410_ar)
 end
-# source real.ml:85:1691537
+# source real.ml:85:0
 const t65411_g = let
     t65412_ar = t11320_g(PCons(t63041_g, PCons(t63043_g, PCons(t63042_g, NIL))))
     t65413_ar = t5809_g("--x")
@@ -138,716 +138,716 @@ const t65411_g = let
     t65429_ar = (t65428_tp, t65427_tp)
     t9927_g(t65429_ar)
 end
-# source real.ml:93:1691838
+# source real.ml:93:0
 const t65430_g = let
     t65431_tp = ((t40967_g))(PCons(t64429_g, PCons(t63053_g, PCons(t64409_g, NIL))))
     t65432_tp = t5809_g("!x y. &0 < x /\\ &0 < y ==> &0 < x * y")
     t65433_ar = (t65432_tp, t65431_tp)
     t9927_g(t65433_ar)
 end
-# source real.ml:101:1692198
+# source real.ml:101:0
 const t65434_g = let
     ((t8871_g))(t65320_g)
 end
-# source real.ml:107:1692483
+# source real.ml:107:0
 const t65435_g = let
     t65436_tp = t5809_g("!x y. (x + y = x) <=> (y = &0)")
     t65437_ar = (t65436_tp, t65434_g)
     t9927_g(t65437_ar)
 end
-# source real.ml:111:1692574
+# source real.ml:111:0
 const t65438_g = let
     t65439_tp = t5809_g("!x y. (x + y = y) <=> (x = &0)")
     t65440_ar = (t65439_tp, t65434_g)
     t9927_g(t65440_ar)
 end
-# source real.ml:115:1692665
+# source real.ml:115:0
 const t65441_g = let
     t65442_tp = t5809_g("!x y. (x + y = &0) <=> (x = --y)")
     t65443_ar = (t65442_tp, t65434_g)
     t9927_g(t65443_ar)
 end
-# source real.ml:119:1692751
+# source real.ml:119:0
 const t65444_g = let
     t65445_tp = t5809_g("!x y. (x + y = &0) <=> (y = --x)")
     t65446_ar = (t65445_tp, t65434_g)
     t9927_g(t65446_ar)
 end
-# source real.ml:123:1692837
+# source real.ml:123:0
 const t65447_g = let
     t65448_tp = t5809_g("!x y. --(x * y) = (--x) * y")
     t65449_ar = (t65448_tp, t65434_g)
     t9927_g(t65449_ar)
 end
-# source real.ml:127:1692917
+# source real.ml:127:0
 const t65450_g = let
     t65451_tp = t5809_g("!x y. --(x * y) = x * (--y)")
     t65452_ar = (t65451_tp, t65434_g)
     t9927_g(t65452_ar)
 end
-# source real.ml:131:1692997
+# source real.ml:131:0
 const t65453_g = let
     t65454_tp = t5809_g("!x y. (--x) * (--y) = x * y")
     t65455_ar = (t65454_tp, t65434_g)
     t9927_g(t65455_ar)
 end
-# source real.ml:135:1693077
+# source real.ml:135:0
 const t65456_g = let
     t65457_tp = t5809_g("!x y z. (x + y) < (x + z) <=> y < z")
     t65458_ar = (t65457_tp, t65434_g)
     t9927_g(t65458_ar)
 end
-# source real.ml:139:1693164
+# source real.ml:139:0
 const t65459_g = let
     t65460_tp = t5809_g("!x y z. (x + z) < (y + z) <=> x < y")
     t65461_ar = (t65460_tp, t65434_g)
     t9927_g(t65461_ar)
 end
-# source real.ml:143:1693251
+# source real.ml:143:0
 const t65462_g = let
     t65463_tp = t5809_g("!x y. ~(x < y /\\ y < x)")
     t65464_ar = (t65463_tp, t65434_g)
     t9927_g(t65464_ar)
 end
-# source real.ml:147:1693329
+# source real.ml:147:0
 const t65465_g = let
     t65466_tp = t5809_g("!x y. x < y ==> ~(y < x)")
     t65467_ar = (t65466_tp, t65434_g)
     t9927_g(t65467_ar)
 end
-# source real.ml:151:1693403
+# source real.ml:151:0
 const t65468_g = let
     t65469_tp = t5809_g("!x y. ~(x = y) <=> x < y \\/ y < x")
     t65470_ar = (t65469_tp, t65434_g)
     t9927_g(t65470_ar)
 end
-# source real.ml:155:1693487
+# source real.ml:155:0
 const t65471_g = let
     t65472_tp = t5809_g("!x y. ~(x <= y) <=> y < x")
     t65473_ar = (t65472_tp, t65434_g)
     t9927_g(t65473_ar)
 end
-# source real.ml:159:1693563
+# source real.ml:159:0
 const t65474_g = let
     t65475_tp = t5809_g("!x y. ~(x <= y /\\ y < x)")
     t65476_ar = (t65475_tp, t65434_g)
     t9927_g(t65476_ar)
 end
-# source real.ml:163:1693643
+# source real.ml:163:0
 const t65477_g = let
     t65478_tp = t5809_g("!x. (--x) < &0 <=> &0 < x")
     t65479_ar = (t65478_tp, t65434_g)
     t9927_g(t65479_ar)
 end
-# source real.ml:167:1693720
+# source real.ml:167:0
 const t65480_g = let
     t65481_tp = t5809_g("!x. &0 < (--x) <=> x < &0")
     t65482_ar = (t65481_tp, t65434_g)
     t9927_g(t65482_ar)
 end
-# source real.ml:171:1693797
+# source real.ml:171:0
 const t65483_g = let
     t65484_tp = t5809_g("!x. (--x) <= &0 <=> &0 <= x")
     t65485_ar = (t65484_tp, t65434_g)
     t9927_g(t65485_ar)
 end
-# source real.ml:175:1693876
+# source real.ml:175:0
 const t65486_g = let
     t65487_tp = t5809_g("!x. &0 <= (--x) <=> x <= &0")
     t65488_ar = (t65487_tp, t65434_g)
     t9927_g(t65488_ar)
 end
-# source real.ml:179:1693955
+# source real.ml:179:0
 const t65489_g = let
     t65490_tp = t5809_g("!x y. (x = y) \\/ x < y \\/ y < x")
     t65491_ar = (t65490_tp, t65434_g)
     t9927_g(t65491_ar)
 end
-# source real.ml:183:1694039
+# source real.ml:183:0
 const t65492_g = let
     t65493_tp = t5809_g("!x. (x = &0) \\/ (&0 < x) \\/ (&0 < --x)")
     t65494_ar = (t65493_tp, t65434_g)
     t9927_g(t65494_ar)
 end
-# source real.ml:187:1694133
+# source real.ml:187:0
 const t65495_g = let
     t65496_tp = t5809_g("&0 <= &1")
     t65497_ar = (t65496_tp, t65434_g)
     t9927_g(t65497_ar)
 end
-# source real.ml:191:1694191
+# source real.ml:191:0
 const t65498_g = let
     t65499_tp = t5809_g("&0 < &1")
     t65500_ar = (t65499_tp, t65434_g)
     t9927_g(t65500_ar)
 end
-# source real.ml:195:1694248
+# source real.ml:195:0
 const t65501_g = let
     t65502_tp = t5809_g("!x y z. (x + y) <= (x + z) <=> y <= z")
     t65503_ar = (t65502_tp, t65434_g)
     t9927_g(t65503_ar)
 end
-# source real.ml:199:1694337
+# source real.ml:199:0
 const t65504_g = let
     t65505_tp = t5809_g("!x y z. (x + z) <= (y + z) <=> x <= y")
     t65506_ar = (t65505_tp, t65434_g)
     t9927_g(t65506_ar)
 end
-# source real.ml:203:1694426
+# source real.ml:203:0
 const t65507_g = let
     t65508_tp = t5809_g("!w x y z. w < x /\\ y < z ==> (w + y) < (x + z)")
     t65509_ar = (t65508_tp, t65434_g)
     t9927_g(t65509_ar)
 end
-# source real.ml:207:1694524
+# source real.ml:207:0
 const t65510_g = let
     t65511_tp = t5809_g("!w x y z. w <= x /\\ y <= z ==> (w + y) <= (x + z)")
     t65512_ar = (t65511_tp, t65434_g)
     t9927_g(t65512_ar)
 end
-# source real.ml:211:1694625
+# source real.ml:211:0
 const t65513_g = let
     t65514_tp = t11320_g(PCons(t63118_g, PCons(t63856_g, PCons(t63734_g, NIL))))
     t65515_tp = t5809_g("!x y. --x < y <=> &0 < x + y")
     t65516_ar = (t65515_tp, t65514_tp)
     t9927_g(t65516_ar)
 end
-# source real.ml:215:1694738
+# source real.ml:215:0
 const t65517_g = let
     t65518_tp = t11320_g(PCons(t63118_g, PCons(t63811_g, PCons(t63734_g, NIL))))
     t65519_tp = t5809_g("!x y. x < --y <=> x + y < &0")
     t65520_ar = (t65519_tp, t65518_tp)
     t9927_g(t65520_ar)
 end
-# source real.ml:219:1694851
+# source real.ml:219:0
 const t65521_g = let
     t65522_tp = t5809_g("!x y z. y < (x + (--z)) <=> (y + z) < x")
     t65523_ar = (t65522_tp, t65434_g)
     t9927_g(t65523_ar)
 end
-# source real.ml:223:1694944
+# source real.ml:223:0
 const t65524_g = let
     t65525_tp = t5809_g("!x y z. (x + (--y)) < z <=> x < (z + y)")
     t65526_ar = (t65525_tp, t65434_g)
     t9927_g(t65526_ar)
 end
-# source real.ml:227:1695038
+# source real.ml:227:0
 const t65527_g = let
     t65528_tp = t5809_g("!x y. x <= y ==> x < (y + &1)")
     t65529_ar = (t65528_tp, t65434_g)
     t9927_g(t65529_ar)
 end
-# source real.ml:231:1695119
+# source real.ml:231:0
 const t65530_g = let
     t65531_tp = t5809_g("!x y. (x - y) + y = x")
     t65532_ar = (t65531_tp, t65434_g)
     t9927_g(t65532_ar)
 end
-# source real.ml:235:1695192
+# source real.ml:235:0
 const t65533_g = let
     t65534_tp = t5809_g("!x y. y + (x - y) = x")
     t65535_ar = (t65534_tp, t65434_g)
     t9927_g(t65535_ar)
 end
-# source real.ml:239:1695266
+# source real.ml:239:0
 const t65536_g = let
     t65537_tp = t5809_g("!x. x - x = &0")
     t65538_ar = (t65537_tp, t65434_g)
     t9927_g(t65538_ar)
 end
-# source real.ml:243:1695333
+# source real.ml:243:0
 const t65539_g = let
     t65540_tp = t5809_g("!x. &0 <= x + x <=> &0 <= x")
     t65541_ar = (t65540_tp, t65434_g)
     t9927_g(t65541_ar)
 end
-# source real.ml:247:1695414
+# source real.ml:247:0
 const t65542_g = let
     t65543_tp = t5809_g("!x. (--x <= x) <=> (&0 <= x)")
     t65544_ar = (t65543_tp, t65434_g)
     t9927_g(t65544_ar)
 end
-# source real.ml:251:1695494
+# source real.ml:251:0
 const t65545_g = let
     t65546_tp = t5809_g("!x. (x <= --x) <=> (x <= &0)")
     t65547_ar = (t65546_tp, t65434_g)
     t9927_g(t65547_ar)
 end
-# source real.ml:255:1695574
+# source real.ml:255:0
 const t65548_g = let
     t65549_tp = t5809_g("!x. (--x = &0) <=> (x = &0)")
     t65550_ar = (t65549_tp, t65434_g)
     t9927_g(t65550_ar)
 end
-# source real.ml:259:1695654
+# source real.ml:259:0
 const t65551_g = let
     t65552_tp = t5809_g("!x y. (x + y) - x = y")
     t65553_ar = (t65552_tp, t65434_g)
     t9927_g(t65553_ar)
 end
-# source real.ml:263:1695727
+# source real.ml:263:0
 const t65554_g = let
     t65555_tp = t5809_g("!x y. (--x = y) <=> (x = --y)")
     t65556_ar = (t65555_tp, t65434_g)
     t9927_g(t65556_ar)
 end
-# source real.ml:267:1695807
+# source real.ml:267:0
 const t65557_g = let
     t65558_tp = t5809_g("!x. --x = (--(&1)) * x")
     t65559_ar = (t65558_tp, t65434_g)
     t9927_g(t65559_ar)
 end
-# source real.ml:271:1695884
+# source real.ml:271:0
 const t65560_g = let
     t65561_tp = t5809_g("!x y. x < y ==> ~(x = y)")
     t65562_ar = (t65561_tp, t65434_g)
     t9927_g(t65562_ar)
 end
-# source real.ml:275:1695962
+# source real.ml:275:0
 const t65563_g = let
     t65564_tp = t5809_g("!x y. x <= x + y <=> &0 <= y")
     t65565_ar = (t65564_tp, t65434_g)
     t9927_g(t65565_ar)
 end
-# source real.ml:279:1696042
+# source real.ml:279:0
 const t65566_g = let
     t65567_tp = t5809_g("!x y. y <= x + y <=> &0 <= x")
     t65568_ar = (t65567_tp, t65434_g)
     t9927_g(t65568_ar)
 end
-# source real.ml:283:1696122
+# source real.ml:283:0
 const t65569_g = let
     t65570_tp = t5809_g("!x y. x < x + y <=> &0 < y")
     t65571_ar = (t65570_tp, t65434_g)
     t9927_g(t65571_ar)
 end
-# source real.ml:287:1696200
+# source real.ml:287:0
 const t65572_g = let
     t65573_tp = t5809_g("!x y. y < x + y <=> &0 < x")
     t65574_ar = (t65573_tp, t65434_g)
     t9927_g(t65574_ar)
 end
-# source real.ml:291:1696278
+# source real.ml:291:0
 const t65575_g = let
     t65576_tp = t5809_g("!x y. (x - y) - x = --y")
     t65577_ar = (t65576_tp, t65434_g)
     t9927_g(t65577_ar)
 end
-# source real.ml:295:1696353
+# source real.ml:295:0
 const t65578_g = let
     t65579_tp = t5809_g("!x y z. (x + y) < z <=> x < (z - y)")
     t65580_ar = (t65579_tp, t65434_g)
     t9927_g(t65580_ar)
 end
-# source real.ml:299:1696443
+# source real.ml:299:0
 const t65581_g = let
     t65582_tp = t5809_g("!x y z. (x - y) < z <=> x < z + y")
     t65583_ar = (t65582_tp, t65434_g)
     t9927_g(t65583_ar)
 end
-# source real.ml:303:1696532
+# source real.ml:303:0
 const t65584_g = let
     t65585_tp = t5809_g("!x y z. x < (y - z) <=> (x + z) < y")
     t65586_ar = (t65585_tp, t65434_g)
     t9927_g(t65586_ar)
 end
-# source real.ml:307:1696623
+# source real.ml:307:0
 const t65587_g = let
     t65588_tp = t5809_g("!x y z. x <= (y - z) <=> (x + z) <= y")
     t65589_ar = (t65588_tp, t65434_g)
     t9927_g(t65589_ar)
 end
-# source real.ml:311:1696716
+# source real.ml:311:0
 const t65590_g = let
     t65591_tp = t5809_g("!x y z. (x - y) <= z <=> x <= z + y")
     t65592_ar = (t65591_tp, t65434_g)
     t9927_g(t65592_ar)
 end
-# source real.ml:315:1696807
+# source real.ml:315:0
 const t65593_g = let
     t65594_tp = t5809_g("!a b c d. (a + b) - (c + d) = (a - c) + (b - d)")
     t65595_ar = (t65594_tp, t65434_g)
     t9927_g(t65595_ar)
 end
-# source real.ml:319:1696908
+# source real.ml:319:0
 const t65596_g = let
     t65597_tp = t5809_g("!x. &0 - x = --x")
     t65598_ar = (t65597_tp, t65434_g)
     t9927_g(t65598_ar)
 end
-# source real.ml:323:1696978
+# source real.ml:323:0
 const t65599_g = let
     t65600_tp = t5809_g("!x. x - &0 = x")
     t65601_ar = (t65600_tp, t65434_g)
     t9927_g(t65601_ar)
 end
-# source real.ml:327:1697046
+# source real.ml:327:0
 const t65602_g = let
     t65603_tp = t5809_g("!w x y z. w <= x /\\ y < z ==> (w + y) < (x + z)")
     t65604_ar = (t65603_tp, t65434_g)
     t9927_g(t65604_ar)
 end
-# source real.ml:331:1697146
+# source real.ml:331:0
 const t65605_g = let
     t65606_tp = t5809_g("!w x y z. w < x /\\ y <= z ==> w + y < x + z")
     t65607_ar = (t65606_tp, t65434_g)
     t9927_g(t65607_ar)
 end
-# source real.ml:335:1697242
+# source real.ml:335:0
 const t65608_g = let
     t65609_tp = t5809_g("!x y. (--x) - y = --(x + y)")
     t65610_ar = (t65609_tp, t65434_g)
     t9927_g(t65610_ar)
 end
-# source real.ml:339:1697322
+# source real.ml:339:0
 const t65611_g = let
     t65612_tp = t5809_g("!x y. x - (--y) = x + y")
     t65613_ar = (t65612_tp, t65434_g)
     t9927_g(t65613_ar)
 end
-# source real.ml:343:1697398
+# source real.ml:343:0
 const t65614_g = let
     t65615_tp = t5809_g("!x y. (--x) - (--y) = y - x")
     t65616_ar = (t65615_tp, t65434_g)
     t9927_g(t65616_ar)
 end
-# source real.ml:347:1697478
+# source real.ml:347:0
 const t65617_g = let
     t65618_tp = t5809_g("!a b c. (a - b) + (b - c) = a - c")
     t65619_ar = (t65618_tp, t65434_g)
     t9927_g(t65619_ar)
 end
-# source real.ml:351:1697568
+# source real.ml:351:0
 const t65620_g = let
     t65621_tp = t5809_g("!x y z. (x = y - z) <=> (x + z = y)")
     t65622_ar = (t65621_tp, t65434_g)
     t9927_g(t65622_ar)
 end
-# source real.ml:355:1697659
+# source real.ml:355:0
 const t65623_g = let
     t65624_tp = t5809_g("!x y z. (x - y = z) <=> (x = z + y)")
     t65625_ar = (t65624_tp, t65434_g)
     t9927_g(t65625_ar)
 end
-# source real.ml:359:1697750
+# source real.ml:359:0
 const t65626_g = let
     t65627_tp = t5809_g("!x y. x - (x - y) = y")
     t65628_ar = (t65627_tp, t65434_g)
     t9927_g(t65628_ar)
 end
-# source real.ml:363:1697824
+# source real.ml:363:0
 const t65629_g = let
     t65630_tp = t5809_g("!x y. x - (x + y) = --y")
     t65631_ar = (t65630_tp, t65434_g)
     t9927_g(t65631_ar)
 end
-# source real.ml:367:1697900
+# source real.ml:367:0
 const t65632_g = let
     t65633_tp = t5809_g("!x y. (x = y) ==> x <= y")
     t65634_ar = (t65633_tp, t65434_g)
     t9927_g(t65634_ar)
 end
-# source real.ml:371:1697978
+# source real.ml:371:0
 const t65635_g = let
     t65636_tp = t5809_g("!x. &0 < x ==> ~(x = &0)")
     t65637_ar = (t65636_tp, t65434_g)
     t9927_g(t65637_ar)
 end
-# source real.ml:375:1698056
+# source real.ml:375:0
 const t65638_g = let
     t65639_tp = t5809_g("!x y. (x + y) * (x - y) = (x * x) - (y * y)")
     t65640_ar = (t65639_tp, t65434_g)
     t9927_g(t65640_ar)
 end
-# source real.ml:379:1698150
+# source real.ml:379:0
 const t65641_g = let
     t65642_tp = t5809_g("!x y. (--x = --y) <=> (x = y)")
     t65643_ar = (t65642_tp, t65434_g)
     t9927_g(t65643_ar)
 end
-# source real.ml:383:1698231
+# source real.ml:383:0
 const t65644_g = let
     t65645_tp = t5809_g("!x y. --x < --y <=> y < x")
     t65646_ar = (t65645_tp, t65434_g)
     t9927_g(t65646_ar)
 end
-# source real.ml:387:1698308
+# source real.ml:387:0
 const t65647_g = let
     t65648_tp = t5809_g("!x y z. x * (y - z) = x * y - x * z")
     t65649_ar = (t65648_tp, t65434_g)
     t9927_g(t65649_ar)
 end
-# source real.ml:391:1698400
+# source real.ml:391:0
 const t65650_g = let
     t65651_tp = t5809_g("!x y z. (x - y) * z = x * z - y * z")
     t65652_ar = (t65651_tp, t65434_g)
     t9927_g(t65652_ar)
 end
-# source real.ml:399:1698733
+# source real.ml:399:0
 const t65653_g = let
     t65654_tp = t5809_g("!x. (abs(x) = &0) <=> (x = &0)")
     t65655_ar = (t65654_tp, t65434_g)
     t9927_g(t65655_ar)
 end
-# source real.ml:403:1698816
+# source real.ml:403:0
 const t65656_g = let
     t65657_tp = t5809_g("abs(&0) = &0")
     t65658_ar = (t65657_tp, t65434_g)
     t9927_g(t65658_ar)
 end
-# source real.ml:407:1698878
+# source real.ml:407:0
 const t65659_g = let
     t65660_tp = t5809_g("abs(&1) = &1")
     t65661_ar = (t65660_tp, t65434_g)
     t9927_g(t65661_ar)
 end
-# source real.ml:411:1698940
+# source real.ml:411:0
 const t65662_g = let
     t65663_tp = t5809_g("!x y. abs(x + y) <= abs(x) + abs(y)")
     t65664_ar = (t65663_tp, t65434_g)
     t9927_g(t65664_ar)
 end
-# source real.ml:415:1699032
+# source real.ml:415:0
 const t65665_g = let
     t65666_tp = t5809_g("!x y z.abs(x) + abs(y - x) <= z ==> abs(y) <= z")
     t65667_ar = (t65666_tp, t65434_g)
     t9927_g(t65667_ar)
 end
-# source real.ml:419:1699139
+# source real.ml:419:0
 const t65668_g = let
     t65669_tp = t5809_g("!x y z.abs(x) + abs(y - x) < z ==> abs(y) < z")
     t65670_ar = (t65669_tp, t65434_g)
     t9927_g(t65670_ar)
 end
-# source real.ml:423:1699244
+# source real.ml:423:0
 const t65671_g = let
     t65672_tp = t5809_g("!x. &0 <= abs(x)")
     t65673_ar = (t65672_tp, t65434_g)
     t9927_g(t65673_ar)
 end
-# source real.ml:427:1699312
+# source real.ml:427:0
 const t65674_g = let
     t65675_tp = t5809_g("!x y. abs(x - y) = abs(y - x)")
     t65676_ar = (t65675_tp, t65434_g)
     t9927_g(t65676_ar)
 end
-# source real.ml:431:1699393
+# source real.ml:431:0
 const t65677_g = let
     t65678_tp = t5809_g("!x. ~(x = &0) <=> &0 < abs(x)")
     t65679_ar = (t65678_tp, t65434_g)
     t9927_g(t65679_ar)
 end
-# source real.ml:435:1699473
+# source real.ml:435:0
 const t65680_g = let
     t65681_tp = t5809_g("!x. abs(abs(x)) = abs(x)")
     t65682_ar = (t65681_tp, t65434_g)
     t9927_g(t65682_ar)
 end
-# source real.ml:439:1699549
+# source real.ml:439:0
 const t65683_g = let
     t65684_tp = t5809_g("!x. x <= abs(x)")
     t65685_ar = (t65684_tp, t65434_g)
     t9927_g(t65685_ar)
 end
-# source real.ml:443:1699615
+# source real.ml:443:0
 const t65686_g = let
     t65687_tp = t5809_g("!x. (abs(x) = x) <=> &0 <= x")
     t65688_ar = (t65687_tp, t65434_g)
     t9927_g(t65688_ar)
 end
-# source real.ml:447:1699696
+# source real.ml:447:0
 const t65689_g = let
     t65690_tp = t5809_g("!x y d. &0 < d /\\ ((x - d) < y) /\\ (y < (x + d)) <=> abs(y - x) < d")
     t65691_ar = (t65690_tp, t65434_g)
     t9927_g(t65691_ar)
 end
-# source real.ml:451:1699819
+# source real.ml:451:0
 const t65692_g = let
     t65693_tp = t5809_g("!x y d. abs(x - y) < d ==> y < (x + d)")
     t65694_ar = (t65693_tp, t65434_g)
     t9927_g(t65694_ar)
 end
-# source real.ml:455:1699911
+# source real.ml:455:0
 const t65695_g = let
     t65696_tp = t5809_g("!x y. abs(x - y) < abs(y) ==> ~(x = &0)")
     t65697_ar = (t65696_tp, t65434_g)
     t9927_g(t65697_ar)
 end
-# source real.ml:459:1700006
+# source real.ml:459:0
 const t65698_g = let
     t65699_tp = t5809_g("!x. (x = &0) \\/ &0 < abs(x)")
     t65700_ar = (t65699_tp, t65434_g)
     t9927_g(t65700_ar)
 end
-# source real.ml:463:1700087
+# source real.ml:463:0
 const t65701_g = let
     t65702_tp = t5809_g("!x y z. x < z /\\ (abs(y - x)) < (z - x) ==> y < z")
     t65703_ar = (t65702_tp, t65434_g)
     t9927_g(t65703_ar)
 end
-# source real.ml:467:1700193
+# source real.ml:467:0
 const t65704_g = let
     t65705_tp = t5809_g("!x y. abs(x - y) < y ==> &0 < x")
     t65706_ar = (t65705_tp, t65434_g)
     t9927_g(t65706_ar)
 end
-# source real.ml:471:1700277
+# source real.ml:471:0
 const t65707_g = let
     t65708_tp = t5809_g("!x y. abs(x - y) < --y ==> x < &0")
     t65709_ar = (t65708_tp, t65434_g)
     t9927_g(t65709_ar)
 end
-# source real.ml:475:1700364
+# source real.ml:475:0
 const t65710_g = let
     t65711_tp = t5809_g("!x y h. abs(h) < (abs(y) - abs(x)) ==> abs(x + h) < abs(y)")
     t65712_ar = (t65711_tp, t65434_g)
     t9927_g(t65712_ar)
 end
-# source real.ml:479:1700477
+# source real.ml:479:0
 const t65713_g = let
     t65714_tp = t5809_g("!x y. (abs(x) - abs(y)) <= abs(x - y)")
     t65715_ar = (t65714_tp, t65434_g)
     t9927_g(t65715_ar)
 end
-# source real.ml:483:1700566
+# source real.ml:483:0
 const t65716_g = let
     t65717_tp = t5809_g("!x y. abs(abs(x) - abs(y)) <= abs(x - y)")
     t65718_ar = (t65717_tp, t65434_g)
     t9927_g(t65718_ar)
 end
-# source real.ml:487:1700662
+# source real.ml:487:0
 const t65719_g = let
     t65720_tp = t5809_g("!x0 x y0 y. x0 < y0 /\\ &2 * abs(x - x0) < (y0 - x0) /\\\n                          &2 * abs(y - y0) < (y0 - x0)\n        ==> x < y")
     t65721_ar = (t65720_tp, t65434_g)
     t9927_g(t65721_ar)
 end
-# source real.ml:493:1700846
+# source real.ml:493:0
 const t65722_g = let
     t65723_tp = t5809_g("!x k. abs(x) <= k <=> --k <= x /\\ x <= k")
     t65724_ar = (t65723_tp, t65434_g)
     t9927_g(t65724_ar)
 end
-# source real.ml:497:1700941
+# source real.ml:497:0
 const t65725_g = let
     t65726_tp = t5809_g("!x k. --k <= x /\\ x <= k <=> abs(x) <= k")
     t65727_ar = (t65726_tp, t65434_g)
     t9927_g(t65727_ar)
 end
-# source real.ml:501:1701035
+# source real.ml:501:0
 const t65728_g = let
     t65729_tp = t5809_g("!x k. --k < x /\\ x < k <=> abs(x) < k")
     t65730_ar = (t65729_tp, t65434_g)
     t9927_g(t65730_ar)
 end
-# source real.ml:509:1701367
+# source real.ml:509:0
 const t65731_g = let
     t65732_tp = t5809_g("!x y. min x y = --(max (--x) (--y))")
     t65733_ar = (t65732_tp, t65434_g)
     t9927_g(t65733_ar)
 end
-# source real.ml:513:1701454
+# source real.ml:513:0
 const t65734_g = let
     t65735_tp = t5809_g("!x y. max x y = --(min (--x) (--y))")
     t65736_ar = (t65735_tp, t65434_g)
     t9927_g(t65736_ar)
 end
-# source real.ml:517:1701541
+# source real.ml:517:0
 const t65737_g = let
     t65738_tp = t5809_g("!x y. x <= max x y /\\ y <= max x y")
     t65739_ar = (t65738_tp, t65434_g)
     t9927_g(t65739_ar)
 end
-# source real.ml:521:1701627
+# source real.ml:521:0
 const t65740_g = let
     t65741_tp = t5809_g("!x y. min x y <= x /\\ min x y <= y")
     t65742_ar = (t65741_tp, t65434_g)
     t9927_g(t65742_ar)
 end
-# source real.ml:525:1701713
+# source real.ml:525:0
 const t65743_g = let
     t65744_tp = t5809_g("!x y. max x y = max y x")
     t65745_ar = (t65744_tp, t65434_g)
     t9927_g(t65745_ar)
 end
-# source real.ml:529:1701788
+# source real.ml:529:0
 const t65746_g = let
     t65747_tp = t5809_g("!x y. min x y = min y x")
     t65748_ar = (t65747_tp, t65434_g)
     t9927_g(t65748_ar)
 end
-# source real.ml:533:1701863
+# source real.ml:533:0
 const t65749_g = let
     t65750_tp = t5809_g("!x y z. z <= max x y <=> z <= x \\/ z <= y")
     t65751_ar = (t65750_tp, t65434_g)
     t9927_g(t65751_ar)
 end
-# source real.ml:537:1701955
+# source real.ml:537:0
 const t65752_g = let
     t65753_tp = t5809_g("!x y z. z <= min x y <=> z <= x /\\ z <= y")
     t65754_ar = (t65753_tp, t65434_g)
     t9927_g(t65754_ar)
 end
-# source real.ml:541:1702047
+# source real.ml:541:0
 const t65755_g = let
     t65756_tp = t5809_g("!x y z. z < max x y <=> z < x \\/ z < y")
     t65757_ar = (t65756_tp, t65434_g)
     t9927_g(t65757_ar)
 end
-# source real.ml:545:1702136
+# source real.ml:545:0
 const t65758_g = let
     t65759_tp = t5809_g("!x y z. z < min x y <=> z < x /\\ z < y")
     t65760_ar = (t65759_tp, t65434_g)
     t9927_g(t65760_ar)
 end
-# source real.ml:549:1702225
+# source real.ml:549:0
 const t65761_g = let
     t65762_tp = t5809_g("!x y z. max x y <= z <=> x <= z /\\ y <= z")
     t65763_ar = (t65762_tp, t65434_g)
     t9927_g(t65763_ar)
 end
-# source real.ml:553:1702317
+# source real.ml:553:0
 const t65764_g = let
     t65765_tp = t5809_g("!x y z. min x y <= z <=> x <= z \\/ y <= z")
     t65766_ar = (t65765_tp, t65434_g)
     t9927_g(t65766_ar)
 end
-# source real.ml:557:1702409
+# source real.ml:557:0
 const t65767_g = let
     t65768_tp = t5809_g("!x y z. max x y < z <=> x < z /\\ y < z")
     t65769_ar = (t65768_tp, t65434_g)
     t9927_g(t65769_ar)
 end
-# source real.ml:561:1702498
+# source real.ml:561:0
 const t65770_g = let
     t65771_tp = t5809_g("!x y z. min x y < z <=> x < z \\/ y < z")
     t65772_ar = (t65771_tp, t65434_g)
     t9927_g(t65772_ar)
 end
-# source real.ml:565:1702587
+# source real.ml:565:0
 const t65773_g = let
     t65774_tp = t5809_g("!x y z. max x (max y z) = max (max x y) z")
     t65775_ar = (t65774_tp, t65434_g)
     t9927_g(t65775_ar)
 end
-# source real.ml:569:1702682
+# source real.ml:569:0
 const t65776_g = let
     t65777_tp = t5809_g("!x y z. min x (min y z) = min (min x y) z")
     t65778_ar = (t65777_tp, t65434_g)
     t9927_g(t65778_ar)
 end
-# source real.ml:573:1702777
+# source real.ml:573:0
 const t65779_g = let
     t65780_tp = t5809_g("(max x y = max y x) /\\\n   (max (max x y) z = max x (max y z)) /\\\n   (max x (max y z) = max y (max x z)) /\\\n   (max x x = x) /\\\n   (max x (max x y) = max x y)")
     t65781_ar = (t65780_tp, t65434_g)
     t9927_g(t65781_ar)
 end
-# source real.ml:581:1702986
+# source real.ml:581:0
 const t65782_g = let
     t65783_tp = t5809_g("(min x y = min y x) /\\\n   (min (min x y) z = min x (min y z)) /\\\n   (min x (min y z) = min y (min x z)) /\\\n   (min x x = x) /\\\n   (min x (min x y) = min x y)")
     t65784_ar = (t65783_tp, t65434_g)
     t9927_g(t65784_ar)
 end
-# source real.ml:593:1703436
+# source real.ml:593:0
 const t65785_g = let
     l65786_pth = (((t11273_g))(PCons(t11517_g, NIL)))(t63050_g)
     (t65787_a) -> begin
@@ -857,7 +857,7 @@ const t65785_g = let
     return t6921_g(t65789_ar)
 end
 end
-# source real.ml:597:1703567
+# source real.ml:597:0
 const t65790_g = let
     l65791_pth = (((t11273_g))(PCons(t11517_g, NIL)))(t64343_g)
     (t65792_a) -> begin
@@ -867,7 +867,7 @@ const t65790_g = let
     return t6921_g(t65794_ar)
 end
 end
-# source real.ml:605:1703941
+# source real.ml:605:0
 const t65795_g = let
     t65796_ar = ((t11330_g))(PCons(t63124_g, PCons(t63777_g, PCons(t63773_g, PCons(t63769_g, NIL)))))
     t65797_c = ((t6377_g))(t63905_g)
@@ -918,7 +918,7 @@ const t65795_g = let
     t65842_ar = (t65841_tp, t65840_tp)
     t9927_g(t65842_ar)
 end
-# source real.ml:622:1704671
+# source real.ml:622:0
 const t65843_g = let
     t65844_ar = ((t11330_g))(NIL)
     t65845_ar = t9360_g(t63053_g)
@@ -937,7 +937,7 @@ const t65843_g = let
     t65858_ar = (t65857_tp, t65856_tp)
     t9927_g(t65858_ar)
 end
-# source real.ml:628:1704896
+# source real.ml:628:0
 const t65859_g = let
     t65860_ar = ((t11330_g))(NIL)
     t65861_ar = t9360_g(t65430_g)
@@ -956,7 +956,7 @@ const t65859_g = let
     t65874_ar = (t65873_tp, t65872_tp)
     t9927_g(t65874_ar)
 end
-# source real.ml:634:1705121
+# source real.ml:634:0
 const t65875_g = let
     t65876_ar = ((t11330_g))(PCons(t63126_g, PCons(t63901_g, PCons(t65795_g, NIL))))
     t65877_ar = (((t8548_g))(t9225_g))(t43188_g)
@@ -965,7 +965,7 @@ const t65875_g = let
     t65880_ar = (t65879_tp, t65878_tp)
     t9927_g(t65880_ar)
 end
-# source real.ml:639:1705276
+# source real.ml:639:0
 const t65881_g = let
     t65882_c = ((t6377_g))(t65647_g)
     t65883_ar = PCons(t65882_c, PCons(t65599_g, PCons(t63053_g, NIL)))
@@ -979,14 +979,14 @@ const t65881_g = let
     t65891_ar = (t65890_tp, t65889_tp)
     t9927_g(t65891_ar)
 end
-# source real.ml:644:1705483
+# source real.ml:644:0
 const t65892_g = let
     t65893_tp = t17435_g(PCons(t63044_g, PCons(t65881_g, NIL)))
     t65894_tp = t5809_g("!x y z. x <= y /\\ &0 <= z ==> x * z <= y * z")
     t65895_ar = (t65894_tp, t65893_tp)
     t9927_g(t65895_ar)
 end
-# source real.ml:648:1705602
+# source real.ml:648:0
 const t65896_g = let
     t65897_c = ((t6377_g))(t65647_g)
     t65898_ar = PCons(t65897_c, PCons(t65599_g, PCons(t65430_g, NIL)))
@@ -1000,14 +1000,14 @@ const t65896_g = let
     t65906_ar = (t65905_tp, t65904_tp)
     t9927_g(t65906_ar)
 end
-# source real.ml:653:1705804
+# source real.ml:653:0
 const t65907_g = let
     t65908_tp = t17435_g(PCons(t63044_g, PCons(t65896_g, NIL)))
     t65909_tp = t5809_g("!x y z. x < y /\\ &0 < z ==> x * z < y * z")
     t65910_ar = (t65909_tp, t65908_tp)
     t9927_g(t65910_ar)
 end
-# source real.ml:657:1705920
+# source real.ml:657:0
 const t65911_g = let
     t65912_c = ((t6377_g))(t65647_g)
     t65913_ar = PCons(t65912_c, PCons(t64429_g, PCons(t65599_g, NIL)))
@@ -1023,14 +1023,14 @@ const t65911_g = let
     t65923_ar = (t65922_tp, t65921_tp)
     t9927_g(t65923_ar)
 end
-# source real.ml:663:1706161
+# source real.ml:663:0
 const t65924_g = let
     t65925_tp = ((t40967_g))(PCons(t65911_g, PCons(t63044_g, NIL)))
     t65926_tp = t5809_g("!x y z. (x * z = y * z) <=> (x = y) \\/ (z = &0)")
     t65927_ar = (t65926_tp, t65925_tp)
     t9927_g(t65927_ar)
 end
-# source real.ml:667:1706295
+# source real.ml:667:0
 const t65928_g = let
     t65929_ar = (((t301_g))(t8859_g))(t5870_g)
     t65930_ar = t9477_g(t65929_ar)
@@ -1052,7 +1052,7 @@ const t65928_g = let
     t65946_ar = (t65945_tp, t65944_tp)
     t9927_g(t65946_ar)
 end
-# source real.ml:676:1706625
+# source real.ml:676:0
 const t65947_g = let
     t65948_ar = ((t9342_g))(t65928_g)
     t65949_ar = t11326_g(PCons(t63044_g, NIL))
@@ -1061,21 +1061,21 @@ const t65947_g = let
     t65952_ar = (t65951_tp, t65950_tp)
     t9927_g(t65952_ar)
 end
-# source real.ml:681:1706777
+# source real.ml:681:0
 const t65953_g = let
     t65954_tp = ((t40967_g))(PCons(t63054_g, PCons(t63055_g, PCons(t65947_g, NIL))))
     t65955_tp = t5809_g("!x. inv(inv x) = x")
     t65956_ar = (t65955_tp, t65954_tp)
     t9927_g(t65956_ar)
 end
-# source real.ml:685:1706887
+# source real.ml:685:0
 const t65957_g = let
     t65958_tp = t17435_g(PCons(t65953_g, NIL))
     t65959_tp = t5809_g("!x y. inv(x) = inv(y) <=> x = y")
     t65960_ar = (t65959_tp, t65958_tp)
     t9927_g(t65960_ar)
 end
-# source real.ml:689:1706979
+# source real.ml:689:0
 const t65961_g = let
     t65962_ar = ((t11330_g))(PCons(t63054_g, NIL))
     t65963_c = ((t6377_g))(t65953_g)
@@ -1091,7 +1091,7 @@ const t65961_g = let
     t65973_ar = (t65972_tp, t65971_tp)
     t9927_g(t65973_ar)
 end
-# source real.ml:694:1707187
+# source real.ml:694:0
 const t65974_g = let
     t65975_c = t11320_g(PCons(t65517_g, PCons(t63042_g, PCons(t65328_g, PCons(t48349_g, NIL)))))
     t65976_c = PCons(t65975_c, NIL)
@@ -1132,14 +1132,14 @@ const t65974_g = let
     t66011_ar = (t66010_tp, t66009_tp)
     t9927_g(t66011_ar)
 end
-# source real.ml:708:1707799
+# source real.ml:708:0
 const t66012_g = let
     t66013_tp = ((t40967_g))(PCons(t65953_g, PCons(t65974_g, NIL)))
     t66014_tp = t5809_g("!x. &0 < inv x <=> &0 < x")
     t66015_ar = (t66014_tp, t66013_tp)
     t9927_g(t66015_ar)
 end
-# source real.ml:712:1707898
+# source real.ml:712:0
 const t66016_g = let
     t66017_ar = ((t11330_g))(NIL)
     t66018_ar = t9360_g(t63055_g)
@@ -1158,7 +1158,7 @@ const t66016_g = let
     t66031_ar = (t66030_tp, t66029_tp)
     t9927_g(t66031_ar)
 end
-# source real.ml:720:1708201
+# source real.ml:720:0
 const t66032_g = let
     t66033_ar = t17435_g(PCons(t65961_g, NIL))
     t66034_ar = t11320_g(PCons(t64372_g, PCons(t66012_g, PCons(t65961_g, NIL))))
@@ -1167,14 +1167,14 @@ const t66032_g = let
     t66037_ar = (t66036_tp, t66035_tp)
     t9927_g(t66037_ar)
 end
-# source real.ml:725:1708354
+# source real.ml:725:0
 const t66038_g = let
     t66039_tp = t11320_g(PCons(t66032_g, NIL))
     t66040_tp = t5809_g("!x. &0 <= x ==> &0 <= inv(x)")
     t66041_ar = (t66040_tp, t66039_tp)
     t9927_g(t66041_ar)
 end
-# source real.ml:729:1708446
+# source real.ml:729:0
 const t66042_g = let
     t66043_ar = t11320_g(PCons(t63055_g, NIL))
     t66044_ar = t11326_g(PCons(t63044_g, NIL))
@@ -1183,7 +1183,7 @@ const t66042_g = let
     t66047_ar = (t66046_tp, t66045_tp)
     t9927_g(t66047_ar)
 end
-# source real.ml:734:1708584
+# source real.ml:734:0
 const t66048_g = let
     t66049_ar = t11320_g(PCons(t63046_g, NIL))
     t66050_ar = t9360_g(t65947_g)
@@ -1192,21 +1192,21 @@ const t66048_g = let
     t66053_ar = (t66052_tp, t66051_tp)
     t9927_g(t66053_ar)
 end
-# source real.ml:739:1708696
+# source real.ml:739:0
 const t66054_g = let
     t66055_tp = t17435_g(PCons(t65953_g, PCons(t66048_g, NIL)))
     t66056_tp = t5809_g("!x. inv(x) = &1 <=> x = &1")
     t66057_ar = (t66056_tp, t66055_tp)
     t9927_g(t66057_ar)
 end
-# source real.ml:743:1708796
+# source real.ml:743:0
 const t66058_g = let
     t66059_tp = t11320_g(PCons(t63128_g, PCons(t66048_g, PCons(t64474_g, NIL))))
     t66060_tp = t5809_g("!x. x / &1 = x")
     t66061_ar = (t66060_tp, t66059_tp)
     t9927_g(t66061_ar)
 end
-# source real.ml:747:1708893
+# source real.ml:747:0
 const t66062_g = let
     t66063_ar = t11320_g(PCons(t63128_g, PCons(t66042_g, NIL)))
     t66064_tp = (((t8548_g))(t9225_g))(t66063_ar)
@@ -1214,7 +1214,7 @@ const t66062_g = let
     t66066_ar = (t66065_tp, t66064_tp)
     t9927_g(t66066_ar)
 end
-# source real.ml:751:1709011
+# source real.ml:751:0
 const t66067_g = let
     t66068_c = ((t6377_g))(t63045_g)
     t66069_c = PCons(t66068_c, PCons(t63055_g, PCons(t64474_g, NIL)))
@@ -1224,7 +1224,7 @@ const t66067_g = let
     t66073_ar = (t66072_tp, t66071_tp)
     t9927_g(t66073_ar)
 end
-# source real.ml:755:1709155
+# source real.ml:755:0
 const t66074_g = let
     t66075_ar = t11320_g(PCons(t66067_g, NIL))
     t66076_ar = t11326_g(PCons(t63044_g, NIL))
@@ -1233,7 +1233,7 @@ const t66074_g = let
     t66079_ar = (t66078_tp, t66077_tp)
     t9927_g(t66079_ar)
 end
-# source real.ml:759:1709293
+# source real.ml:759:0
 const t66080_g = let
     t66081_ar = ((t11397_g))(PCons(t66074_g, PCons(t64474_g, NIL)))
     t66082_ar = t5809_g("( * ) (y:real)")
@@ -1266,7 +1266,7 @@ const t66080_g = let
     t66109_ar = (t66108_tp, t66107_tp)
     t9927_g(t66109_ar)
 end
-# source real.ml:769:1709782
+# source real.ml:769:0
 const t66110_g = let
     t66111_ar = t11320_g(PCons(t65659_g, NIL))
     t66112_ar = t8160_g(t66042_g)
@@ -1291,14 +1291,14 @@ const t66110_g = let
     t66131_ar = (t66130_tp, t66129_tp)
     t9927_g(t66131_ar)
 end
-# source real.ml:778:1710114
+# source real.ml:778:0
 const t66132_g = let
     t66133_tp = t11320_g(PCons(t63128_g, PCons(t66110_g, PCons(t65795_g, NIL))))
     t66134_tp = t5809_g("!x y. abs(x / y) = abs(x) / abs(y)")
     t66135_ar = (t66134_tp, t66133_tp)
     t9927_g(t66135_ar)
 end
-# source real.ml:782:1710235
+# source real.ml:782:0
 const t66136_g = let
     t66137_ar = t11320_g(PCons(t63046_g, NIL))
     t66138_ar = t8160_g(t63055_g)
@@ -1326,7 +1326,7 @@ const t66136_g = let
     t66160_ar = (t66159_tp, t66158_tp)
     t9927_g(t66160_ar)
 end
-# source real.ml:792:1710648
+# source real.ml:792:0
 const t66161_g = let
     t66162_ar = ((t9342_g))(t63044_g)
     t66163_ar = t11320_g(PCons(t63128_g, PCons(t65953_g, PCons(t66136_g, NIL))))
@@ -1335,7 +1335,7 @@ const t66161_g = let
     t66166_ar = (t66165_tp, t66164_tp)
     t9927_g(t66166_ar)
 end
-# source real.ml:797:1710796
+# source real.ml:797:0
 const t66167_g = let
     t66168_ar = ((t11330_g))(PCons(t63126_g, PCons(t63046_g, PCons(t65395_g, NIL))))
     t66169_ar = (((t8548_g))(t9225_g))(t9225_g)
@@ -1345,7 +1345,7 @@ const t66167_g = let
     t66173_ar = (t66172_tp, t66171_tp)
     t9927_g(t66173_ar)
 end
-# source real.ml:802:1710975
+# source real.ml:802:0
 const t66174_g = let
     t66175_ar = ((t11330_g))(PCons(t63126_g, PCons(t66048_g, PCons(t66136_g, NIL))))
     t66176_ar = (((t8548_g))(t9225_g))(t43188_g)
@@ -1354,28 +1354,28 @@ const t66174_g = let
     t66179_ar = (t66178_tp, t66177_tp)
     t9927_g(t66179_ar)
 end
-# source real.ml:807:1711129
+# source real.ml:807:0
 const t66180_g = let
     t66181_tp = t11320_g(PCons(t66174_g, NIL))
     t66182_tp = t5809_g("!x n. inv(x pow n) = (inv x) pow n")
     t66183_ar = (t66182_tp, t66181_tp)
     t9927_g(t66183_ar)
 end
-# source real.ml:811:1711226
+# source real.ml:811:0
 const t66184_g = let
     t66185_tp = t11320_g(PCons(t63128_g, PCons(t66167_g, PCons(t66174_g, NIL))))
     t66186_tp = t5809_g("!x y n. (x / y) pow n = (x pow n) / (y pow n)")
     t66187_ar = (t66186_tp, t66185_tp)
     t9927_g(t66187_ar)
 end
-# source real.ml:815:1711358
+# source real.ml:815:0
 const t66188_g = let
     t66189_tp = t11320_g(PCons(t63128_g, PCons(t65961_g, PCons(t64429_g, NIL))))
     t66190_tp = t5809_g("!x y. x / y = &0 <=> x = &0 \\/ y = &0")
     t66191_ar = (t66190_tp, t66189_tp)
     t9927_g(t66191_ar)
 end
-# source real.ml:819:1711483
+# source real.ml:819:0
 const t66192_g = let
     t66193_ar = ((t11330_g))(PCons(t43735_g, PCons(t63126_g, PCons(t63046_g, PCons(t63045_g, NIL)))))
     t66194_ar = (((t8548_g))(t9225_g))(t43188_g)
@@ -1384,7 +1384,7 @@ const t66192_g = let
     t66197_ar = (t66196_tp, t66195_tp)
     t9927_g(t66197_ar)
 end
-# source real.ml:824:1711661
+# source real.ml:824:0
 const t66198_g = let
     t66199_ar = ((t17434_g))(PCons(t64429_g, NIL))
     t66200_ar = t11320_g(PCons(t63126_g, PCons(t63056_g, PCons(t48349_g, NIL))))
@@ -1395,7 +1395,7 @@ const t66198_g = let
     t66205_ar = (t66204_tp, t66203_tp)
     t9927_g(t66205_ar)
 end
-# source real.ml:830:1711842
+# source real.ml:830:0
 const t66206_g = let
     t66207_ar = ((t11330_g))(NIL)
     t66208_ar = t9360_g(t66198_g)
@@ -1434,7 +1434,7 @@ const t66206_g = let
     t66241_ar = (t66240_tp, t66239_tp)
     t9927_g(t66241_ar)
 end
-# source real.ml:843:1712444
+# source real.ml:843:0
 const t66242_g = let
     t66243_ar = ((t11330_g))(PCons(t63045_g, PCons(t63046_g, NIL)))
     t66244_ar = t8160_g(t65635_g)
@@ -1469,7 +1469,7 @@ end)
     t66271_ar = (t66270_tp, t66269_tp)
     t9927_g(t66271_ar)
 end
-# source real.ml:852:1712882
+# source real.ml:852:0
 const t66272_g = let
     t66273_ar = t11320_g(PCons(t66242_g, NIL))
     t66274_ar = t11326_g(PCons(t63044_g, NIL))
@@ -1478,7 +1478,7 @@ const t66272_g = let
     t66277_ar = (t66276_tp, t66275_tp)
     t9927_g(t66277_ar)
 end
-# source real.ml:856:1713036
+# source real.ml:856:0
 const t66278_g = let
     t66279_ar = ((t11330_g))(NIL)
     t66280_ar = t5809_g("x:real")
@@ -1503,7 +1503,7 @@ const t66278_g = let
     t66299_ar = (t66298_tp, t66297_tp)
     t9927_g(t66299_ar)
 end
-# source real.ml:864:1713398
+# source real.ml:864:0
 const t66300_g = let
     t66301_ar = t11320_g(PCons(t66278_g, NIL))
     t66302_ar = t11326_g(PCons(t63044_g, NIL))
@@ -1512,21 +1512,21 @@ const t66300_g = let
     t66305_ar = (t66304_tp, t66303_tp)
     t9927_g(t66305_ar)
 end
-# source real.ml:868:1713554
+# source real.ml:868:0
 const t66306_g = let
     t66307_tp = t17435_g(PCons(t65892_g, PCons(t66300_g, PCons(t64335_g, NIL))))
     t66308_tp = t5809_g("!x y z. &0 < z ==> (x * z <= y * z <=> x <= y)")
     t66309_ar = (t66308_tp, t66307_tp)
     t9927_g(t66309_ar)
 end
-# source real.ml:872:1713701
+# source real.ml:872:0
 const t66310_g = let
     t66311_tp = t17435_g(PCons(t66306_g, PCons(t63044_g, NIL)))
     t66312_tp = t5809_g("!x y z. &0 < z ==> (z * x <= z * y <=> x <= y)")
     t66313_ar = (t66312_tp, t66311_tp)
     t9927_g(t66313_ar)
 end
-# source real.ml:876:1713828
+# source real.ml:876:0
 const t66314_g = let
     t66315_c = ((t6377_g))(t65471_g)
     t66316_ar = PCons(t66315_c, PCons(t66306_g, NIL))
@@ -1535,7 +1535,7 @@ const t66314_g = let
     t66319_ar = (t66318_tp, t66317_tp)
     t9927_g(t66319_ar)
 end
-# source real.ml:880:1713956
+# source real.ml:880:0
 const t66320_g = let
     t66321_c = ((t6377_g))(t65471_g)
     t66322_ar = PCons(t66321_c, PCons(t66310_g, NIL))
@@ -1544,21 +1544,21 @@ const t66320_g = let
     t66325_ar = (t66324_tp, t66323_tp)
     t9927_g(t66325_ar)
 end
-# source real.ml:884:1714084
+# source real.ml:884:0
 const t66326_g = let
     t66327_tp = t17435_g(PCons(t66310_g, PCons(t66306_g, PCons(t63765_g, PCons(t63761_g, NIL)))))
     t66328_tp = t5809_g("(!x y. &0 < x ==> (&0 <= x * y <=> &0 <= y)) /\\\n   (!x y. &0 < y ==> (&0 <= x * y <=> &0 <= x))")
     t66329_ar = (t66328_tp, t66327_tp)
     t9927_g(t66329_ar)
 end
-# source real.ml:889:1714294
+# source real.ml:889:0
 const t66330_g = let
     t66331_tp = t17435_g(PCons(t66320_g, PCons(t66314_g, PCons(t63765_g, PCons(t63761_g, NIL)))))
     t66332_tp = t5809_g("(!x y. &0 < x ==> (&0 < x * y <=> &0 < y)) /\\\n   (!x y. &0 < y ==> (&0 < x * y <=> &0 < x))")
     t66333_ar = (t66332_tp, t66331_tp)
     t9927_g(t66333_ar)
 end
-# source real.ml:894:1714500
+# source real.ml:894:0
 const t66334_g = let
     t66335_ar = ((t8710_g))(t9046_g)
     t66336_ar = ((t8574_g))(t66335_ar)
@@ -1585,7 +1585,7 @@ const t66334_g = let
     t66357_ar = (t66356_tp, t66355_tp)
     t9927_g(t66357_ar)
 end
-# source real.ml:903:1714914
+# source real.ml:903:0
 const t66358_g = let
     t66359_ar = t11320_g(PCons(t66334_g, PCons(t64429_g, NIL)))
     t66360_ar = t5809_g("&0 <= x <=> x = &0 \\/ &0 < x")
@@ -1598,7 +1598,7 @@ const t66358_g = let
     t66367_ar = (t66366_tp, t66365_tp)
     t9927_g(t66367_ar)
 end
-# source real.ml:909:1715165
+# source real.ml:909:0
 const t66368_g = let
     t66369_c = ((t6377_g))(t63045_g)
     t66370_c = PCons(t66369_c, PCons(t63055_g, PCons(t64474_g, PCons(t65635_g, NIL))))
@@ -1618,7 +1618,7 @@ end)
     t66382_ar = (t66381_tp, t66380_tp)
     t9927_g(t66382_ar)
 end
-# source real.ml:917:1715475
+# source real.ml:917:0
 const t66383_g = let
     t66384_c = ((t6377_g))(t63045_g)
     t66385_c = PCons(t66384_c, PCons(t63055_g, PCons(t64474_g, PCons(t65635_g, NIL))))
@@ -1638,7 +1638,7 @@ end)
     t66397_ar = (t66396_tp, t66395_tp)
     t9927_g(t66397_ar)
 end
-# source real.ml:925:1715785
+# source real.ml:925:0
 const t66398_g = let
     t66399_c = ((t6377_g))(t65471_g)
     t66400_ar = PCons(t66399_c, PCons(t66383_g, NIL))
@@ -1647,7 +1647,7 @@ const t66398_g = let
     t66403_ar = (t66402_tp, t66401_tp)
     t9927_g(t66403_ar)
 end
-# source real.ml:929:1715913
+# source real.ml:929:0
 const t66404_g = let
     t66405_c = ((t6377_g))(t65471_g)
     t66406_ar = PCons(t66405_c, PCons(t66368_g, NIL))
@@ -1656,7 +1656,7 @@ const t66404_g = let
     t66409_ar = (t66408_tp, t66407_tp)
     t9927_g(t66409_ar)
 end
-# source real.ml:933:1716041
+# source real.ml:933:0
 const t66410_g = let
     t66411_ar = t11388_g(PCons(t66368_g, PCons(t66383_g, NIL)))
     t66412_c = ((t6377_g))(t63049_g)
@@ -1667,7 +1667,7 @@ const t66410_g = let
     t66417_ar = (t66416_tp, t66415_tp)
     t9927_g(t66417_ar)
 end
-# source real.ml:938:1716213
+# source real.ml:938:0
 const t66418_g = let
     t66419_ar = t11388_g(PCons(t66368_g, PCons(t66383_g, NIL)))
     t66420_c = ((t6377_g))(t63049_g)
@@ -1678,27 +1678,27 @@ const t66418_g = let
     t66425_ar = (t66424_tp, t66423_tp)
     t9927_g(t66425_ar)
 end
-# source real.ml:943:1716385
+# source real.ml:943:0
 const t66426_g = let
     t66427_tp = t11388_g(PCons(t63128_g, PCons(t66314_g, PCons(t66012_g, NIL))))
     t66428_tp = t5809_g("!x y z. &0 < z ==> (x / z < y / z <=> x < y)")
     t66429_ar = (t66428_tp, t66427_tp)
     t9927_g(t66429_ar)
 end
-# source real.ml:947:1716521
+# source real.ml:947:0
 const t66430_g = let
     t66431_tp = t11388_g(PCons(t63128_g, PCons(t66306_g, PCons(t66012_g, NIL))))
     t66432_tp = t5809_g("!x y z. &0 < z ==> (x / z <= y / z <=> x <= y)")
     t66433_ar = (t66432_tp, t66431_tp)
     t9927_g(t66433_ar)
 end
-# source real.ml:951:1716659
+# source real.ml:951:0
 const t66434_g = let
     t66435_tp = t5809_g("!x. &2 * x = x + x")
     t66436_ar = (t66435_tp, t65434_g)
     t9927_g(t66436_ar)
 end
-# source real.ml:955:1716727
+# source real.ml:955:0
 const t66437_g = let
     t66438_c = ((t8871_g))(t14044_g)
     t66439_c = PCons(t66438_c, NIL)
@@ -1711,7 +1711,7 @@ const t66437_g = let
     t66446_ar = (t66445_tp, t66444_tp)
     t9927_g(t66446_ar)
 end
-# source real.ml:962:1716934
+# source real.ml:962:0
 const t66447_g = let
     t66448_ar = ((t11330_g))(NIL)
     t66449_ar = t5809_g("y:real")
@@ -1738,7 +1738,7 @@ const t66447_g = let
     t66470_ar = (t66469_tp, t66468_tp)
     t9927_g(t66470_ar)
 end
-# source real.ml:972:1717313
+# source real.ml:972:0
 const t66471_g = let
     t66472_ar = ((t11330_g))(NIL)
     t66473_ar = t5809_g("y:real")
@@ -1770,14 +1770,14 @@ const t66471_g = let
     t66499_ar = (t66498_tp, t66497_tp)
     t9927_g(t66499_ar)
 end
-# source real.ml:983:1717753
+# source real.ml:983:0
 const t66500_g = let
     t66501_tp = ((t40967_g))(PCons(t64429_g, PCons(t64460_g, PCons(t64409_g, NIL))))
     t66502_tp = t5809_g("!x. (&0 < x * x) <=> ~(x = &0)")
     t66503_ar = (t66502_tp, t66501_tp)
     t9927_g(t66503_ar)
 end
-# source real.ml:987:1717871
+# source real.ml:987:0
 const t66504_g = let
     t66505_ar = t11320_g(PCons(t63126_g, PCons(t64474_g, NIL)))
     t66506_ar = t5809_g("1")
@@ -1789,7 +1789,7 @@ const t66504_g = let
     t66512_ar = (t66511_tp, t66510_tp)
     t9927_g(t66512_ar)
 end
-# source real.ml:992:1717990
+# source real.ml:992:0
 const t66513_g = let
     t66514_ar = ((t11330_g))(PCons(t63126_g, PCons(t63046_g, NIL)))
     t66515_tp = (((t8548_g))(t43188_g))(t66514_ar)
@@ -1797,7 +1797,7 @@ const t66513_g = let
     t66517_ar = (t66516_tp, t66515_tp)
     t9927_g(t66517_ar)
 end
-# source real.ml:996:1718100
+# source real.ml:996:0
 const t66518_g = let
     t66519_c = ((t6377_g))(t63045_g)
     t66520_ar = PCons(t66519_c, PCons(t64474_g, NIL))
@@ -1839,7 +1839,7 @@ const t66518_g = let
     t66556_ar = (t66555_tp, t66554_tp)
     t9927_g(t66556_ar)
 end
-# source real.ml:1009:1718754
+# source real.ml:1009:0
 const t66557_g = let
     t66558_ar = ((t11330_g))(NIL)
     t66559_ar = t9360_g(t66518_g)
@@ -1859,35 +1859,35 @@ const t66557_g = let
     t66573_ar = (t66572_tp, t66571_tp)
     t9927_g(t66573_ar)
 end
-# source real.ml:1016:1719023
+# source real.ml:1016:0
 const t66574_g = let
     t66575_tp = ((t40967_g))(PCons(t65953_g, PCons(t65974_g, PCons(t66518_g, NIL))))
     t66576_tp = t5809_g("!x y. &0 < y /\\ inv y < x ==> inv x < y")
     t66577_ar = (t66576_tp, t66575_tp)
     t9927_g(t66577_ar)
 end
-# source real.ml:1020:1719148
+# source real.ml:1020:0
 const t66578_g = let
     t66579_tp = ((t40967_g))(PCons(t65953_g, PCons(t66518_g, NIL)))
     t66580_tp = t5809_g("!x y. &0 < x /\\ x < inv y ==> y < inv x")
     t66581_ar = (t66580_tp, t66579_tp)
     t9927_g(t66581_ar)
 end
-# source real.ml:1024:1719260
+# source real.ml:1024:0
 const t66582_g = let
     t66583_tp = ((t40967_g))(PCons(t65953_g, PCons(t66557_g, PCons(t65974_g, NIL))))
     t66584_tp = t5809_g("!x y. &0 < y /\\ inv y <= x ==> inv x <= y")
     t66585_ar = (t66584_tp, t66583_tp)
     t9927_g(t66585_ar)
 end
-# source real.ml:1028:1719387
+# source real.ml:1028:0
 const t66586_g = let
     t66587_tp = ((t40967_g))(PCons(t65953_g, PCons(t66557_g, NIL)))
     t66588_tp = t5809_g("!x y. &0 < x /\\ x <= inv y ==> y <= inv x")
     t66589_ar = (t66588_tp, t66587_tp)
     t9927_g(t66589_ar)
 end
-# source real.ml:1032:1719501
+# source real.ml:1032:0
 const t66590_g = let
     t66591_ar = ((t11330_g))(PCons(t65498_g, NIL))
     t66592_ar = t9360_g(t66557_g)
@@ -1902,7 +1902,7 @@ const t66590_g = let
     t66601_ar = (t66600_tp, t66599_tp)
     t9927_g(t66601_ar)
 end
-# source real.ml:1037:1719689
+# source real.ml:1037:0
 const t66602_g = let
     t66603_ar = ((t11330_g))(PCons(t65498_g, NIL))
     t66604_ar = t9360_g(t66557_g)
@@ -1917,7 +1917,7 @@ const t66602_g = let
     t66613_ar = (t66612_tp, t66611_tp)
     t9927_g(t66613_ar)
 end
-# source real.ml:1042:1719887
+# source real.ml:1042:0
 const t66614_g = let
     t66615_ar = ((t11330_g))(PCons(t65498_g, NIL))
     t66616_ar = t9360_g(t66518_g)
@@ -1932,7 +1932,7 @@ const t66614_g = let
     t66625_ar = (t66624_tp, t66623_tp)
     t9927_g(t66625_ar)
 end
-# source real.ml:1047:1720073
+# source real.ml:1047:0
 const t66626_g = let
     t66627_ar = ((t11330_g))(PCons(t65498_g, NIL))
     t66628_ar = t9360_g(t66518_g)
@@ -1947,7 +1947,7 @@ const t66626_g = let
     t66637_ar = (t66636_tp, t66635_tp)
     t9927_g(t66637_ar)
 end
-# source real.ml:1052:1720269
+# source real.ml:1052:0
 const t66638_g = let
     t66639_ar = t11388_g(PCons(t66074_g, NIL))
     t66640_c = ((t6377_g))(t63128_g)
@@ -1966,7 +1966,7 @@ const t66638_g = let
     t66653_ar = (t66652_tp, t66651_tp)
     t9927_g(t66653_ar)
 end
-# source real.ml:1059:1720595
+# source real.ml:1059:0
 const t66654_g = let
     t66655_ar = t5809_g("&0 < d")
     t66656_ar = ((t9082_g))(t66655_ar)
@@ -2000,7 +2000,7 @@ const t66654_g = let
     t66684_ar = (t66683_tp, t66682_tp)
     t9927_g(t66684_ar)
 end
-# source real.ml:1068:1721010
+# source real.ml:1068:0
 const t66685_g = let
     t66686_ar = ((t476_g))(t6508_g)
     t66687_ar = (((t301_g))(t9046_g))(t66686_ar)
@@ -2038,7 +2038,7 @@ const t66685_g = let
     t66719_ar = (t66718_tp, t66717_tp)
     t9927_g(t66719_ar)
 end
-# source real.ml:1080:1721465
+# source real.ml:1080:0
 const t66720_g = let
     t66721_ar = ((t11330_g))(NIL)
     t66722_ar = ((t8739_g))(t9360_g)
@@ -2062,7 +2062,7 @@ const t66720_g = let
     t66740_ar = (t66739_tp, t66738_tp)
     t9927_g(t66740_ar)
 end
-# source real.ml:1088:1721808
+# source real.ml:1088:0
 const t66741_g = let
     t66742_ar = ((t11330_g))(PCons(t66513_g, PCons(t64504_g, NIL)))
     t66743_c = t5809_g("x:real")
@@ -2080,14 +2080,14 @@ const t66741_g = let
     t66755_ar = (t66754_tp, t66753_tp)
     t9927_g(t66755_ar)
 end
-# source real.ml:1094:1722001
+# source real.ml:1094:0
 const t66756_g = let
     t66757_tp = ((t40967_g))(PCons(t66720_g, PCons(t66513_g, NIL)))
     t66758_tp = t5809_g("!n x. &0 <= x /\\ x <= &1 ==> x pow n <= &1")
     t66759_ar = (t66758_tp, t66757_tp)
     t9927_g(t66759_ar)
 end
-# source real.ml:1098:1722117
+# source real.ml:1098:0
 const t66760_g = let
     t66761_ar = ((t11330_g))(NIL)
     t66762_ar = t9360_g(t66741_g)
@@ -2128,7 +2128,7 @@ const t66760_g = let
     t66797_ar = (t66796_tp, t66795_tp)
     t9927_g(t66797_ar)
 end
-# source real.ml:1111:1722701
+# source real.ml:1111:0
 const t66798_g = let
     t66799_ar = ((t11330_g))(NIL)
     t66800_ar = ((t8739_g))(t9360_g)
@@ -2157,21 +2157,21 @@ const t66798_g = let
     t66823_ar = (t66822_tp, t66821_tp)
     t9927_g(t66823_ar)
 end
-# source real.ml:1119:1723121
+# source real.ml:1119:0
 const t66824_g = let
     t66825_tp = ((t40967_g))(PCons(t64504_g, PCons(t66798_g, PCons(t66513_g, NIL))))
     t66826_tp = t5809_g("!n x. ~(n = 0) /\\ &1 < x ==> &1 < x pow n")
     t66827_ar = (t66826_tp, t66825_tp)
     t9927_g(t66827_ar)
 end
-# source real.ml:1123:1723246
+# source real.ml:1123:0
 const t66828_g = let
     t66829_tp = ((t40967_g))(PCons(t66798_g, PCons(t66513_g, NIL)))
     t66830_tp = t5809_g("!n x. ~(n = 0) /\\ &0 <= x /\\ x < &1 ==> x pow n < &1")
     t66831_ar = (t66830_tp, t66829_tp)
     t9927_g(t66831_ar)
 end
-# source real.ml:1127:1723372
+# source real.ml:1127:0
 const t66832_g = let
     t66833_ar = ((t11330_g))(PCons(t63057_g, PCons(t48349_g, NIL)))
     t66834_ar = t9360_g(t66471_g)
@@ -2224,7 +2224,7 @@ const t66832_g = let
     t66881_ar = (t66880_tp, t66879_tp)
     t9927_g(t66881_ar)
 end
-# source real.ml:1145:1724156
+# source real.ml:1145:0
 const t66882_g = let
     t66883_ar = ((t11330_g))(PCons(t63126_g, PCons(t43829_g, PCons(t66192_g, NIL))))
     t66884_ar = (((t8548_g))(t9225_g))(t9225_g)
@@ -2234,7 +2234,7 @@ const t66882_g = let
     t66888_ar = (t66887_tp, t66886_tp)
     t9927_g(t66888_ar)
 end
-# source real.ml:1150:1724330
+# source real.ml:1150:0
 const t66889_g = let
     t66890_ar = ((t8871_g))(t14044_g)
     t66891_c = ((t6377_g))(t65650_g)
@@ -2252,7 +2252,7 @@ const t66889_g = let
     t66903_ar = (t66902_tp, t66901_tp)
     t9927_g(t66903_ar)
 end
-# source real.ml:1156:1724569
+# source real.ml:1156:0
 const t66904_g = let
     t66905_ar = ((t9342_g))(t66889_g)
     t66906_ar = t11326_g(PCons(t63044_g, NIL))
@@ -2261,42 +2261,42 @@ const t66904_g = let
     t66909_ar = (t66908_tp, t66907_tp)
     t9927_g(t66909_ar)
 end
-# source real.ml:1160:1724734
+# source real.ml:1160:0
 const t66910_g = let
     t66911_tp = t11388_g(PCons(t65430_g, PCons(t66012_g, PCons(t63128_g, NIL))))
     t66912_tp = t5809_g("!x y. &0 < x /\\ &0 < y ==> &0 < x / y")
     t66913_ar = (t66912_tp, t66911_tp)
     t9927_g(t66913_ar)
 end
-# source real.ml:1164:1724855
+# source real.ml:1164:0
 const t66914_g = let
     t66915_tp = t11388_g(PCons(t63053_g, PCons(t66032_g, PCons(t63128_g, NIL))))
     t66916_tp = t5809_g("!x y. &0 <= x /\\ &0 <= y ==> &0 <= x / y")
     t66917_ar = (t66916_tp, t66915_tp)
     t9927_g(t66917_ar)
 end
-# source real.ml:1168:1724979
+# source real.ml:1168:0
 const t66918_g = let
     t66919_tp = ((t40967_g))(PCons(t44225_g, PCons(t44179_g, PCons(t66161_g, PCons(t66206_g, NIL)))))
     t66920_tp = t5809_g("!x m n. ~(x = &0)\n           ==> (x pow m / x pow n = if n <= m then x pow (m - n)\n                                    else inv(x pow (n - m)))")
     t66921_ar = (t66920_tp, t66919_tp)
     t9927_g(t66921_ar)
 end
-# source real.ml:1174:1725215
+# source real.ml:1174:0
 const t66922_g = let
     t66923_tp = ((t40967_g))(PCons(t44179_g, PCons(t66918_g, PCons(t66161_g, PCons(t65953_g, NIL)))))
     t66924_tp = t5809_g("!x m n. ~(x = &0)\n           ==> (x pow m / x pow n = if n < m then x pow (m - n)\n                                    else inv(x pow (n - m)))")
     t66925_ar = (t66924_tp, t66923_tp)
     t9927_g(t66925_ar)
 end
-# source real.ml:1180:1725458
+# source real.ml:1180:0
 const t66926_g = let
     t66927_tp = t11388_g(PCons(t65859_g, PCons(t65328_g, PCons(t48349_g, NIL))))
     t66928_tp = t5809_g("!n. &0 < &2 pow n")
     t66929_ar = (t66928_tp, t66927_tp)
     t9927_g(t66929_ar)
 end
-# source real.ml:1184:1725557
+# source real.ml:1184:0
 const t66930_g = let
     t66931_ar = t11320_g(PCons(t63126_g, PCons(t63048_g, NIL)))
     t66932_ar = t11388_g(PCons(t66760_g, PCons(t44018_g, PCons(t63057_g, PCons(t48349_g, NIL)))))
@@ -2311,7 +2311,7 @@ const t66930_g = let
     t66941_ar = (t66940_tp, t66939_tp)
     t9927_g(t66941_ar)
 end
-# source real.ml:1190:1725782
+# source real.ml:1190:0
 const t66942_g = let
     t66943_ar = ((t11330_g))(PCons(t63890_g, PCons(t48183_g, NIL)))
     t66944_ar = t11320_g(PCons(t63124_g, NIL))
@@ -2322,7 +2322,7 @@ const t66942_g = let
     t66949_ar = (t66948_tp, t66947_tp)
     t9927_g(t66949_ar)
 end
-# source real.ml:1195:1725950
+# source real.ml:1195:0
 const t66950_g = let
     t66951_ar = t5809_g("2 = 0")
     t66952_c = ((t50257_g))(t66951_ar)
@@ -2340,7 +2340,7 @@ const t66950_g = let
     t66964_ar = (t66963_tp, t66962_tp)
     t9927_g(t66964_ar)
 end
-# source real.ml:1201:1726200
+# source real.ml:1201:0
 const t66965_g = let
     t66966_c = ((t6377_g))(t65471_g)
     t66967_ar = PCons(t66966_c, PCons(t66950_g, NIL))
@@ -2349,7 +2349,7 @@ const t66965_g = let
     t66970_ar = (t66969_tp, t66968_tp)
     t9927_g(t66970_ar)
 end
-# source real.ml:1205:1726336
+# source real.ml:1205:0
 const t66971_g = let
     t66972_c = ((t6377_g))(t63049_g)
     t66973_ar = PCons(t66972_c, PCons(t66950_g, NIL))
@@ -2358,14 +2358,14 @@ const t66971_g = let
     t66976_ar = (t66975_tp, t66974_tp)
     t9927_g(t66976_ar)
 end
-# source real.ml:1209:1726474
+# source real.ml:1209:0
 const t66977_g = let
     t66978_tp = t11320_g(PCons(t64478_g, PCons(t64460_g, NIL)))
     t66979_tp = t5809_g("!x. &0 <= x pow 2")
     t66980_ar = (t66979_tp, t66978_tp)
     t9927_g(t66980_ar)
 end
-# source real.ml:1213:1726569
+# source real.ml:1213:0
 const t66981_g = let
     t66982_ar = t11320_g(PCons(t66437_g, PCons(t48349_g, NIL)))
     t66983_ar = t5809_g("&0 < x <=> &0 <= x /\\ ~(x = &0)")
@@ -2378,7 +2378,7 @@ const t66981_g = let
     t66990_ar = (t66989_tp, t66988_tp)
     t9927_g(t66990_ar)
 end
-# source real.ml:1218:1726751
+# source real.ml:1218:0
 const t66991_g = let
     t66992_ar = t11320_g(PCons(t64460_g, PCons(t64429_g, NIL)))
     t66993_ar = t5809_g("x + y = &0 ==> &0 <= x /\\ &0 <= y ==> x = &0 /\\ y = &0")
@@ -2396,7 +2396,7 @@ const t66991_g = let
     t67005_ar = (t67004_tp, t67003_tp)
     t9927_g(t67005_ar)
 end
-# source real.ml:1226:1727081
+# source real.ml:1226:0
 const t67006_g = let
     t67007_ar = t11320_g(PCons(t63126_g, PCons(t43185_g, PCons(t63765_g, NIL))))
     t67008_tp = (((t8548_g))(t43188_g))(t67007_ar)
@@ -2404,7 +2404,7 @@ const t67006_g = let
     t67010_ar = (t67009_tp, t67008_tp)
     t9927_g(t67010_ar)
 end
-# source real.ml:1230:1727221
+# source real.ml:1230:0
 const t67011_g = let
     t67012_ar = ((t11330_g))(PCons(t64409_g, NIL))
     t67013_ar = t9360_g(t66602_g)
@@ -2450,21 +2450,21 @@ const t67011_g = let
     t67053_ar = (t67052_tp, t67051_tp)
     t9927_g(t67053_ar)
 end
-# source real.ml:1244:1727885
+# source real.ml:1244:0
 const t67054_g = let
     t67055_tp = t17435_g(PCons(t66798_g, PCons(t65471_g, NIL)))
     t67056_tp = t5809_g("!n x y. ~(n = 0) /\\ &0 <= y /\\ x pow n <= y pow n ==> x <= y")
     t67057_ar = (t67056_tp, t67055_tp)
     t9927_g(t67057_ar)
 end
-# source real.ml:1248:1728023
+# source real.ml:1248:0
 const t67058_g = let
     t67059_tp = t17435_g(PCons(t66720_g, PCons(t65471_g, NIL)))
     t67060_tp = t5809_g("!n x y. &0 <= y /\\ x pow n < y pow n ==> x < y")
     t67061_ar = (t67060_tp, t67059_tp)
     t9927_g(t67061_ar)
 end
-# source real.ml:1252:1728147
+# source real.ml:1252:0
 const t67062_g = let
     t67063_ar = t17435_g(PCons(t67054_g, NIL))
     t67064_c = ((t6377_g))(t63049_g)
@@ -2475,7 +2475,7 @@ const t67062_g = let
     t67069_ar = (t67068_tp, t67067_tp)
     t9927_g(t67069_ar)
 end
-# source real.ml:1256:1728319
+# source real.ml:1256:0
 const t67070_g = let
     t67071_c = ((t6377_g))(t65875_g)
     t67072_c = PCons(t67071_c, NIL)
@@ -2492,7 +2492,7 @@ const t67070_g = let
     t67083_ar = (t67082_tp, t67081_tp)
     t9927_g(t67083_ar)
 end
-# source real.ml:1261:1728541
+# source real.ml:1261:0
 const t67084_g = let
     t67085_ar = ((t11330_g))(PCons(t66513_g, NIL))
     t67086_ar = t5809_g("n:num")
@@ -2510,7 +2510,7 @@ const t67084_g = let
     t67098_ar = (t67097_tp, t67096_tp)
     t9927_g(t67098_ar)
 end
-# source real.ml:1267:1728794
+# source real.ml:1267:0
 const t67099_g = let
     t67100_ar = ((t11330_g))(NIL)
     t67101_ar = ((t8574_g))(t14101_g)
@@ -2545,7 +2545,7 @@ const t67099_g = let
     t67130_ar = (t67129_tp, t67128_tp)
     t9927_g(t67130_ar)
 end
-# source real.ml:1279:1729319
+# source real.ml:1279:0
 const t67131_g = let
     t67132_ar = ((t8710_g))(t9046_g)
     t67133_ar = ((t8574_g))(t67132_ar)
@@ -2598,7 +2598,7 @@ const t67131_g = let
     t67180_ar = (t67179_tp, t67178_tp)
     t9927_g(t67180_ar)
 end
-# source real.ml:1294:1730043
+# source real.ml:1294:0
 const t67181_g = let
     t67182_ar = ((t11397_g))(PCons(t67131_g, NIL))
     t67183_ar = ((t8574_g))(t9550_g)
@@ -2609,21 +2609,21 @@ const t67181_g = let
     t67188_ar = (t67187_tp, t67186_tp)
     t9927_g(t67188_ar)
 end
-# source real.ml:1299:1730214
+# source real.ml:1299:0
 const t67189_g = let
     t67190_tp = t17435_g(PCons(t67131_g, PCons(t67181_g, PCons(t65471_g, NIL))))
     t67191_tp = t5809_g("!n x y. ODD n ==> (x pow n < y pow n <=> x < y)")
     t67192_ar = (t67191_tp, t67190_tp)
     t9927_g(t67192_ar)
 end
-# source real.ml:1303:1730364
+# source real.ml:1303:0
 const t67193_g = let
     t67194_tp = t17435_g(PCons(t67131_g, PCons(t67181_g, PCons(t65471_g, NIL))))
     t67195_tp = t5809_g("!n x y. ODD n ==> (x pow n <= y pow n <=> x <= y)")
     t67196_ar = (t67195_tp, t67194_tp)
     t9927_g(t67196_ar)
 end
-# source real.ml:1307:1730516
+# source real.ml:1307:0
 const t67197_g = let
     t67198_c = ((t6377_g))(t63049_g)
     t67199_ar = PCons(t67198_c, PCons(t67193_g, NIL))
@@ -2632,14 +2632,14 @@ const t67197_g = let
     t67202_ar = (t67201_tp, t67200_tp)
     t9927_g(t67202_ar)
 end
-# source real.ml:1311:1730658
+# source real.ml:1311:0
 const t67203_g = let
     t67204_tp = t17435_g(PCons(t67197_g, NIL))
     t67205_tp = t5809_g("!n x y. ODD n /\\ x pow n = y pow n ==> x = y")
     t67206_ar = (t67205_tp, t67204_tp)
     t9927_g(t67206_ar)
 end
-# source real.ml:1315:1730772
+# source real.ml:1315:0
 const t67207_g = let
     t67208_c = ((t6377_g))(t66882_g)
     t67209_ar = PCons(t67208_c, NIL)
@@ -2674,14 +2674,14 @@ const t67207_g = let
     t67238_ar = (t67237_tp, t67236_tp)
     t9927_g(t67238_ar)
 end
-# source real.ml:1326:1731300
+# source real.ml:1326:0
 const t67239_g = let
     t67240_tp = t11388_g(PCons(t67207_g, PCons(t65680_g, NIL)))
     t67241_tp = t5809_g("!x n. EVEN n ==> abs x pow n = x pow n")
     t67242_ar = (t67241_tp, t67240_tp)
     t9927_g(t67242_ar)
 end
-# source real.ml:1330:1731418
+# source real.ml:1330:0
 const t67243_g = let
     t67244_ar = t17435_g(PCons(t45535_g, PCons(t43739_g, NIL)))
     t67245_ar = t11320_g(PCons(t65391_g, NIL))
@@ -2694,7 +2694,7 @@ const t67243_g = let
     t67252_ar = (t67251_tp, t67250_tp)
     t9927_g(t67252_ar)
 end
-# source real.ml:1336:1731633
+# source real.ml:1336:0
 const t67253_g = let
     t67254_ar = t11320_g(PCons(t67243_g, NIL))
     t67255_ar = ((t11397_g))(PCons(t65647_g, PCons(t66074_g, PCons(t63056_g, NIL))))
@@ -2717,7 +2717,7 @@ const t67253_g = let
     t67272_ar = (t67271_tp, t67270_tp)
     t9927_g(t67272_ar)
 end
-# source real.ml:1349:1732309
+# source real.ml:1349:0
 const t67273_g = let
     t67274_ar = ((t8710_g))(t9046_g)
     t67275_ar = ((t8574_g))(t67274_ar)
@@ -2744,14 +2744,14 @@ const t67273_g = let
     t67296_ar = (t67295_tp, t67294_tp)
     t9927_g(t67296_ar)
 end
-# source real.ml:1359:1732779
+# source real.ml:1359:0
 const t67297_g = let
     t67298_tp = ((t40967_g))(PCons(t65510_g, PCons(t65881_g, NIL)))
     t67299_tp = t5809_g("!x y a u v. x <= a /\\ y <= b /\\ &0 <= u /\\ &0 <= v /\\ u + v = &1\n               ==> u * x + v * y <= u * a + v * b")
     t67300_ar = (t67299_tp, t67298_tp)
     t9927_g(t67300_ar)
 end
-# source real.ml:1364:1732975
+# source real.ml:1364:0
 const t67301_g = let
     t67302_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67303_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67302_ar)
@@ -2762,7 +2762,7 @@ const t67301_g = let
     t67308_ar = (t67307_tp, t67306_tp)
     t9927_g(t67308_ar)
 end
-# source real.ml:1370:1733232
+# source real.ml:1370:0
 const t67309_g = let
     t67310_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67311_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67310_ar)
@@ -2773,7 +2773,7 @@ const t67309_g = let
     t67316_ar = (t67315_tp, t67314_tp)
     t9927_g(t67316_ar)
 end
-# source real.ml:1376:1733492
+# source real.ml:1376:0
 const t67317_g = let
     t67318_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67319_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67318_ar)
@@ -2784,7 +2784,7 @@ const t67317_g = let
     t67324_ar = (t67323_tp, t67322_tp)
     t9927_g(t67324_ar)
 end
-# source real.ml:1383:1733748
+# source real.ml:1383:0
 const t67325_g = let
     t67326_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67327_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67326_ar)
@@ -2795,7 +2795,7 @@ const t67325_g = let
     t67332_ar = (t67331_tp, t67330_tp)
     t9927_g(t67332_ar)
 end
-# source real.ml:1390:1734007
+# source real.ml:1390:0
 const t67333_g = let
     t67334_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67335_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67334_ar)
@@ -2806,7 +2806,7 @@ const t67333_g = let
     t67340_ar = (t67339_tp, t67338_tp)
     t9927_g(t67340_ar)
 end
-# source real.ml:1398:1734319
+# source real.ml:1398:0
 const t67341_g = let
     t67342_ar = t5809_g("u + v = &1 ==> u * a + v * a = a")
     t67343_c = t17440_g(PCons(t63046_g, PCons(t65407_g, NIL)), t67342_ar)
@@ -2817,7 +2817,7 @@ const t67341_g = let
     t67348_ar = (t67347_tp, t67346_tp)
     t9927_g(t67348_ar)
 end
-# source real.ml:1410:1734866
+# source real.ml:1410:0
 const t67349_g = let
     t67350_tp = t17435_g(NIL)
     t67351_tp = t5809_g("(!x. (?n. x = &n) ==> P x) <=> !n. P(&n)")
@@ -2840,7 +2840,7 @@ const t67349_g = let
     t67368_ar = (t67367_tp, t67366_tp)
     t9927_g(t67368_ar)
 end
-# source real.ml:1417:1735177
+# source real.ml:1417:0
 const t67369_g = let
     t67370_ar = t5809_g("x <= n ==> x < n + &1")
     t67371_c = ((t65320_g))(t67370_ar)
@@ -2852,14 +2852,14 @@ const t67369_g = let
     t67377_ar = (t67376_tp, t67375_tp)
     t9927_g(t67377_ar)
 end
-# source real.ml:1422:1735321
+# source real.ml:1422:0
 const t67378_g = let
     t67379_tp = t17435_g(PCons(t67369_g, PCons(t66404_g, NIL)))
     t67380_tp = t5809_g("!x. &0 < x ==> !y. ?n. y < &n * x")
     t67381_ar = (t67380_tp, t67379_tp)
     t9927_g(t67381_ar)
 end
-# source real.ml:1426:1735429
+# source real.ml:1426:0
 const t67382_g = let
     t67383_ar = ((t17434_g))(PCons(t66518_g, PCons(t65953_g, PCons(t66012_g, PCons(t64347_g, PCons(t65462_g, NIL))))))
     t67384_ar = t9360_g(t11751_g)
@@ -2879,7 +2879,7 @@ const t67382_g = let
     t67398_ar = (t67397_tp, t67396_tp)
     t9927_g(t67398_ar)
 end
-# source real.ml:1434:1735789
+# source real.ml:1434:0
 const t67399_g = let
     t67400_ar = t5809_g("&1 + (n + &1) * x <= (&1 + x) * (&1 + n * x) <=> &0 <= n * x * x")
     t67401_c = ((t65320_g))(t67400_ar)
@@ -2913,7 +2913,7 @@ const t67399_g = let
     t67429_ar = (t67428_tp, t67427_tp)
     t9927_g(t67429_ar)
 end
-# source real.ml:1445:1736345
+# source real.ml:1445:0
 const t67430_g = let
     t67431_ar = t5809_g("&1 < x ==> &0 <= x - &1")
     t67432_c = ((t65320_g))(t67431_ar)
@@ -2954,14 +2954,14 @@ const t67430_g = let
     t67467_ar = (t67466_tp, t67465_tp)
     t9927_g(t67467_ar)
 end
-# source real.ml:1456:1736839
+# source real.ml:1456:0
 const t67468_g = let
     t67469_tp = t11388_g(PCons(t67430_g, PCons(t65328_g, PCons(t48349_g, NIL))))
     t67470_tp = t5809_g("!x. ?n. x < &2 pow n")
     t67471_ar = (t67470_tp, t67469_tp)
     t9927_g(t67471_ar)
 end
-# source real.ml:1460:1736945
+# source real.ml:1460:0
 const t67472_g = let
     t67473_c = ((t6377_g))(t66174_g)
     t67474_ar = PCons(t67473_c, PCons(t65974_g, PCons(t66518_g, NIL)))
@@ -3002,12 +3002,12 @@ const t67472_g = let
     t67509_ar = (t67508_tp, t67507_tp)
     t9927_g(t67509_ar)
 end
-# source real.ml:1475:1737746
+# source real.ml:1475:0
 const t67510_g = let
     t67511_ar = t5809_g("(real_sgn:real->real) x =\n        if &0 < x then &1 else if x < &0 then -- &1 else &0")
     ((t41122_g))(t67511_ar)
 end
-# source real.ml:1479:1737868
+# source real.ml:1479:0
 const t67512_g = let
     t67513_ar = t11320_g(PCons(t67510_g, NIL))
     t67514_tp = (((t8548_g))(t67513_ar))(t65434_g)
@@ -3015,7 +3015,7 @@ const t67512_g = let
     t67516_ar = (t67515_tp, t67514_tp)
     t9927_g(t67516_ar)
 end
-# source real.ml:1483:1737962
+# source real.ml:1483:0
 const t67517_g = let
     t67518_ar = t11320_g(PCons(t67510_g, NIL))
     t67519_tp = (((t8548_g))(t67518_ar))(t65434_g)
@@ -3023,7 +3023,7 @@ const t67517_g = let
     t67521_ar = (t67520_tp, t67519_tp)
     t9927_g(t67521_ar)
 end
-# source real.ml:1487:1738075
+# source real.ml:1487:0
 const t67522_g = let
     t67523_ar = t11320_g(PCons(t67510_g, NIL))
     t67524_tp = (((t8548_g))(t67523_ar))(t65434_g)
@@ -3031,7 +3031,7 @@ const t67522_g = let
     t67526_ar = (t67525_tp, t67524_tp)
     t9927_g(t67526_ar)
 end
-# source real.ml:1491:1738182
+# source real.ml:1491:0
 const t67527_g = let
     t67528_ar = t11320_g(PCons(t67510_g, NIL))
     t67529_ar = (((t8548_g))(t9225_g))(t67528_ar)
@@ -3040,14 +3040,14 @@ const t67527_g = let
     t67532_ar = (t67531_tp, t67530_tp)
     t9927_g(t67532_ar)
 end
-# source real.ml:1495:1738304
+# source real.ml:1495:0
 const t67533_g = let
     t67534_tp = t17435_g(PCons(t67522_g, NIL))
     t67535_tp = t5809_g("!x y:real. x = y <=> real_sgn x = real_sgn y /\\ abs x = abs y")
     t67536_ar = (t67535_tp, t67534_tp)
     t9927_g(t67536_ar)
 end
-# source real.ml:1499:1738429
+# source real.ml:1499:0
 const t67537_g = let
     t67538_ar = t11320_g(PCons(t67510_g, NIL))
     t67539_tp = (((t8548_g))(t67538_ar))(t65434_g)
@@ -3055,7 +3055,7 @@ const t67537_g = let
     t67541_ar = (t67540_tp, t67539_tp)
     t9927_g(t67541_ar)
 end
-# source real.ml:1503:1738545
+# source real.ml:1503:0
 const t67542_g = let
     t67543_c = ((t6377_g))(t63045_g)
     t67544_c = PCons(t67543_c, PCons(t65653_g, PCons(t66042_g, PCons(t64474_g, NIL))))
@@ -3077,7 +3077,7 @@ const t67542_g = let
     t67560_ar = (t67559_tp, t67558_tp)
     t9927_g(t67560_ar)
 end
-# source real.ml:1511:1738884
+# source real.ml:1511:0
 const t67561_g = let
     t67562_ar = t11320_g(PCons(t67542_g, PCons(t65795_g, PCons(t63128_g, PCons(t66136_g, NIL)))))
     t67563_tp = (((t8548_g))(t67562_ar))(t65434_g)
@@ -3085,7 +3085,7 @@ const t67561_g = let
     t67565_ar = (t67564_tp, t67563_tp)
     t9927_g(t67565_ar)
 end
-# source real.ml:1516:1739052
+# source real.ml:1516:0
 const t67566_g = let
     t67567_ar = t5809_g("x < &0 <=> &0 < --x")
     t67568_c = ((t65320_g))(t67567_ar)
@@ -3099,7 +3099,7 @@ const t67566_g = let
     t67576_ar = (t67575_tp, t67574_tp)
     t9927_g(t67576_ar)
 end
-# source real.ml:1521:1739226
+# source real.ml:1521:0
 const t67577_g = let
     t67578_ar = t11320_g(PCons(t63128_g, PCons(t66136_g, PCons(t65953_g, NIL))))
     t67579_ar = t11320_g(PCons(t67542_g, PCons(t66132_g, NIL)))
@@ -3109,7 +3109,7 @@ const t67577_g = let
     t67583_ar = (t67582_tp, t67581_tp)
     t9927_g(t67583_ar)
 end
-# source real.ml:1527:1739427
+# source real.ml:1527:0
 const t67584_g = let
     t67585_ar = t11320_g(PCons(t67510_g, NIL))
     t67586_tp = (((t8548_g))(t67585_ar))(t65434_g)
@@ -3117,7 +3117,7 @@ const t67584_g = let
     t67588_ar = (t67587_tp, t67586_tp)
     t9927_g(t67588_ar)
 end
-# source real.ml:1533:1739618
+# source real.ml:1533:0
 const t67589_g = let
     t67590_ar = t17435_g(NIL)
     t67591_ar = t11320_g(PCons(t67510_g, NIL))
@@ -3126,7 +3126,7 @@ const t67589_g = let
     t67594_ar = (t67593_tp, t67592_tp)
     t9927_g(t67594_ar)
 end
-# source real.ml:1537:1739756
+# source real.ml:1537:0
 const t67595_g = let
     t67596_ar = t11320_g(PCons(t67510_g, NIL))
     t67597_tp = (((t8548_g))(t67596_ar))(t65434_g)
@@ -3134,7 +3134,7 @@ const t67595_g = let
     t67599_ar = (t67598_tp, t67597_tp)
     t9927_g(t67599_ar)
 end
-# source real.ml:1550:1740228
+# source real.ml:1550:0
 const t67600_g = let
     t67601_ar = t11320_g(PCons(t67510_g, PCons(t65498_g, NIL)))
     t67602_ar = ((t11330_g))(PCons(t67561_g, PCons(t63126_g, NIL)))
@@ -3145,7 +3145,7 @@ const t67600_g = let
     t67607_ar = (t67606_tp, t67605_tp)
     t9927_g(t67607_ar)
 end
-# source real.ml:1555:1740418
+# source real.ml:1555:0
 const t67608_g = let
     t67609_ar = t11320_g(PCons(t66437_g, PCons(t65653_g, PCons(t48349_g, NIL))))
     t67610_ar = t5809_g("&0 <= x ==> (x <= &0 <=> x = &0)")
@@ -3163,7 +3163,7 @@ const t67608_g = let
     t67622_ar = (t67621_tp, t67620_tp)
     t9927_g(t67622_ar)
 end
-# source real.ml:1562:1740695
+# source real.ml:1562:0
 const t67623_g = let
     t67624_ar = t11320_g(PCons(t67510_g, NIL))
     t67625_tp = (((t8548_g))(t67624_ar))(t65434_g)
@@ -3171,7 +3171,7 @@ const t67623_g = let
     t67627_ar = (t67626_tp, t67625_tp)
     t9927_g(t67627_ar)
 end
-# source real.ml:1566:1740816
+# source real.ml:1566:0
 const t67628_g = let
     t67629_ar = t11320_g(PCons(t63054_g, PCons(t66048_g, PCons(t66016_g, NIL))))
     t67630_ar = ((t8574_g))(t14101_g)
@@ -3183,7 +3183,7 @@ const t67628_g = let
     t67636_ar = (t67635_tp, t67634_tp)
     t9927_g(t67636_ar)
 end
-# source real.ml:1572:1741011
+# source real.ml:1572:0
 const t67637_g = let
     t67638_ar = t11320_g(PCons(t67510_g, NIL))
     t67639_tp = (((t8548_g))(t67638_ar))(t65434_g)
@@ -3191,7 +3191,7 @@ const t67637_g = let
     t67641_ar = (t67640_tp, t67639_tp)
     t9927_g(t67641_ar)
 end
-# source real.ml:1577:1741178
+# source real.ml:1577:0
 const t67642_g = let
     t67643_ar = t11320_g(PCons(t67510_g, NIL))
     t67644_tp = (((t8548_g))(t67643_ar))(t65434_g)
@@ -3199,7 +3199,7 @@ const t67642_g = let
     t67646_ar = (t67645_tp, t67644_tp)
     t9927_g(t67646_ar)
 end
-# source real.ml:1584:1741383
+# source real.ml:1584:0
 const t67647_g = let
     t67648_ar = t11320_g(PCons(t67510_g, NIL))
     t67649_tp = (((t8548_g))(t67648_ar))(t65434_g)
@@ -3207,33 +3207,33 @@ const t67647_g = let
     t67651_ar = (t67650_tp, t67649_tp)
     t9927_g(t67651_ar)
 end
-# source real.ml:1595:1741833
+# source real.ml:1595:0
 const t67652_g = let
     t67653_tp = t17435_g(PCons(t63051_g, NIL))
     t67654_tp = t5809_g("(!x y. P x y <=> P y x) /\\ (!x y. x <= y ==> P x y) ==> !x y. P x y")
     t67655_ar = (t67654_tp, t67653_tp)
     t9927_g(t67655_ar)
 end
-# source real.ml:1599:1741962
+# source real.ml:1599:0
 const t67656_g = let
     t67657_tp = t17435_g(PCons(t65489_g, NIL))
     t67658_tp = t5809_g("(!x. P x x) /\\ (!x y. P x y <=> P y x) /\\ (!x y. x < y ==> P x y)\n   ==> !x y. P x y")
     t67659_ar = (t67658_tp, t67657_tp)
     t9927_g(t67659_ar)
 end
-# source real.ml:1604:1742108
+# source real.ml:1604:0
 const t67660_g = let
     t67661_tp = ((t40967_g))(PCons(t63051_g, NIL))
     t67662_tp = t5809_g("!P. (!x y z. P x y z ==> P y x z /\\ P x z y) /\\\n       (!x y z:real. x <= y /\\ y <= z ==> P x y z)\n       ==> !x y z. P x y z")
     t67663_ar = (t67662_tp, t67661_tp)
     t9927_g(t67663_ar)
 end
-# source real.ml:1617:1742776
+# source real.ml:1617:0
 const t67664_g = let
     t67665_ar = t5809_g("sqrt(x) = @y. real_sgn y = real_sgn x /\\ y pow 2 = abs x")
     ((t41122_g))(t67665_ar)
 end
-# source real.ml:1620:1742865
+# source real.ml:1620:0
 const t67666_g = let
     t67667_ar = ((t8710_g))(t9046_g)
     t67668_ar = ((t8574_g))(t67667_ar)
@@ -3267,28 +3267,28 @@ const t67666_g = let
     t67696_ar = (t67695_tp, t67694_tp)
     t9927_g(t67696_ar)
 end
-# source real.ml:1631:1743352
+# source real.ml:1631:0
 const t67697_g = let
     t67698_tp = t17435_g(PCons(t67666_g, NIL))
     t67699_tp = t5809_g("!x. &0 <= x ==> sqrt(x pow 2) = x")
     t67700_ar = (t67699_tp, t67698_tp)
     t9927_g(t67700_ar)
 end
-# source real.ml:1635:1743443
+# source real.ml:1635:0
 const t67701_g = let
     t67702_tp = t17435_g(PCons(t67666_g, PCons(t64478_g, PCons(t63765_g, PCons(t64504_g, NIL)))))
     t67703_tp = t5809_g("sqrt(&0) = &0")
     t67704_ar = (t67703_tp, t67702_tp)
     t9927_g(t67704_ar)
 end
-# source real.ml:1639:1743548
+# source real.ml:1639:0
 const t67705_g = let
     t67706_tp = t17435_g(PCons(t67666_g, PCons(t64478_g, PCons(t63046_g, PCons(t64504_g, NIL)))))
     t67707_tp = t5809_g("sqrt(&1) = &1")
     t67708_ar = (t67707_tp, t67706_tp)
     t9927_g(t67708_ar)
 end
-# source real.ml:1643:1743652
+# source real.ml:1643:0
 const t67709_g = let
     t67710_ar = t11320_g(PCons(t63124_g, PCons(t64460_g, NIL)))
     t67711_c = ((t6377_g))(t65795_g)
@@ -3304,7 +3304,7 @@ const t67709_g = let
     t67721_ar = (t67720_tp, t67719_tp)
     t9927_g(t67721_ar)
 end
-# source real.ml:1649:1743864
+# source real.ml:1649:0
 const t67722_g = let
     t67723_ar = ((t11397_g))(PCons(t66404_g, PCons(t66320_g, PCons(t64378_g, NIL))))
     t67724_c = ((t6377_g))(t63128_g)
@@ -3653,7 +3653,7 @@ const t67722_g = let
     t68067_ar = (t68066_tp, t68065_tp)
     t9927_g(t68067_ar)
 end
-# source real.ml:1754:1749352
+# source real.ml:1754:0
 const t68068_g = let
     t68069_ar = t5809_g("--x = x <=> x = &0")
     t68070_c = ((t65320_g))(t68069_ar)
@@ -3685,7 +3685,7 @@ const t68068_g = let
     t68096_ar = (t68095_tp, t68094_tp)
     t9927_g(t68096_ar)
 end
-# source real.ml:1764:1749825
+# source real.ml:1764:0
 const t68097_g = let
     t68098_ar = t11320_g(PCons(t67722_g, NIL))
     t68099_ar = t11320_g(PCons(t67517_g, PCons(t63890_g, PCons(t63905_g, PCons(t48349_g, NIL)))))
@@ -3697,14 +3697,14 @@ const t68097_g = let
     t68105_ar = (t68104_tp, t68103_tp)
     t9927_g(t68105_ar)
 end
-# source real.ml:1770:1750028
+# source real.ml:1770:0
 const t68106_g = let
     t68107_tp = t11320_g(PCons(t67722_g, NIL))
     t68108_tp = t5809_g("!x. real_sgn(sqrt x) = real_sgn x")
     t68109_ar = (t68108_tp, t68107_tp)
     t9927_g(t68109_ar)
 end
-# source real.ml:1774:1750127
+# source real.ml:1774:0
 const t68110_g = let
     t68111_ar = ((t8710_g))(t9046_g)
     t68112_ar = ((t8574_g))(t68111_ar)
@@ -3721,35 +3721,35 @@ const t68110_g = let
     t68123_ar = (t68122_tp, t68121_tp)
     t9927_g(t68123_ar)
 end
-# source real.ml:1779:1750350
+# source real.ml:1779:0
 const t68124_g = let
     t68125_tp = t17435_g(PCons(t66977_g, PCons(t68110_g, NIL)))
     t68126_tp = t5809_g("!x. &0 <= x <=> ?y. y pow 2 = x")
     t68127_ar = (t68126_tp, t68125_tp)
     t9927_g(t68127_ar)
 end
-# source real.ml:1783:1750461
+# source real.ml:1783:0
 const t68128_g = let
     t68129_tp = t17435_g(PCons(t68110_g, NIL))
     t68130_tp = t5809_g("!x. &0 <= x ==> &0 <= sqrt(x)")
     t68131_ar = (t68130_tp, t68129_tp)
     t9927_g(t68131_ar)
 end
-# source real.ml:1787:1750548
+# source real.ml:1787:0
 const t68132_g = let
     t68133_tp = t17435_g(PCons(t68110_g, NIL))
     t68134_tp = t5809_g("!x. &0 <= x ==> sqrt(x) pow 2 = x")
     t68135_ar = (t68134_tp, t68133_tp)
     t9927_g(t68135_ar)
 end
-# source real.ml:1791:1750638
+# source real.ml:1791:0
 const t68136_g = let
     t68137_tp = t17435_g(PCons(t64478_g, PCons(t64460_g, PCons(t68132_g, NIL))))
     t68138_tp = t5809_g("!x. sqrt(x) pow 2 = x <=> &0 <= x")
     t68139_ar = (t68138_tp, t68137_tp)
     t9927_g(t68139_ar)
 end
-# source real.ml:1795:1750755
+# source real.ml:1795:0
 const t68140_g = let
     t68141_ar = t11320_g(PCons(t67561_g, PCons(t66167_g, PCons(t67722_g, PCons(t65795_g, NIL)))))
     t68142_ar = t9360_g(t68068_g)
@@ -3760,7 +3760,7 @@ const t68140_g = let
     t68147_ar = (t68146_tp, t68145_tp)
     t9927_g(t68147_ar)
 end
-# source real.ml:1800:1750949
+# source real.ml:1800:0
 const t68148_g = let
     t68149_ar = t11320_g(PCons(t67566_g, PCons(t66174_g, PCons(t66110_g, PCons(t67722_g, NIL)))))
     t68150_ar = t9360_g(t68068_g)
@@ -3770,14 +3770,14 @@ const t68148_g = let
     t68154_ar = (t68153_tp, t68152_tp)
     t9927_g(t68154_ar)
 end
-# source real.ml:1805:1751131
+# source real.ml:1805:0
 const t68155_g = let
     t68156_tp = t11320_g(PCons(t63128_g, PCons(t68140_g, PCons(t68148_g, NIL))))
     t68157_tp = t5809_g("!x y. sqrt (x / y) = sqrt x / sqrt y")
     t68158_ar = (t68157_tp, t68156_tp)
     t9927_g(t68158_ar)
 end
-# source real.ml:1809:1751242
+# source real.ml:1809:0
 const t68159_g = let
     t68160_c = ((t6377_g))(t67584_g)
     t68161_c = PCons(t68160_c, PCons(t68106_g, NIL))
@@ -3788,7 +3788,7 @@ const t68159_g = let
     t68166_ar = (t68165_tp, t68164_tp)
     t9927_g(t68166_ar)
 end
-# source real.ml:1813:1751361
+# source real.ml:1813:0
 const t68167_g = let
     t68168_ar = t11320_g(PCons(t68106_g, NIL))
     t68169_c = ((t6377_g))(t67584_g)
@@ -3799,7 +3799,7 @@ const t68167_g = let
     t68174_ar = (t68173_tp, t68172_tp)
     t9927_g(t68174_ar)
 end
-# source real.ml:1817:1751488
+# source real.ml:1817:0
 const t68175_g = let
     t68176_ar = t11320_g(PCons(t68159_g, PCons(t68167_g, NIL)))
     t68177_ar = t5809_g("&0 <= x <=> &0 < x \\/ x = &0")
@@ -3811,7 +3811,7 @@ const t68175_g = let
     t68183_ar = (t68182_tp, t68181_tp)
     t9927_g(t68183_ar)
 end
-# source real.ml:1822:1751646
+# source real.ml:1822:0
 const t68184_g = let
     t68185_ar = ((t11330_g))(PCons(t68097_g, NIL))
     t68186_ar = t11320_g(PCons(t63124_g, PCons(t68175_g, NIL)))
@@ -3822,7 +3822,7 @@ const t68184_g = let
     t68191_ar = (t68190_tp, t68189_tp)
     t9927_g(t68191_ar)
 end
-# source real.ml:1827:1751812
+# source real.ml:1827:0
 const t68192_g = let
     t68193_ar = ((t8710_g))(t9046_g)
     t68194_ar = ((t8574_g))(t68193_ar)
@@ -3878,28 +3878,28 @@ const t68192_g = let
     t68244_ar = (t68243_tp, t68242_tp)
     t9927_g(t68244_ar)
 end
-# source real.ml:1840:1752507
+# source real.ml:1840:0
 const t68245_g = let
     t68246_tp = t17435_g(PCons(t64372_g, PCons(t68192_g, NIL)))
     t68247_tp = t5809_g("!x y. x <= y ==> sqrt(x) <= sqrt(y)")
     t68248_ar = (t68247_tp, t68246_tp)
     t9927_g(t68248_ar)
 end
-# source real.ml:1844:1752615
+# source real.ml:1844:0
 const t68249_g = let
     t68250_tp = t17435_g(PCons(t64388_g, PCons(t68192_g, PCons(t68245_g, NIL))))
     t68251_tp = t5809_g("!x y. sqrt(x) < sqrt(y) <=> x < y")
     t68252_ar = (t68251_tp, t68250_tp)
     t9927_g(t68252_ar)
 end
-# source real.ml:1848:1752739
+# source real.ml:1848:0
 const t68253_g = let
     t68254_tp = t17435_g(PCons(t64388_g, PCons(t68192_g, PCons(t68245_g, NIL))))
     t68255_tp = t5809_g("!x y. sqrt(x) <= sqrt(y) <=> x <= y")
     t68256_ar = (t68255_tp, t68254_tp)
     t9927_g(t68256_ar)
 end
-# source real.ml:1852:1752865
+# source real.ml:1852:0
 const t68257_g = let
     t68258_c = ((t6377_g))(t63049_g)
     t68259_ar = PCons(t68258_c, PCons(t68253_g, NIL))
@@ -3908,42 +3908,42 @@ const t68257_g = let
     t68262_ar = (t68261_tp, t68260_tp)
     t9927_g(t68262_ar)
 end
-# source real.ml:1856:1752979
+# source real.ml:1856:0
 const t68263_g = let
     t68264_tp = t17435_g(PCons(t68257_g, PCons(t67705_g, NIL)))
     t68265_tp = t5809_g("!x. sqrt x = &1 <=> x = &1")
     t68266_ar = (t68265_tp, t68264_tp)
     t9927_g(t68266_ar)
 end
-# source real.ml:1860:1753067
+# source real.ml:1860:0
 const t68267_g = let
     t68268_tp = t17435_g(PCons(t64409_g, PCons(t68128_g, PCons(t68167_g, NIL))))
     t68269_tp = t5809_g("!x. &0 < x ==> &0 < sqrt(x)")
     t68270_ar = (t68269_tp, t68268_tp)
     t9927_g(t68270_ar)
 end
-# source real.ml:1864:1753176
+# source real.ml:1864:0
 const t68271_g = let
     t68272_tp = t17435_g(PCons(t68245_g, PCons(t65843_g, PCons(t67697_g, NIL))))
     t68273_tp = t5809_g("!x y. &0 <= y /\\ x <= y pow 2 ==> sqrt(x) <= y")
     t68274_ar = (t68273_tp, t68272_tp)
     t9927_g(t68274_ar)
 end
-# source real.ml:1868:1753309
+# source real.ml:1868:0
 const t68275_g = let
     t68276_tp = ((t40967_g))(PCons(t63051_g, PCons(t68245_g, PCons(t68128_g, PCons(t64478_g, PCons(t64460_g, PCons(t63050_g, PCons(t67697_g, NIL))))))))
     t68277_tp = t5809_g("!x y. x pow 2 <= y ==> x <= sqrt(y)")
     t68278_ar = (t68277_tp, t68276_tp)
     t9927_g(t68278_ar)
 end
-# source real.ml:1873:1753499
+# source real.ml:1873:0
 const t68279_g = let
     t68280_tp = t17435_g(PCons(t68192_g, PCons(t65843_g, PCons(t67697_g, NIL))))
     t68281_tp = t5809_g("!x y. &0 <= y /\\ x < y pow 2 ==> sqrt x < y")
     t68282_ar = (t68281_tp, t68280_tp)
     t9927_g(t68282_ar)
 end
-# source real.ml:1877:1753629
+# source real.ml:1877:0
 const t68283_g = let
     t68284_ar = ((t11330_g))(PCons(t64478_g, PCons(t64460_g, NIL)))
     t68285_ar = t9360_g(t68192_g)
@@ -3962,7 +3962,7 @@ const t68283_g = let
     t68298_ar = (t68297_tp, t68296_tp)
     t9927_g(t68298_ar)
 end
-# source real.ml:1883:1753891
+# source real.ml:1883:0
 const t68299_g = let
     t68300_ar = t17435_g(PCons(t67666_g, PCons(t66882_g, PCons(t43833_g, PCons(t65843_g, PCons(t64504_g, NIL))))))
     t68301_ar = t11388_g(PCons(t44918_g, PCons(t11723_g, PCons(t45726_g, PCons(t48297_g, NIL)))))
@@ -3971,7 +3971,7 @@ const t68299_g = let
     t68304_ar = (t68303_tp, t68302_tp)
     t9927_g(t68304_ar)
 end
-# source real.ml:1888:1754120
+# source real.ml:1888:0
 const t68305_g = let
     t68306_ar = ((t11397_g))(PCons(t68132_g, PCons(t64335_g, NIL)))
     t68307_c = ((t6377_g))(t64478_g)
@@ -3992,28 +3992,28 @@ const t68305_g = let
     t68322_ar = (t68321_tp, t68320_tp)
     t9927_g(t68322_ar)
 end
-# source real.ml:1895:1754424
+# source real.ml:1895:0
 const t68323_g = let
     t68324_tp = t17435_g(PCons(t66720_g, PCons(t68132_g, NIL)))
     t68325_tp = t5809_g("!x y. &0 <= x /\\ &0 <= y /\\ x <= sqrt y ==> x pow 2 <= y")
     t68326_ar = (t68325_tp, t68324_tp)
     t9927_g(t68326_ar)
 end
-# source real.ml:1899:1754554
+# source real.ml:1899:0
 const t68327_g = let
     t68328_tp = t17435_g(PCons(t66720_g, PCons(t68128_g, PCons(t63050_g, PCons(t68132_g, NIL)))))
     t68329_tp = t5809_g("!x y. &0 <= x /\\ sqrt x <= y ==> x <= y pow 2")
     t68330_ar = (t68329_tp, t68328_tp)
     t9927_g(t68330_ar)
 end
-# source real.ml:1903:1754701
+# source real.ml:1903:0
 const t68331_g = let
     t68332_tp = t11320_g(PCons(t67722_g, NIL))
     t68333_tp = t5809_g("!x. sqrt x pow 2 = abs x")
     t68334_ar = (t68333_tp, t68332_tp)
     t9927_g(t68334_ar)
 end
-# source real.ml:1907:1754793
+# source real.ml:1907:0
 const t68335_g = let
     t68336_ar = ((t11397_g))(PCons(t68132_g, PCons(t63048_g, NIL)))
     t68337_ar = t5809_g("(x - y:real) * (x + y) = x pow 2 - y pow 2")
@@ -4048,7 +4048,7 @@ const t68335_g = let
     t68366_ar = (t68365_tp, t68364_tp)
     t9927_g(t68366_ar)
 end
-# source real.ml:1921:1755418
+# source real.ml:1921:0
 const t68367_g = let
     t68368_ar = ((t8710_g))(t9046_g)
     t68369_ar = ((t8574_g))(t68368_ar)
@@ -4139,4 +4139,4 @@ const t68367_g = let
     t68454_ar = (t68453_tp, t68452_tp)
     t9927_g(t68454_ar)
 end
-# source real.ml:1949:1756720
+# source real.ml:1949:0

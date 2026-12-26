@@ -1,136 +1,136 @@
 # Generated from HOL Light source `realax.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
-# source realax.ml:16:1551625
+# source realax.ml:16:0
 const t58910_evalres = let
     t58911_d = ((t2905_g))(("++", (16, "right")))
     nothing
 end
-# source realax.ml:17:1551661
+# source realax.ml:17:0
 const t58912_evalres = let
     t58913_d = ((t2905_g))(("**", (20, "right")))
     nothing
 end
-# source realax.ml:18:1551697
+# source realax.ml:18:0
 const t58914_evalres = let
     t58915_d = ((t2905_g))(("<<=", (12, "right")))
     nothing
 end
-# source realax.ml:19:1551734
+# source realax.ml:19:0
 const t58916_evalres = let
     t58917_d = ((t2905_g))(("===", (10, "right")))
     nothing
 end
-# source realax.ml:21:1551772
+# source realax.ml:21:0
 const t58918_evalres = let
     t58919_d = ((t2905_g))(("treal_mul", (20, "right")))
     nothing
 end
-# source realax.ml:22:1551816
+# source realax.ml:22:0
 const t58920_evalres = let
     t58921_d = ((t2905_g))(("treal_add", (16, "right")))
     nothing
 end
-# source realax.ml:23:1551860
+# source realax.ml:23:0
 const t58922_evalres = let
     t58923_d = ((t2905_g))(("treal_le", (12, "right")))
     nothing
 end
-# source realax.ml:24:1551903
+# source realax.ml:24:0
 const t58924_evalres = let
     t58925_d = ((t2905_g))(("treal_eq", (10, "right")))
     nothing
 end
-# source realax.ml:26:1551947
+# source realax.ml:26:0
 const t58926_evalres = let
     t58927_ar = t5802_g("A->A->A")
     t58928_d = t4066_g("+", t58927_ar)
     nothing
 end
-# source realax.ml:27:1551982
+# source realax.ml:27:0
 const t58929_evalres = let
     t58930_ar = t5802_g("A->A->A")
     t58931_d = t4066_g("-", t58930_ar)
     nothing
 end
-# source realax.ml:28:1552017
+# source realax.ml:28:0
 const t58932_evalres = let
     t58933_ar = t5802_g("A->A->A")
     t58934_d = t4066_g("*", t58933_ar)
     nothing
 end
-# source realax.ml:29:1552052
+# source realax.ml:29:0
 const t58935_evalres = let
     t58936_ar = t5802_g("A->A->A")
     t58937_d = t4066_g("/", t58936_ar)
     nothing
 end
-# source realax.ml:30:1552087
+# source realax.ml:30:0
 const t58938_evalres = let
     t58939_ar = t5802_g("A->A->bool")
     t58940_d = t4066_g("<", t58939_ar)
     nothing
 end
-# source realax.ml:31:1552125
+# source realax.ml:31:0
 const t58941_evalres = let
     t58942_ar = t5802_g("A->A->bool")
     t58943_d = t4066_g("<=", t58942_ar)
     nothing
 end
-# source realax.ml:32:1552164
+# source realax.ml:32:0
 const t58944_evalres = let
     t58945_ar = t5802_g("A->A->bool")
     t58946_d = t4066_g(">", t58945_ar)
     nothing
 end
-# source realax.ml:33:1552202
+# source realax.ml:33:0
 const t58947_evalres = let
     t58948_ar = t5802_g("A->A->bool")
     t58949_d = t4066_g(">=", t58948_ar)
     nothing
 end
-# source realax.ml:34:1552241
+# source realax.ml:34:0
 const t58950_evalres = let
     t58951_ar = t5802_g("A->A")
     t58952_d = t4066_g("--", t58951_ar)
     nothing
 end
-# source realax.ml:35:1552274
+# source realax.ml:35:0
 const t58953_evalres = let
     t58954_ar = t5802_g("A->num->A")
     t58955_d = t4066_g("pow", t58954_ar)
     nothing
 end
-# source realax.ml:36:1552313
+# source realax.ml:36:0
 const t58956_evalres = let
     t58957_ar = t5802_g("A->A")
     t58958_d = t4066_g("inv", t58957_ar)
     nothing
 end
-# source realax.ml:37:1552347
+# source realax.ml:37:0
 const t58959_evalres = let
     t58960_ar = t5802_g("A->A")
     t58961_d = t4066_g("abs", t58960_ar)
     nothing
 end
-# source realax.ml:38:1552381
+# source realax.ml:38:0
 const t58962_evalres = let
     t58963_ar = t5802_g("A->A->A")
     t58964_d = t4066_g("max", t58963_ar)
     nothing
 end
-# source realax.ml:39:1552418
+# source realax.ml:39:0
 const t58965_evalres = let
     t58966_ar = t5802_g("A->A->A")
     t58967_d = t4066_g("min", t58966_ar)
     nothing
 end
-# source realax.ml:40:1552455
+# source realax.ml:40:0
 const t58968_evalres = let
     t58969_ar = t5802_g("num->A")
     t58970_d = t4066_g("&", t58969_ar)
     nothing
 end
-# source realax.ml:42:1552490
+# source realax.ml:42:0
 const t58971_evalres = let
     t58972_tp = t5809_g("(>=):num->num->bool")
     t58973_c = (">=", t58972_tp)
@@ -156,39 +156,39 @@ const t58971_evalres = let
     t58993_d = t878_g(t4108_g, t58992_ar)
     nothing
 end
-# source realax.ml:48:1552711
+# source realax.ml:48:0
 function t58994_g(t58995_a)
     @nospecialize t58995_a
     t58996_ar = mk_type(("num", NIL))
     return t4132_g(t58996_ar)
 end
-# source realax.ml:54:1553017
+# source realax.ml:54:0
 const t58997_g = let
     t58998_ar = t5809_g("dist(m,n) = (m - n) + (n - m)")
     ((t41122_g))(t58998_ar)
 end
-# source realax.ml:61:1553321
+# source realax.ml:61:0
 const t58999_g = let
     t59000_tp = t11320_g(PCons(t58997_g, PCons(t45049_g, PCons(t43735_g, NIL))))
     t59001_tp = t5809_g("!n. dist(n,n) = 0")
     t59002_ar = (t59001_tp, t59000_tp)
     t9927_g(t59002_ar)
 end
-# source realax.ml:65:1553413
+# source realax.ml:65:0
 const t59003_g = let
     t59004_tp = t11320_g(PCons(t58997_g, PCons(t45030_g, PCons(t43735_g, NIL))))
     t59005_tp = t5809_g("!n. dist(0,n) = n")
     t59006_ar = (t59005_tp, t59004_tp)
     t9927_g(t59006_ar)
 end
-# source realax.ml:69:1553503
+# source realax.ml:69:0
 const t59007_g = let
     t59008_tp = t11320_g(PCons(t58997_g, PCons(t45030_g, PCons(t43735_g, NIL))))
     t59009_tp = t5809_g("!n. dist(n,0) = n")
     t59010_ar = (t59009_tp, t59008_tp)
     t9927_g(t59010_ar)
 end
-# source realax.ml:73:1553593
+# source realax.ml:73:0
 const t59011_g = let
     t59012_ar = ((t9342_g))(t43739_g)
     t59013_ar = t11320_g(PCons(t58997_g, NIL))
@@ -197,28 +197,28 @@ const t59011_g = let
     t59016_ar = (t59015_tp, t59014_tp)
     t9927_g(t59016_ar)
 end
-# source realax.ml:77:1553701
+# source realax.ml:77:0
 const t59017_g = let
     t59018_tp = t11320_g(PCons(t58997_g, PCons(t45088_g, NIL)))
     t59019_tp = t5809_g("!m p n. dist(m + n,m + p) = dist(n,p)")
     t59020_ar = (t59019_tp, t59018_tp)
     t9927_g(t59020_ar)
 end
-# source realax.ml:81:1553807
+# source realax.ml:81:0
 const t59021_g = let
     t59022_tp = t11320_g(PCons(t58997_g, PCons(t45093_g, NIL)))
     t59023_tp = t5809_g("!m p n. dist(m + p,n + p) = dist(m,n)")
     t59024_ar = (t59023_tp, t59022_tp)
     t9927_g(t59024_ar)
 end
-# source realax.ml:85:1553913
+# source realax.ml:85:0
 const t59025_g = let
     t59026_tp = t11320_g(PCons(t58997_g, PCons(t45060_g, PCons(t45074_g, PCons(t43735_g, NIL)))))
     t59027_tp = t5809_g("!m n. dist(m + n,m) = n")
     t59028_ar = (t59027_tp, t59026_tp)
     t9927_g(t59028_ar)
 end
-# source realax.ml:89:1554024
+# source realax.ml:89:0
 const t59029_g = let
     t59030_ar = ((t9342_g))(t59025_g)
     t59031_ar = t11326_g(PCons(t59011_g, NIL))
@@ -227,28 +227,28 @@ const t59029_g = let
     t59034_ar = (t59033_tp, t59032_tp)
     t9927_g(t59034_ar)
 end
-# source realax.ml:93:1554144
+# source realax.ml:93:0
 const t59035_g = let
     t59036_tp = t11320_g(PCons(t58997_g, PCons(t43842_g, PCons(t45099_g, NIL))))
     t59037_tp = t5809_g("!m n p. m * dist(n,p) = dist(m * n,m * p)")
     t59038_ar = (t59037_tp, t59036_tp)
     t9927_g(t59038_ar)
 end
-# source realax.ml:97:1554273
+# source realax.ml:97:0
 const t59039_g = let
     t59040_tp = t11320_g(PCons(t58997_g, PCons(t43848_g, PCons(t45133_g, NIL))))
     t59041_tp = t5809_g("!m n p. dist(m,n) * p = dist(m * p,n * p)")
     t59042_ar = (t59041_tp, t59040_tp)
     t9927_g(t59042_ar)
 end
-# source realax.ml:101:1554404
+# source realax.ml:101:0
 const t59043_g = let
     t59044_tp = t11320_g(PCons(t58997_g, PCons(t43753_g, PCons(t45066_g, PCons(t44043_g, NIL)))))
     t59045_tp = t5809_g("!m n. (dist(m,n) = 0) <=> (m = n)")
     t59046_ar = (t59045_tp, t59044_tp)
     t9927_g(t59046_ar)
 end
-# source realax.ml:109:1554762
+# source realax.ml:109:0
 const t59047_g = let
     t59048_ar = ((t11330_g))(NIL)
     t59049_ar = ((t8739_g))(t9360_g)
@@ -291,7 +291,7 @@ const t59047_g = let
     t59086_ar = (t59085_tp, t59084_tp)
     t9927_g(t59086_ar)
 end
-# source realax.ml:125:1555644
+# source realax.ml:125:0
 const t59087_initres = let
     l59088_conv = (((t8193_g))(PCons(t46960_g, PCons(t14093_g, PCons(t59047_g, NIL)))))(false)
     t59100_ar = t9477_g((t59089_a) -> begin
@@ -384,7 +384,7 @@ const t59156_g = getfield(t59087_initres, 2)
 const t59157_g = getfield(t59087_initres, 3)
 const t59158_g = getfield(t59087_initres, 4)
 const t59159_g = getfield(t59087_initres, 5)
-# source realax.ml:156:1557117
+# source realax.ml:156:0
 const t59160_g = let
     t59161_ar = ((t11330_g))(PCons(t59157_g, NIL))
     t59162_ar = t5809_g("dist(m,n) + dist(n,p)")
@@ -398,7 +398,7 @@ const t59160_g = let
     t59170_ar = (t59169_tp, t59168_tp)
     t9927_g(t59170_ar)
 end
-# source realax.ml:161:1557335
+# source realax.ml:161:0
 const t59171_g = let
     t59172_ar = ((t11330_g))(NIL)
     t59173_ar = t11326_g(PCons(t59011_g, NIL))
@@ -433,7 +433,7 @@ const t59171_g = let
     t59202_ar = (t59201_tp, t59200_tp)
     t9927_g(t59202_ar)
 end
-# source realax.ml:176:1558106
+# source realax.ml:176:0
 const t59203_g = let
     t59204_c = ((t6377_g))(t43744_g)
     t59205_c = PCons(t59204_c, PCons(t44351_g, NIL))
@@ -472,7 +472,7 @@ const t59203_g = let
     t59238_ar = (t59237_tp, t59236_tp)
     t9927_g(t59238_ar)
 end
-# source realax.ml:188:1558681
+# source realax.ml:188:0
 const t59239_g = let
     t59240_ar = t11320_g(PCons(t43829_g, PCons(t43735_g, PCons(t43982_g, NIL))))
     t59241_c = t5809_g("B:num")
@@ -490,7 +490,7 @@ const t59239_g = let
     t59253_ar = (t59252_tp, t59251_tp)
     t9927_g(t59253_ar)
 end
-# source realax.ml:193:1558877
+# source realax.ml:193:0
 const t59254_g = let
     t59255_ar = ((t11330_g))(PCons(t43829_g, PCons(t44351_g, NIL)))
     t59256_tp = t5809_g("n:num")
@@ -569,7 +569,7 @@ const t59254_g = let
     t59329_ar = (t59328_tp, t59327_tp)
     t9927_g(t59329_ar)
 end
-# source realax.ml:216:1559926
+# source realax.ml:216:0
 const t59330_g = let
     t59331_ar = t11320_g(PCons(t43829_g, PCons(t44351_g, NIL)))
     t59332_tp = t5809_g("p:num")
@@ -610,7 +610,7 @@ const t59330_g = let
     t59367_ar = (t59366_tp, t59365_tp)
     t9927_g(t59367_ar)
 end
-# source realax.ml:227:1560501
+# source realax.ml:227:0
 const t59368_g = let
     t59369_ar = t11320_g(PCons(t44351_g, NIL))
     t59370_ar = t11326_g(PCons(t43739_g, NIL))
@@ -691,19 +691,19 @@ const t59368_g = let
     t59445_ar = (t59444_tp, t59443_tp)
     t9927_g(t59445_ar)
 end
-# source realax.ml:253:1561917
+# source realax.ml:253:0
 const t59446_g = let
     t59447_ar = t5809_g("is_nadd x <=> (?B. !m n. dist(m * x(n),n * x(m)) <= B * (m + n))")
     ((t41122_g))(t59447_ar)
 end
-# source realax.ml:256:1562018
+# source realax.ml:256:0
 const t59448_g = let
     t59449_tp = t11320_g(PCons(t59446_g, PCons(t43829_g, PCons(t58999_g, PCons(t44018_g, NIL)))))
     t59450_tp = t5809_g("is_nadd (\\n. 0)")
     t59451_ar = (t59450_tp, t59449_tp)
     t9927_g(t59451_ar)
 end
-# source realax.ml:260:1562119
+# source realax.ml:260:0
 const t59452_initres = let
     t59453_lv = new_basic_type_definition("nadd", ("mk_nadd", "dest_nadd"), t59448_g)
     l59454_nadd_abs = getfield((t59453_lv), 1)
@@ -712,21 +712,21 @@ const t59452_initres = let
 end
 const t59456_g = getfield(t59452_initres, 1)
 const t59457_g = getfield(t59452_initres, 2)
-# source realax.ml:263:1562215
+# source realax.ml:263:0
 const t59458_evalres = let
     t59459_tp = t5809_g("dest_nadd")
     t59460_ar = ("fn", t59459_tp)
     t59461_d = t4096_g(t59460_ar)
     nothing
 end
-# source realax.ml:264:1562255
+# source realax.ml:264:0
 const t59462_evalres = let
     t59463_tp = t5809_g("mk_nadd")
     t59464_ar = ("afn", t59463_tp)
     t59465_d = t4096_g(t59464_ar)
     nothing
 end
-# source realax.ml:270:1562536
+# source realax.ml:270:0
 const t59466_g = let
     t59467_c = ((t6377_g))(t59446_g)
     t59468_ar = PCons(t59467_c, PCons(t59457_g, PCons(t59456_g, PCons(t13483_g, NIL))))
@@ -735,7 +735,7 @@ const t59466_g = let
     t59471_ar = (t59470_tp, t59469_tp)
     t9927_g(t59471_ar)
 end
-# source realax.ml:274:1562682
+# source realax.ml:274:0
 const t59472_g = let
     t59473_ar = t11320_g(PCons(t43749_g, PCons(t43859_g, NIL)))
     t59474_ar = t11320_g(PCons(t43842_g, PCons(t43848_g, PCons(t43829_g, NIL))))
@@ -770,7 +770,7 @@ const t59472_g = let
     t59503_ar = (t59502_tp, t59501_tp)
     t9927_g(t59503_ar)
 end
-# source realax.ml:284:1563117
+# source realax.ml:284:0
 const t59504_g = let
     t59505_c = ((t6377_g))(t11583_g)
     t59506_ar = PCons(t59505_c, NIL)
@@ -833,7 +833,7 @@ const t59504_g = let
     t59563_ar = (t59562_tp, t59561_tp)
     t9927_g(t59563_ar)
 end
-# source realax.ml:302:1564027
+# source realax.ml:302:0
 const t59564_g = let
     t59565_ar = ((t11330_g))(NIL)
     t59566_ar = t9360_g(t44400_g)
@@ -907,7 +907,7 @@ const t59564_g = let
     t59634_ar = (t59633_tp, t59632_tp)
     t9927_g(t59634_ar)
 end
-# source realax.ml:322:1565102
+# source realax.ml:322:0
 const t59635_g = let
     t59636_ar = ((t11330_g))(PCons(t59025_g, PCons(t44027_g, NIL)))
     t59637_ar = t9360_g(t44400_g)
@@ -934,7 +934,7 @@ const t59635_g = let
     t59658_ar = (t59657_tp, t59656_tp)
     t9927_g(t59658_ar)
 end
-# source realax.ml:331:1565463
+# source realax.ml:331:0
 const t59659_g = let
     t59660_c = ((t6377_g))(t43813_g)
     t59661_ar = PCons(t59660_c, PCons(t43829_g, NIL))
@@ -968,7 +968,7 @@ const t59659_g = let
     t59689_ar = (t59688_tp, t59687_tp)
     t9927_g(t59689_ar)
 end
-# source realax.ml:342:1565949
+# source realax.ml:342:0
 const t59690_g = let
     t59691_ar = ((t11330_g))(PCons(t59025_g, NIL))
     t59692_c = t11326_g(PCons(t59011_g, NIL))
@@ -1001,7 +1001,7 @@ const t59690_g = let
     t59719_ar = (t59718_tp, t59717_tp)
     t9927_g(t59719_ar)
 end
-# source realax.ml:351:1566367
+# source realax.ml:351:0
 const t59720_g = let
     t59721_c = ((t6377_g))(t43854_g)
     t59722_c = PCons(t59721_c, PCons(t44495_g, NIL))
@@ -1054,19 +1054,19 @@ const t59720_g = let
     t59769_ar = (t59768_tp, t59767_tp)
     t9927_g(t59769_ar)
 end
-# source realax.ml:367:1567310
+# source realax.ml:367:0
 const t59770_evalres = let
     t59771_tp = t5809_g("(nadd_eq):nadd->nadd->bool")
     t59772_ar = ("===", t59771_tp)
     t59773_d = t4096_g(t59772_ar)
     nothing
 end
-# source realax.ml:369:1567369
+# source realax.ml:369:0
 const t59774_g = let
     t59775_ar = t5809_g("x === y <=> ?B. !n. dist(fn x n,fn y n) <= B")
     ((t41122_g))(t59775_ar)
 end
-# source realax.ml:372:1567450
+# source realax.ml:372:0
 const t59776_g = let
     t59777_ar = t11320_g(PCons(t59774_g, PCons(t58999_g, PCons(t44018_g, NIL))))
     t59778_tp = (((t8548_g))(t9225_g))(t59777_ar)
@@ -1074,7 +1074,7 @@ const t59776_g = let
     t59780_ar = (t59779_tp, t59778_tp)
     t9927_g(t59780_ar)
 end
-# source realax.ml:376:1567549
+# source realax.ml:376:0
 const t59781_g = let
     t59782_ar = (((t301_g))(t5977_g))(t6261_g)
     t59783_ar = t11311_g(t59782_ar, PCons(t59011_g, NIL))
@@ -1087,7 +1087,7 @@ const t59781_g = let
     t59790_ar = (t59789_tp, t59788_tp)
     t9927_g(t59790_ar)
 end
-# source realax.ml:381:1567729
+# source realax.ml:381:0
 const t59791_g = let
     t59792_ar = ((t11330_g))(NIL)
     t59793_ar = t9360_g(t44400_g)
@@ -1119,19 +1119,19 @@ const t59791_g = let
     t59819_ar = (t59818_tp, t59817_tp)
     t9927_g(t59819_ar)
 end
-# source realax.ml:394:1568344
+# source realax.ml:394:0
 const t59820_evalres = let
     t59821_tp = t5809_g("nadd_of_num:num->nadd")
     t59822_ar = ("&", t59821_tp)
     t59823_d = t4096_g(t59822_ar)
     nothing
 end
-# source realax.ml:396:1568396
+# source realax.ml:396:0
 const t59824_g = let
     t59825_ar = t5809_g("&k = afn(\\n. k * n)")
     ((t41122_g))(t59825_ar)
 end
-# source realax.ml:399:1568456
+# source realax.ml:399:0
 const t59826_g = let
     t59827_ar = t11320_g(PCons(t58999_g, PCons(t44018_g, PCons(t43859_g, NIL))))
     t59828_c = ((t6377_g))(t59457_g)
@@ -1143,7 +1143,7 @@ const t59826_g = let
     t59834_ar = (t59833_tp, t59832_tp)
     t9927_g(t59834_ar)
 end
-# source realax.ml:404:1568608
+# source realax.ml:404:0
 const t59835_g = let
     t59836_ar = ((t9342_g))(t59776_g)
     t59837_ar = t9477_g(t8981_g)
@@ -1154,7 +1154,7 @@ const t59835_g = let
     t59842_ar = (t59841_tp, t59840_tp)
     t9927_g(t59842_ar)
 end
-# source realax.ml:409:1568758
+# source realax.ml:409:0
 const t59843_g = let
     t59844_c = ((t6377_g))(t59039_g)
     t59845_ar = PCons(t59844_c, PCons(t59239_g, PCons(t59043_g, NIL)))
@@ -1170,19 +1170,19 @@ const t59843_g = let
     t59855_ar = (t59854_tp, t59853_tp)
     t9927_g(t59855_ar)
 end
-# source realax.ml:419:1569236
+# source realax.ml:419:0
 const t59856_evalres = let
     t59857_tp = t5809_g("nadd_le:nadd->nadd->bool")
     t59858_ar = ("<<=", t59857_tp)
     t59859_d = t4096_g(t59858_ar)
     nothing
 end
-# source realax.ml:421:1569293
+# source realax.ml:421:0
 const t59860_g = let
     t59861_ar = t5809_g("x <<= y <=> ?B. !n. fn x n <= fn y n + B")
     ((t41122_g))(t59861_ar)
 end
-# source realax.ml:424:1569370
+# source realax.ml:424:0
 const t59862_g = let
     t59863_ar = ((t11330_g))(PCons(t44381_g, NIL))
     t59864_ar = (((t301_g))(t9360_g))(t47062_g)
@@ -1224,21 +1224,21 @@ const t59862_g = let
     t59900_ar = (t59899_tp, t59898_tp)
     t9927_g(t59900_ar)
 end
-# source realax.ml:436:1569981
+# source realax.ml:436:0
 const t59901_g = let
     t59902_tp = ((t40967_g))(PCons(t59781_g, PCons(t59862_g, NIL)))
     t59903_tp = t5809_g("!x x' y y'. x === x' /\\ y === y' ==> (x <<= y <=> x' <<= y')")
     t59904_ar = (t59903_tp, t59902_tp)
     t9927_g(t59904_ar)
 end
-# source realax.ml:440:1570125
+# source realax.ml:440:0
 const t59905_g = let
     t59906_tp = t11320_g(PCons(t59860_g, PCons(t44351_g, NIL)))
     t59907_tp = t5809_g("!x. x <<= x")
     t59908_ar = (t59907_tp, t59906_tp)
     t9927_g(t59908_ar)
 end
-# source realax.ml:444:1570202
+# source realax.ml:444:0
 const t59909_g = let
     t59910_ar = ((t11330_g))(PCons(t43744_g, PCons(t44381_g, NIL)))
     t59911_ar = (((t301_g))(t9360_g))(t47062_g)
@@ -1265,7 +1265,7 @@ const t59909_g = let
     t59932_ar = (t59931_tp, t59930_tp)
     t9927_g(t59932_ar)
 end
-# source realax.ml:453:1570559
+# source realax.ml:453:0
 const t59933_g = let
     t59934_ar = ((t11330_g))(NIL)
     t59935_ar = t5809_g("B:num")
@@ -1303,7 +1303,7 @@ const t59933_g = let
     t59967_ar = (t59966_tp, t59965_tp)
     t9927_g(t59967_ar)
 end
-# source realax.ml:465:1571082
+# source realax.ml:465:0
 const t59968_g = let
     t59969_ar = t11320_g(PCons(t43744_g, PCons(t44351_g, NIL)))
     t59970_ar = (((t301_g))(t9360_g))(t47062_g)
@@ -1342,7 +1342,7 @@ const t59968_g = let
     t60003_ar = (t60002_tp, t60001_tp)
     t9927_g(t60003_ar)
 end
-# source realax.ml:475:1571632
+# source realax.ml:475:0
 const t60004_g = let
     t60005_ar = ((t11330_g))(NIL)
     t60006_ar = t11270_g(PCons(t59155_g, NIL))
@@ -1432,14 +1432,14 @@ const t60004_g = let
     t60090_ar = (t60089_tp, t60088_tp)
     t9927_g(t60090_ar)
 end
-# source realax.ml:497:1572829
+# source realax.ml:497:0
 const t60091_g = let
     t60092_tp = t11320_g(PCons(t59860_g, PCons(t59826_g, PCons(t59472_g, NIL))))
     t60093_tp = t5809_g("!x. ?n. x <<= &n")
     t60094_ar = (t60093_tp, t60092_tp)
     t9927_g(t60094_ar)
 end
-# source realax.ml:501:1572925
+# source realax.ml:501:0
 const t60095_g = let
     t60096_ar = t11320_g(PCons(t59203_g, NIL))
     t60097_ar = t11320_g(PCons(t59860_g, PCons(t59826_g, NIL)))
@@ -1450,19 +1450,19 @@ const t60095_g = let
     t60102_ar = (t60101_tp, t60100_tp)
     t9927_g(t60102_ar)
 end
-# source realax.ml:510:1573321
+# source realax.ml:510:0
 const t60103_evalres = let
     t60104_tp = t5809_g("nadd_add:nadd->nadd->nadd")
     t60105_ar = ("++", t60104_tp)
     t60106_d = t4096_g(t60105_ar)
     nothing
 end
-# source realax.ml:512:1573378
+# source realax.ml:512:0
 const t60107_g = let
     t60108_ar = t5809_g("x ++ y = afn(\\n. fn x n + fn y n)")
     ((t41122_g))(t60108_ar)
 end
-# source realax.ml:515:1573449
+# source realax.ml:515:0
 const t60109_g = let
     t60110_ar = ((t11330_g))(NIL)
     t60111_ar = t9360_g(t44400_g)
@@ -1505,7 +1505,7 @@ const t60109_g = let
     t60148_ar = (t60147_tp, t60146_tp)
     t9927_g(t60148_ar)
 end
-# source realax.ml:526:1573972
+# source realax.ml:526:0
 const t60149_g = let
     t60150_ar = ((t11330_g))(NIL)
     t60151_ar = t9360_g(t44400_g)
@@ -1534,7 +1534,7 @@ const t60149_g = let
     t60174_ar = (t60173_tp, t60172_tp)
     t9927_g(t60174_ar)
 end
-# source realax.ml:539:1574591
+# source realax.ml:539:0
 const t60175_g = let
     t60176_ar = t11320_g(PCons(t59776_g, NIL))
     t60177_ar = (((t301_g))(t5977_g))(t6261_g)
@@ -1548,7 +1548,7 @@ const t60175_g = let
     t60185_ar = (t60184_tp, t60183_tp)
     t9927_g(t60185_ar)
 end
-# source realax.ml:545:1574793
+# source realax.ml:545:0
 const t60186_g = let
     t60187_ar = t11320_g(PCons(t60109_g, PCons(t43744_g, PCons(t59776_g, NIL))))
     t60188_ar = t11326_g(PCons(t60107_g, NIL))
@@ -1559,7 +1559,7 @@ const t60186_g = let
     t60193_ar = (t60192_tp, t60191_tp)
     t9927_g(t60193_ar)
 end
-# source realax.ml:550:1574976
+# source realax.ml:550:0
 const t60194_g = let
     t60195_ar = t11320_g(PCons(t43829_g, PCons(t43735_g, PCons(t58999_g, PCons(t44018_g, NIL)))))
     t60196_ar = t11320_g(PCons(t59774_g, PCons(t60109_g, PCons(t59826_g, NIL))))
@@ -1569,7 +1569,7 @@ const t60194_g = let
     t60200_ar = (t60199_tp, t60198_tp)
     t9927_g(t60200_ar)
 end
-# source realax.ml:555:1575152
+# source realax.ml:555:0
 const t60201_g = let
     t60202_ar = t11320_g(PCons(t59774_g, PCons(t60109_g, PCons(t59017_g, NIL))))
     t60203_ar = ((t8574_g))(t9225_g)
@@ -1578,7 +1578,7 @@ const t60201_g = let
     t60206_ar = (t60205_tp, t60204_tp)
     t9927_g(t60206_ar)
 end
-# source realax.ml:559:1575296
+# source realax.ml:559:0
 const t60207_g = let
     t60208_ar = t11320_g(PCons(t43735_g, PCons(t44351_g, NIL)))
     t60209_ar = t5809_g("0")
@@ -1592,7 +1592,7 @@ const t60207_g = let
     t60217_ar = (t60216_tp, t60215_tp)
     t9927_g(t60217_ar)
 end
-# source realax.ml:564:1575463
+# source realax.ml:564:0
 const t60218_g = let
     t60219_c = ((t11330_g))(PCons(t59029_g, PCons(t44027_g, NIL)))
     t60220_c = PCons(t60219_c, NIL)
@@ -1694,7 +1694,7 @@ const t60218_g = let
     t60316_ar = (t60315_tp, t60314_tp)
     t9927_g(t60316_ar)
 end
-# source realax.ml:592:1576898
+# source realax.ml:592:0
 const t60317_g = let
     t60318_ar = t11320_g(PCons(t43848_g, PCons(t58999_g, PCons(t44018_g, NIL))))
     t60319_ar = t11320_g(PCons(t59774_g, PCons(t59826_g, PCons(t60109_g, NIL))))
@@ -1703,19 +1703,19 @@ const t60317_g = let
     t60322_ar = (t60321_tp, t60320_tp)
     t9927_g(t60322_ar)
 end
-# source realax.ml:601:1577305
+# source realax.ml:601:0
 const t60323_evalres = let
     t60324_tp = t5809_g("nadd_mul:nadd->nadd->nadd")
     t60325_ar = ("**", t60324_tp)
     t60326_d = t4096_g(t60325_ar)
     nothing
 end
-# source realax.ml:603:1577362
+# source realax.ml:603:0
 const t60327_g = let
     t60328_ar = t5809_g("x ** y = afn(\\n. fn x (fn y n))")
     ((t41122_g))(t60328_ar)
 end
-# source realax.ml:606:1577431
+# source realax.ml:606:0
 const t60329_g = let
     t60330_ar = t11320_g(PCons(t43842_g, PCons(t43848_g, PCons(t43854_g, PCons(t43749_g, NIL)))))
     t60331_ar = t9360_g(t44233_g)
@@ -1796,7 +1796,7 @@ const t60329_g = let
     t60406_ar = (t60405_tp, t60404_tp)
     t9927_g(t60406_ar)
 end
-# source realax.ml:636:1578823
+# source realax.ml:636:0
 const t60407_g = let
     t60408_ar = ((t11330_g))(NIL)
     t60409_ar = (((t431_g))(2))(t5977_g)
@@ -1865,7 +1865,7 @@ const t60407_g = let
     t60472_ar = (t60471_tp, t60470_tp)
     t9927_g(t60472_ar)
 end
-# source realax.ml:653:1579671
+# source realax.ml:653:0
 const t60473_g = let
     t60474_ar = t11320_g(PCons(t60329_g, PCons(t59776_g, NIL)))
     t60475_ar = t11326_g(PCons(t60327_g, NIL))
@@ -1876,7 +1876,7 @@ const t60473_g = let
     t60480_ar = (t60479_tp, t60478_tp)
     t9927_g(t60480_ar)
 end
-# source realax.ml:658:1579843
+# source realax.ml:658:0
 const t60481_g = let
     t60482_ar = t11320_g(PCons(t59456_g, PCons(t59776_g, PCons(t13483_g, NIL))))
     t60483_ar = t11320_g(PCons(t59826_g, PCons(t60327_g, PCons(t43829_g, NIL))))
@@ -1885,7 +1885,7 @@ const t60481_g = let
     t60486_ar = (t60485_tp, t60484_tp)
     t9927_g(t60486_ar)
 end
-# source realax.ml:663:1579999
+# source realax.ml:663:0
 const t60487_g = let
     t60488_ar = ((t11330_g))(NIL)
     t60489_ar = t5809_g("B:num")
@@ -1906,7 +1906,7 @@ const t60487_g = let
     t60504_ar = (t60503_tp, t60502_tp)
     t9927_g(t60504_ar)
 end
-# source realax.ml:670:1580270
+# source realax.ml:670:0
 const t60505_g = let
     t60506_ar = ((t11330_g))(PCons(t44495_g, NIL))
     t60507_ar = t5809_g("B2 * dist(fn y n,fn y' n)")
@@ -1937,7 +1937,7 @@ const t60505_g = let
     t60532_ar = (t60531_tp, t60530_tp)
     t9927_g(t60532_ar)
 end
-# source realax.ml:680:1580674
+# source realax.ml:680:0
 const t60533_g = let
     t60534_ar = ((t11330_g))(NIL)
     t60535_ar = t9360_g(t60505_g)
@@ -1970,7 +1970,7 @@ const t60533_g = let
     t60562_ar = (t60561_tp, t60560_tp)
     t9927_g(t60562_ar)
 end
-# source realax.ml:690:1581160
+# source realax.ml:690:0
 const t60563_g = let
     t60564_ar = t11320_g(PCons(t43854_g, PCons(t58999_g, PCons(t44018_g, NIL))))
     t60565_ar = t11320_g(PCons(t59774_g, PCons(t59826_g, PCons(t60329_g, NIL))))
@@ -1979,7 +1979,7 @@ const t60563_g = let
     t60568_ar = (t60567_tp, t60566_tp)
     t9927_g(t60568_ar)
 end
-# source realax.ml:699:1581560
+# source realax.ml:699:0
 const t60569_g = let
     t60570_ar = t11320_g(PCons(t59860_g, PCons(t59826_g, PCons(t43829_g, PCons(t44018_g, NIL)))))
     t60571_tp = (((t8548_g))(t9225_g))(t60570_ar)
@@ -1987,7 +1987,7 @@ const t60569_g = let
     t60573_ar = (t60572_tp, t60571_tp)
     t9927_g(t60573_ar)
 end
-# source realax.ml:704:1581675
+# source realax.ml:704:0
 const t60574_g = let
     t60575_ar = ((t11330_g))(NIL)
     t60576_ar = t5809_g("B:num")
@@ -2005,7 +2005,7 @@ const t60574_g = let
     t60588_ar = (t60587_tp, t60586_tp)
     t9927_g(t60588_ar)
 end
-# source realax.ml:711:1581895
+# source realax.ml:711:0
 const t60589_g = let
     t60590_ar = ((t11330_g))(PCons(t59776_g, NIL))
     t60591_ar = t9360_g(t60533_g)
@@ -2040,14 +2040,14 @@ const t60589_g = let
     t60620_ar = (t60619_tp, t60618_tp)
     t9927_g(t60620_ar)
 end
-# source realax.ml:725:1582404
+# source realax.ml:725:0
 const t60621_g = let
     t60622_tp = t17435_g(PCons(t60589_g, PCons(t59901_g, PCons(t60407_g, NIL))))
     t60623_tp = t5809_g("!x y z. x <<= y ==> (x ** z) <<= (y ** z)")
     t60624_ar = (t60623_tp, t60622_tp)
     t9927_g(t60624_ar)
 end
-# source realax.ml:729:1582537
+# source realax.ml:729:0
 const t60625_g = let
     t60626_ar = (((t431_g))(2))(t6052_g)
     t60627_ar = (((t301_g))(t5990_g))(t60626_ar)
@@ -2069,21 +2069,21 @@ const t60625_g = let
     t60643_ar = (t60642_tp, t60641_tp)
     t9927_g(t60643_ar)
 end
-# source realax.ml:738:1582890
+# source realax.ml:738:0
 const t60644_g = let
     t60645_tp = t17435_g(PCons(t60625_g, PCons(t60175_g, PCons(t59901_g, NIL))))
     t60646_tp = t5809_g("!x y z. x ++ y <<= x ++ z <=> y <<= z")
     t60647_ar = (t60646_tp, t60645_tp)
     t9927_g(t60647_ar)
 end
-# source realax.ml:742:1583019
+# source realax.ml:742:0
 const t60648_g = let
     t60649_tp = t17435_g(PCons(t60487_g, PCons(t60407_g, PCons(t60149_g, PCons(t59791_g, PCons(t59776_g, PCons(t59781_g, NIL)))))))
     t60650_tp = t5809_g("!x y z. (x ++ y) ** z === x ** z ++ y ** z")
     t60651_ar = (t60650_tp, t60649_tp)
     t9927_g(t60651_ar)
 end
-# source realax.ml:751:1583443
+# source realax.ml:751:0
 const t60652_g = let
     t60653_ar = ((t8739_g))(t8859_g)
     t60654_ar = t11326_g(PCons(t43739_g, NIL))
@@ -2161,7 +2161,7 @@ const t60652_g = let
     t60726_ar = (t60725_tp, t60724_tp)
     t9927_g(t60726_ar)
 end
-# source realax.ml:772:1584455
+# source realax.ml:772:0
 const t60727_g = let
     t60728_c = ((t17434_g))(PCons(t59909_g, PCons(t59901_g, PCons(t59776_g, PCons(t60194_g, NIL)))))
     t60729_c = PCons(t60728_c, NIL)
@@ -2246,7 +2246,7 @@ const t60727_g = let
     t60808_ar = (t60807_tp, t60806_tp)
     t9927_g(t60808_ar)
 end
-# source realax.ml:798:1585762
+# source realax.ml:798:0
 const t60809_g = let
     t60810_c = ((t17434_g))(PCons(t60194_g, PCons(t60149_g, PCons(t59791_g, PCons(t60175_g, NIL)))))
     t60811_c = PCons(t60810_c, NIL)
@@ -2297,7 +2297,7 @@ const t60809_g = let
     t60856_ar = (t60855_tp, t60854_tp)
     t9927_g(t60856_ar)
 end
-# source realax.ml:819:1586787
+# source realax.ml:819:0
 const t60857_g = let
     t60858_ar = ((t11330_g))(NIL)
     t60859_ar = ((t8739_g))(t9360_g)
@@ -2682,7 +2682,7 @@ end)
     t61236_ar = (t61235_tp, t61234_tp)
     t9927_g(t61236_ar)
 end
-# source realax.ml:928:1592503
+# source realax.ml:928:0
 const t61237_g = let
     t61238_ar = ((t11330_g))(PCons(t44495_g, NIL))
     t61239_ar = ((t6609_g))(t43829_g)
@@ -2720,7 +2720,7 @@ const t61237_g = let
     t61271_ar = (t61270_tp, t61269_tp)
     t9927_g(t61271_ar)
 end
-# source realax.ml:939:1592989
+# source realax.ml:939:0
 const t61272_g = let
     t61273_ar = ((t11330_g))(PCons(t43829_g, PCons(t43735_g, NIL)))
     t61274_ar = t5809_g("n:num")
@@ -2767,7 +2767,7 @@ const t61272_g = let
     t61315_ar = (t61314_tp, t61313_tp)
     t9927_g(t61315_ar)
 end
-# source realax.ml:950:1593573
+# source realax.ml:950:0
 const t61316_g = let
     t61317_c = ((t6377_g))(t44202_g)
     t61318_ar = PCons(t61317_c, PCons(t43984_g, NIL))
@@ -2833,12 +2833,12 @@ const t61316_g = let
     t61378_ar = (t61377_tp, t61376_tp)
     t9927_g(t61378_ar)
 end
-# source realax.ml:971:1594666
+# source realax.ml:971:0
 const t61379_g = let
     t61380_ar = t5809_g("nadd_rinv(x) = \\n. (n * n) DIV (fn x n)")
     ((t41122_g))(t61380_ar)
 end
-# source realax.ml:974:1594743
+# source realax.ml:974:0
 const t61381_g = let
     t61382_ar = t11320_g(PCons(t44351_g, NIL))
     t61383_ar = t11311_g(t5990_g, PCons(t43833_g, NIL))
@@ -2937,7 +2937,7 @@ end)
     t61474_ar = (t61473_tp, t61472_tp)
     t9927_g(t61474_ar)
 end
-# source realax.ml:997:1596021
+# source realax.ml:997:0
 const t61475_g = let
     t61476_ar = ((t8739_g))(t9342_g)
     t61477_ar = t9360_g(t44225_g)
@@ -2966,7 +2966,7 @@ const t61475_g = let
     t61500_ar = (t61499_tp, t61498_tp)
     t9927_g(t61500_ar)
 end
-# source realax.ml:1006:1596463
+# source realax.ml:1006:0
 const t61501_g = let
     t61502_ar = ((t11330_g))(NIL)
     t61503_ar = ((t8739_g))(t9360_g)
@@ -2991,7 +2991,7 @@ const t61501_g = let
     t61522_ar = (t61521_tp, t61520_tp)
     t9927_g(t61522_ar)
 end
-# source realax.ml:1014:1596840
+# source realax.ml:1014:0
 const t61523_g = let
     t61524_ar = ((t11330_g))(NIL)
     t61525_ar = ((t8739_g))(t9360_g)
@@ -3021,7 +3021,7 @@ const t61523_g = let
     t61549_ar = (t61548_tp, t61547_tp)
     t9927_g(t61549_ar)
 end
-# source realax.ml:1024:1597335
+# source realax.ml:1024:0
 const t61550_g = let
     t61551_ar = t11320_g(PCons(t43859_g, NIL))
     t61552_ar = t9360_g(t11536_g)
@@ -3067,7 +3067,7 @@ const t61550_g = let
     t61592_ar = (t61591_tp, t61590_tp)
     t9927_g(t61592_ar)
 end
-# source realax.ml:1037:1598070
+# source realax.ml:1037:0
 const t61593_g = let
     t61594_ar = ((t11330_g))(PCons(t44351_g, PCons(t44357_g, NIL)))
     t61595_ar = t5809_g("N1 + N2")
@@ -3155,7 +3155,7 @@ const t61593_g = let
     t61677_ar = (t61676_tp, t61675_tp)
     t9927_g(t61677_ar)
 end
-# source realax.ml:1068:1599496
+# source realax.ml:1068:0
 const t61678_g = let
     t61679_ar = ((t11330_g))(PCons(t44351_g, PCons(t44357_g, NIL)))
     t61680_ar = t5809_g("N1 + N2")
@@ -3228,7 +3228,7 @@ const t61678_g = let
     t61747_ar = (t61746_tp, t61745_tp)
     t9927_g(t61747_ar)
 end
-# source realax.ml:1092:1600701
+# source realax.ml:1092:0
 const t61748_g = let
     t61749_ar = ((t11330_g))(PCons(t44357_g, NIL))
     t61750_ar = t5809_g("N + 1")
@@ -3313,7 +3313,7 @@ const t61748_g = let
     t61829_ar = (t61828_tp, t61827_tp)
     t9927_g(t61829_ar)
 end
-# source realax.ml:1114:1601798
+# source realax.ml:1114:0
 const t61830_g = let
     t61831_c = ((t6377_g))(t43744_g)
     t61832_c = PCons(t61831_c, PCons(t44351_g, NIL))
@@ -3417,7 +3417,7 @@ const t61830_g = let
     t61930_ar = (t61929_tp, t61928_tp)
     t9927_g(t61930_ar)
 end
-# source realax.ml:1144:1603398
+# source realax.ml:1144:0
 const t61931_g = let
     t61932_c = ((t6377_g))(t43744_g)
     t61933_c = PCons(t61932_c, PCons(t44351_g, NIL))
@@ -3532,19 +3532,19 @@ const t61931_g = let
     t62042_ar = (t62041_tp, t62040_tp)
     t9927_g(t62042_ar)
 end
-# source realax.ml:1178:1605210
+# source realax.ml:1178:0
 const t62043_g = let
     t62044_ar = t5809_g("nadd_inv(x) = if x === &0 then &0 else afn(nadd_rinv x)")
     ((t41122_g))(t62044_ar)
 end
-# source realax.ml:1181:1605303
+# source realax.ml:1181:0
 const t62045_evalres = let
     t62046_tp = t5809_g("nadd_inv:nadd->nadd")
     t62047_ar = ("inv", t62046_tp)
     t62048_d = t4096_g(t62047_ar)
     nothing
 end
-# source realax.ml:1183:1605355
+# source realax.ml:1183:0
 const t62049_g = let
     t62050_ar = ((t8710_g))(t8859_g)
     t62051_ar = t9360_g(t61931_g)
@@ -3565,7 +3565,7 @@ const t62049_g = let
     t62066_ar = (t62065_tp, t62064_tp)
     t9927_g(t62066_ar)
 end
-# source realax.ml:1190:1605675
+# source realax.ml:1190:0
 const t62067_g = let
     t62068_ar = ((t11330_g))(PCons(t62049_g, NIL))
     t62069_ar = (((t301_g))(t5990_g))(t5977_g)
@@ -3658,14 +3658,14 @@ const t62067_g = let
     t62156_ar = (t62155_tp, t62154_tp)
     t9927_g(t62156_ar)
 end
-# source realax.ml:1215:1606962
+# source realax.ml:1215:0
 const t62157_g = let
     t62158_tp = t11320_g(PCons(t62043_g, PCons(t59776_g, NIL)))
     t62159_tp = t5809_g("inv(&0) === &0")
     t62160_ar = (t62159_tp, t62158_tp)
     t9927_g(t62160_ar)
 end
-# source realax.ml:1224:1607368
+# source realax.ml:1224:0
 const t62161_g = let
     l62171_TAC = (t62162_a) -> begin
     @nospecialize t62162_a
@@ -3718,12 +3718,12 @@ end
     t62206_ar = (t62205_tp, t62204_tp)
     t9927_g(t62206_ar)
 end
-# source realax.ml:1252:1608612
+# source realax.ml:1252:0
 const t62207_g = let
     t62208_ar = t5809_g("(===)")
     t34012_g("hreal", ("mk_hreal", "dest_hreal"), t62208_ar)
 end
-# source realax.ml:1255:1608698
+# source realax.ml:1255:0
 const t62209_evalres = let
     t62210_tp = t5809_g("hreal_le:hreal->hreal->bool")
     t62211_c = ("<=", t62210_tp)
@@ -3737,7 +3737,7 @@ const t62209_evalres = let
     t62219_d = t878_g(t4108_g, t62218_ar)
     nothing
 end
-# source realax.ml:1260:1608844
+# source realax.ml:1260:0
 const t62220_evalres = let
     t62221_tp = t5809_g("hreal_inv:hreal->hreal")
     t62222_c = ("inv", t62221_tp)
@@ -3748,7 +3748,7 @@ const t62220_evalres = let
     t62227_d = t878_g(t4096_g, t62226_ar)
     nothing
 end
-# source realax.ml:1264:1608941
+# source realax.ml:1264:0
 const t62228_initres = let
     t62229_ar = ml_snd(t62207_g)
     t62230_lv = (((((t34048_g))(t62229_ar))((t59776_g, t59791_g)))("hreal_of_num"))(t59835_g)
@@ -3758,7 +3758,7 @@ const t62228_initres = let
 end
 const t62233_g = getfield(t62228_initres, 1)
 const t62234_g = getfield(t62228_initres, 2)
-# source realax.ml:1268:1609079
+# source realax.ml:1268:0
 const t62235_initres = let
     t62236_ar = ml_snd(t62207_g)
     t62237_lv = (((((t34048_g))(t62236_ar))((t59776_g, t59791_g)))("hreal_add"))(t60149_g)
@@ -3768,7 +3768,7 @@ const t62235_initres = let
 end
 const t62240_g = getfield(t62235_initres, 1)
 const t62241_g = getfield(t62235_initres, 2)
-# source realax.ml:1272:1609205
+# source realax.ml:1272:0
 const t62242_initres = let
     t62243_ar = ml_snd(t62207_g)
     t62244_lv = (((((t34048_g))(t62243_ar))((t59776_g, t59791_g)))("hreal_mul"))(t60533_g)
@@ -3778,7 +3778,7 @@ const t62242_initres = let
 end
 const t62247_g = getfield(t62242_initres, 1)
 const t62248_g = getfield(t62242_initres, 2)
-# source realax.ml:1276:1609331
+# source realax.ml:1276:0
 const t62249_initres = let
     t62250_ar = ml_snd(t62207_g)
     t62251_lv = (((((t34048_g))(t62250_ar))((t59776_g, t59791_g)))("hreal_le"))(t59901_g)
@@ -3788,7 +3788,7 @@ const t62249_initres = let
 end
 const t62254_g = getfield(t62249_initres, 1)
 const t62255_g = getfield(t62249_initres, 2)
-# source realax.ml:1280:1609453
+# source realax.ml:1280:0
 const t62256_initres = let
     t62257_ar = ml_snd(t62207_g)
     t62258_lv = (((((t34048_g))(t62257_ar))((t59776_g, t59791_g)))("hreal_inv"))(t62161_g)
@@ -3798,7 +3798,7 @@ const t62256_initres = let
 end
 const t62261_g = getfield(t62256_initres, 1)
 const t62262_g = getfield(t62256_initres, 2)
-# source realax.ml:1284:1609579
+# source realax.ml:1284:0
 const t62263_g = let
     t62264_ar = t5809_g("(P:nadd->bool) = (\\x. Q(mk_hreal((===) x)))")
     l62265_th1 = ASSUME(t62264_ar)
@@ -3816,7 +3816,7 @@ const t62263_g = let
     t62277_ar = ((t5898_g))(t62276_ar)
     t6333_g(t62277_ar, t62275_ar)
 end
-# source realax.ml:1294:1610066
+# source realax.ml:1294:0
 const t62278_initres = let
     t62279_ar = ((((t34209_g))(t62207_g))((t59776_g, t59781_g, t59791_g)))(PCons(t62234_g, PCons(t62241_g, PCons(t62248_g, PCons(t62255_g, PCons(t62262_g, NIL))))))
     t62280_lv = (((t339_g))(t62279_ar))(PCons(t59843_g, PCons(t60095_g, PCons(t60317_g, PCons(t60563_g, PCons(t59905_g, PCons(t59909_g, PCons(t59933_g, PCons(t60004_g, PCons(t60207_g, PCons(t60218_g, PCons(t60091_g, PCons(t60175_g, PCons(t60186_g, PCons(t60194_g, PCons(t60201_g, PCons(t60407_g, PCons(t60473_g, PCons(t60481_g, PCons(t60487_g, PCons(t62067_g, PCons(t62157_g, NIL))))))))))))))))))))))
@@ -3889,7 +3889,7 @@ const t62319_g = getfield(t62278_initres, 18)
 const t62320_g = getfield(t62278_initres, 19)
 const t62321_g = getfield(t62278_initres, 20)
 const t62322_g = getfield(t62278_initres, 21)
-# source realax.ml:1313:1611185
+# source realax.ml:1313:0
 const t62323_g = let
     t62324_ar = t11320_g(PCons(t62310_g, NIL))
     t62325_ar = ((t9489_g))(t8981_g)
@@ -3904,7 +3904,7 @@ const t62323_g = let
     t62334_ar = (t62333_tp, t62332_tp)
     t9927_g(t62334_ar)
 end
-# source realax.ml:1318:1611393
+# source realax.ml:1318:0
 const t62335_g = let
     t62336_ar = t9477_g(t8981_g)
     t62337_ar = t11320_g(PCons(t62316_g, NIL))
@@ -3917,7 +3917,7 @@ const t62335_g = let
     t62344_ar = (t62343_tp, t62342_tp)
     t9927_g(t62344_ar)
 end
-# source realax.ml:1323:1611579
+# source realax.ml:1323:0
 const t62345_g = let
     t62346_ar = t11320_g(PCons(t62335_g, NIL))
     t62347_ar = t11326_g(PCons(t62313_g, NIL))
@@ -3926,7 +3926,7 @@ const t62345_g = let
     t62350_ar = (t62349_tp, t62348_tp)
     t9927_g(t62350_ar)
 end
-# source realax.ml:1327:1611730
+# source realax.ml:1327:0
 const t62351_g = let
     t62352_c = ((t6377_g))(t62314_g)
     t62353_c = PCons(t62352_c, PCons(t62335_g, NIL))
@@ -3936,7 +3936,7 @@ const t62351_g = let
     t62357_ar = (t62356_tp, t62355_tp)
     t9927_g(t62357_ar)
 end
-# source realax.ml:1332:1611893
+# source realax.ml:1332:0
 const t62358_g = let
     t62359_ar = ((t9342_g))(t62351_g)
     t62360_ar = t11326_g(PCons(t62313_g, NIL))
@@ -3945,7 +3945,7 @@ const t62358_g = let
     t62363_ar = (t62362_tp, t62361_tp)
     t9927_g(t62363_ar)
 end
-# source realax.ml:1336:1612050
+# source realax.ml:1336:0
 const t62364_g = let
     t62365_ar = ((t9342_g))(t62315_g)
     t62366_ar = t11326_g(PCons(t62313_g, NIL))
@@ -3954,7 +3954,7 @@ const t62364_g = let
     t62369_ar = (t62368_tp, t62367_tp)
     t9927_g(t62369_ar)
 end
-# source realax.ml:1340:1612170
+# source realax.ml:1340:0
 const t62370_g = let
     t62371_ar = ((t9342_g))(t62320_g)
     t62372_ar = t11326_g(PCons(t62317_g, NIL))
@@ -3963,7 +3963,7 @@ const t62370_g = let
     t62375_ar = (t62374_tp, t62373_tp)
     t9927_g(t62375_ar)
 end
-# source realax.ml:1344:1612321
+# source realax.ml:1344:0
 const t62376_g = let
     t62377_ar = (((t301_g))(t8859_g))(t5870_g)
     t62378_ar = t9477_g(t62377_ar)
@@ -3990,7 +3990,7 @@ const t62376_g = let
     t62399_ar = (t62398_tp, t62397_tp)
     t9927_g(t62399_ar)
 end
-# source realax.ml:1352:1612622
+# source realax.ml:1352:0
 const t62400_g = let
     t62401_ar = ((t9342_g))(t62376_g)
     t62402_ar = t11326_g(PCons(t62317_g, NIL))
@@ -3999,7 +3999,7 @@ const t62400_g = let
     t62405_ar = (t62404_tp, t62403_tp)
     t9927_g(t62405_ar)
 end
-# source realax.ml:1356:1612747
+# source realax.ml:1356:0
 const t62406_g = let
     t62407_ar = ((t9342_g))(t62313_g)
     t62408_ar = ((t6839_g))(t62313_g)
@@ -4014,7 +4014,7 @@ const t62406_g = let
     t62417_ar = (t62416_tp, t62415_tp)
     t9927_g(t62417_ar)
 end
-# source realax.ml:1363:1613002
+# source realax.ml:1363:0
 const t62418_g = let
     t62419_ar = ((t11330_g))(PCons(t62406_g, NIL))
     t62420_ar = t5809_g("d1 + d2")
@@ -4035,63 +4035,63 @@ const t62418_g = let
     t62435_ar = (t62434_tp, t62433_tp)
     t9927_g(t62435_ar)
 end
-# source realax.ml:1370:1613292
+# source realax.ml:1370:0
 const t62436_g = let
     t62437_tp = ((t40967_g))(PCons(t62370_g, PCons(t62323_g, NIL)))
     t62438_tp = t5809_g("!a b c. a <= b ==> a * c <= b * c")
     t62439_ar = (t62438_tp, t62437_tp)
     t9927_g(t62439_ar)
 end
-# source realax.ml:1378:1613664
+# source realax.ml:1378:0
 const t62440_g = let
     t62441_ar = t5809_g("treal_of_num n = (&n, &0)")
     ((t41122_g))(t62441_ar)
 end
-# source realax.ml:1381:1613731
+# source realax.ml:1381:0
 const t62442_g = let
     t62443_ar = t5809_g("treal_neg ((x:hreal),(y:hreal)) = (y,x)")
     ((t41122_g))(t62443_ar)
 end
-# source realax.ml:1384:1613809
+# source realax.ml:1384:0
 const t62444_g = let
     t62445_ar = t5809_g("(x1,y1) treal_add (x2,y2) = (x1 + x2, y1 + y2)")
     ((t41122_g))(t62445_ar)
 end
-# source realax.ml:1387:1613894
+# source realax.ml:1387:0
 const t62446_g = let
     t62447_ar = t5809_g("(x1,y1) treal_mul (x2,y2) = ((x1 * x2) + (y1 * y2),(x1 * y2) + (y1 * x2))")
     ((t41122_g))(t62447_ar)
 end
-# source realax.ml:1390:1614006
+# source realax.ml:1390:0
 const t62448_g = let
     t62449_ar = t5809_g("(x1,y1) treal_le (x2,y2) <=> x1 + y2 <= x2 + y1")
     ((t41122_g))(t62449_ar)
 end
-# source realax.ml:1393:1614091
+# source realax.ml:1393:0
 const t62450_g = let
     t62451_ar = t5809_g("treal_inv(x,y) = if x = y then (&0, &0)\n                    else if y <= x then (inv(@d. x = y + d), &0)\n                    else (&0, inv(@d. y = x + d))")
     ((t41122_g))(t62451_ar)
 end
-# source realax.ml:1402:1614525
+# source realax.ml:1402:0
 const t62452_g = let
     t62453_ar = t5809_g("(x1,y1) treal_eq (x2,y2) <=> (x1 + y2 = x2 + y1)")
     ((t41122_g))(t62453_ar)
 end
-# source realax.ml:1405:1614611
+# source realax.ml:1405:0
 const t62454_g = let
     t62455_tp = t11320_g(PCons(t41529_g, PCons(t62452_g, NIL)))
     t62456_tp = t5809_g("!x. x treal_eq x")
     t62457_ar = (t62456_tp, t62455_tp)
     t9927_g(t62457_ar)
 end
-# source realax.ml:1409:1614704
+# source realax.ml:1409:0
 const t62458_g = let
     t62459_tp = t11320_g(PCons(t41529_g, PCons(t62452_g, PCons(t11470_g, NIL))))
     t62460_tp = t5809_g("!x y. x treal_eq y <=> y treal_eq x")
     t62461_ar = (t62460_tp, t62459_tp)
     t9927_g(t62461_ar)
 end
-# source realax.ml:1413:1614826
+# source realax.ml:1413:0
 const t62462_g = let
     t62463_ar = t11276_g(PCons(t62313_g, NIL))
     t62464_ar = (((t301_g))(t9342_g))(t62463_ar)
@@ -4121,56 +4121,56 @@ const t62462_g = let
     t62488_ar = (t62487_tp, t62486_tp)
     t9927_g(t62488_ar)
 end
-# source realax.ml:1426:1615545
+# source realax.ml:1426:0
 const t62489_g = let
     t62490_tp = t11388_g(PCons(t62454_g, NIL))
     t62491_tp = t5809_g("!x y. (x = y) ==> x treal_eq y")
     t62492_ar = (t62491_tp, t62490_tp)
     t9927_g(t62492_ar)
 end
-# source realax.ml:1434:1615876
+# source realax.ml:1434:0
 const t62493_g = let
     t62494_tp = t11320_g(PCons(t62440_g, PCons(t62452_g, PCons(t62302_g, PCons(t62364_g, NIL)))))
     t62495_tp = t5809_g("!m n. (treal_of_num m treal_eq treal_of_num n) <=> (m = n)")
     t62496_ar = (t62495_tp, t62494_tp)
     t9927_g(t62496_ar)
 end
-# source realax.ml:1438:1616042
+# source realax.ml:1438:0
 const t62497_g = let
     t62498_tp = t11320_g(PCons(t62440_g, PCons(t62448_g, PCons(t62303_g, PCons(t62364_g, NIL)))))
     t62499_tp = t5809_g("!m n. (treal_of_num m treal_le treal_of_num n) <=> m <= n")
     t62500_ar = (t62499_tp, t62498_tp)
     t9927_g(t62500_ar)
 end
-# source realax.ml:1442:1616207
+# source realax.ml:1442:0
 const t62501_g = let
     t62502_tp = t11320_g(PCons(t62440_g, PCons(t62452_g, PCons(t62444_g, PCons(t62304_g, PCons(t62364_g, PCons(t43735_g, NIL)))))))
     t62503_tp = t5809_g("!m n. (treal_of_num m treal_add treal_of_num n) treal_eq\n         (treal_of_num(m + n))")
     t62504_ar = (t62503_tp, t62502_tp)
     t9927_g(t62504_ar)
 end
-# source realax.ml:1448:1616431
+# source realax.ml:1448:0
 const t62505_g = let
     t62506_tp = t11320_g(PCons(t62440_g, PCons(t62452_g, PCons(t62446_g, PCons(t62305_g, PCons(t62400_g, PCons(t62376_g, PCons(t62364_g, PCons(t62315_g, PCons(t62364_g, PCons(t43829_g, NIL)))))))))))
     t62507_tp = t5809_g("!m n. (treal_of_num m treal_mul treal_of_num n) treal_eq\n         (treal_of_num(m * n))")
     t62508_ar = (t62507_tp, t62506_tp)
     t9927_g(t62508_ar)
 end
-# source realax.ml:1459:1616964
+# source realax.ml:1459:0
 const t62509_g = let
     t62510_tp = t11320_g(PCons(t41529_g, PCons(t62444_g, PCons(t41022_g, PCons(t62313_g, NIL)))))
     t62511_tp = t5809_g("!x y. x treal_add y = y treal_add x")
     t62512_ar = (t62511_tp, t62510_tp)
     t9927_g(t62512_ar)
 end
-# source realax.ml:1463:1617104
+# source realax.ml:1463:0
 const t62513_g = let
     t62514_tp = t11320_g(PCons(t41529_g, PCons(t62446_g, PCons(t62317_g, PCons(t62313_g, NIL)))))
     t62515_tp = t5809_g("!x y. x treal_mul y = y treal_mul x")
     t62516_ar = (t62515_tp, t62514_tp)
     t9927_g(t62516_ar)
 end
-# source realax.ml:1471:1617491
+# source realax.ml:1471:0
 const t62517_g = let
     t62518_ar = ((t9342_g))(t62509_g)
     t62519_ar = t9360_g(t62489_g)
@@ -4181,35 +4181,35 @@ const t62517_g = let
     t62524_ar = (t62523_tp, t62522_tp)
     t9927_g(t62524_ar)
 end
-# source realax.ml:1476:1617661
+# source realax.ml:1476:0
 const t62525_g = let
     t62526_tp = t11388_g(PCons(t41529_g, PCons(t62489_g, PCons(t62444_g, PCons(t62314_g, NIL)))))
     t62527_tp = t5809_g("!x y z. (x treal_add (y treal_add z)) treal_eq\n           ((x treal_add y) treal_add z)")
     t62528_ar = (t62527_tp, t62526_tp)
     t9927_g(t62528_ar)
 end
-# source realax.ml:1481:1617855
+# source realax.ml:1481:0
 const t62529_g = let
     t62530_tp = t11320_g(PCons(t41529_g, PCons(t62440_g, PCons(t62444_g, PCons(t62452_g, PCons(t62315_g, NIL))))))
     t62531_tp = t5809_g("!x. ((treal_of_num 0) treal_add x) treal_eq x")
     t62532_ar = (t62531_tp, t62530_tp)
     t9927_g(t62532_ar)
 end
-# source realax.ml:1486:1618031
+# source realax.ml:1486:0
 const t62533_g = let
     t62534_tp = t11320_g(PCons(t41529_g, PCons(t62442_g, PCons(t62444_g, PCons(t62452_g, PCons(t62440_g, PCons(t62315_g, PCons(t62364_g, PCons(t62313_g, NIL)))))))))
     t62535_tp = t5809_g("!x. ((treal_neg x) treal_add x) treal_eq (treal_of_num 0)")
     t62536_ar = (t62535_tp, t62534_tp)
     t9927_g(t62536_ar)
 end
-# source realax.ml:1491:1618261
+# source realax.ml:1491:0
 const t62537_g = let
     t62538_tp = t11388_g(PCons(t62489_g, PCons(t62513_g, NIL)))
     t62539_tp = t5809_g("!x y. (x treal_mul y) treal_eq (y treal_mul x)")
     t62540_ar = (t62539_tp, t62538_tp)
     t9927_g(t62540_ar)
 end
-# source realax.ml:1495:1618385
+# source realax.ml:1495:0
 const t62541_g = let
     t62542_c = ((t6377_g))(t62318_g)
     t62543_c = PCons(t62542_c, PCons(t62406_g, NIL))
@@ -4223,7 +4223,7 @@ const t62541_g = let
     t62551_ar = (t62550_tp, t62549_tp)
     t9927_g(t62551_ar)
 end
-# source realax.ml:1501:1618649
+# source realax.ml:1501:0
 const t62552_g = let
     t62553_ar = t11320_g(PCons(t62376_g, PCons(t62319_g, PCons(t62315_g, PCons(t62364_g, NIL)))))
     t62554_ar = t11388_g(PCons(t41529_g, PCons(t62440_g, PCons(t62446_g, PCons(t62452_g, NIL)))))
@@ -4232,28 +4232,28 @@ const t62552_g = let
     t62557_ar = (t62556_tp, t62555_tp)
     t9927_g(t62557_ar)
 end
-# source realax.ml:1506:1618874
+# source realax.ml:1506:0
 const t62558_g = let
     t62559_tp = t11388_g(PCons(t41529_g, PCons(t62489_g, PCons(t62446_g, PCons(t62444_g, PCons(t62320_g, PCons(t41022_g, PCons(t62406_g, NIL))))))))
     t62560_tp = t5809_g("!x y z. (x treal_mul (y treal_add z)) treal_eq\n           ((x treal_mul y) treal_add (x treal_mul z))")
     t62561_ar = (t62560_tp, t62559_tp)
     t9927_g(t62561_ar)
 end
-# source realax.ml:1512:1619133
+# source realax.ml:1512:0
 const t62562_g = let
     t62563_tp = t11320_g(PCons(t41529_g, PCons(t62448_g, PCons(t62306_g, NIL))))
     t62564_tp = t5809_g("!x. x treal_le x")
     t62565_ar = (t62564_tp, t62563_tp)
     t9927_g(t62565_ar)
 end
-# source realax.ml:1516:1619241
+# source realax.ml:1516:0
 const t62566_g = let
     t62567_tp = t11320_g(PCons(t41529_g, PCons(t62448_g, PCons(t62452_g, PCons(t62308_g, NIL)))))
     t62568_tp = t5809_g("!x y. x treal_le y /\\ y treal_le x <=> (x treal_eq y)")
     t62569_ar = (t62568_tp, t62567_tp)
     t9927_g(t62569_ar)
 end
-# source realax.ml:1520:1619402
+# source realax.ml:1520:0
 const t62570_g = let
     t62571_ar = t11276_g(PCons(t62313_g, NIL))
     t62572_ar = (((t301_g))(t9342_g))(t62571_ar)
@@ -4279,14 +4279,14 @@ const t62570_g = let
     t62592_ar = (t62591_tp, t62590_tp)
     t9927_g(t62592_ar)
 end
-# source realax.ml:1529:1619859
+# source realax.ml:1529:0
 const t62593_g = let
     t62594_tp = t11320_g(PCons(t41529_g, PCons(t62448_g, PCons(t62309_g, NIL))))
     t62595_tp = t5809_g("!x y. x treal_le y \\/ y treal_le x")
     t62596_ar = (t62595_tp, t62594_tp)
     t9927_g(t62596_ar)
 end
-# source realax.ml:1533:1619987
+# source realax.ml:1533:0
 const t62597_g = let
     t62598_c = ((t6377_g))(t62314_g)
     t62599_ar = PCons(t62598_c, PCons(t62351_g, NIL))
@@ -4303,7 +4303,7 @@ const t62597_g = let
     t62610_ar = (t62609_tp, t62608_tp)
     t9927_g(t62610_ar)
 end
-# source realax.ml:1540:1620311
+# source realax.ml:1540:0
 const t62611_g = let
     t62612_ar = ((t11330_g))(NIL)
     t62613_ar = t9360_g(t62436_g)
@@ -4336,14 +4336,14 @@ const t62611_g = let
     t62640_ar = (t62639_tp, t62638_tp)
     t9927_g(t62640_ar)
 end
-# source realax.ml:1553:1620971
+# source realax.ml:1553:0
 const t62641_g = let
     t62642_tp = t11320_g(PCons(t62450_g, PCons(t62452_g, PCons(t62440_g, NIL))))
     t62643_tp = t5809_g("treal_inv (treal_of_num 0) treal_eq (treal_of_num 0)")
     t62644_ar = (t62643_tp, t62642_tp)
     t9927_g(t62644_ar)
 end
-# source realax.ml:1557:1621106
+# source realax.ml:1557:0
 const t62645_g = let
     t62646_ar = ((t11330_g))(NIL)
     t62647_ar = t11323_g(PCons(t11470_g, NIL))
@@ -4416,7 +4416,7 @@ end)
     t62712_ar = (t62711_tp, t62710_tp)
     t9927_g(t62712_ar)
 end
-# source realax.ml:1587:1622582
+# source realax.ml:1587:0
 const t62713_g = let
     t62714_ar = ((t9342_g))(t62454_g)
     t62715_ar = t9477_g(t8981_g)
@@ -4427,7 +4427,7 @@ const t62713_g = let
     t62720_ar = (t62719_tp, t62718_tp)
     t9927_g(t62720_ar)
 end
-# source realax.ml:1592:1622767
+# source realax.ml:1592:0
 const t62721_g = let
     t62722_ar = ((t11330_g))(NIL)
     t62723_ar = t11326_g(PCons(t62313_g, NIL))
@@ -4440,7 +4440,7 @@ const t62721_g = let
     t62730_ar = (t62729_tp, t62728_tp)
     t9927_g(t62730_ar)
 end
-# source realax.ml:1597:1623008
+# source realax.ml:1597:0
 const t62731_g = let
     t62732_ar = t11320_g(PCons(t62345_g, PCons(t62314_g, NIL)))
     t62733_ar = t11326_g(PCons(t62313_g, NIL))
@@ -4453,7 +4453,7 @@ const t62731_g = let
     t62740_ar = (t62739_tp, t62738_tp)
     t9927_g(t62740_ar)
 end
-# source realax.ml:1604:1623327
+# source realax.ml:1604:0
 const t62741_g = let
     t62742_ar = ((t11330_g))(NIL)
     t62743_ar = t9360_g(t62731_g)
@@ -4474,7 +4474,7 @@ const t62741_g = let
     t62758_ar = (t62757_tp, t62756_tp)
     t9927_g(t62758_ar)
 end
-# source realax.ml:1612:1623698
+# source realax.ml:1612:0
 const t62759_g = let
     t62760_ar = ((t8710_g))(t8981_g)
     t62761_ar = t11326_g(PCons(t62313_g, NIL))
@@ -4501,7 +4501,7 @@ const t62759_g = let
     t62782_ar = (t62781_tp, t62780_tp)
     t9927_g(t62782_ar)
 end
-# source realax.ml:1621:1624147
+# source realax.ml:1621:0
 const t62783_g = let
     t62784_ar = ((t11330_g))(NIL)
     t62785_ar = t9360_g(t62759_g)
@@ -4522,21 +4522,21 @@ const t62783_g = let
     t62800_ar = (t62799_tp, t62798_tp)
     t9927_g(t62800_ar)
 end
-# source realax.ml:1629:1624518
+# source realax.ml:1629:0
 const t62801_g = let
     t62802_tp = t11388_g(PCons(t41529_g, PCons(t62452_g, PCons(t62448_g, PCons(t62306_g, NIL)))))
     t62803_tp = t5809_g("!x y. x treal_eq y ==> x treal_le y")
     t62804_ar = (t62803_tp, t62802_tp)
     t9927_g(t62804_ar)
 end
-# source realax.ml:1633:1624654
+# source realax.ml:1633:0
 const t62805_g = let
     t62806_tp = ((t40967_g))(PCons(t62801_g, PCons(t62458_g, PCons(t62570_g, NIL))))
     t62807_tp = t5809_g("!x1 x2 y1 y2. x1 treal_eq x2 /\\ y1 treal_eq y2 ==>\n     (x1 treal_le y1 <=> x2 treal_le y2)")
     t62808_ar = (t62807_tp, t62806_tp)
     t9927_g(t62808_ar)
 end
-# source realax.ml:1638:1624841
+# source realax.ml:1638:0
 const t62809_g = let
     t62810_ar = ((t9342_g))(t11470_g)
     t62811_ar = t11320_g(PCons(t62335_g, NIL))
@@ -4703,12 +4703,12 @@ const t62809_g = let
     t62972_ar = (t62971_tp, t62970_tp)
     t9927_g(t62972_ar)
 end
-# source realax.ml:1693:1627678
+# source realax.ml:1693:0
 const t62973_g = let
     t62974_ar = t5809_g("(treal_eq)")
     t34012_g("real", ("mk_real", "dest_real"), t62974_ar)
 end
-# source realax.ml:1696:1627765
+# source realax.ml:1696:0
 const t62975_initres = let
     t62976_ar = ml_snd(t62973_g)
     t62977_lv = (((((t34048_g))(t62976_ar))((t62454_g, t62462_g)))("real_of_num"))(t62713_g)
@@ -4718,7 +4718,7 @@ const t62975_initres = let
 end
 const t62980_g = getfield(t62975_initres, 1)
 const t62981_g = getfield(t62975_initres, 2)
-# source realax.ml:1700:1627902
+# source realax.ml:1700:0
 const t62982_initres = let
     t62983_ar = ml_snd(t62973_g)
     t62984_lv = (((((t34048_g))(t62983_ar))((t62454_g, t62462_g)))("real_neg"))(t62721_g)
@@ -4728,7 +4728,7 @@ const t62982_initres = let
 end
 const t62987_g = getfield(t62982_initres, 1)
 const t62988_g = getfield(t62982_initres, 2)
-# source realax.ml:1704:1628027
+# source realax.ml:1704:0
 const t62989_initres = let
     t62990_ar = ml_snd(t62973_g)
     t62991_lv = (((((t34048_g))(t62990_ar))((t62454_g, t62462_g)))("real_add"))(t62741_g)
@@ -4738,7 +4738,7 @@ const t62989_initres = let
 end
 const t62994_g = getfield(t62989_initres, 1)
 const t62995_g = getfield(t62989_initres, 2)
-# source realax.ml:1708:1628152
+# source realax.ml:1708:0
 const t62996_initres = let
     t62997_ar = ml_snd(t62973_g)
     t62998_lv = (((((t34048_g))(t62997_ar))((t62454_g, t62462_g)))("real_mul"))(t62783_g)
@@ -4748,7 +4748,7 @@ const t62996_initres = let
 end
 const t63001_g = getfield(t62996_initres, 1)
 const t63002_g = getfield(t62996_initres, 2)
-# source realax.ml:1712:1628277
+# source realax.ml:1712:0
 const t63003_initres = let
     t63004_ar = ml_snd(t62973_g)
     t63005_lv = (((((t34048_g))(t63004_ar))((t62454_g, t62462_g)))("real_le"))(t62805_g)
@@ -4758,7 +4758,7 @@ const t63003_initres = let
 end
 const t63008_g = getfield(t63003_initres, 1)
 const t63009_g = getfield(t63003_initres, 2)
-# source realax.ml:1716:1628398
+# source realax.ml:1716:0
 const t63010_initres = let
     t63011_ar = ml_snd(t62973_g)
     t63012_lv = (((((t34048_g))(t63011_ar))((t62454_g, t62462_g)))("real_inv"))(t62809_g)
@@ -4768,7 +4768,7 @@ const t63010_initres = let
 end
 const t63015_g = getfield(t63010_initres, 1)
 const t63016_g = getfield(t63010_initres, 2)
-# source realax.ml:1720:1628523
+# source realax.ml:1720:0
 const t63017_initres = let
     t63018_ar = ((((t34209_g))(t62973_g))((t62454_g, t62458_g, t62462_g)))(PCons(t62981_g, PCons(t62988_g, PCons(t62995_g, PCons(t63002_g, PCons(t63009_g, PCons(t63016_g, NIL)))))))
     t63019_lv = (((t339_g))(t63018_ar))(PCons(t62517_g, PCons(t62525_g, PCons(t62529_g, PCons(t62533_g, PCons(t62537_g, PCons(t62541_g, PCons(t62552_g, PCons(t62558_g, PCons(t62562_g, PCons(t62566_g, PCons(t62570_g, PCons(t62593_g, PCons(t62597_g, PCons(t62611_g, PCons(t62641_g, PCons(t62645_g, PCons(t62493_g, PCons(t62497_g, PCons(t62501_g, PCons(t62505_g, NIL)))))))))))))))))))))
@@ -4838,22 +4838,22 @@ const t63056_g = getfield(t63017_initres, 17)
 const t63057_g = getfield(t63017_initres, 18)
 const t63058_g = getfield(t63017_initres, 19)
 const t63059_g = getfield(t63017_initres, 20)
-# source realax.ml:1743:1629647
+# source realax.ml:1743:0
 const t63060_evalres = let
     t63061_d = ((t2858_g))("--")
     nothing
 end
-# source realax.ml:1744:1629670
+# source realax.ml:1744:0
 const t63062_evalres = let
     t63063_d = ((t2905_g))(("/", (22, "left")))
     nothing
 end
-# source realax.ml:1745:1629705
+# source realax.ml:1745:0
 const t63064_evalres = let
     t63065_d = ((t2905_g))(("pow", (24, "left")))
     nothing
 end
-# source realax.ml:1747:1629743
+# source realax.ml:1747:0
 const t63066_evalres = let
     t63067_tp = t5809_g("real_of_num:num->real")
     t63068_c = ("&", t63067_tp)
@@ -4903,58 +4903,58 @@ const t63066_evalres = let
     t63112_d = t878_g(t4108_g, t63111_ar)
     nothing
 end
-# source realax.ml:1757:1630270
+# source realax.ml:1757:0
 function t63113_g(t63114_a)
     @nospecialize t63114_a
     t63115_ar = mk_type(("real", NIL))
     return t4132_g(t63115_ar)
 end
-# source realax.ml:1763:1630578
+# source realax.ml:1763:0
 const t63116_g = let
     t63117_ar = t5809_g("x - y = x + --y")
     ((t41122_g))(t63117_ar)
 end
-# source realax.ml:1766:1630631
+# source realax.ml:1766:0
 const t63118_g = let
     t63119_ar = t5809_g("x < y <=> ~(y <= x)")
     ((t41122_g))(t63119_ar)
 end
-# source realax.ml:1769:1630687
+# source realax.ml:1769:0
 const t63120_g = let
     t63121_ar = t5809_g("x >= y <=> y <= x")
     ((t41122_g))(t63121_ar)
 end
-# source realax.ml:1772:1630741
+# source realax.ml:1772:0
 const t63122_g = let
     t63123_ar = t5809_g("x > y <=> y < x")
     ((t41122_g))(t63123_ar)
 end
-# source realax.ml:1775:1630793
+# source realax.ml:1775:0
 const t63124_g = let
     t63125_ar = t5809_g("abs(x) = if &0 <= x then x else --x")
     ((t41122_g))(t63125_ar)
 end
-# source realax.ml:1778:1630866
+# source realax.ml:1778:0
 const t63126_g = let
     t63127_ar = t5809_g("(x pow 0 = &1) /\\\n   (!n. x pow (SUC n) = x * (x pow n))")
     (((t43648_g))(t43194_g))(t63127_ar)
 end
-# source realax.ml:1782:1630984
+# source realax.ml:1782:0
 const t63128_g = let
     t63129_ar = t5809_g("x / y = x * inv(y)")
     ((t41122_g))(t63129_ar)
 end
-# source realax.ml:1785:1631040
+# source realax.ml:1785:0
 const t63130_g = let
     t63131_ar = t5809_g("real_max m n = if m <= n then n else m")
     ((t41122_g))(t63131_ar)
 end
-# source realax.ml:1788:1631116
+# source realax.ml:1788:0
 const t63132_g = let
     t63133_ar = t5809_g("real_min m n = if m <= n then m else n")
     ((t41122_g))(t63133_ar)
 end
-# source realax.ml:1795:1631436
+# source realax.ml:1795:0
 const t63134_g = let
     t63135_ar = t11320_g(PCons(t62310_g, NIL))
     t63136_c = ((t6377_g))(t62315_g)
@@ -5063,7 +5063,7 @@ const t63134_g = let
     t63239_ar = (t63238_tp, t63237_tp)
     t9927_g(t63239_ar)
 end
-# source realax.ml:1828:1632999
+# source realax.ml:1828:0
 const t63240_g = let
     t63241_ar = (((t301_g))(t8859_g))(t5870_g)
     t63242_ar = (((t301_g))(t63241_ar))(t13576_g)
@@ -5101,7 +5101,7 @@ const t63240_g = let
     t63274_ar = (t63273_tp, t63272_tp)
     t9927_g(t63274_ar)
 end
-# source realax.ml:1843:1633682
+# source realax.ml:1843:0
 const t63275_g = let
     t63276_ar = ((t11330_g))(NIL)
     t63277_ar = ((t8739_g))(t9360_g)
@@ -5263,7 +5263,7 @@ end)
     t63429_ar = (t63428_tp, t63427_tp)
     t9927_g(t63429_ar)
 end
-# source realax.ml:1889:1635906
+# source realax.ml:1889:0
 const t63430_g = let
     t63431_ar = t11320_g(PCons(t63042_g, NIL))
     t63432_ar = t11326_g(PCons(t63040_g, NIL))
@@ -5481,7 +5481,7 @@ const t63430_g = let
     t63644_ar = (t63643_tp, t63642_tp)
     t9927_g(t63644_ar)
 end
-# source realax.ml:1948:1639027
+# source realax.ml:1948:0
 const t63645_evalres = let
     t63646_tp = t5809_g("hreal_inv:hreal->hreal")
     t63647_c = ("inv", t63646_tp)
@@ -5498,9 +5498,9 @@ const t63645_evalres = let
     t63658_d = t878_g(t4085_g, t63657_ar)
     nothing
 end
-# source realax.ml:1954:1639205
+# source realax.ml:1954:0
 const t63659_evalres = let
     t63660_d = t878_g(t4079_g, PCons("**", PCons("++", PCons("<<=", PCons("===", PCons("fn", PCons("afn", NIL)))))))
     nothing
 end
-# source realax.ml:1956:1639292
+# source realax.ml:1956:0
