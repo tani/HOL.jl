@@ -3,7 +3,6 @@
 # source drule.ml:17:221807
 # source drule.ml:24:222142
 function t7304_g(t7305_a)
-    Base.Experimental.@force_compile
     @nospecialize t7305_a
     l7306_asl = getfield((t7305_a), 1)
     l7307_c = getfield((t7305_a), 2)
@@ -13,10 +12,8 @@ function t7304_g(t7305_a)
     l7311_ax = new_axiom(t7310_ar)
     t7312_ar = ((t374_g))(l7306_asl)
     return t463_g((t7313_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7313_a
         return (t7314_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7314_a
             t7315_ar = ASSUME(t7313_a)
     return (((t6613_g))(t7314_a))(t7315_ar)
@@ -27,10 +24,8 @@ end
 const t7316_g = let
     l7317_andtm = t5809_g("(/\\)")
     (t7318_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7318_a
         return (t7319_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7319_a
             t7320_tp = (((t5853_g))(l7317_andtm))(t7318_a)
             t7321_ar = (t7320_tp, t7319_a)
@@ -42,10 +37,8 @@ end
 const t7322_g = let
     l7323_ortm = t5809_g("(\\/)")
     (t7324_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7324_a
         return (t7325_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7325_a
             t7326_tp = (((t5853_g))(l7323_ortm))(t7324_a)
             t7327_ar = (t7326_tp, t7325_a)
@@ -57,10 +50,8 @@ end
 const t7328_g = let
     l7329_atm = mk_const(("!", NIL))
     (t7330_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7330_a
         return (t7331_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7331_a
             t7332_ar = ABS(t7330_a, t7331_a)
             t7333_tp = type_of(t7330_a)
@@ -75,10 +66,8 @@ end
 const t7337_g = let
     l7338_atm = mk_const(("?", NIL))
     (t7339_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7339_a
         return (t7340_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7340_a
             t7341_ar = ABS(t7339_a, t7340_a)
             t7342_tp = type_of(t7339_a)
@@ -91,7 +80,6 @@ end
 end
 # source drule.ml:52:223161
 function t7346_g(t7347_a, t7348_a)
-    Base.Experimental.@force_compile
     @nospecialize t7347_a
     @nospecialize t7348_a
     t7349_ar = concl(t7348_a)
@@ -117,17 +105,14 @@ function t7346_g(t7347_a, t7348_a)
     return t7354_tryr
 end
 function t7346_g(t7358_a)
-    Base.Experimental.@force_compile
     @nospecialize t7358_a
     return (t7359_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7359_a
         return t7346_g(t7358_a, t7359_a)
 end
 end
 # source drule.ml:61:223543
 function t7360_g(t7361_a)
-    Base.Experimental.@force_compile
     @nospecialize t7361_a
     t7362_scrut = t7361_a
     t7363_m = nothing
@@ -157,13 +142,10 @@ end
 # source drule.ml:71:223963
 const t7366_g = let
     l7383_betas = (t7367_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7367_a
         return (t7368_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7368_a
             t7375_lv = t431_g(t7367_a, (t7369_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7369_a
                 l7370_l = getfield((t7369_a), 1)
                 l7371_t = getfield((t7369_a), 2)
@@ -175,10 +157,8 @@ end, (NIL, t7368_a))
             l7376_args = getfield((t7375_lv), 1)
             l7377_lam = getfield((t7375_lv), 2)
     return t463_g((t7378_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7378_a
                 return (t7379_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7379_a
                     t7380_lv = dest_abs(t7379_a)
                     l7381_v = getfield((t7380_lv), 1)
@@ -190,13 +170,10 @@ end
 end
     t7384_cell = MLRef(nothing)
     t7384_cell[] = (t7385_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7385_a
         return (t7386_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7386_a
             return (t7387_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7387_a
                 t7388_bl = is_var(t7386_a)
                 t7389_br = true
@@ -296,13 +273,11 @@ end
 end
 end
     (t7424_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7424_a
         l7425_bcs = getfield((t7424_a), 1)
         l7426_tmin = getfield((t7424_a), 2)
         l7427_tyin = getfield((t7424_a), 3)
         return (t7428_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7428_a
             t7429_ifr = nothing
             if (ml_eq(l7427_tyin, NIL))
@@ -346,10 +321,8 @@ end
 const t7437_g = let
     t7438_cell = MLRef(nothing)
     t7438_cell[] = (t7439_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7439_a
         return (t7440_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7440_a
             t7441_ifr = nothing
             if (ml_eq(t7439_a, 1))
@@ -366,13 +339,10 @@ end
 end
     t7446_cell = MLRef(nothing)
     t7446_cell[] = (t7447_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7447_a
         return (t7448_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7448_a
             return (t7449_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7449_a
                 t7450_bl = is_var(t7448_a)
                 t7451_br = true
@@ -471,13 +441,11 @@ end
 end
 end
     (t7485_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7485_a
         l7486_bcs = getfield((t7485_a), 1)
         l7487_tmin = getfield((t7485_a), 2)
         l7488_tyin = getfield((t7485_a), 3)
         return (t7489_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7489_a
             t7490_ifr = nothing
             if (ml_eq(l7488_tyin, NIL))
@@ -531,7 +499,6 @@ end
 end
 # source drule.ml:136:226561
 function t7505_g(t7506_a, t7507_a)
-    Base.Experimental.@force_compile
     @nospecialize t7506_a
     @nospecialize t7507_a
     l7510_i = t7506_a
@@ -559,7 +526,6 @@ function t7505_g(t7506_a, t7507_a)
                 t7518_ar = (((t301_g))(t7517_ar))(ml_snd)
                 l7519_tvs = t450_g(t7518_ar, l7509_tyin, NIL)
                 t7516_ifr = t653_g((t7520_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7520_a
                     l7521_tvs_ = type_vars_in_term(t7520_a)
                     t7522_ar = t790_g(l7519_tvs, l7521_tvs_)
@@ -578,7 +544,6 @@ end, l7514_hyps)
                 t7529_ar = (((t301_g))(t7528_ar))(ml_snd)
                 l7530_vs = t450_g(t7529_ar, l7508_tmin, NIL)
                 t7527_ifr = t653_g((t7531_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7531_a
                     l7532_vs_ = frees(t7531_a)
                     t7533_ar = t790_g(l7530_vs, l7532_vs_)
@@ -600,10 +565,8 @@ end, l7526_tyiirel)
     return t7513_ifr
 end
 function t7505_g(t7542_a)
-    Base.Experimental.@force_compile
     @nospecialize t7542_a
     return (t7543_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7543_a
         return t7505_g(t7542_a, t7543_a)
 end
@@ -611,13 +574,11 @@ end
 # source drule.ml:165:228033
 const t7544_g = let
     l7555_safe_inserta = (t7545_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7545_a
         l7548_n = t7545_a
         l7546_y = getfield((t7545_a), 1)
         l7547_x = getfield((t7545_a), 2)
         return (t7549_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7549_a
             t7550_tryr = nothing
             try
@@ -644,13 +605,11 @@ const t7544_g = let
 end
 end
     l7567_safe_insert = (t7556_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7556_a
         l7559_n = t7556_a
         l7557_y = getfield((t7556_a), 1)
         l7558_x = getfield((t7556_a), 2)
         return (t7560_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7560_a
             t7561_tryr = nothing
             try
@@ -678,25 +637,19 @@ end
 end
 end
     l7569_mk_dummy = (t7568_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7568_a
     return mk_var(("", t7568_a))
 end
     t7570_cell = MLRef(nothing)
     t7570_cell[] = (t7571_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7571_a
         return (t7572_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7572_a
             return (t7573_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7573_a
                 return (t7574_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7574_a
                     return (t7575_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7575_a
                         l7578_sofar = t7575_a
                         l7576_insts = getfield((t7575_a), 1)
@@ -855,10 +808,8 @@ end
 end
 end
     l7648_get_type_insts = (t7641_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7641_a
     return (((t450_g))((t7642_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7642_a
             l7643_t = getfield((t7642_a), 1)
             l7644_x = getfield((t7642_a), 2)
@@ -869,7 +820,6 @@ end
 end))(t7641_a)
 end
     l7681_separate_insts = (t7649_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7649_a
         t7650_ar = (((t301_g))(is_var))(ml_snd)
         t7651_lv = t653_g(t7650_ar, t7649_a)
@@ -880,11 +830,9 @@ end
             t7654_ifr = NIL
         else
             t7654_ifr = t450_g((t7655_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7655_a
                 l7656_p = getfield((t7655_a), 2)
                 return (t7657_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7657_a
                     t7658_lv = ((t1829_g))(l7656_p)
                     l7659_hop = getfield((t7658_lv), 1)
@@ -913,7 +861,6 @@ end, l7653_patterns, NIL)
         l7667_betacounts = t7654_ifr
         l7668_tyins = (((l7648_get_type_insts))(l7652_realinsts))(NIL)
         t7680_tp = t669_g((t7669_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7669_a
             l7670_t = getfield((t7669_a), 1)
             l7671_x = getfield((t7669_a), 2)
@@ -936,13 +883,10 @@ end, l7652_realinsts)
 end
     t7682_cell = MLRef(nothing)
     t7682_cell[] = (t7683_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7683_a
         return (t7684_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7684_a
             return (t7685_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7685_a
                 l7686_insts = getfield((t7685_a), 1)
                 l7687_homs = getfield((t7685_a), 2)
@@ -983,7 +927,6 @@ end
                         t7711_tryr = nothing
                         try
                             l7723_tmins = (((t339_g))((t7713_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7713_a
                                 t7714_tp = ((l7710_inst_fn))(t7713_a)
                                 t7715_tryr = nothing
@@ -1045,17 +988,14 @@ end))(l7709_afvs)
                                 t7735_ifr = nothing
                                 if (t592_g(is_var, l7726_pats))
                                     t7735_ifr = (((t339_g))((t7736_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7736_a
     return (t7736_a, t7736_a)
 end))(l7726_pats)
                                 else
                                     t7737_cell = MLRef(nothing)
                                     t7737_cell[] = (t7738_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7738_a
                                         return (t7739_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7739_a
                                             t7740_scrut = t7739_a
                                             t7741_m = nothing
@@ -1143,13 +1083,10 @@ end
 end
 end
     (t7777_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7777_a
         return (t7778_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7778_a
             return (t7779_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7779_a
                 l7780_pinsts_homs = ((((((t7570_cell[]))(t7777_a))(NIL))(t7778_a))(t7779_a))((NIL, NIL))
                 t7781_ar = ml_fst(l7780_pinsts_homs)
@@ -1163,10 +1100,8 @@ end
 # source drule.ml:294:233440
 const t7784_g = let
     l7794_augment1 = (t7785_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7785_a
         return (t7786_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7786_a
             l7787_s = getfield((t7786_a), 1)
             l7788_x = getfield((t7786_a), 2)
@@ -1187,10 +1122,8 @@ const t7784_g = let
 end
 end
     l7799_raw_augment_insts = (t7795_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7795_a
         return (t7796_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7796_a
             t7797_ar = ((l7794_augment1))(PCons(t7795_a, NIL))
             t7798_c = (((t339_g))(t7797_ar))(t7796_a)
@@ -1198,12 +1131,10 @@ end
 end
 end
     l7807_augment_insts = (t7800_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7800_a
         l7801_t = getfield((t7800_a), 1)
         l7802_v = getfield((t7800_a), 2)
         return (t7803_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7803_a
             l7804_t_ = vsubst(t7803_a, l7801_t)
             t7805_ifr = nothing
@@ -1223,16 +1154,12 @@ end
 end
     t7808_cell = MLRef(nothing)
     t7808_cell[] = (t7809_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7809_a
         return (t7810_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7810_a
             return (t7811_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7811_a
                 return (t7812_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7812_a
                     t7813_ifr = nothing
                     if (ml_eq(t7810_a, t7811_a))
@@ -1318,13 +1245,10 @@ end
 end
 end
     (t7843_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7843_a
         return (t7844_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7844_a
             return (t7845_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7845_a
                 t7846_tp = (((((t7808_cell[]))(t7843_a))(t7844_a))(t7845_a))(NIL)
     return (NIL, t7846_tp, NIL)
@@ -1335,10 +1259,8 @@ end
 # source drule.ml:332:234933
 const t7847_g = let
     l7857_augment1 = (t7848_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7848_a
         return (t7849_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7849_a
             l7850_s = getfield((t7849_a), 1)
             l7851_x = getfield((t7849_a), 2)
@@ -1359,10 +1281,8 @@ const t7847_g = let
 end
 end
     l7862_raw_augment_insts = (t7858_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7858_a
         return (t7859_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7859_a
             t7860_ar = ((l7857_augment1))(PCons(t7858_a, NIL))
             t7861_c = (((t339_g))(t7860_ar))(t7859_a)
@@ -1370,12 +1290,10 @@ end
 end
 end
     l7870_augment_insts = (t7863_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7863_a
         l7864_ty = getfield((t7863_a), 1)
         l7865_v = getfield((t7863_a), 2)
         return (t7866_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7866_a
             l7867_ty_ = type_subst(t7866_a, l7864_ty)
             t7868_ifr = nothing
@@ -1395,13 +1313,10 @@ end
 end
     t7871_cell = MLRef(nothing)
     t7871_cell[] = (t7872_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7872_a
         return (t7873_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7873_a
             return (t7874_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7874_a
                 t7875_ifr = nothing
                 if (ml_eq(t7872_a, t7873_a))
@@ -1472,12 +1387,10 @@ end
 # source drule.ml:368:236314
 const t7893_g = let
     l7908_augment_tyinsts = (t7894_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7894_a
         l7895_s = getfield((t7894_a), 1)
         l7896_t = getfield((t7894_a), 2)
         return (t7897_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7897_a
             t7898_ar = inst(t7897_a, l7895_s)
             l7899_sty = type_of(t7898_ar)
@@ -1485,7 +1398,6 @@ const t7893_g = let
             l7901_tty = type_of(t7900_ar)
             l7902_tyinsts_ = ((((t7847_g))(l7899_sty))(l7901_tty))(NIL)
             t7907_ar = (((t339_g))((t7903_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7903_a
                 l7904_ty = getfield((t7903_a), 1)
                 l7905_v = getfield((t7903_a), 2)
@@ -1496,10 +1408,8 @@ end))(t7897_a)
 end
 end
     l7918_augment1 = (t7909_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7909_a
         return (t7910_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7910_a
             l7911_s = getfield((t7910_a), 1)
             l7912_x = getfield((t7910_a), 2)
@@ -1520,10 +1430,8 @@ end
 end
 end
     l7926_raw_augment_insts = (t7919_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7919_a
         return (t7920_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7920_a
             l7921_tminsts = getfield((t7920_a), 1)
             l7922_tyinsts = getfield((t7920_a), 2)
@@ -1534,17 +1442,14 @@ end
 end
 end
     l7945_augment_insts = (t7927_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7927_a
         l7928_t = getfield((t7927_a), 1)
         l7929_v = getfield((t7927_a), 2)
         return (t7930_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7930_a
             l7931_tminsts = getfield((t7930_a), 1)
             l7932_tyinsts = getfield((t7930_a), 2)
             l7938_tminsts_ = (((t339_g))((t7933_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7933_a
                 l7934_t = getfield((t7933_a), 1)
                 l7935_v = getfield((t7933_a), 2)
@@ -1573,13 +1478,10 @@ end
 end
     t7946_cell = MLRef(nothing)
     t7946_cell[] = (t7947_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7947_a
         return (t7948_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7948_a
             return (t7949_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7949_a
                 l7952_sofar = t7949_a
                 l7950_tminsts = getfield((t7949_a), 1)
@@ -1676,13 +1578,10 @@ end
 end
 end
     (t7988_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7988_a
         return (t7989_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7989_a
             return (t7990_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7990_a
                 l7991_it = getfield((t7990_a), 1)
                 l7992_tminsts = getfield((t7990_a), 2)
@@ -1698,10 +1597,8 @@ end
 # source drule.ml:419:238549
 const t7997_g = let
     l8008_tryalpha = (t7998_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7998_a
         return (t7999_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7999_a
             t8000_tryr = nothing
             try
@@ -1738,10 +1635,8 @@ end
 end
     t8009_cell = MLRef(nothing)
     t8009_cell[] = (t8010_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8010_a
         return (t8011_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8011_a
             t8012_ifr = nothing
             if (ml_eq(t8010_a, NIL))
@@ -1758,7 +1653,6 @@ end
                     t8021_tryr = nothing
                     try
                         t8025_lv = t710_g((t8023_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8023_a
                             l8024_x = getfield((t8023_a), 2)
     return ml_eq(l8024_x, l8019_vn)
@@ -1829,13 +1723,10 @@ end
 const t8048_initres = let
     t8049_cell = MLRef(nothing)
     t8049_cell[] = (t8050_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8050_a
         return (t8051_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8051_a
             return (t8052_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8052_a
                 t8053_tryr = nothing
                 try
@@ -1894,10 +1785,8 @@ end
 end
 end
     l8111_PART_MATCH = (t8078_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8078_a
         return (t8079_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8079_a
             l8080_sth = ((t6839_g))(t8079_a)
             l8081_bod = concl(l8080_sth)
@@ -1915,7 +1804,6 @@ end
             end
             l8089_lconsts = t8084_ifr
     return (t8090_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8090_a
                 l8091_bvms = ((((t8049_cell[]))(t8090_a))(l8082_pbod))(NIL)
                 l8092_abod = (((t7997_g))(l8091_bvms))(l8081_bod)
@@ -1968,10 +1856,8 @@ end
 end
 end
     l8154_GEN_PART_MATCH = (t8112_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8112_a
         return (t8113_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8113_a
             l8114_sth = ((t6839_g))(t8113_a)
             l8115_bod = concl(l8114_sth)
@@ -1993,7 +1879,6 @@ end
             t8126_ar = t796_g(t8125_ar, t8124_ar)
             l8127_fvs = t796_g(t8126_ar, l8123_lconsts)
     return (t8128_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8128_a
                 l8129_bvms = ((((t8049_cell[]))(t8128_a))(l8116_pbod))(NIL)
                 l8130_abod = (((t7997_g))(l8129_bvms))(l8115_bod)
@@ -2010,10 +1895,8 @@ end
                 t8136_ar = (((t6920_g))(l8127_fvs))(l8133_ath)
                 l8137_eth = (((t7437_g))(l8135_insts))(t8136_ar)
                 l8141_fth = t450_g((t8138_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8138_a
                     return (t8139_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8139_a
                         t8140_ar = t6831_g(t8139_a)
     return ml_snd(t8140_ar)
@@ -2065,7 +1948,6 @@ const t8158_g = getfield(t8048_initres, 1)
 const t8159_g = getfield(t8048_initres, 2)
 # source drule.ml:501:242009
 function t8160_g(t8161_a)
-    Base.Experimental.@force_compile
     @nospecialize t8161_a
     t8162_tryr = nothing
     try
@@ -2109,7 +1991,6 @@ function t8160_g(t8161_a)
     t8185_ar = (((t301_g))(ml_fst))(t2143_g)
     l8186_match_fun = (((t8158_g))(t8185_ar))(l8184_sth)
     return (t8187_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8187_a
         t8188_tryr = nothing
         try
@@ -2134,7 +2015,6 @@ end
 const t8193_g = let
     t8194_cell = MLRef(nothing)
     t8194_cell[] = (t8195_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8195_a
         t8196_ifr = nothing
         if (ml_eq(t8195_a, 1))
@@ -2150,10 +2030,8 @@ const t8193_g = let
 end
     t8201_cell = MLRef(nothing)
     t8201_cell[] = (t8202_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8202_a
         return (t8203_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8203_a
             t8204_ifr = nothing
             if (is_abs(t8203_a))
@@ -2226,7 +2104,6 @@ end
 end
     l8228_BETA_VAR = t8201_cell[]
     l8241_GINST = (t8229_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8229_a
         t8230_ar = hyp(t8229_a)
         t8231_ar = freesl(t8230_ar)
@@ -2242,7 +2119,6 @@ end
     return INST(t8240_ar, t8229_a)
 end
     (t8242_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8242_a
         t8243_ar = (((t301_g))(l8241_GINST))(t6839_g)
         l8244_thl = (((t339_g))(t8243_ar))(t8242_a)
@@ -2257,20 +2133,16 @@ end
         t8253_ar = t842_g(l8249_preds, t8252_ar)
         l8254_ass_list = t842_g(l8250_pats, t8253_ar)
         l8257_mnet = t450_g((t8255_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8255_a
             return (t8256_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8256_a
     return ((((t2472_g))(NIL))((t8255_a, t8255_a)))(t8256_a)
 end
 end, l8250_pats, t2471_g)
         l8263_look_fn = (t8258_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8258_a
             t8259_ar = (((t2596_g))(t8258_a))(l8257_mnet)
     return t669_g((t8260_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8260_a
                 t8261_ar = (((t7544_g))(NIL))(t8260_a)
                 t8262_ifr = nothing
@@ -2283,13 +2155,10 @@ end, l8250_pats, t2471_g)
 end, t8259_ar)
 end
     return (t8264_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8264_a
             return (t8265_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8265_a
                 l8271_pred = (t8266_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8266_a
                     t8267_ar = ((l8263_look_fn))(t8266_a)
                     t8268_ar = ml_eq(t8267_ar, NIL)
@@ -2338,7 +2207,6 @@ end
 end
 # source drule.ml:575:245373
 function t8298_g(t8299_a)
-    Base.Experimental.@force_compile
     @nospecialize t8299_a
     t8300_lv = ((t2146_g))(t8299_a)
     l8301_avs = getfield((t8300_lv), 1)
@@ -2381,10 +2249,8 @@ function t8298_g(t8299_a)
     l8316_def = mk_eq((l8310_lv, l8315_rtm))
     l8317_th1 = new_basic_definition(l8316_def)
     l8324_th2 = t463_g((t8318_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8318_a
         return (t8319_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8319_a
             l8320_ith = t5860_g(t8319_a, t8318_a)
             t8321_ar = concl(l8320_ith)

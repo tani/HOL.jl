@@ -6,7 +6,6 @@ const t17462_g = let
 end
 # source firstorder.ml:19:491877
 function t17463_g(t17464_a, t17465_a, t17466_a)
-    Base.Experimental.@force_compile
     @nospecialize t17464_a
     @nospecialize t17465_a
     @nospecialize t17466_a
@@ -14,20 +13,16 @@ function t17463_g(t17464_a, t17465_a, t17466_a)
     return ((t17465_a))(t17467_ar)
 end
 function t17463_g(t17468_a)
-    Base.Experimental.@force_compile
     @nospecialize t17468_a
     return (t17469_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17469_a
         return (t17470_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17470_a
         return t17463_g(t17468_a, t17469_a, t17470_a)
 end
 end
 end
 function t17471_g(t17472_a, t17473_a, t17474_a)
-    Base.Experimental.@force_compile
     @nospecialize t17472_a
     @nospecialize t17473_a
     @nospecialize t17474_a
@@ -35,35 +30,28 @@ function t17471_g(t17472_a, t17473_a, t17474_a)
     return ((t17472_a))(t17475_ar)
 end
 function t17471_g(t17476_a)
-    Base.Experimental.@force_compile
     @nospecialize t17476_a
     return (t17477_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17477_a
         return (t17478_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17478_a
         return t17471_g(t17476_a, t17477_a, t17478_a)
 end
 end
 end
 function t17479_g(t17480_a, t17481_a)
-    Base.Experimental.@force_compile
     @nospecialize t17480_a
     @nospecialize t17481_a
     return t17480_a
 end
 function t17479_g(t17482_a)
-    Base.Experimental.@force_compile
     @nospecialize t17482_a
     return (t17483_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17483_a
         return t17479_g(t17482_a, t17483_a)
 end
 end
 function t17484_g(t17485_a, t17486_a)
-    Base.Experimental.@force_compile
     @nospecialize t17485_a
     @nospecialize t17486_a
     t17487_scrut = t17485_a
@@ -89,16 +77,13 @@ function t17484_g(t17485_a, t17486_a)
     return t17488_m
 end
 function t17484_g(t17491_a)
-    Base.Experimental.@force_compile
     @nospecialize t17491_a
     return (t17492_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17492_a
         return t17484_g(t17491_a, t17492_a)
 end
 end
 function t17493_g(t17494_a, t17495_a)
-    Base.Experimental.@force_compile
     @nospecialize t17494_a
     @nospecialize t17495_a
     l17496_x = getfield((t17495_a), 1)
@@ -108,38 +93,30 @@ function t17493_g(t17494_a, t17495_a)
     return (t17499_tp, t17498_tp)
 end
 function t17493_g(t17500_a)
-    Base.Experimental.@force_compile
     @nospecialize t17500_a
     return (t17501_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17501_a
         return t17493_g(t17500_a, t17501_a)
 end
 end
 function t17502_g(t17503_a, t17504_a)
-    Base.Experimental.@force_compile
     @nospecialize t17503_a
     @nospecialize t17504_a
     return PCons(t17503_a, t17504_a)
 end
 function t17502_g(t17505_a)
-    Base.Experimental.@force_compile
     @nospecialize t17505_a
     return (t17506_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17506_a
         return t17502_g(t17505_a, t17506_a)
 end
 end
 function t17507_g(t17508_a)
-    Base.Experimental.@force_compile
     @nospecialize t17508_a
     t17509_cell = MLRef(nothing)
     t17509_cell[] = (t17510_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17510_a
         return (t17511_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17511_a
             t17512_m = nothing
             t17513_md = false
@@ -169,17 +146,13 @@ end
     return (((t17509_cell[]))(NIL))(t17508_a)
 end
 function t17517_g(t17518_a)
-    Base.Experimental.@force_compile
     @nospecialize t17518_a
     t17519_cell = MLRef(nothing)
     t17519_cell[] = (t17520_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17520_a
         return (t17521_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17521_a
             return (t17522_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17522_a
                 t17523_m = nothing
                 t17524_md = false
@@ -224,16 +197,13 @@ end
     return (((t17519_cell[]))(NIL))(t17518_a)
 end
 function t17532_g(t17533_a, t17534_a, t17535_a)
-    Base.Experimental.@force_compile
     @nospecialize t17533_a
     @nospecialize t17534_a
     @nospecialize t17535_a
     t17536_cell = MLRef(nothing)
     t17536_cell[] = (t17537_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17537_a
         return (t17538_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17538_a
             t17539_m = nothing
             t17540_md = false
@@ -276,30 +246,23 @@ end
     return (((t17536_cell[]))(NIL))((t17533_a, t17535_a))
 end
 function t17532_g(t17548_a)
-    Base.Experimental.@force_compile
     @nospecialize t17548_a
     return (t17549_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17549_a
         return (t17550_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17550_a
         return t17532_g(t17548_a, t17549_a, t17550_a)
 end
 end
 end
 function t17551_g(t17552_a)
-    Base.Experimental.@force_compile
     @nospecialize t17552_a
     t17553_cell = MLRef(nothing)
     t17553_cell[] = (t17554_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17554_a
         return (t17555_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17555_a
             return (t17556_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17556_a
                 t17557_m = nothing
                 t17558_md = false
@@ -340,31 +303,25 @@ end
     return (((t17553_cell[]))(NIL))(t17552_a)
 end
 function t17564_g(t17565_a, t17566_a)
-    Base.Experimental.@force_compile
     @nospecialize t17565_a
     @nospecialize t17566_a
     t17567_ar = (((t17551_g))(t17565_a))(t17566_a)
     return ml_fst(t17567_ar)
 end
 function t17564_g(t17568_a)
-    Base.Experimental.@force_compile
     @nospecialize t17568_a
     return (t17569_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17569_a
         return t17564_g(t17568_a, t17569_a)
 end
 end
 function t17570_g(t17571_a, t17572_a)
-    Base.Experimental.@force_compile
     @nospecialize t17571_a
     @nospecialize t17572_a
     t17573_cell = MLRef(nothing)
     t17573_cell[] = (t17574_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17574_a
         return (t17575_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17575_a
             t17576_m = nothing
             t17577_md = false
@@ -400,26 +357,21 @@ end
     return (((t17573_cell[]))(0))(t17572_a)
 end
 function t17570_g(t17582_a)
-    Base.Experimental.@force_compile
     @nospecialize t17582_a
     return (t17583_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17583_a
         return t17570_g(t17582_a, t17583_a)
 end
 end
 function t17584_g(t17585_a, t17586_a)
-    Base.Experimental.@force_compile
     @nospecialize t17585_a
     @nospecialize t17586_a
     t17587_ar = ml_list_map(t17585_a, t17586_a)
     return ml_list_concat(t17587_ar)
 end
 function t17584_g(t17588_a)
-    Base.Experimental.@force_compile
     @nospecialize t17588_a
     return (t17589_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17589_a
         return t17584_g(t17588_a, t17589_a)
 end
@@ -428,7 +380,6 @@ const t17590_g = let
     (((ml_curried(ml_list_fold_left, 3)))(ml_curried(ml_fadd, 2)))(0.0)
 end
 function t17591_g(t17592_a)
-    Base.Experimental.@force_compile
     @nospecialize t17592_a
     t17593_m = nothing
     t17594_md = false
@@ -462,7 +413,6 @@ function t17591_g(t17592_a)
     return t17593_m
 end
 function t17598_g(t17599_a, t17600_a)
-    Base.Experimental.@force_compile
     @nospecialize t17599_a
     @nospecialize t17600_a
     t17601_scrut = t17599_a
@@ -497,16 +447,13 @@ function t17598_g(t17599_a, t17600_a)
     return t17602_m
 end
 function t17598_g(t17608_a)
-    Base.Experimental.@force_compile
     @nospecialize t17608_a
     return (t17609_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17609_a
         return t17598_g(t17608_a, t17609_a)
 end
 end
 function t17610_g(t17611_a, t17612_a)
-    Base.Experimental.@force_compile
     @nospecialize t17611_a
     @nospecialize t17612_a
     t17613_scrut = t17611_a
@@ -540,16 +487,13 @@ function t17610_g(t17611_a, t17612_a)
     return t17614_m
 end
 function t17610_g(t17619_a)
-    Base.Experimental.@force_compile
     @nospecialize t17619_a
     return (t17620_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17620_a
         return t17610_g(t17619_a, t17620_a)
 end
 end
 function t17621_g(t17622_a, t17623_a)
-    Base.Experimental.@force_compile
     @nospecialize t17622_a
     @nospecialize t17623_a
     t17624_m = nothing
@@ -585,25 +529,20 @@ function t17621_g(t17622_a, t17623_a)
     return t17624_m
 end
 function t17621_g(t17630_a)
-    Base.Experimental.@force_compile
     @nospecialize t17630_a
     return (t17631_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17631_a
         return t17621_g(t17630_a, t17631_a)
 end
 end
 function t17632_g(t17633_a, t17634_a)
-    Base.Experimental.@force_compile
     @nospecialize t17633_a
     @nospecialize t17634_a
     return (((ml_curried(ml_list_fold_left, 3)))((t17635_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17635_a
         l17636_acc = getfield((t17635_a), 1)
         l17637_ys = getfield((t17635_a), 2)
         return (t17638_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17638_a
             t17639_lv = (((t17633_a))(l17636_acc))(t17638_a)
             l17640_acc_ = getfield((t17639_lv), 1)
@@ -613,24 +552,19 @@ end
 end))((t17634_a, NIL))
 end
 function t17632_g(t17642_a)
-    Base.Experimental.@force_compile
     @nospecialize t17642_a
     return (t17643_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17643_a
         return t17632_g(t17642_a, t17643_a)
 end
 end
 function t17644_g(t17645_a, t17646_a, t17647_a)
-    Base.Experimental.@force_compile
     @nospecialize t17645_a
     @nospecialize t17646_a
     @nospecialize t17647_a
     return ml_list_fold_right((t17648_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17648_a
         return (t17649_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17649_a
             l17650_acc = getfield((t17649_a), 1)
             l17651_ys = getfield((t17649_a), 2)
@@ -642,20 +576,16 @@ end
 end, t17647_a, (t17646_a, NIL))
 end
 function t17644_g(t17655_a)
-    Base.Experimental.@force_compile
     @nospecialize t17655_a
     return (t17656_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17656_a
         return (t17657_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17657_a
         return t17644_g(t17655_a, t17656_a, t17657_a)
 end
 end
 end
 function t17658_g(t17659_a, t17660_a, t17661_a)
-    Base.Experimental.@force_compile
     @nospecialize t17659_a
     @nospecialize t17660_a
     @nospecialize t17661_a
@@ -666,20 +596,16 @@ function t17658_g(t17659_a, t17660_a, t17661_a)
     return (l17663_sf, t17665_tp)
 end
 function t17658_g(t17666_a)
-    Base.Experimental.@force_compile
     @nospecialize t17666_a
     return (t17667_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17667_a
         return (t17668_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17668_a
         return t17658_g(t17666_a, t17667_a, t17668_a)
 end
 end
 end
 function t17669_g(t17670_a, t17671_a)
-    Base.Experimental.@force_compile
     @nospecialize t17670_a
     @nospecialize t17671_a
     t17672_m = nothing
@@ -727,24 +653,19 @@ function t17669_g(t17670_a, t17671_a)
     return t17672_m
 end
 function t17669_g(t17681_a)
-    Base.Experimental.@force_compile
     @nospecialize t17681_a
     return (t17682_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17682_a
         return t17669_g(t17681_a, t17682_a)
 end
 end
 function t17683_g(t17684_a, t17685_a)
-    Base.Experimental.@force_compile
     @nospecialize t17684_a
     @nospecialize t17685_a
     t17686_cell = MLRef(nothing)
     t17686_cell[] = (t17687_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17687_a
         return (t17688_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17688_a
             t17689_m = nothing
             t17690_md = false
@@ -785,10 +706,8 @@ end
     return (((t17686_cell[]))(false))(t17685_a)
 end
 function t17683_g(t17695_a)
-    Base.Experimental.@force_compile
     @nospecialize t17695_a
     return (t17696_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17696_a
         return t17683_g(t17695_a, t17696_a)
 end
@@ -798,7 +717,6 @@ const t17697_initres = let
     l17698_vstore = ml_ref(NIL)
     l17699_vcounter = ml_ref(0)
     l17704_inc_vcounter = (t17700_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17700_a
         l17701_n = ml_deref(l17699_vcounter)
         l17702_m = ml_iadd(l17701_n, 1)
@@ -806,13 +724,11 @@ const t17697_initres = let
     return l17701_n
 end
     l17707_reset_vars = (t17705_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17705_a
         t17706_disc = ml_assign!(l17698_vstore, NIL)
     return ml_assign!(l17699_vcounter, 0)
 end
     l17722_fol_of_var = (t17708_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17708_a
         t17709_tryr = nothing
         try
@@ -851,15 +767,12 @@ end
 const t17726_g = getfield(t17697_initres, 1)
 const t17727_g = getfield(t17697_initres, 2)
 function t17728_g(t17729_a)
-    Base.Experimental.@force_compile
     @nospecialize t17729_a
     l17730_next = ml_ref(-1)
     l17731_store = ml_ref(NIL)
     return (t17732_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17732_a
         return (t17733_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17733_a
             t17734_tryr = nothing
             try
@@ -876,10 +789,8 @@ function t17728_g(t17729_a)
                             t17739_ifr = ml_deref(l17730_next)
                         else
                             t17739_ifr = t450_g((t17740_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17740_a
                                 return (t17741_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17741_a
                                     t17742_c = hyp(t17740_a)
                                     t17743_c = concl(t17740_a)
@@ -917,7 +828,6 @@ const t17758_g = getfield(t17753_initres, 1)
 const t17759_g = getfield(t17753_initres, 2)
 const t17760_g = getfield(t17753_initres, 3)
 function t17761_g(t17762_a, t17763_a, t17764_a)
-    Base.Experimental.@force_compile
     @nospecialize t17762_a
     @nospecialize t17763_a
     @nospecialize t17764_a
@@ -949,20 +859,16 @@ function t17761_g(t17762_a, t17763_a, t17764_a)
     return t17768_ifr
 end
 function t17761_g(t17777_a)
-    Base.Experimental.@force_compile
     @nospecialize t17777_a
     return (t17778_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17778_a
         return (t17779_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17779_a
         return t17761_g(t17777_a, t17778_a, t17779_a)
 end
 end
 end
 function t17780_g(t17781_a, t17782_a, t17783_a)
-    Base.Experimental.@force_compile
     @nospecialize t17781_a
     @nospecialize t17782_a
     @nospecialize t17783_a
@@ -981,20 +887,16 @@ function t17780_g(t17781_a, t17782_a, t17783_a)
     return t17787_ifr
 end
 function t17780_g(t17791_a)
-    Base.Experimental.@force_compile
     @nospecialize t17791_a
     return (t17792_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17792_a
         return (t17793_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17793_a
         return t17780_g(t17791_a, t17792_a, t17793_a)
 end
 end
 end
 function t17794_g(t17795_a, t17796_a, t17797_a)
-    Base.Experimental.@force_compile
     @nospecialize t17795_a
     @nospecialize t17796_a
     @nospecialize t17797_a
@@ -1020,20 +922,16 @@ function t17794_g(t17795_a, t17796_a, t17797_a)
     return t17798_tryr
 end
 function t17794_g(t17806_a)
-    Base.Experimental.@force_compile
     @nospecialize t17806_a
     return (t17807_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17807_a
         return (t17808_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17808_a
         return t17794_g(t17806_a, t17807_a, t17808_a)
 end
 end
 end
 function t17809_g(t17810_a, t17811_a, t17812_a)
-    Base.Experimental.@force_compile
     @nospecialize t17810_a
     @nospecialize t17811_a
     @nospecialize t17812_a
@@ -1099,20 +997,16 @@ function t17809_g(t17810_a, t17811_a, t17812_a)
     return t17813_tryr
 end
 function t17809_g(t17839_a)
-    Base.Experimental.@force_compile
     @nospecialize t17839_a
     return (t17840_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17840_a
         return (t17841_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17841_a
         return t17809_g(t17839_a, t17840_a, t17841_a)
 end
 end
 end
 function t17842_g(t17844_a, t17845_a, t17846_a)
-    Base.Experimental.@force_compile
     @nospecialize t17844_a
     @nospecialize t17845_a
     @nospecialize t17846_a
@@ -1143,20 +1037,16 @@ function t17842_g(t17844_a, t17845_a, t17846_a)
     return t17848_m
 end
 function t17842_g(t17853_a)
-    Base.Experimental.@force_compile
     @nospecialize t17853_a
     return (t17854_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17854_a
         return (t17855_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17855_a
         return t17842_g(t17853_a, t17854_a, t17855_a)
 end
 end
 end
 function t17843_g(t17856_a, t17857_a)
-    Base.Experimental.@force_compile
     @nospecialize t17856_a
     @nospecialize t17857_a
     l17858_f = getfield((t17857_a), 1)
@@ -1177,16 +1067,13 @@ function t17843_g(t17856_a, t17857_a)
     return t1818_g(t17871_ar)
 end
 function t17843_g(t17872_a)
-    Base.Experimental.@force_compile
     @nospecialize t17872_a
     return (t17873_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17873_a
         return t17843_g(t17872_a, t17873_a)
 end
 end
 function t17874_g(t17875_a, t17876_a)
-    Base.Experimental.@force_compile
     @nospecialize t17875_a
     @nospecialize t17876_a
     l17877_p = getfield((t17876_a), 1)
@@ -1203,23 +1090,19 @@ function t17874_g(t17875_a, t17876_a)
     return t17879_ifr
 end
 function t17874_g(t17883_a)
-    Base.Experimental.@force_compile
     @nospecialize t17883_a
     return (t17884_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17884_a
         return t17874_g(t17883_a, t17884_a)
 end
 end
 const t17885_g = let
     l17898_eqt = (t17886_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17886_a
         l17887_a1 = getfield((t17886_a), 1)
         l17888_b1 = getfield((getfield((t17886_a), 2)), 1)
         l17889_c1 = getfield((getfield((t17886_a), 2)), 2)
         return (t17890_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17890_a
             l17891_a2 = getfield((t17890_a), 1)
             l17892_b2 = getfield((getfield((t17890_a), 2)), 1)
@@ -1239,19 +1122,14 @@ end
 end
     t17899_cell = MLRef(nothing)
     t17899_cell[] = (t17900_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17900_a
         return (t17901_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17901_a
             return (t17902_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17902_a
                 return (t17903_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17903_a
                     return (t17904_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17904_a
                         t17905_scrut = t17903_a
                         t17906_m = nothing
@@ -1288,7 +1166,6 @@ end
 end
 end
     l17930_fol_of_hol_clause = (t17916_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17916_a
         t17917_ar = hyp(t17916_a)
         l17918_lconsts = freesl(t17917_ar)
@@ -1299,7 +1176,6 @@ end
         l17923_basics = ((((((t17899_cell[]))(0))(t17916_a))(NIL))(l17922_flits))(NIL)
         t17926_ifr = nothing
         if (t592_g((t17924_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17924_a
             l17925_p = getfield((t17924_a), 1)
     return ml_lt(l17925_p, 0)
@@ -1314,7 +1190,6 @@ end, l17922_flits))
     return t17926_ifr
 end
     (t17931_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17931_a
         t17932_ar = ((t1586_g))(l17898_eqt)
         t17933_ar = (((t301_g))(t17932_ar))(l17930_fol_of_hol_clause)
@@ -1324,7 +1199,6 @@ end
         t17937_ar = (((t339_g))(t17936_ar))(l17934_rawrules)
         l17938_prs = t918_g(t17937_ar)
         l17945_prules = (((t339_g))((t17939_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17939_a
             t17940_ar = ((ml_curried(ml_eq, 2)))(t17939_a)
             t17941_ar = (((t301_g))(t17940_ar))(ml_fst)
@@ -1334,11 +1208,9 @@ end
     return (t17939_a, t17944_tp)
 end))(l17938_prs)
         l17952_srules = t889_g((t17946_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17946_a
             l17947_p = getfield((t17946_a), 1)
             return (t17948_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t17948_a
                 l17949_q = getfield((t17948_a), 1)
                 t17950_ar = ml_iabs(l17949_q)

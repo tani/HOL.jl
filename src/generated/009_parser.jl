@@ -5,6 +5,7 @@ struct _E22 <: MLException end
 const _Es23 = _E22()
 ml_tag(::_E22) = 1000001
 ml_fields(::_E22) = ()
+ml_exn_name(::_E22) = "Noparse"
 mutable struct _C24
     f1;
 end
@@ -23,7 +24,6 @@ end
 # source parser.ml:23:157014
 # source parser.ml:25:157025
 function t4740_g(t4741_a, t4742_a, t4743_a)
-    Base.Experimental.@force_compile
     @nospecialize t4741_a
     @nospecialize t4742_a
     @nospecialize t4743_a
@@ -44,13 +44,10 @@ function t4740_g(t4741_a, t4742_a, t4743_a)
     return t4744_tryr
 end
 function t4740_g(t4747_a)
-    Base.Experimental.@force_compile
     @nospecialize t4747_a
     return (t4748_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4748_a
         return (t4749_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4749_a
         return t4740_g(t4747_a, t4748_a, t4749_a)
 end
@@ -58,7 +55,6 @@ end
 end
 # source parser.ml:29:157114
 function t4750_g(t4751_a, t4752_a, t4753_a)
-    Base.Experimental.@force_compile
     @nospecialize t4751_a
     @nospecialize t4752_a
     @nospecialize t4753_a
@@ -71,13 +67,10 @@ function t4750_g(t4751_a, t4752_a, t4753_a)
     return ((l4755_result1, l4758_result2), l4759_rest2)
 end
 function t4750_g(t4760_a)
-    Base.Experimental.@force_compile
     @nospecialize t4760_a
     return (t4761_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4761_a
         return (t4762_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4762_a
         return t4750_g(t4760_a, t4761_a, t4762_a)
 end
@@ -85,7 +78,6 @@ end
 end
 # source parser.ml:34:157254
 function t4763_g(t4764_a, t4765_a)
-    Base.Experimental.@force_compile
     @nospecialize t4764_a
     @nospecialize t4765_a
     t4766_tryr = nothing
@@ -111,17 +103,14 @@ function t4763_g(t4764_a, t4765_a)
     return t4766_tryr
 end
 function t4763_g(t4775_a)
-    Base.Experimental.@force_compile
     @nospecialize t4775_a
     return (t4776_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4776_a
         return t4763_g(t4775_a, t4776_a)
 end
 end
 # source parser.ml:40:157417
 function t4777_g(t4778_a, t4779_a, t4780_a)
-    Base.Experimental.@force_compile
     @nospecialize t4778_a
     @nospecialize t4779_a
     @nospecialize t4780_a
@@ -132,13 +121,10 @@ function t4777_g(t4778_a, t4779_a, t4780_a)
     return (t4784_tp, l4783_rest)
 end
 function t4777_g(t4785_a)
-    Base.Experimental.@force_compile
     @nospecialize t4785_a
     return (t4786_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4786_a
         return (t4787_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4787_a
         return t4777_g(t4785_a, t4786_a, t4787_a)
 end
@@ -146,7 +132,6 @@ end
 end
 # source parser.ml:44:157509
 function t4788_g(t4789_a, t4790_a, t4791_a)
-    Base.Experimental.@force_compile
     @nospecialize t4789_a
     @nospecialize t4790_a
     @nospecialize t4791_a
@@ -168,13 +153,10 @@ function t4788_g(t4789_a, t4790_a, t4791_a)
     return t4792_tryr
 end
 function t4788_g(t4796_a)
-    Base.Experimental.@force_compile
     @nospecialize t4796_a
     return (t4797_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4797_a
         return (t4798_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4798_a
         return t4788_g(t4796_a, t4797_a, t4798_a)
 end
@@ -182,7 +164,6 @@ end
 end
 # source parser.ml:48:157599
 function t4799_g(t4800_a, t4801_a, t4802_a)
-    Base.Experimental.@force_compile
     @nospecialize t4800_a
     @nospecialize t4801_a
     @nospecialize t4802_a
@@ -192,7 +173,6 @@ function t4799_g(t4800_a, t4801_a, t4802_a)
     t4809_ar = ((t4763_g))(t4808_ar)
     t4810_ar = (((t4750_g))(t4800_a))(t4809_ar)
     return (((t4777_g))(t4810_ar))((t4803_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4803_a
         l4804_h = getfield((t4803_a), 1)
         l4805_t = getfield((t4803_a), 2)
@@ -200,13 +180,10 @@ function t4799_g(t4800_a, t4801_a, t4802_a)
 end)
 end
 function t4799_g(t4811_a)
-    Base.Experimental.@force_compile
     @nospecialize t4811_a
     return (t4812_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4812_a
         return (t4813_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4813_a
         return t4799_g(t4811_a, t4812_a, t4813_a)
 end
@@ -214,13 +191,11 @@ end
 end
 # source parser.ml:51:157696
 function t4814_g(t4815_a)
-    Base.Experimental.@force_compile
     @nospecialize t4815_a
     return (NIL, t4815_a)
 end
 # source parser.ml:53:157728
 function t4816_g(t4817_a, t4818_a, t4819_a)
-    Base.Experimental.@force_compile
     @nospecialize t4817_a
     @nospecialize t4818_a
     @nospecialize t4819_a
@@ -228,13 +203,10 @@ function t4816_g(t4817_a, t4818_a, t4819_a)
     return (((t4740_g))(t4820_ar))(t4814_g)
 end
 function t4816_g(t4821_a)
-    Base.Experimental.@force_compile
     @nospecialize t4821_a
     return (t4822_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4822_a
         return (t4823_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4823_a
         return t4816_g(t4821_a, t4822_a, t4823_a)
 end
@@ -242,7 +214,6 @@ end
 end
 # source parser.ml:56:157790
 function t4824_g(t4825_a, t4826_a, t4827_a, t4828_a)
-    Base.Experimental.@force_compile
     @nospecialize t4825_a
     @nospecialize t4826_a
     @nospecialize t4827_a
@@ -252,7 +223,6 @@ function t4824_g(t4825_a, t4826_a, t4827_a, t4828_a)
     t4842_ar = ((t4763_g))(t4841_ar)
     t4843_ar = (((t4750_g))(t4825_a))(t4842_ar)
     return (((t4777_g))(t4843_ar))((t4829_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4829_a
         l4830_x = getfield((t4829_a), 1)
         l4831_opxs = getfield((t4829_a), 2)
@@ -262,13 +232,10 @@ function t4824_g(t4825_a, t4826_a, t4827_a, t4828_a)
         t4835_ar = ((t374_g))(l4834_xs)
         t4836_ar = ((t374_g))(l4833_ops)
     return t488_g((t4837_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4837_a
             return (t4838_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4838_a
                 return (t4839_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4839_a
     return ((((t4827_a))(t4837_a))(t4839_a))(t4838_a)
 end
@@ -277,16 +244,12 @@ end, t4836_ar, t4835_ar, l4830_x)
 end)
 end
 function t4824_g(t4844_a)
-    Base.Experimental.@force_compile
     @nospecialize t4844_a
     return (t4845_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4845_a
         return (t4846_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4846_a
         return (t4847_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4847_a
         return t4824_g(t4844_a, t4845_a, t4846_a, t4847_a)
 end
@@ -295,7 +258,6 @@ end
 end
 # source parser.ml:61:157985
 function t4848_g(t4849_a, t4850_a, t4851_a, t4852_a)
-    Base.Experimental.@force_compile
     @nospecialize t4849_a
     @nospecialize t4850_a
     @nospecialize t4851_a
@@ -305,7 +267,6 @@ function t4848_g(t4849_a, t4850_a, t4851_a, t4852_a)
     t4865_ar = ((t4763_g))(t4864_ar)
     t4866_ar = (((t4750_g))(t4849_a))(t4865_ar)
     return (((t4777_g))(t4866_ar))((t4853_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4853_a
         l4854_x = getfield((t4853_a), 1)
         l4855_opxs = getfield((t4853_a), 2)
@@ -325,16 +286,12 @@ function t4848_g(t4849_a, t4850_a, t4851_a, t4852_a)
 end)
 end
 function t4848_g(t4867_a)
-    Base.Experimental.@force_compile
     @nospecialize t4867_a
     return (t4868_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4868_a
         return (t4869_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4869_a
         return (t4870_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4870_a
         return t4848_g(t4867_a, t4868_a, t4869_a, t4870_a)
 end
@@ -343,7 +300,6 @@ end
 end
 # source parser.ml:67:158211
 function t4871_g(t4872_a, t4873_a)
-    Base.Experimental.@force_compile
     @nospecialize t4872_a
     @nospecialize t4873_a
     t4874_tryr = nothing
@@ -366,17 +322,14 @@ function t4871_g(t4872_a, t4873_a)
     return t4874_tryr
 end
 function t4871_g(t4880_a)
-    Base.Experimental.@force_compile
     @nospecialize t4880_a
     return (t4881_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4881_a
         return t4871_g(t4880_a, t4881_a)
 end
 end
 # source parser.ml:71:158307
 function t4882_g(t4883_a, t4884_a)
-    Base.Experimental.@force_compile
     @nospecialize t4883_a
     @nospecialize t4884_a
     t4885_m = nothing
@@ -409,27 +362,22 @@ function t4882_g(t4883_a, t4884_a)
     return t4885_m
 end
 function t4882_g(t4890_a)
-    Base.Experimental.@force_compile
     @nospecialize t4890_a
     return (t4891_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4891_a
         return t4882_g(t4890_a, t4891_a)
 end
 end
 # source parser.ml:76:158413
 function t4892_g(t4893_a)
-    Base.Experimental.@force_compile
     @nospecialize t4893_a
     return ((t4882_g))((t4894_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4894_a
     return ml_eq(t4894_a, t4893_a)
 end)
 end
 # source parser.ml:78:158458
 function t4895_g(t4896_a, t4897_a, t4898_a)
-    Base.Experimental.@force_compile
     @nospecialize t4896_a
     @nospecialize t4897_a
     @nospecialize t4898_a
@@ -441,7 +389,6 @@ function t4895_g(t4896_a, t4897_a, t4898_a)
         t4904_ar = (((t4895_g))(t4903_ar))(t4897_a)
         t4905_ar = (((t4750_g))(t4897_a))(t4904_ar)
         t4899_ifr = (((t4777_g))(t4905_ar))((t4900_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4900_a
             l4901_h = getfield((t4900_a), 1)
             l4902_t = getfield((t4900_a), 2)
@@ -452,13 +399,10 @@ end)
     return ((t4906_fn))(t4898_a)
 end
 function t4895_g(t4907_a)
-    Base.Experimental.@force_compile
     @nospecialize t4907_a
     return (t4908_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4908_a
         return (t4909_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4909_a
         return t4895_g(t4907_a, t4908_a, t4909_a)
 end
@@ -466,7 +410,6 @@ end
 end
 # source parser.ml:82:158575
 function t4910_g(t4911_a)
-    Base.Experimental.@force_compile
     @nospecialize t4911_a
     t4912_ifr = nothing
     if (ml_eq(t4911_a, NIL))
@@ -489,7 +432,6 @@ end
 # source parser.ml:102:159434
 const t4916_g = let
     l4920_collect = (t4917_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4917_a
         l4918_h = getfield((t4917_a), 1)
         l4919_t = getfield((t4917_a), 2)
@@ -526,7 +468,6 @@ end
     return t4922_m
 end
     l4932_stringof = (t4929_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4929_a
         t4930_ar = ((t476_g))(ml_curried(ml_string_concat, 2))
         t4931_ar = (((t4895_g))(1))(t4929_a)
@@ -549,7 +490,6 @@ end
     t4947_ar = ((t4882_g))(t2795_g)
     l4948_septok = ((l4932_stringof))(t4947_ar)
     l4978_escapecode = (t4949_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4949_a
         t4950_scrut = t4949_a
         t4951_m = nothing
@@ -669,7 +609,6 @@ end
     t4980_ar = (((t4750_g))(t4979_ar))(l4978_escapecode)
     t4981_ar = (((t4777_g))(t4980_ar))(ml_snd)
     t4985_ar = ((t4882_g))((t4982_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4982_a
         t4983_bl = ml_neq(t4982_a, "\\")
         t4984_br = false
@@ -685,7 +624,6 @@ end)
     t4994_ar = (((t4750_g))(t4993_ar))(t4992_ar)
     t4995_ar = (((t4750_g))(t4994_ar))(t4991_ar)
     l4996_string = (((t4777_g))(t4995_ar))((t4987_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4987_a
         l4988_s = getfield((getfield((t4987_a), 1)), 2)
         t4989_ar = t924_g(l4988_s)
@@ -697,7 +635,6 @@ end)
     t5000_ar = (((t4740_g))(t4999_ar))(l4948_septok)
     t5001_ar = (((t4740_g))(t5000_ar))(l4946_ident)
     l5002_rawtoken = (((t4777_g))(t5001_ar))((t4997_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4997_a
     return _C24(t4997_a)
 end)
@@ -708,7 +645,6 @@ end)
     l5007_simptoken = (((t4777_g))(t5006_ar))(t5003_ar)
     t5008_cell = MLRef(nothing)
     t5008_cell[] = (t5009_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5009_a
         t5010_tryr = nothing
         try
@@ -719,7 +655,6 @@ end)
             t5016_ifr = nothing
             if (ml_eq(l5013_t, t5015_ar))
                 t5023_ar = ((t4763_g))((t5017_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5017_a
                     t5018_bl = ml_neq(t5017_a, NIL)
                     t5019_br = false
@@ -770,7 +705,6 @@ end
 const t5035_g = let
     t5036_cell = MLRef(nothing)
     t5036_cell[] = (t5037_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5037_a
         t5038_ifr = nothing
         if (bn_eq_slash(t5037_a, t949_g))
@@ -792,7 +726,6 @@ const t5035_g = let
     return t5038_ifr
 end
     l5050_mk_prefinty = (t5045_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5045_a
         t5046_ar = bn_is_integer_num(t5045_a)
         t5047_bl = ml_not(t5046_ar)
@@ -809,16 +742,12 @@ end
     return t5049_ifr
 end
     l5055_btyop = (t5051_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5051_a
         return (t5052_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5052_a
             return (t5053_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5053_a
                 return (t5054_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5054_a
     return _C15(t5051_a, PCons(t5053_a, PCons(t5054_a, NIL)))
 end
@@ -857,7 +786,6 @@ end
     return t5057_m
 end
     l5084_type_atom = (t5063_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5063_a
         t5064_scrut = t5063_a
         t5065_m = nothing
@@ -935,7 +863,6 @@ end
     return t5065_m
 end
     l5096_type_constructor = (t5085_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5085_a
         t5086_scrut = t5085_a
         t5087_m = nothing
@@ -988,38 +915,32 @@ end
     t5102_cell = MLRef(nothing)
     t5103_cell = MLRef(nothing)
     t5097_cell[] = (t5104_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5104_a
         t5105_ar = ((l5055_btyop))("fun")
         t5106_ar = t4892_g(_C25("->"))
     return ((((((t4848_g))(t5098_cell[]))(t5106_ar))(t5105_ar))("proper use of type operator (->)"))(t5104_a)
 end
     t5098_cell[] = (t5107_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5107_a
         t5108_ar = ((l5055_btyop))("sum")
         t5109_ar = t4892_g(_C24("+"))
     return ((((((t4848_g))(t5099_cell[]))(t5109_ar))(t5108_ar))("proper use of type operator (+)"))(t5107_a)
 end
     t5099_cell[] = (t5110_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5110_a
         t5111_ar = ((l5055_btyop))("prod")
         t5112_ar = t4892_g(_C24("#"))
     return ((((((t4848_g))(t5100_cell[]))(t5112_ar))(t5111_ar))("proper use of type operator (#)"))(t5110_a)
 end
     t5100_cell[] = (t5113_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5113_a
         t5114_ar = ((l5055_btyop))("cart")
         t5115_ar = t4892_g(_C24("^"))
     return ((((((t4824_g))(t5101_cell[]))(t5115_ar))(t5114_ar))("proper use of type operator (^)"))(t5113_a)
 end
     t5101_cell[] = (t5116_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5116_a
         t5118_ar = (((t4777_g))(l5096_type_constructor))((t5117_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5117_a
     return PCons(t5117_a, NIL)
 end)
@@ -1028,10 +949,8 @@ end)
     return t4777_g(t5120_ar, l5062_mk_apptype, t5116_a)
 end
     t5102_cell[] = (t5121_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5121_a
         t5123_ar = (((t4777_g))(l5084_type_atom))((t5122_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5122_a
     return PCons(t5122_a, NIL)
 end)
@@ -1044,7 +963,6 @@ end)
     return t4740_g(t5129_ar, t5123_ar, t5121_a)
 end
     t5103_cell[] = (t5130_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5130_a
         t5131_ar = t4892_g(_C24(","))
     return (((((t4799_g))(t5097_cell[]))(t5131_ar))("comma separated list for type constructor"))(t5130_a)
@@ -1055,10 +973,8 @@ end
 const t5132_initres = let
     t5133_cell = MLRef(nothing)
     t5133_cell[] = (t5134_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5134_a
         return (t5135_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5135_a
             t5136_ifr = nothing
             if (ml_eq(t5134_a, NIL))
@@ -1087,19 +1003,16 @@ end
 end
     l5142_parser_list = ml_ref(NIL)
     t5158_lv = ((t5143_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5143_a
         t5144_c = ml_deref(l5142_parser_list)
         t5145_ar = PCons(t5143_a, t5144_c)
     return ml_assign!(l5142_parser_list, t5145_ar)
 end, (t5146_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5146_a
         t5147_tryr = nothing
         try
             t5149_ar = ml_deref(l5142_parser_list)
             t5152_ar = t710_g((t5150_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5150_a
                 l5151_key_ = getfield((t5150_a), 1)
     return ml_eq(t5146_a, l5151_key_)
@@ -1119,11 +1032,9 @@ end, t5149_ar)
         end
     return t5147_tryr
 end, (t5155_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5155_a
     return ml_deref(l5142_parser_list)
 end, (t5156_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5156_a
         t5157_ar = ml_deref(l5142_parser_list)
     return (((t5133_cell[]))(t5157_ar))(t5156_a)
@@ -1142,10 +1053,8 @@ const t5166_g = getfield(t5132_initres, 4)
 const t5167_g = let
     t5168_cell = MLRef(nothing)
     t5168_cell[] = (t5169_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5169_a
         return (t5170_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5170_a
             t5171_scrut = t5170_a
             t5172_m = nothing
@@ -1180,7 +1089,6 @@ end
 end
     t5179_cell = MLRef(nothing)
     t5179_cell[] = (t5180_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5180_a
         t5181_scrut = t5180_a
         t5182_m = nothing
@@ -1208,7 +1116,6 @@ end
                         if !(t5191_bl)
                             t5193_ar = ml_deref(t2908_g)
                             t5192_br = t620_g((t5194_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5194_a
                                 l5195_w = getfield((t5194_a), 1)
     return ml_eq(l5184_v, l5195_w)
@@ -1272,7 +1179,6 @@ end, t5193_ar)
     return t5182_m
 end
     l5209_pdest_eq = (t5206_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5206_a
         l5207_l = nothing
         l5208_r = nothing
@@ -1288,7 +1194,6 @@ end
     return (l5207_l, l5208_r)
 end
     l5232_pmk_let = (t5210_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5210_a
         l5211_letbindings = getfield((t5210_a), 1)
         l5212_body = getfield((t5210_a), 2)
@@ -1297,10 +1202,8 @@ end
         l5215_vars = getfield((t5214_lv), 1)
         l5216_tms = getfield((t5214_lv), 2)
         t5222_ar = (((t5168_cell[]))((t5217_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5217_a
             return (t5218_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5218_a
                 t5219_ar = ((t5179_cell[]))(t5218_a)
                 t5220_ar = ((t5179_cell[]))(t5217_a)
@@ -1312,27 +1215,22 @@ end))(l5215_vars)
         t5224_d = t1007_g(t5223_ar, "duplicate names on left of let-binding: latest is used")
         l5225_lend = _C19(_C17("LET_END", t4199_g), l5212_body)
         l5228_abs = t450_g((t5226_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5226_a
             return (t5227_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5227_a
     return _C20(t5226_a, t5227_a)
 end
 end, l5215_vars, l5225_lend)
         l5229_labs = _C19(_C17("LET", t4199_g), l5228_abs)
     return t463_g((t5230_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5230_a
             return (t5231_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5231_a
     return _C19(t5231_a, t5230_a)
 end
 end, l5216_tms, l5229_labs)
 end
     l5238_pmk_vbinder = (t5233_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5233_a
         l5234_n = getfield((t5233_a), 1)
         l5235_v = getfield((t5233_a), 2)
@@ -1346,56 +1244,45 @@ end
     return t5237_ifr
 end
     l5245_pmk_binder = (t5239_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5239_a
         l5240_n = getfield((t5239_a), 1)
         l5241_vs = getfield((t5239_a), 2)
         l5242_bod = getfield((t5239_a), 3)
     return t450_g((t5243_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5243_a
             return (t5244_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5244_a
     return ((l5238_pmk_vbinder))((l5240_n, t5243_a, t5244_a))
 end
 end, l5241_vs, l5242_bod)
 end
     l5249_pmk_set_enum = (t5246_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5246_a
     return t450_g((t5247_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5247_a
             return (t5248_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5248_a
     return _C19(_C19(_C17("INSERT", t4199_g), t5247_a), t5248_a)
 end
 end, t5246_a, _C17("EMPTY", t4199_g))
 end
     l5253_pgenvar = (t5250_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5250_a
         t5251_ar = ml_string_of_int(t5250_a)
         t5252_c = ml_string_concat("GEN%PVAR%", t5251_ar)
     return _C17(t5252_c, t4199_g)
 end
     l5257_pmk_exists = (t5254_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5254_a
         l5255_v = getfield((t5254_a), 1)
         l5256_ptm = getfield((t5254_a), 2)
     return _C19(_C17("?", t4199_g), _C20(l5255_v, l5256_ptm))
 end
     l5261_pmk_list = (t5258_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5258_a
     return t450_g((t5259_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5259_a
             return (t5260_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5260_a
     return _C19(_C19(_C17("CONS", t4199_g), t5259_a), t5260_a)
 end
@@ -1404,7 +1291,6 @@ end
     l5262_tt = _C17("T", t4199_g)
     l5263_ff = _C17("F", t4199_g)
     l5266_pmk_bool = (t5264_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5264_a
         t5265_ifr = nothing
         if (t5264_a)
@@ -1415,11 +1301,9 @@ end
     return t5265_ifr
 end
     l5277_pmk_char = (t5267_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5267_a
         t5268_ar = t584_g(0, 7)
         l5274_lis = (((t339_g))((t5269_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5269_a
             t5270_ar = ml_ilsl(1, t5269_a)
             t5271_ar = ml_idiv(t5267_a, t5270_ar)
@@ -1428,23 +1312,19 @@ end
     return ((l5266_pmk_bool))(t5273_ar)
 end))(t5268_ar)
     return t450_g((t5275_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5275_a
             return (t5276_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5276_a
     return _C19(t5276_a, t5275_a)
 end
 end, l5274_lis, _C17("ASCII", t4199_g))
 end
     l5286_pmk_string = (t5278_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5278_a
         t5279_ar = ml_string_length(t5278_a)
         t5280_ar = ml_isub(t5279_ar, 1)
         t5281_ar = t584_g(0, t5280_ar)
         l5284_ns = (((t339_g))((t5282_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5282_a
             t5283_ar = ml_string_get_char(t5278_a, t5282_a)
     return ml_char_code(t5283_ar)
@@ -1453,10 +1333,8 @@ end))(t5281_ar)
     return ((l5261_pmk_list))(t5285_ar)
 end
     l5296_pmk_setcompr = (t5287_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5287_a
         return (t5288_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5288_a
             l5289_fabs = getfield((t5288_a), 1)
             l5290_bvs = getfield((t5288_a), 2)
@@ -1469,10 +1347,8 @@ end
 end
 end
     l5308_pmk_setabs = (t5297_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5297_a
         return (t5298_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5298_a
             l5299_fabs = getfield((t5298_a), 1)
             l5300_babs = getfield((t5298_a), 2)
@@ -1496,13 +1372,10 @@ end
 end
     t5309_cell = MLRef(nothing)
     t5309_cell[] = (t5310_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5310_a
         return (t5311_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5311_a
             return (t5312_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5312_a
                 t5313_scrut = t5310_a
                 t5314_m = nothing
@@ -1516,7 +1389,6 @@ end
                         l5317_p = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 1)
                         l5318_at = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 2)
                         t5322_lv = t653_g((t5319_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5319_a
                             l5320_s_ = getfield((t5319_a), 1)
                             l5321_pat_ = getfield((t5319_a), 2)
@@ -1525,7 +1397,6 @@ end, t5310_a)
                         l5323_topins = getfield((t5322_lv), 1)
                         l5324_rest = getfield((t5322_lv), 2)
                         t5331_ar = (((t339_g))((t5329_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5329_a
                             l5330_s = getfield((t5329_a), 1)
     return t4892_g(_C24(l5330_s))
@@ -1540,7 +1411,6 @@ end))(l5323_topins)
                         end
                         t5335_fn = t5334_ifr
                         t5314_m = ((((((t5335_fn))(t5333_ar))(t5332_ar))((t5325_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5325_a
                             l5326_op = nothing
                             if ((t5325_a) isa _C24)
@@ -1549,10 +1419,8 @@ end))(l5323_topins)
                                 throw(Match_failure("parser.ml", 349, 26))
                             end
                             return (t5327_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5327_a
                                 return (t5328_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5328_a
     return _C19(_C19(_C17(l5326_op, t4199_g), t5327_a), t5328_a)
 end
@@ -1573,19 +1441,15 @@ end
 end
 end
     l5338_pmk_geq = (t5336_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5336_a
         return (t5337_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5337_a
     return _C19(_C19(_C17("GEQ", t4199_g), t5336_a), t5337_a)
 end
 end
     l5364_pmk_pattern = (t5339_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5339_a
         return (t5340_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5340_a
             l5341_pat = getfield((getfield((t5340_a), 1)), 1)
             l5342_guards = getfield((getfield((t5340_a), 1)), 2)
@@ -1620,7 +1484,6 @@ end
 end
     l5365_pretype = t5035_g
     l5384_string = (t5366_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5366_a
         t5367_scrut = t5366_a
         t5368_m = nothing
@@ -1665,12 +1528,10 @@ end
     return t5368_m
 end
     l5386_singleton1 = (t5385_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5385_a
     return PCons(t5385_a, NIL)
 end
     l5391_lmk_ite = (t5387_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5387_a
         l5388_b = getfield((getfield((getfield((getfield((getfield((t5387_a), 1)), 1)), 1)), 1)), 2)
         l5389_l = getfield((getfield((getfield((t5387_a), 1)), 1)), 2)
@@ -1709,14 +1570,12 @@ end
     return t5393_m
 end
     l5402_lmk_let = (t5399_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5399_a
         l5400_bnds = getfield((getfield((getfield((t5399_a), 1)), 1)), 2)
         l5401_ptm = getfield((t5399_a), 2)
     return ((l5232_pmk_let))((l5400_bnds, l5401_ptm))
 end
     l5408_lmk_binder = (t5403_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5403_a
         l5404_s = getfield((getfield((getfield((getfield((t5403_a), 1)), 1)), 1)), 1)
         l5405_h = getfield((getfield((getfield((getfield((t5403_a), 1)), 1)), 1)), 2)
@@ -1725,16 +1584,13 @@ end
     return ((l5245_pmk_binder))((l5404_s, PCons(l5405_h, l5406_t), l5407_p))
 end
     l5411_lmk_setenum = (t5409_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5409_a
         l5410_l = getfield((t5409_a), 1)
     return ((l5249_pmk_set_enum))(l5410_l)
 end
     l5416_lmk_setabs = (t5412_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5412_a
         return (t5413_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5413_a
             l5414_l = getfield((getfield((getfield((t5413_a), 1)), 1)), 1)
             l5415_r = getfield((getfield((t5413_a), 1)), 2)
@@ -1742,10 +1598,8 @@ end
 end
 end
     l5424_lmk_setcompr = (t5417_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5417_a
         return (t5418_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5418_a
             l5419_f = getfield((getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 1)), 1)
             l5420_vs = getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 2)
@@ -1756,7 +1610,6 @@ end
 end
 end
     l5443_lmk_decimal = (t5425_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5425_a
         l5426_l0 = getfield((getfield((t5425_a), 1)), 2)
         l5427_ropt = getfield((t5425_a), 2)
@@ -1783,7 +1636,6 @@ end
     return _C19(_C19(_C17("DECIMAL", t4199_g), _C17(l5441_l, t4199_g)), _C17(l5442_r, t4199_g))
 end
     l5446_lmk_univ = (t5444_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5444_a
         l5445_pty = getfield((getfield((t5444_a), 1)), 2)
     return _C21(_C17("UNIV", t4199_g), _C15("fun", PCons(l5445_pty, PCons(_C15("bool", NIL), NIL))))
@@ -1919,17 +1771,14 @@ end
     t5486_cell = MLRef(nothing)
     t5487_cell = MLRef(nothing)
     t5478_cell[] = (t5488_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5488_a
         t5489_ar = ((t2907_g))(nothing)
     return ((((t5309_cell[]))(t5489_ar))(t5480_cell[]))(t5488_a)
 end
     t5479_cell[] = (t5490_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5490_a
         t5491_ar = ((t2907_g))(nothing)
         l5494_infs = t640_g((t5492_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5492_a
             l5493_s = getfield((t5492_a), 1)
     return ml_neq(l5493_s, ",")
@@ -1937,7 +1786,6 @@ end, t5491_ar)
     return ((((t5309_cell[]))(l5494_infs))(t5480_cell[]))(t5490_a)
 end
     t5480_cell[] = (t5495_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5495_a
         t5496_ar = t4892_g(_C25(":"))
         t5497_ar = (((t4750_g))(t5496_ar))(l5365_pretype)
@@ -1947,21 +1795,17 @@ end
     return t4777_g(t5500_ar, l5398_lmk_typed, t5495_a)
 end
     t5481_cell[] = (t5501_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5501_a
         t5508_ar = ((t4763_g))(t5482_cell[])
         t5509_ar = (((t4750_g))(t5482_cell[]))(t5508_ar)
         t5510_ar = (((t4777_g))(t5509_ar))((t5502_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5502_a
             l5503_h = getfield((t5502_a), 1)
             l5504_t = getfield((t5502_a), 2)
             t5505_ar = ((t374_g))(l5504_t)
     return t450_g((t5506_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5506_a
                 return (t5507_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5507_a
     return _C19(t5507_a, t5506_a)
 end
@@ -1969,7 +1813,6 @@ end, t5505_ar, l5503_h)
 end)
         t5514_ar = (((t4750_g))(l5477_pre_fix))(t5481_cell[])
         t5515_ar = (((t4777_g))(t5514_ar))((t5511_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5511_a
             l5512_x = getfield((t5511_a), 1)
             l5513_y = getfield((t5511_a), 2)
@@ -1978,7 +1821,6 @@ end)
     return t4740_g(t5515_ar, t5510_ar, t5501_a)
 end
     t5482_cell[] = (t5516_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5516_a
         t5517_ar = t4892_g(_C25("."))
         t5518_ar = ((t4763_g))(t5483_cell[])
@@ -2001,7 +1843,6 @@ end
     return t4740_g(t5534_ar, t5484_cell[], t5516_a)
 end
     t5483_cell[] = (t5535_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5535_a
         t5536_ar = t4892_g(_C25(":"))
         t5537_ar = (((t4750_g))(t5536_ar))(l5365_pretype)
@@ -2011,16 +1852,13 @@ end
     return t4777_g(t5540_ar, l5398_lmk_typed, t5535_a)
 end
     t5484_cell[] = (t5541_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5541_a
         t5543_ar = (((t4777_g))(l5463_identifier))((t5542_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5542_a
     return _C17(t5542_a, t4199_g)
 end)
         t5545_ar = t4892_g(_C24("#"))
         t5546_ar = (((t4777_g))(t5545_ar))((t5544_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5544_a
     return ml_failwith("malformed numerical # identifier")
 end)
@@ -2034,21 +1872,18 @@ end)
         t5554_ar = (((t4777_g))(t5553_ar))(l5443_lmk_decimal)
         t5556_ar = t4892_g(_C25("function"))
         t5557_ar = (((t4777_g))(t5556_ar))((t5555_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5555_a
     return ml_failwith("malformed function and pattern clauses")
 end)
         t5560_ar = t4892_g(_C25("function"))
         t5561_ar = (((t4750_g))(t5560_ar))(t5487_cell[])
         t5562_ar = (((t4777_g))(t5561_ar))((t5558_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5558_a
             l5559_c = getfield((t5558_a), 2)
     return _C19(_C17("_FUNCTION", t4199_g), l5559_c)
 end)
         t5564_ar = t4892_g(_C25("match"))
         t5565_ar = (((t4777_g))(t5564_ar))((t5563_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5563_a
     return ml_failwith("malformed match-with statement")
 end)
@@ -2058,7 +1893,6 @@ end)
         t5572_ar = (((t4750_g))(t5571_ar))(t5569_ar)
         t5573_ar = (((t4750_g))(t5572_ar))(t5487_cell[])
         t5574_ar = (((t4777_g))(t5573_ar))((t5566_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5566_a
             l5567_e = getfield((getfield((getfield((t5566_a), 1)), 1)), 2)
             l5568_c = getfield((t5566_a), 2)
@@ -2066,7 +1900,6 @@ end)
 end)
         t5576_ar = t4892_g(_C25("{"))
         t5577_ar = (((t4777_g))(t5576_ar))((t5575_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5575_a
     return ml_failwith("malformed set {}")
 end)
@@ -2079,7 +1912,6 @@ end)
         t5586_ar = (((t4750_g))(t5585_ar))(t5478_cell[])
         t5587_ar = (((t4750_g))(t5586_ar))(t5580_ar)
         t5588_ar = (((t4777_g))(t5587_ar))((t5578_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5578_a
             t5579_ar = ((t632_g))(t5541_a)
     return (((l5424_lmk_setcompr))(t5579_ar))(t5578_a)
@@ -2090,7 +1922,6 @@ end)
         t5594_ar = (((t4750_g))(t5593_ar))(t5478_cell[])
         t5595_ar = (((t4750_g))(t5594_ar))(t5591_ar)
         t5596_ar = (((t4777_g))(t5595_ar))((t5589_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5589_a
             t5590_ar = ((t632_g))(t5541_a)
     return (((l5416_lmk_setabs))(t5590_ar))(t5589_a)
@@ -2110,7 +1941,6 @@ end)
         t5610_ar = t4892_g(_C25("["))
         t5611_ar = (((t4750_g))(t5610_ar))(t5609_ar)
         t5612_ar = (((t4777_g))(t5611_ar))((t5607_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5607_a
     return ml_failwith("closing square bracket of list expected")
 end)
@@ -2125,14 +1955,12 @@ end)
         t5621_ar = (((t4777_g))(t5620_ar))(t5614_ar)
         t5623_ar = t4892_g(_C25("if"))
         t5624_ar = (((t4777_g))(t5623_ar))((t5622_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5622_a
     return ml_failwith("malformed if-then-else")
 end)
         t5626_ar = t4892_g(_C25("if"))
         t5627_ar = (((t4750_g))(t5626_ar))(t5478_cell[])
         t5628_ar = (((t4777_g))(t5627_ar))((t5625_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5625_a
     return ml_failwith("missing 'then' reserved word in if-then-else statement")
 end)
@@ -2141,7 +1969,6 @@ end)
         t5632_ar = (((t4750_g))(t5631_ar))(t5478_cell[])
         t5633_ar = (((t4750_g))(t5632_ar))(t5630_ar)
         t5634_ar = (((t4777_g))(t5633_ar))((t5629_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5629_a
     return ml_failwith("malformed then clause in if-then-else statement")
 end)
@@ -2151,7 +1978,6 @@ end)
         t5639_ar = (((t4750_g))(t5638_ar))(t5636_ar)
         t5640_ar = (((t4750_g))(t5639_ar))(t5478_cell[])
         t5641_ar = (((t4777_g))(t5640_ar))((t5635_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5635_a
     return ml_failwith("missing else following then clause")
 end)
@@ -2163,7 +1989,6 @@ end)
         t5648_ar = (((t4750_g))(t5647_ar))(t5478_cell[])
         t5649_ar = (((t4750_g))(t5648_ar))(t5643_ar)
         t5650_ar = (((t4777_g))(t5649_ar))((t5642_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5642_a
     return ml_failwith("malformed else clause")
 end)
@@ -2185,7 +2010,6 @@ end)
         t5666_ar = (((t301_g))(ml_snd))(ml_fst)
         t5667_ar = t4892_g(_C25(")"))
         t5669_ar = (((t4777_g))(l5452_any_identifier))((t5668_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5668_a
     return _C17(t5668_a, t4199_g)
 end)
@@ -2198,7 +2022,6 @@ end)
         t5677_ar = t4892_g(_C25("("))
         t5678_ar = (((t4750_g))(t5677_ar))(t5676_ar)
         t5679_ar = (((t4777_g))(t5678_ar))((t5675_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5675_a
     return ml_failwith("type in universe construction expected")
 end)
@@ -2207,7 +2030,6 @@ end)
         t5683_ar = (((t4750_g))(t5682_ar))(t5681_ar)
         t5684_ar = (((t4750_g))(t5683_ar))(l5365_pretype)
         t5685_ar = (((t4777_g))(t5684_ar))((t5680_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5680_a
     return ml_failwith("closing right parenthesis on universe expected")
 end)
@@ -2243,7 +2065,6 @@ end)
     return t4740_g(t5714_ar, t5543_ar, t5541_a)
 end
     t5485_cell[] = (t5715_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5715_a
         t5716_ar = t4892_g(_C25("when"))
         t5717_ar = (((t4750_g))(t5716_ar))(t5478_cell[])
@@ -2252,27 +2073,22 @@ end
     return t4750_g(t5478_cell[], t5719_ar, t5715_a)
 end
     t5486_cell[] = (t5720_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5720_a
         t5723_ar = t4892_g(_C25("->"))
         t5724_ar = (((t4750_g))(t5723_ar))(t5478_cell[])
         t5725_ar = (((t4777_g))(t5724_ar))(ml_snd)
         t5726_ar = (((t4750_g))(t5485_cell[]))(t5725_ar)
     return t4777_g(t5726_ar, (t5721_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5721_a
             t5722_ar = ((t632_g))(t5720_a)
     return (((l5364_pmk_pattern))(t5722_ar))(t5721_a)
 end, t5720_a)
 end
     t5487_cell[] = (t5727_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5727_a
         t5730_ar = ((t476_g))((t5728_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5728_a
             return (t5729_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5729_a
     return _C19(_C19(_C17("_SEQPATTERN", t4199_g), t5728_a), t5729_a)
 end
@@ -2286,7 +2102,6 @@ end)
     return t4777_g(t5736_ar, t5730_ar, t5727_a)
 end
     l5742_is_pvar = (t5737_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5737_a
         t5738_ar = ml_string_length(t5737_a)
         t5739_bl = ml_gt(t5738_ar, 9)
@@ -2299,13 +2114,10 @@ end
 end
     t5743_cell = MLRef(nothing)
     t5743_cell[] = (t5744_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5744_a
         return (t5745_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5745_a
             return (t5746_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5746_a
                 t5747_scrut = t5746_a
                 t5748_m = nothing
@@ -2437,7 +2249,6 @@ end
 end
     l5782_canonicalize = (((t5743_cell[]))(NIL))(0)
     (t5783_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t5783_a
         t5784_scrut = t5783_a
         t5785_m = nothing
@@ -2484,7 +2295,6 @@ end
 end
 # source parser.ml:559:181906
 function t5802_g(t5803_a)
-    Base.Experimental.@force_compile
     @nospecialize t5803_a
     t5804_ar = (((t301_g))(t5035_g))(t4916_g)
     t5805_lv = t301_g(t5804_ar, t926_g, t5803_a)
@@ -2500,7 +2310,6 @@ function t5802_g(t5803_a)
 end
 # source parser.ml:564:182064
 function t5809_g(t5810_a)
-    Base.Experimental.@force_compile
     @nospecialize t5810_a
     t5811_ar = (((t301_g))(t5167_g))(t4916_g)
     t5812_lv = t301_g(t5811_ar, t926_g, t5810_a)

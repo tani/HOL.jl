@@ -2,11 +2,9 @@
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # source itab.ml:16:289175
 function t10049_g(t10050_a, t10051_a)
-    Base.Experimental.@force_compile
     @nospecialize t10050_a
     @nospecialize t10051_a
     return (t10052_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10052_a
         l10053_asl = getfield((t10052_a), 1)
         l10054_w = getfield((t10052_a), 2)
@@ -14,10 +12,8 @@ function t10049_g(t10050_a, t10051_a)
         l10056_insts = ((((t7784_g))(t10050_a))(t10055_ar))(l10054_w)
         l10057_th_ = (((t7437_g))(l10056_insts))(t10051_a)
         t10060_tp = (t10058_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10058_a
             return (t10059_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10059_a
                 if ((t10059_a) isa PNil)
                 else
@@ -30,17 +26,14 @@ end
 end
 end
 function t10049_g(t10061_a)
-    Base.Experimental.@force_compile
     @nospecialize t10061_a
     return (t10062_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10062_a
         return t10049_g(t10061_a, t10062_a)
 end
 end
 # source itab.ml:27:289558
 function t10063_g(t10064_a)
-    Base.Experimental.@force_compile
     @nospecialize t10064_a
     l10065_asl = getfield((t10064_a), 1)
     l10066_w = getfield((t10064_a), 2)
@@ -79,10 +72,8 @@ function t10063_g(t10064_a)
                 t10085_ar = (((t339_g))(type_of))(l10078_rargs)
                 t10086_ar = t1742_g(PCons(l10066_w, NIL), t10085_ar)
                 l10092_rargs_vars = t384_g((t10087_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10087_a
                     return (t10088_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10088_a
                         t10089_ifr = nothing
                         if (is_var(t10087_a))
@@ -116,10 +107,8 @@ end
 # source itab.ml:66:291516
 const t10103_g = let
     l10110_CONJUNCTS_THEN_ = (t10104_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10104_a
         return (t10105_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10105_a
             t10106_ar = ((t6576_g))(t10105_a)
             t10107_ar = ((t10104_a))(t10106_ar)
@@ -129,7 +118,6 @@ const t10103_g = let
 end
 end
     l10115_IMPLICATE = (t10111_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10111_a
         t10112_ar = t2161_g(t10111_a)
         l10113_th1 = t5860_g(t7166_g, t10112_ar)
@@ -138,10 +126,8 @@ end
 end
     l10116_RIGHT_REVERSIBLE_TAC = ((t8585_g))(PCons(t9267_g, PCons(t9225_g, PCons(t9020_g, PCons(t9062_g, NIL)))))
     l10134_LEFT_REVERSIBLE_TAC = (t10117_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10117_a
         return (t10118_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10118_a
             t10119_ar = ((t275_g))(t6508_g)
             t10120_ar = ((l10110_CONJUNCTS_THEN_))(t9046_g)
@@ -149,7 +135,6 @@ end
             t10122_c = (((t301_g))(t10121_ar))(t6735_g)
             t10123_c = PCons(t10122_c, NIL)
             t10128_c = PCons((t10124_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10124_a
                 t10125_ar = concl(t10124_a)
                 t10126_ar = ((l10115_IMPLICATE))(t10125_ar)
@@ -161,7 +146,6 @@ end, t10123_c)
             t10131_c = ((l10110_CONJUNCTS_THEN_))(t8694_g)
             t10132_ar = PCons(t10131_c, t10130_c)
     return t695_g((t10133_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10133_a
     return (((t10133_a))(t10117_a))(t10118_a)
 end, t10132_ar)
@@ -169,23 +153,18 @@ end
 end
     t10135_cell = MLRef(nothing)
     t10135_cell[] = (t10136_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10136_a
         return (t10137_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10137_a
             return (t10138_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10138_a
                 return (t10139_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10139_a
                     t10140_ifr = nothing
                     if (ml_le(t10138_a, 0))
                         t10140_ifr = ml_failwith("ITAUT_TAC: Too deep")
                     else
                         t10151_ar = ((t8739_g))((t10141_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10141_a
                             t10142_ar = ml_isub(t10138_a, 1)
                             t10143_ar = ((((t10135_cell[]))(t10136_a))(t10137_a))(t10142_ar)
@@ -193,7 +172,6 @@ end
                             t10147_ar = ((t2143_g))(t10146_ar)
                             t10148_ar = ml_fst(t10147_ar)
                             t10149_ar = (((t9575_g))(t10148_ar))((t10144_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10144_a
                                 t10145_ar = (((t6613_g))(t10141_a))(t10144_a)
     return ((t8694_g))(t10145_ar)
@@ -208,7 +186,6 @@ end)
                         t10166_ar = (((t8548_g))(t9281_g))(t10165_ar)
                         t10167_ar = (((t8548_g))(t10166_ar))(t8566_g)
                         t10180_ar = t9571_g((t10168_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10168_a
                             t10169_ar = concl(t10168_a)
                             t10170_ar = ((t2145_g))(t10169_ar)
@@ -242,7 +219,6 @@ end)
                         t10197_ar = (((t8551_g))(t10196_ar))(t10167_ar)
                         t10198_ar = (((t8551_g))(t10197_ar))(t10164_ar)
                         t10199_ar = (((t8551_g))(t10198_ar))((t10152_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10152_a
                             t10153_ar = ml_snd(t10152_a)
                             t10154_ar = ((t2148_g))(t10153_ar)
@@ -264,13 +240,10 @@ end
 end
     t10200_cell = MLRef(nothing)
     t10200_cell[] = (t10201_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10201_a
         return (t10202_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10202_a
             return (t10203_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10203_a
                 t10204_ar = ml_string_of_int(t10202_a)
                 t10205_ar = ml_string_concat("Searching with limit ", t10204_ar)
@@ -284,11 +257,9 @@ end
 end
 end
     (t10211_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10211_a
         l10212_next = ml_ref(-1)
         l10219_gv = (t10213_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10213_a
             t10214_ar = ml_deref(l10212_next)
             t10215_ifr = nothing
@@ -310,7 +281,6 @@ end
 end
 # source itab.ml:119:294278
 function t10223_g(t10224_a)
-    Base.Experimental.@force_compile
     @nospecialize t10224_a
     return t9927_g((t10224_a, t10103_g))
 end

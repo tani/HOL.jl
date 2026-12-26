@@ -5,6 +5,7 @@ struct _E162 <: MLException end
 const _Es163 = _E162()
 ml_tag(::_E162) = 1000008
 ml_fields(::_E162) = ()
+ml_exn_name(::_E162) = "End_of_strom"
 mutable struct _R164
     f1;
     f2;

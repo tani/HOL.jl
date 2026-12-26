@@ -4,7 +4,6 @@
 const t1674_g = let
     l1675_gcounter = ml_ref(1)
     (t1676_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1676_a
         l1677_count = ml_deref(l1675_gcounter)
         t1678_ar = ml_iadd(l1677_count, 1)
@@ -17,7 +16,6 @@ end
 end
 # source basics.ml:37:68215
 function t1683_g(t1684_a)
-    Base.Experimental.@force_compile
     @nospecialize t1684_a
     l1685_n = getfield((t1684_a), 1)
     l1686_ty = getfield((t1684_a), 2)
@@ -30,16 +28,12 @@ end
 const t1690_g = let
     t1691_cell = MLRef(nothing)
     t1691_cell[] = (t1692_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1692_a
         return (t1693_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1693_a
             return (t1694_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1694_a
                 return (t1695_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1695_a
                     t1696_ifr = nothing
                     if (ml_eq(t1693_a, t1694_a))
@@ -77,7 +71,6 @@ end
 end
 end
     l1722_index = (t1710_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1710_a
         l1711_l = ml_string_length(t1710_a)
         t1712_bl = ml_lt(l1711_l, 3)
@@ -115,10 +108,8 @@ end
 end
     t1723_cell = MLRef(nothing)
     t1723_cell[] = (t1724_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1724_a
         return (t1725_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1725_a
             t1726_scrut = t1725_a
             t1727_m = nothing
@@ -179,13 +170,10 @@ end
 end
 end
     (t1739_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1739_a
     return t450_g((t1740_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1740_a
             return (t1741_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1741_a
     return (((t1723_cell[]))(t1741_a))(t1740_a)
 end
@@ -194,15 +182,12 @@ end
 end
 # source basics.ml:60:69062
 function t1742_g(t1743_a, t1744_a)
-    Base.Experimental.@force_compile
     @nospecialize t1743_a
     @nospecialize t1744_a
     t1745_cell = MLRef(nothing)
     t1745_cell[] = (t1746_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1746_a
         return (t1747_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1747_a
             t1748_scrut = t1747_a
             t1749_m = nothing
@@ -242,27 +227,22 @@ end
     return t1756_ifr
 end
 function t1742_g(t1758_a)
-    Base.Experimental.@force_compile
     @nospecialize t1758_a
     return (t1759_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1759_a
         return t1742_g(t1758_a, t1759_a)
 end
 end
 # source basics.ml:67:69252
 function t1760_g(t1761_a)
-    Base.Experimental.@force_compile
     @nospecialize t1761_a
     l1762_asl = getfield((t1761_a), 1)
     l1763_w = getfield((t1761_a), 2)
     t1764_ar = ((t1690_g))(PCons(l1763_w, NIL))
     return t450_g((t1765_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1765_a
         l1766_th = getfield((t1765_a), 2)
         return (t1767_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1767_a
             t1768_c = hyp(l1766_th)
             t1769_c = concl(l1766_th)
@@ -274,7 +254,6 @@ end, l1762_asl, t1764_ar)
 end
 # source basics.ml:75:69626
 function t1772_g(t1773_a)
-    Base.Experimental.@force_compile
     @nospecialize t1773_a
     t1774_scrut = t1773_a
     t1775_m = nothing
@@ -300,7 +279,6 @@ function t1772_g(t1773_a)
 end
 # source basics.ml:80:69738
 function t1779_g(t1780_a, t1781_a)
-    Base.Experimental.@force_compile
     @nospecialize t1780_a
     @nospecialize t1781_a
     t1782_bl = ml_eq(t1781_a, t1780_a)
@@ -319,17 +297,14 @@ function t1779_g(t1780_a, t1781_a)
     return t1783_br
 end
 function t1779_g(t1789_a)
-    Base.Experimental.@force_compile
     @nospecialize t1789_a
     return (t1790_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1790_a
         return t1779_g(t1789_a, t1790_a)
 end
 end
 # source basics.ml:84:69850
 function t1791_g(t1792_a, t1793_a)
-    Base.Experimental.@force_compile
     @nospecialize t1792_a
     @nospecialize t1793_a
     t1794_tryr = nothing
@@ -361,17 +336,14 @@ function t1791_g(t1792_a, t1793_a)
     return t1794_tryr
 end
 function t1791_g(t1804_a)
-    Base.Experimental.@force_compile
     @nospecialize t1804_a
     return (t1805_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1805_a
         return t1791_g(t1804_a, t1805_a)
 end
 end
 # source basics.ml:94:70277
 function t1806_g(t1807_a)
-    Base.Experimental.@force_compile
     @nospecialize t1807_a
     t1808_tryr = nothing
     try
@@ -392,7 +364,6 @@ function t1806_g(t1807_a)
 end
 # source basics.ml:98:70377
 function t1812_g(t1813_a)
-    Base.Experimental.@force_compile
     @nospecialize t1813_a
     t1814_tryr = nothing
     try
@@ -413,7 +384,6 @@ function t1812_g(t1813_a)
 end
 # source basics.ml:102:70473
 function t1818_g(t1819_a)
-    Base.Experimental.@force_compile
     @nospecialize t1819_a
     l1820_h = getfield((t1819_a), 1)
     l1821_t = getfield((t1819_a), 2)
@@ -423,7 +393,6 @@ function t1818_g(t1819_a)
 end
 # source basics.ml:104:70535
 function t1824_g(t1825_a)
-    Base.Experimental.@force_compile
     @nospecialize t1825_a
     l1826_vs = getfield((t1825_a), 1)
     l1827_bod = getfield((t1825_a), 2)
@@ -440,7 +409,6 @@ const t1830_g = let
 end
 # source basics.ml:116:71076
 function t1831_g(t1832_a, t1833_a)
-    Base.Experimental.@force_compile
     @nospecialize t1832_a
     @nospecialize t1833_a
     t1834_scrut = t1833_a
@@ -464,17 +432,14 @@ function t1831_g(t1832_a, t1833_a)
     return t1835_m
 end
 function t1831_g(t1838_a)
-    Base.Experimental.@force_compile
     @nospecialize t1838_a
     return (t1839_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1839_a
         return t1831_g(t1838_a, t1839_a)
 end
 end
 # source basics.ml:121:71173
 function t1840_g(t1841_a, t1842_a)
-    Base.Experimental.@force_compile
     @nospecialize t1841_a
     @nospecialize t1842_a
     t1843_scrut = t1842_a
@@ -504,21 +469,17 @@ function t1840_g(t1841_a, t1842_a)
     return t1844_m
 end
 function t1840_g(t1849_a)
-    Base.Experimental.@force_compile
     @nospecialize t1849_a
     return (t1850_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1850_a
         return t1840_g(t1849_a, t1850_a)
 end
 end
 # source basics.ml:126:71300
 function t1851_g(t1852_a)
-    Base.Experimental.@force_compile
     @nospecialize t1852_a
     l1853_c = mk_const((t1852_a, NIL))
     return (t1854_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1854_a
         l1855_l = getfield((t1854_a), 1)
         l1856_r = getfield((t1854_a), 2)
@@ -543,7 +504,6 @@ end
 end
 # source basics.ml:135:71687
 function t1862_g(t1863_a, t1864_a)
-    Base.Experimental.@force_compile
     @nospecialize t1863_a
     @nospecialize t1864_a
     t1865_ifr = nothing
@@ -559,10 +519,8 @@ function t1862_g(t1863_a, t1864_a)
     return t1865_ifr
 end
 function t1862_g(t1870_a)
-    Base.Experimental.@force_compile
     @nospecialize t1870_a
     return (t1871_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1871_a
         return t1862_g(t1870_a, t1871_a)
 end
@@ -571,13 +529,11 @@ end
 const t1872_g = let
     t1873_cell = MLRef(nothing)
     t1873_cell[] = (t1874_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1874_a
         l1877_a = t1874_a
         l1875_acc = getfield((t1874_a), 1)
         l1876_seen = getfield((t1874_a), 2)
         return (t1878_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1878_a
             t1879_scrut = t1878_a
             t1880_m = nothing
@@ -637,7 +593,6 @@ const t1872_g = let
 end
 end
     (t1892_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1892_a
         t1893_ar = (((t1873_cell[]))((NIL, t1152_g)))(t1892_a)
     return ml_fst(t1893_ar)
@@ -647,10 +602,8 @@ end
 const t1894_g = let
     t1895_cell = MLRef(nothing)
     t1895_cell[] = (t1896_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1896_a
         return (t1897_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1897_a
             t1898_ifr = nothing
             if (ml_eq(t1896_a, NIL))
@@ -728,10 +681,8 @@ const t1894_g = let
 end
 end
     (t1923_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1923_a
         l1928_theta = t640_g((t1924_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1924_a
             l1925_s = getfield((t1924_a), 1)
             l1926_t = getfield((t1924_a), 2)
@@ -741,7 +692,6 @@ end, t1923_a)
         t1929_ifr = nothing
         if (ml_eq(l1928_theta, NIL))
             t1929_ifr = (t1930_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1930_a
     return t1930_a
 end
@@ -750,7 +700,6 @@ end
             l1932_ts = getfield((t1931_lv), 1)
             l1933_xs = getfield((t1931_lv), 2)
             t1929_ifr = (t1934_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1934_a
                 t1935_ar = (((t339_g))(type_of))(l1933_xs)
                 l1936_gs = t1742_g(PCons(t1934_a, NIL), t1935_ar)
@@ -771,7 +720,6 @@ end
 end
 # source basics.ml:184:73831
 function t1941_g(t1942_a, t1943_a)
-    Base.Experimental.@force_compile
     @nospecialize t1942_a
     @nospecialize t1943_a
     t1944_tryr = nothing
@@ -816,17 +764,14 @@ function t1941_g(t1942_a, t1943_a)
     return t1950_ifr
 end
 function t1941_g(t1959_a)
-    Base.Experimental.@force_compile
     @nospecialize t1959_a
     return (t1960_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1960_a
         return t1941_g(t1959_a, t1960_a)
 end
 end
 # source basics.ml:196:74353
 function t1961_g(t1962_a, t1963_a, t1964_a)
-    Base.Experimental.@force_compile
     @nospecialize t1962_a
     @nospecialize t1963_a
     @nospecialize t1964_a
@@ -872,13 +817,10 @@ function t1961_g(t1962_a, t1963_a, t1964_a)
     return t1965_ifr
 end
 function t1961_g(t1978_a)
-    Base.Experimental.@force_compile
     @nospecialize t1978_a
     return (t1979_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1979_a
         return (t1980_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t1980_a
         return t1961_g(t1978_a, t1979_a, t1980_a)
 end
@@ -886,7 +828,6 @@ end
 end
 # source basics.ml:209:74945
 function t1981_g(t1982_a)
-    Base.Experimental.@force_compile
     @nospecialize t1982_a
     l1983_c = getfield((t1982_a), 1)
     l1984_ty = getfield((t1982_a), 2)
@@ -918,7 +859,6 @@ function t1981_g(t1982_a)
 end
 # source basics.ml:220:75446
 function t1993_g(t1994_a)
-    Base.Experimental.@force_compile
     @nospecialize t1994_a
     l1995_tm1 = getfield((t1994_a), 1)
     l1996_tm2 = getfield((t1994_a), 2)
@@ -945,17 +885,14 @@ function t1993_g(t1994_a)
 end
 # source basics.ml:229:75840
 function t2006_g(t2007_a, t2008_a)
-    Base.Experimental.@force_compile
     @nospecialize t2007_a
     @nospecialize t2008_a
     t2009_ar = get_const_type(t2007_a)
     t2010_lv = t561_g(t1772_g, t2008_a, t2009_ar)
     l2011_atys = getfield((t2010_lv), 1)
     l2015_tyin = t488_g((t2012_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2012_a
         return (t2013_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2013_a
             t2014_ar = type_of(t2013_a)
     return (((t1961_g))(t2012_a))(t2014_ar)
@@ -966,17 +903,14 @@ end, l2011_atys, t2008_a, NIL)
     return t1818_g(t2017_ar)
 end
 function t2006_g(t2018_a)
-    Base.Experimental.@force_compile
     @nospecialize t2018_a
     return (t2019_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2019_a
         return t2006_g(t2018_a, t2019_a)
 end
 end
 # source basics.ml:238:76297
 function t2020_g(t2021_a)
-    Base.Experimental.@force_compile
     @nospecialize t2021_a
     t2022_lv = dest_thm(t2021_a)
     l2023_asl = getfield((t2022_lv), 1)
@@ -987,7 +921,6 @@ function t2020_g(t2021_a)
 end
 # source basics.ml:246:76628
 function t2027_g(t2028_a, t2029_a)
-    Base.Experimental.@force_compile
     @nospecialize t2028_a
     @nospecialize t2029_a
     t2030_ifr = nothing
@@ -1028,17 +961,14 @@ function t2027_g(t2028_a, t2029_a)
     return t2030_ifr
 end
 function t2027_g(t2044_a)
-    Base.Experimental.@force_compile
     @nospecialize t2044_a
     return (t2045_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2045_a
         return t2027_g(t2044_a, t2045_a)
 end
 end
 # source basics.ml:259:77133
 function t2046_g(t2047_a, t2048_a)
-    Base.Experimental.@force_compile
     @nospecialize t2047_a
     @nospecialize t2048_a
     t2049_ifr = nothing
@@ -1080,10 +1010,8 @@ function t2046_g(t2047_a, t2048_a)
     return t2049_ifr
 end
 function t2046_g(t2059_a)
-    Base.Experimental.@force_compile
     @nospecialize t2059_a
     return (t2060_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2060_a
         return t2046_g(t2059_a, t2060_a)
 end
@@ -1092,13 +1020,10 @@ end
 const t2061_g = let
     t2062_cell = MLRef(nothing)
     t2062_cell[] = (t2063_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2063_a
         return (t2064_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2064_a
             return (t2065_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2065_a
                 t2066_ifr = nothing
                 if (((t2064_a))(t2065_a))
@@ -1131,7 +1056,6 @@ end
 end
 # source basics.ml:283:78018
 function t2074_g(t2075_a, t2076_a)
-    Base.Experimental.@force_compile
     @nospecialize t2075_a
     @nospecialize t2076_a
     t2077_scrut = t2076_a
@@ -1155,17 +1079,14 @@ function t2074_g(t2075_a, t2076_a)
     return t2078_m
 end
 function t2074_g(t2081_a)
-    Base.Experimental.@force_compile
     @nospecialize t2081_a
     return (t2082_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2082_a
         return t2074_g(t2081_a, t2082_a)
 end
 end
 # source basics.ml:288:78114
 function t2083_g(t2084_a, t2085_a)
-    Base.Experimental.@force_compile
     @nospecialize t2084_a
     @nospecialize t2085_a
     t2086_scrut = t2085_a
@@ -1195,21 +1116,17 @@ function t2083_g(t2084_a, t2085_a)
     return t2087_m
 end
 function t2083_g(t2092_a)
-    Base.Experimental.@force_compile
     @nospecialize t2092_a
     return (t2093_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2093_a
         return t2083_g(t2092_a, t2093_a)
 end
 end
 # source basics.ml:293:78240
 function t2094_g(t2095_a)
-    Base.Experimental.@force_compile
     @nospecialize t2095_a
     l2096_c = mk_const((t2095_a, NIL))
     return (t2097_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2097_a
         l2098_v = getfield((t2097_a), 1)
         l2099_tm = getfield((t2097_a), 2)
@@ -1224,7 +1141,6 @@ end
 end
 # source basics.ml:301:78593
 function t2106_g(t2107_a, t2108_a)
-    Base.Experimental.@force_compile
     @nospecialize t2107_a
     @nospecialize t2108_a
     t2109_scrut = t2108_a
@@ -1248,17 +1164,14 @@ function t2106_g(t2107_a, t2108_a)
     return t2110_m
 end
 function t2106_g(t2113_a)
-    Base.Experimental.@force_compile
     @nospecialize t2113_a
     return (t2114_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2114_a
         return t2106_g(t2113_a, t2114_a)
 end
 end
 # source basics.ml:306:78684
 function t2115_g(t2116_a, t2117_a)
-    Base.Experimental.@force_compile
     @nospecialize t2116_a
     @nospecialize t2117_a
     t2118_scrut = t2117_a
@@ -1288,45 +1201,37 @@ function t2115_g(t2116_a, t2117_a)
     return t2119_m
 end
 function t2115_g(t2124_a)
-    Base.Experimental.@force_compile
     @nospecialize t2124_a
     return (t2125_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2125_a
         return t2115_g(t2124_a, t2125_a)
 end
 end
 # source basics.ml:311:78804
 function t2126_g(t2127_a, t2128_a)
-    Base.Experimental.@force_compile
     @nospecialize t2127_a
     @nospecialize t2128_a
     l2129_f = mk_comb((t2127_a, t2128_a))
     return (t2130_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2130_a
     return mk_comb((l2129_f, t2130_a))
 end
 end
 function t2126_g(t2131_a)
-    Base.Experimental.@force_compile
     @nospecialize t2131_a
     return (t2132_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2132_a
         return t2126_g(t2131_a, t2132_a)
 end
 end
 # source basics.ml:315:78886
 function t2133_g(t2134_a)
-    Base.Experimental.@force_compile
     @nospecialize t2134_a
     t2135_ar = ((t2126_g))(t2134_a)
     return ((t476_g))(t2135_ar)
 end
 # source basics.ml:317:78937
 function t2136_g(t2137_a)
-    Base.Experimental.@force_compile
     @nospecialize t2137_a
     t2138_ar = ((t2115_g))(t2137_a)
     return t548_g(t2138_ar)
@@ -1389,7 +1294,6 @@ const t2152_g = let
 end
 # source basics.ml:342:79728
 function t2153_g(t2154_a)
-    Base.Experimental.@force_compile
     @nospecialize t2154_a
     t2155_tryr = nothing
     try
@@ -1412,7 +1316,6 @@ function t2153_g(t2154_a)
 end
 # source basics.ml:346:79811
 function t2161_g(t2162_a)
-    Base.Experimental.@force_compile
     @nospecialize t2162_a
     t2163_tryr = nothing
     try
@@ -1459,7 +1362,6 @@ const t2175_g = let
 end
 # source basics.ml:356:80099
 function t2176_g(t2177_a)
-    Base.Experimental.@force_compile
     @nospecialize t2177_a
     t2178_tryr = nothing
     try
@@ -1496,7 +1398,6 @@ end
 const t2188_g = let
     t2189_cell = MLRef(nothing)
     t2189_cell[] = (t2190_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2190_a
         t2191_tryr = nothing
         try
@@ -1542,7 +1443,6 @@ const t2188_g = let
     return t2196_ifr
 end
     (t2206_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2206_a
         t2207_tryr = nothing
         try
@@ -1576,7 +1476,6 @@ end
 const t2216_g = let
     l2217_dest_geq = ((t1840_g))("GEQ")
     (t2218_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2218_a
         t2219_tryr = nothing
         try
@@ -1628,7 +1527,6 @@ end
 const t2238_g = let
     l2239_consts = ml_ref(nothing)
     l2250_get_consts = (t2240_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2240_a
         t2241_scrut = ml_deref(l2239_consts)
         t2242_m = nothing
@@ -1658,7 +1556,6 @@ const t2238_g = let
     return t2242_m
 end
     (t2251_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2251_a
         l2252_tm1 = getfield((t2251_a), 1)
         l2253_tm2 = getfield((t2251_a), 2)
@@ -1671,7 +1568,6 @@ end
             l2257_geq = getfield((t2255_lv), 2)
             l2258_gabs = getfield((t2255_lv), 3)
             l2268_mk_forall = (t2259_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2259_a
                 l2260_v = getfield((t2259_a), 1)
                 l2261_t = getfield((t2259_a), 2)
@@ -1684,7 +1580,6 @@ end
     return mk_comb(t2267_ar)
 end
             l2279_mk_geq = (t2269_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2269_a
                 l2270_t1 = getfield((t2269_a), 1)
                 l2271_t2 = getfield((t2269_a), 2)
@@ -1722,7 +1617,6 @@ end
 end
 # source basics.ml:422:83013
 function t2298_g(t2299_a)
-    Base.Experimental.@force_compile
     @nospecialize t2299_a
     l2300_vs = getfield((t2299_a), 1)
     l2301_bod = getfield((t2299_a), 2)
@@ -1735,7 +1629,6 @@ const t2303_g = let
 end
 # source basics.ml:430:83354
 function t2304_g(t2305_a)
-    Base.Experimental.@force_compile
     @nospecialize t2305_a
     t2306_tryr = nothing
     try
@@ -1787,7 +1680,6 @@ const t2327_g = let
 end
 # source basics.ml:441:83740
 function t2328_g(t2329_a)
-    Base.Experimental.@force_compile
     @nospecialize t2329_a
     l2330_assigs = getfield((t2329_a), 1)
     l2331_bod = getfield((t2329_a), 2)
@@ -1813,7 +1705,6 @@ end
 const t2348_g = let
     t2349_cell = MLRef(nothing)
     t2349_cell[] = (t2350_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2350_a
         t2351_ifr = nothing
         if (bn_eq_slash(t2350_a, t949_g))
@@ -1836,7 +1727,6 @@ const t2348_g = let
     return t2351_ifr
 end
     (t2359_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2359_a
         t2360_ar = bn_is_integer_num(t2359_a)
         t2361_bl = ml_not(t2360_ar)
@@ -1855,7 +1745,6 @@ end
 end
 # source basics.ml:462:84594
 function t2364_g(t2365_a)
-    Base.Experimental.@force_compile
     @nospecialize t2365_a
     t2366_m = nothing
     t2367_md = false
@@ -1897,16 +1786,12 @@ end
 const t2373_g = let
     t2374_cell = MLRef(nothing)
     t2374_cell[] = (t2375_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2375_a
         return (t2376_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2376_a
             return (t2377_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2377_a
                 return (t2378_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2378_a
                     t2379_ifr = nothing
                     if (ml_eq(t2378_a, NIL))
@@ -1929,13 +1814,10 @@ end
 end
 end
     (t2389_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2389_a
         return (t2390_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2390_a
             return (t2391_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2391_a
                 t2392_ar = ((t632_g))(t2391_a)
                 t2393_ifr = nothing
@@ -1957,10 +1839,8 @@ end
 const t2398_g = let
     t2399_cell = MLRef(nothing)
     t2399_cell[] = (t2400_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2400_a
         return (t2401_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2401_a
             t2402_ifr = nothing
             if (((t2400_a))(t2401_a))
@@ -1998,10 +1878,8 @@ const t2398_g = let
 end
 end
     (t2413_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2413_a
         return (t2414_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2414_a
             t2415_ar = (((t2399_cell[]))(t2413_a))(t2414_a)
     return t924_g(t2415_ar)
@@ -2012,10 +1890,8 @@ end
 const t2416_g = let
     t2417_cell = MLRef(nothing)
     t2417_cell[] = (t2418_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2418_a
         return (t2419_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2419_a
             t2420_scrut = t2418_a
             t2421_m = nothing
@@ -2060,10 +1936,8 @@ const t2416_g = let
 end
 end
     (t2429_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2429_a
         return (t2430_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2430_a
             t2431_ar = t926_g(t2429_a)
     return (((t2417_cell[]))(t2431_ar))(t2430_a)
@@ -2074,10 +1948,8 @@ end
 const t2432_g = let
     t2433_cell = MLRef(nothing)
     t2433_cell[] = (t2434_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2434_a
         return (t2435_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2435_a
             t2436_scrut = t2435_a
             t2437_m = nothing
@@ -2136,7 +2008,6 @@ const t2432_g = let
 end
 end
     (t2446_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2446_a
         t2447_ar = type_of(t2446_a)
         t2448_ifr = nothing
@@ -2145,13 +2016,10 @@ end
         else
             t2449_ar = (((t2433_cell[]))(t1152_g))(t2446_a)
             t2448_ifr = ((((t1186_g))((t2450_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2450_a
                 return (t2451_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2451_a
                     return (t2452_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2452_a
     return PCons(t2451_a, t2450_a)
 end

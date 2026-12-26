@@ -1070,18 +1070,20 @@ function _recursion_theorem(clauses, argtys, candidates)
 end
 
 function _define_hol(name::String, clauses, argtys, retty, candidates)
-    tm = _equation_term(name, clauses, argtys, retty)
-    result = if candidates === nothing && length(clauses) == 1 &&
-                all(p -> p.op === :var, clauses[1].pats)
-        _port_apply("new_definition", tm)
-    else
-        recth = _recursion_theorem(clauses, argtys, candidates)
-        recth === nothing ? define!(tm) :
-            _port_apply("new_recursive_definition", recth, tm)
+    return _with_big_stack() do
+        tm = _equation_term(name, clauses, argtys, retty)
+        result = if candidates === nothing && length(clauses) == 1 &&
+                    all(p -> p.op === :var, clauses[1].pats)
+            _port_apply("new_definition", tm)
+        else
+            recth = _recursion_theorem(clauses, argtys, candidates)
+            recth === nothing ? define!(tm) :
+                _port_apply("new_recursive_definition", recth, tm)
+        end
+        (result isa Theorem && isempty(hypotheses(result))) ||
+            throw(HolError("define: $name did not yield a hypothesis-free theorem"))
+        return result
     end
-    (result isa Theorem && isempty(hypotheses(result))) ||
-        throw(HolError("define: $name did not yield a hypothesis-free theorem"))
-    return result
 end
 
 # -----------------------------------------------------------------------------

@@ -65,7 +65,6 @@ const t4065_g = let
 end
 # source preterm.ml:39:134553
 function t4066_g(t4067_a, t4068_a)
-    Base.Experimental.@force_compile
     @nospecialize t4067_a
     @nospecialize t4068_a
     t4069_ar = ml_deref(t2909_g)
@@ -89,17 +88,14 @@ function t4066_g(t4067_a, t4068_a)
     return t4071_ifr
 end
 function t4066_g(t4077_a)
-    Base.Experimental.@force_compile
     @nospecialize t4077_a
     return (t4078_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4078_a
         return t4066_g(t4077_a, t4078_a)
 end
 end
 # source preterm.ml:45:134830
 function t4079_g(t4080_a)
-    Base.Experimental.@force_compile
     @nospecialize t4080_a
     t4081_ar = ml_deref(t2908_g)
     t4082_ar = ((ml_curried(ml_neq, 2)))(t4080_a)
@@ -109,7 +105,6 @@ function t4079_g(t4080_a)
 end
 # source preterm.ml:49:134950
 function t4085_g(t4086_a)
-    Base.Experimental.@force_compile
     @nospecialize t4086_a
     l4087_sym = getfield((t4086_a), 1)
     l4088_tm = getfield((t4086_a), 2)
@@ -135,7 +130,6 @@ function t4085_g(t4086_a)
 end
 # source preterm.ml:53:135112
 function t4096_g(t4097_a)
-    Base.Experimental.@force_compile
     @nospecialize t4097_a
     l4098_sym = getfield((t4097_a), 1)
     l4099_tm = getfield((t4097_a), 2)
@@ -162,7 +156,6 @@ function t4096_g(t4097_a)
 end
 # source preterm.ml:58:135317
 function t4108_g(t4109_a)
-    Base.Experimental.@force_compile
     @nospecialize t4109_a
     l4110_sym = getfield((t4109_a), 1)
     l4111_tm = getfield((t4109_a), 2)
@@ -217,11 +210,9 @@ function t4108_g(t4109_a)
 end
 # source preterm.ml:67:135769
 function t4132_g(t4133_a)
-    Base.Experimental.@force_compile
     @nospecialize t4133_a
     t4134_ar = ml_deref(t2909_g)
     return t878_g((t4135_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4135_a
         l4136_s = getfield((t4135_a), 1)
         l4137_gty = getfield((t4135_a), 2)
@@ -229,7 +220,6 @@ function t4132_g(t4133_a)
         try
             t4140_ar = ml_deref(t2908_g)
             t4149_lv = t684_g((t4141_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4141_a
                 l4142_s_ = getfield((t4141_a), 1)
                 l4143_n = getfield((getfield((t4141_a), 2)), 1)
@@ -266,11 +256,9 @@ end
 const t4155_initres = let
     l4156_the_type_abbreviations = ml_ref(NIL)
     l4162_remove_type_abbrev = (t4157_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4157_a
         t4158_ar = ml_deref(l4156_the_type_abbreviations)
         t4161_ar = t640_g((t4159_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4159_a
             l4160_s_ = getfield((t4159_a), 1)
     return ml_neq(l4160_s_, t4157_a)
@@ -278,7 +266,6 @@ end, t4158_ar)
     return ml_assign!(l4156_the_type_abbreviations, t4161_ar)
 end
     l4169_new_type_abbrev = (t4163_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4163_a
         l4164_s = getfield((t4163_a), 1)
         l4165_ty = getfield((t4163_a), 2)
@@ -288,7 +275,6 @@ end
     return ml_assign!(l4156_the_type_abbreviations, t4168_ar)
 end
     l4171_type_abbrevs = (t4170_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4170_a
     return ml_deref(l4156_the_type_abbreviations)
 end
@@ -305,21 +291,18 @@ const t4178_g = getfield(t4155_initres, 3)
 const t4179_initres = let
     l4180_hcs = ml_ref(NIL)
     l4184_hide_constant = (t4181_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4181_a
         t4182_ar = ml_deref(l4180_hcs)
         t4183_ar = t783_g(PCons(t4181_a, NIL), t4182_ar)
     return ml_assign!(l4180_hcs, t4183_ar)
 end
     l4188_unhide_constant = (t4185_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4185_a
         t4186_ar = ml_deref(l4180_hcs)
         t4187_ar = t796_g(t4186_ar, PCons(t4185_a, NIL))
     return ml_assign!(l4180_hcs, t4187_ar)
 end
     l4191_is_hidden = (t4189_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4189_a
         t4190_ar = ml_deref(l4180_hcs)
     return t764_g(t4189_a, t4190_ar)
@@ -340,7 +323,6 @@ const t4199_g = let
 end
 # source preterm.ml:121:138292
 function t4200_g(t4201_a)
-    Base.Experimental.@force_compile
     @nospecialize t4201_a
     t4202_scrut = t4201_a
     t4203_m = nothing
@@ -372,7 +354,6 @@ end
 # source preterm.ml:130:138662
 # source preterm.ml:140:139304
 function t4209_g(t4210_a)
-    Base.Experimental.@force_compile
     @nospecialize t4210_a
     t4211_tryr = nothing
     try
@@ -440,7 +421,6 @@ end
 const t4238_initres = let
     l4239_tyv_num = ml_ref(0)
     l4244_new_type_var = (t4240_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4240_a
         l4241_n = ml_deref(l4239_tyv_num)
         t4242_ar = ml_iadd(l4241_n, 1)
@@ -448,7 +428,6 @@ const t4238_initres = let
     return _C16(l4241_n)
 end
     l4249_pmk_cv = (t4245_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4245_a
         l4246_s = getfield((t4245_a), 1)
         l4247_pty = getfield((t4245_a), 2)
@@ -467,7 +446,6 @@ end
     l4254_t_0 = _C18("_0", l4250_num_pty)
     t4255_cell = MLRef(nothing)
     t4255_cell[] = (t4256_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4256_a
         t4257_ifr = nothing
         if (bn_eq_slash(t4256_a, t948_g))
@@ -488,17 +466,14 @@ end
     return t4257_ifr
 end
     l4265_pmk_numeral = (t4263_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4263_a
         t4264_c = ((t4255_cell[]))(t4263_a)
     return _C19(l4251_NUMERAL, t4264_c)
 end
     t4266_cell = MLRef(nothing)
     t4266_cell[] = (t4267_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4267_a
         return (t4268_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4268_a
             t4269_scrut = t4268_a
             t4270_m = nothing
@@ -534,13 +509,11 @@ end
 end
 end
     l4284_pretype_instance = (t4277_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4277_a
         l4278_gty = t4200_g(t4277_a)
         t4279_ar = tyvars(t4277_a)
         l4280_tyvs = (((t339_g))(t4200_g))(t4279_ar)
         l4283_subs = (((t339_g))((t4281_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4281_a
             t4282_tp = ((l4244_new_type_var))(nothing)
     return (t4282_tp, t4281_a)
@@ -548,7 +521,6 @@ end))(l4280_tyvs)
     return (((t4266_cell[]))(l4283_subs))(l4278_gty)
 end
     l4295_get_generic_type = (t4285_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4285_a
         t4286_ar = ml_deref(t2908_g)
         t4287_ar = ((ml_curried(ml_eq, 2)))(t4285_a)
@@ -585,17 +557,14 @@ end
     return t4290_m
 end
     l4298_get_var_type = (t4296_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4296_a
         t4297_ar = ml_deref(t4065_g)
     return t816_g(t4296_a, t4297_ar)
 end
     t4299_cell = MLRef(nothing)
     t4299_cell[] = (t4300_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4300_a
         return (t4301_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4301_a
             t4302_scrut = t4301_a
             t4303_m = nothing
@@ -672,14 +641,11 @@ end
 end
     l4319_free_stvs = (((t301_g))(t918_g))(t4312_cell[])
     l4337_string_of_pretype = (t4320_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4320_a
         t4321_cell = MLRef(nothing)
         t4321_cell[] = (t4322_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4322_a
             return (t4323_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4323_a
                 t4324_m = nothing
                 t4325_md = false
@@ -799,10 +765,8 @@ end
 end
     l4360_string_of_preterm = (((t301_g))(t4041_g))(t4338_cell[])
     l4395_string_of_ty_error = (t4361_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4361_a
         return (t4362_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4362_a
             t4363_m = nothing
             t4364_md = false
@@ -827,7 +791,6 @@ end
                     t4372_ar = ((l4319_free_stvs))(l4368_ty1)
                     l4373_sty2 = (((l4337_string_of_pretype))(t4372_ar))(l4369_ty2)
                     l4380_default_msg = (t4374_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4374_a
                         t4375_ar = ml_string_concat(l4373_sty2, " simultaneously")
                         t4376_ar = ml_string_concat(" and ", t4375_ar)
@@ -883,16 +846,12 @@ end
 end
     t4396_cell = MLRef(nothing)
     t4396_cell[] = (t4397_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4397_a
         return (t4398_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4398_a
             return (t4399_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4399_a
                 return (t4400_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4400_a
                     t4401_m = nothing
                     t4402_md = false
@@ -947,23 +906,17 @@ end
 end
 end
     l4465_unify = (t4413_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4413_a
         return (t4414_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4414_a
             return (t4415_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4415_a
                 return (t4416_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4416_a
                     t4417_cell = MLRef(nothing)
                     t4417_cell[] = (t4418_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4418_a
                         return (t4419_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4419_a
                             t4420_m = nothing
                             t4421_md = false
@@ -1011,10 +964,8 @@ end
                                     t4435_ifr = nothing
                                     if (t4432_br)
                                         t4438_ar = t384_g((t4436_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4436_a
                                             return (t4437_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4437_a
     return (t4436_a, t4437_a, l4430_ptm)
 end
@@ -1120,7 +1071,6 @@ end
 end
     t4466_cell = MLRef(nothing)
     t4466_cell[] = (t4467_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4467_a
         t4468_scrut = t4467_a
         t4469_m = nothing
@@ -1176,10 +1126,8 @@ end
 end
     t4481_cell = MLRef(nothing)
     t4481_cell[] = (t4482_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4482_a
         return (t4483_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4483_a
             l4484_ptm = getfield((t4483_a), 1)
             l4485_venv = getfield((t4483_a), 2)
@@ -1328,7 +1276,6 @@ end
                     if (ml_deref(t4062_g))
                         t4552_ar = ((t4466_cell[]))(l4537_v)
                         t4551_ifr = (((t339_g))((t4553_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4553_a
                             t4554_tp = ((l4244_new_type_var))(nothing)
     return (t4553_a, t4554_tp)
@@ -1368,13 +1315,10 @@ end
 end
     t4571_cell = MLRef(nothing)
     t4571_cell[] = (t4572_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4572_a
         return (t4573_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4573_a
             return (t4574_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4574_a
                 t4575_scrut = t4572_a
                 t4576_m = nothing
@@ -1415,7 +1359,6 @@ end
                         l4585_ty = getfield((t4575_scrut), :f2)
                         t4586_ar = ml_deref(t2908_g)
                         l4589_maps = t640_g((t4587_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4587_a
                             l4588_s_ = getfield((t4587_a), 1)
     return ml_eq(l4588_s_, l4584_s)
@@ -1425,7 +1368,6 @@ end, t4586_ar)
                             t4590_ifr = ((t4573_a))(t4574_a)
                         else
                             t4590_ifr = t695_g((t4591_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4591_a
                                 l4592_ty_ = getfield((getfield((t4591_a), 2)), 2)
                                 l4593_ty_ = ((l4284_pretype_instance))(l4592_ty_)
@@ -1446,10 +1388,8 @@ end
 end
     t4595_cell = MLRef(nothing)
     t4595_cell[] = (t4596_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4596_a
         return (t4597_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4597_a
             t4598_scrut = t4597_a
             t4599_m = nothing
@@ -1500,7 +1440,6 @@ end
                     try
                         t4617_ar = ml_deref(t2908_g)
                         t4626_lv = t684_g((t4618_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4618_a
                             l4619_s_ = getfield((t4618_a), 1)
                             l4620_c_ = getfield((getfield((t4618_a), 2)), 1)
@@ -1539,7 +1478,6 @@ end
 end
     t4629_cell = MLRef(nothing)
     t4629_cell[] = (t4630_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4630_a
         t4631_scrut = t4630_a
         t4632_m = nothing
@@ -1586,7 +1524,6 @@ end
     return t4632_m
 end
     l4650_type_of_pretype = (t4648_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4648_a
         t4649_ar = ((t4629_cell[]))(t4648_a)
     return ml_fst(t4649_ar)
@@ -1594,7 +1531,6 @@ end
     l4651_stvs_translated_terms = ml_ref(NIL)
     t4652_cell = MLRef(nothing)
     t4652_cell[] = (t4653_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4653_a
         t4654_scrut = t4653_a
         t4655_m = nothing
@@ -1614,7 +1550,6 @@ end
                 if t4663_bl
                     t4665_ar = ml_deref(l4651_stvs_translated_terms)
                     t4667_ar = t620_g((t4666_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4666_a
     return ml_eq(l4657_s, t4666_a)
 end, t4665_ar)
@@ -1646,7 +1581,6 @@ end, t4665_ar)
                 if t4678_bl
                     t4680_ar = ml_deref(l4651_stvs_translated_terms)
                     t4682_ar = t620_g((t4681_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4681_a
     return ml_eq(l4672_s, t4681_a)
 end, t4680_ar)
@@ -1705,7 +1639,6 @@ end, t4680_ar)
     return t4655_m
 end
     l4707_report_type_invention = (t4699_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4699_a
         t4700_ar = ml_deref(l4651_stvs_translated_terms)
         t4701_ifr = nothing
@@ -1725,7 +1658,6 @@ end
     return t4701_ifr
 end
     l4712_term_of_preterm = (t4708_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4708_a
         t4709_disc = ml_assign!(l4651_stvs_translated_terms, NIL)
         l4710_tm = ((t4652_cell[]))(t4708_a)
@@ -1733,10 +1665,8 @@ end
     return l4710_tm
 end
     l4730_retypecheck = (t4713_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4713_a
         return (t4714_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4714_a
             l4715_ty = ((l4244_new_type_var))(nothing)
             t4716_tryr = nothing
@@ -1762,7 +1692,6 @@ end
             t4724_tryr = nothing
             try
                 t4724_tryr = ((((t4571_cell[]))(l4722_ptm_))((t4726_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t4726_a
     return t4726_a
 end))(l4723_env)

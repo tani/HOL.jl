@@ -33,8 +33,10 @@ ml_printexc_to_string(e::HolError) = string("Failure(", _ml_quoted(e.message), "
 ml_printexc_to_string(::Z_Overflow) = "Z.Overflow"
 ml_printexc_to_string(e::Assert_failure) =
     string("File \"", e.file, "\", line ", e.line, ": Assertion failed")
+# Generated exception types override this with their OCaml constructor name.
+ml_exn_name(e::MLException) = String(nameof(typeof(e)))
 function ml_printexc_to_string(e::MLException)
-    name = String(nameof(typeof(e)))
+    name = ml_exn_name(e)
     n = nfields(e)
     n == 0 && return name
     string(name, '(', join((_ml_exn_arg(getfield(e, i)) for i in 1:n), ", "), ')')

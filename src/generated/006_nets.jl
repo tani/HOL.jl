@@ -37,7 +37,6 @@ ml_fields(x::_C13) = (x.f1)
 # source nets.ml:21:89328
 # source nets.ml:33:90130
 function t2453_g(t2454_a, t2455_a)
-    Base.Experimental.@force_compile
     @nospecialize t2454_a
     @nospecialize t2455_a
     l2456_s1 = getfield((t2454_a), 1)
@@ -54,26 +53,21 @@ function t2453_g(t2454_a, t2455_a)
     return t2461_ifr
 end
 function t2453_g(t2462_a)
-    Base.Experimental.@force_compile
     @nospecialize t2462_a
     return (t2463_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2463_a
         return t2453_g(t2462_a, t2463_a)
 end
 end
 # source nets.ml:40:90297
 function t2464_g(t2465_a, t2466_a)
-    Base.Experimental.@force_compile
     @nospecialize t2465_a
     @nospecialize t2466_a
     return ml_compare(t2465_a, t2466_a)
 end
 function t2464_g(t2467_a)
-    Base.Experimental.@force_compile
     @nospecialize t2467_a
     return (t2468_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2468_a
         return t2464_g(t2467_a, t2468_a)
 end
@@ -90,10 +84,8 @@ end
 # source nets.ml:72:91293
 const t2472_g = let
     l2501_label_to_store = (t2473_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2473_a
         return (t2474_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2474_a
             t2475_lv = ((t1829_g))(t2474_a)
             l2476_op = getfield((t2475_lv), 1)
@@ -145,10 +137,8 @@ const t2472_g = let
 end
 end
     l2508_canon_eq = (t2502_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2502_a
         return (t2503_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2503_a
             t2504_tryr = nothing
             try
@@ -169,10 +159,8 @@ end
 end
 end
     l2515_canon_lt = (t2509_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2509_a
         return (t2510_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2510_a
             t2511_tryr = nothing
             try
@@ -194,10 +182,8 @@ end
 end
     t2516_cell = MLRef(nothing)
     t2516_cell[] = (t2517_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2517_a
         return (t2518_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2518_a
             t2519_ifr = nothing
             if (ml_eq(t2518_a, NIL))
@@ -224,10 +210,8 @@ end
 end
 end
     l2530_set_insert = (t2525_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2525_a
         return (t2526_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2526_a
             t2527_tryr = nothing
             try
@@ -247,13 +231,10 @@ end
 end
 end
     l2539_update_si = (t2531_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2531_a
         return (t2532_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2532_a
             return (t2533_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2533_a
                 t2534_tryr = nothing
                 try
@@ -276,13 +257,10 @@ end
 end
 end
     l2548_update_int = (t2540_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2540_a
         return (t2541_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2541_a
             return (t2542_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2542_a
                 t2543_tryr = nothing
                 try
@@ -306,16 +284,12 @@ end
 end
     t2549_cell = MLRef(nothing)
     t2549_cell[] = (t2550_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2550_a
         return (t2551_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2551_a
             return (t2552_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2552_a
                 return (t2553_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2553_a
                     t2554_scrut = t2553_a
                     t2555_m = nothing
@@ -345,7 +319,6 @@ end
                                     l2566_label = getfield((t2565_lv), 1)
                                     l2567_ntms = getfield((t2565_lv), 2)
                                     l2570_upd = (t2568_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2568_a
                                         t2569_ar = ml_append_list(l2567_ntms, l2563_rtms)
     return (((((t2549_cell[]))(t2550_a))(t2551_a))(t2569_ar))(t2568_a)
@@ -436,15 +409,12 @@ end
 end
 end
     (t2591_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2591_a
         return (t2592_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2592_a
             l2593_tm = getfield((t2592_a), 1)
             l2594_elem = getfield((t2592_a), 2)
             return (t2595_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2595_a
     return (((((t2549_cell[]))(t2591_a))(l2594_elem))(PCons(l2593_tm, NIL)))(t2595_a)
 end
@@ -455,10 +425,8 @@ end
 const t2596_g = let
     t2597_cell = MLRef(nothing)
     t2597_cell[] = (t2598_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2598_a
         return (t2599_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2599_a
             t2600_scrut = t2598_a
             t2601_m = nothing
@@ -484,13 +452,10 @@ end
 end
     t2605_cell = MLRef(nothing)
     t2605_cell[] = (t2606_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2606_a
         return (t2607_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2607_a
             return (t2608_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2608_a
                 t2609_scrut = t2606_a
                 t2610_m = nothing
@@ -521,10 +486,8 @@ end
 end
     t2615_cell = MLRef(nothing)
     t2615_cell[] = (t2616_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2616_a
         return (t2617_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2617_a
             t2618_scrut = t2617_a
             t2619_m = nothing
@@ -657,10 +620,8 @@ end
 end
 end
     (t2651_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2651_a
         return (t2652_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2652_a
     return (((t2615_cell[]))(PCons(t2651_a, NIL)))(t2652_a)
 end
@@ -669,10 +630,8 @@ end
 # source nets.ml:161:94979
 const t2653_g = let
     l2660_canon_eq = (t2654_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2654_a
         return (t2655_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2655_a
             t2656_tryr = nothing
             try
@@ -693,10 +652,8 @@ const t2653_g = let
 end
 end
     l2667_canon_lt = (t2661_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2661_a
         return (t2662_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2662_a
             t2663_tryr = nothing
             try
@@ -718,10 +675,8 @@ end
 end
     t2668_cell = MLRef(nothing)
     t2668_cell[] = (t2669_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2669_a
         return (t2670_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2670_a
             t2671_ifr = nothing
             if (ml_eq(t2669_a, NIL))
@@ -759,7 +714,6 @@ end
 end
     t2682_cell = MLRef(nothing)
     t2682_cell[] = (t2683_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2683_a
         l2684_n1 = getfield((t2683_a), 1)
         l2685_n2 = getfield((t2683_a), 2)
@@ -778,10 +732,8 @@ end
             throw(Match_failure("nets.ml", 175, 28))
         end
         l2698_merge_opt = (t2690_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2690_a
             return (t2691_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2691_a
                 t2692_scrut = (t2690_a, t2691_a)
                 t2693_m = nothing
@@ -816,13 +768,10 @@ end
 end
 end
         l2703_merge_si = ((getfield(t2469_mod, :union)))((t2699_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2699_a
             return (t2700_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2700_a
                 return (t2701_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2701_a
                     t2702_c = ((t2682_cell[]))((t2700_a, t2701_a))
     return Some(t2702_c)
@@ -830,13 +779,10 @@ end
 end
 end)
         l2708_merge_int = ((getfield(t2470_mod, :union)))((t2704_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2704_a
             return (t2705_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2705_a
                 return (t2706_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t2706_a
                     t2707_c = ((t2682_cell[]))((t2705_a, t2706_a))
     return Some(t2707_c)

@@ -108,7 +108,10 @@ end
     @test idty == type_of(lx)
     @test_throws ArgumentError macroexpand(@__MODULE__, :(hol""))
     @test_throws ArgumentError macroexpand(@__MODULE__, :(holtype""))
-    @test_throws HolError parse_term("(")
+    term_err = try parse_term("("); nothing catch e; e end
+    @test term_err isa HolError && term_err.message == "parse_term: Noparse"
+    type_err = try parse_type("("); nothing catch e; e end
+    @test type_err isa HolError && type_err.message == "parse_type: Noparse"
     @test_throws Exception macroexpand(@__MODULE__, :(@prove p begin end))
 
     # Shorthand `hol"..."` and malformed literal at execution.

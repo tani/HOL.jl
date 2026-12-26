@@ -11,7 +11,6 @@ end
 # source tactics.ml:25:248486
 # source tactics.ml:27:248528
 function t8331_g(t8332_a, t8333_a)
-    Base.Experimental.@force_compile
     @nospecialize t8332_a
     @nospecialize t8333_a
     l8334_a = getfield((t8332_a), 1)
@@ -19,12 +18,10 @@ function t8331_g(t8332_a, t8333_a)
     l8336_a_ = getfield((t8333_a), 1)
     l8337_w_ = getfield((t8333_a), 2)
     t8346_bl = t604_g((t8338_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8338_a
         l8339_s = getfield((t8338_a), 1)
         l8340_th = getfield((t8338_a), 2)
         return (t8341_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8341_a
             l8342_s_ = getfield((t8341_a), 1)
             l8343_th_ = getfield((t8341_a), 2)
@@ -44,10 +41,8 @@ end, l8334_a, l8336_a_)
     return t8347_br
 end
 function t8331_g(t8349_a)
-    Base.Experimental.@force_compile
     @nospecialize t8349_a
     return (t8350_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8350_a
         return t8331_g(t8349_a, t8350_a)
 end
@@ -61,7 +56,6 @@ end
 # source tactics.ml:76:251194
 # source tactics.ml:82:251483
 function t8351_g(t8352_a, t8353_a)
-    Base.Experimental.@force_compile
     @nospecialize t8352_a
     @nospecialize t8353_a
     l8354_thms = getfield((t8353_a), 1)
@@ -73,17 +67,14 @@ function t8351_g(t8352_a, t8353_a)
     return (t8359_tp, t8356_tp)
 end
 function t8351_g(t8360_a)
-    Base.Experimental.@force_compile
     @nospecialize t8360_a
     return (t8361_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8361_a
         return t8351_g(t8360_a, t8361_a)
 end
 end
 # source tactics.ml:90:251846
 function t8362_g(t8363_a, t8364_a)
-    Base.Experimental.@force_compile
     @nospecialize t8363_a
     @nospecialize t8364_a
     l8365_pats1 = getfield((t8363_a), 1)
@@ -101,7 +92,6 @@ function t8362_g(t8363_a, t8364_a)
     t8377_ar = (((t309_g))(t8376_ar))(t282_g)
     l8378_tyin = (((t339_g))(t8377_ar))(l8367_tyin1)
     l8383_tmin_ = t640_g((t8379_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8379_a
         l8380_x = getfield((t8379_a), 2)
         t8381_ar = ((t829_g))(l8380_x)
@@ -109,7 +99,6 @@ function t8362_g(t8363_a, t8364_a)
     return ml_not(t8382_ar)
 end, l8369_tmin2)
     l8388_tyin_ = t640_g((t8384_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8384_a
         l8385_a = getfield((t8384_a), 2)
         t8386_ar = ((t829_g))(l8385_a)
@@ -122,10 +111,8 @@ end, l8370_tyin2)
     return (t8391_tp, t8390_tp, t8389_tp)
 end
 function t8362_g(t8392_a)
-    Base.Experimental.@force_compile
     @nospecialize t8392_a
     return (t8393_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8393_a
         return t8362_g(t8392_a, t8393_a)
 end
@@ -143,7 +130,6 @@ const t8396_g = let
     t8400_ar = t5809_g("_FALSITY_")
     l8401_qth = ASSUME(t8400_ar)
     (t8402_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8402_a
         l8403_asl = getfield((t8402_a), 1)
         l8404_c = getfield((t8402_a), 2)
@@ -156,7 +142,6 @@ end
 # source tactics.ml:114:253055
 const t8408_g = let
     l8415_fake_thm = (t8409_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8409_a
         l8410_asl = getfield((t8409_a), 1)
         l8411_w = getfield((t8409_a), 2)
@@ -167,10 +152,8 @@ const t8408_g = let
 end
     l8416_false_tm = t5809_g("_FALSITY_")
     (t8417_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8417_a
         return (t8418_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8418_a
             l8419_asl = getfield((t8418_a), 1)
             l8420_w = getfield((t8418_a), 2)
@@ -189,7 +172,6 @@ end
             l8433_asl__ = getfield((t8432_lv), 1)
             l8434_w__ = getfield((t8432_lv), 2)
             l8440_maxasms = t450_g((t8435_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8435_a
                 l8436_th = getfield((t8435_a), 2)
                 t8437_ar = hyp(l8436_th)
@@ -202,7 +184,6 @@ end, l8433_asl__, NIL)
             if t8441_bl
                 t8443_ar = t796_g(l8430_asl_, PCons(l8416_false_tm, NIL))
                 t8442_br = t592_g((t8444_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8444_a
                     t8445_ar = ((ml_curried(aconv, 2)))(t8444_a)
     return t620_g(t8445_ar, l8440_maxasms)
@@ -221,10 +202,8 @@ end
 # source tactics.ml:134:253901
 const t8447_initres = let
     l8450_propagate_empty = (t8448_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8448_a
         return (t8449_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8449_a
             if ((t8449_a) isa PNil)
             else
@@ -234,13 +213,10 @@ const t8447_initres = let
 end
 end
     l8454_propagate_thm = (t8451_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8451_a
         return (t8452_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8452_a
             return (t8453_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8453_a
                 if ((t8453_a) isa PNil)
                 else
@@ -251,22 +227,16 @@ end
 end
 end
     l8467_compose_justs = (t8455_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8455_a
         return (t8456_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8456_a
             return (t8457_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8457_a
                 return (t8458_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8458_a
                     return (t8459_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8459_a
                         return (t8460_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8460_a
                             t8461_lv = t724_g(t8455_a, t8460_a)
                             l8462_ths1 = getfield((t8461_lv), 1)
@@ -283,10 +253,8 @@ end
 end
     t8468_cell = MLRef(nothing)
     t8468_cell[] = (t8469_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8469_a
         return (t8470_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8470_a
             t8471_scrut = (t8469_a, t8470_a)
             t8472_m = nothing
@@ -342,19 +310,14 @@ end
 end
 end
     l8505_justsequence = (t8498_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8498_a
         return (t8499_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8499_a
             return (t8500_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8500_a
                 return (t8501_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8501_a
                     return (t8502_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8502_a
                         t8503_ar = (((t8499_a))(t8501_a))(t8502_a)
                         t8504_ar = t8362_g(t8500_a, t8501_a)
@@ -365,14 +328,12 @@ end
 end
 end
     l8524_tacsequence = (t8506_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8506_a
         l8507_mvs1 = getfield((getfield((t8506_a), 1)), 1)
         l8508_insts1 = getfield((getfield((t8506_a), 1)), 2)
         l8509_gls1 = getfield((t8506_a), 2)
         l8510_just1 = getfield((t8506_a), 3)
         return (t8511_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8511_a
             t8512_lv = (((t8468_cell[]))(t8511_a))(l8509_gls1)
             l8513_mvs2 = getfield((getfield((t8512_lv), 1)), 1)
@@ -395,13 +356,10 @@ end
 end
 end
     l8533_then_ = (t8525_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8525_a
         return (t8526_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8526_a
             return (t8527_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8527_a
                 t8528_lv = ((t8525_a))(t8527_a)
                 l8530_gstate = t8528_lv
@@ -413,13 +371,10 @@ end
 end
 end
     l8541_thenl_ = (t8534_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8534_a
         return (t8535_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8535_a
             return (t8536_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8536_a
                 t8537_lv = ((t8534_a))(t8536_a)
                 l8539_gstate = t8537_lv
@@ -435,10 +390,8 @@ end
 end
 end
     t8544_lv = (l8533_then_, l8541_thenl_, (t8542_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8542_a
         return (t8543_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8543_a
     return (((l8541_thenl_))(t8542_a))(PCons(t8543_a, NIL))
 end
@@ -453,7 +406,6 @@ const t8549_g = getfield(t8447_initres, 2)
 const t8550_g = getfield(t8447_initres, 3)
 # source tactics.ml:167:255513
 function t8551_g(t8552_a, t8553_a, t8554_a)
-    Base.Experimental.@force_compile
     @nospecialize t8552_a
     @nospecialize t8553_a
     @nospecialize t8554_a
@@ -474,13 +426,10 @@ function t8551_g(t8552_a, t8553_a, t8554_a)
     return t8555_tryr
 end
 function t8551_g(t8558_a)
-    Base.Experimental.@force_compile
     @nospecialize t8558_a
     return (t8559_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8559_a
         return (t8560_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8560_a
         return t8551_g(t8558_a, t8559_a, t8560_a)
 end
@@ -488,16 +437,13 @@ end
 end
 # source tactics.ml:171:255622
 function t8561_g(t8562_a, t8563_a)
-    Base.Experimental.@force_compile
     @nospecialize t8562_a
     @nospecialize t8563_a
     return ml_failwith(t8562_a)
 end
 function t8561_g(t8564_a)
-    Base.Experimental.@force_compile
     @nospecialize t8564_a
     return (t8565_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8565_a
         return t8561_g(t8564_a, t8565_a)
 end
@@ -508,13 +454,10 @@ const t8566_g = let
 end
 # source tactics.ml:177:255734
 function t8567_g(t8568_a)
-    Base.Experimental.@force_compile
     @nospecialize t8568_a
     return (t8330_g, PCons(t8568_a, NIL), (t8569_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8569_a
         return (t8570_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8570_a
             l8571_th = nothing
             if (((t8570_a) isa PCons) && ((getfield((t8570_a), :tail)) isa PNil))
@@ -528,13 +471,11 @@ end)
 end
 # source tactics.ml:180:255802
 function t8572_g(t8573_a)
-    Base.Experimental.@force_compile
     @nospecialize t8573_a
     return (((t8551_g))(t8573_a))(t8567_g)
 end
 # source tactics.ml:183:255840
 function t8574_g(t8575_a, t8576_a)
-    Base.Experimental.@force_compile
     @nospecialize t8575_a
     @nospecialize t8576_a
     t8577_ar = ((t8574_g))(t8575_a)
@@ -542,23 +483,18 @@ function t8574_g(t8575_a, t8576_a)
     return t8551_g(t8578_ar, t8567_g, t8576_a)
 end
 function t8574_g(t8579_a)
-    Base.Experimental.@force_compile
     @nospecialize t8579_a
     return (t8580_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8580_a
         return t8574_g(t8579_a, t8580_a)
 end
 end
 # source tactics.ml:186:255909
 function t8581_g(t8582_a)
-    Base.Experimental.@force_compile
     @nospecialize t8582_a
     return t450_g((t8583_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8583_a
         return (t8584_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8584_a
     return (((t8548_g))(t8583_a))(t8584_a)
 end
@@ -566,65 +502,53 @@ end, t8582_a, t8567_g)
 end
 # source tactics.ml:189:255977
 function t8585_g(t8586_a, t8587_a)
-    Base.Experimental.@force_compile
     @nospecialize t8586_a
     @nospecialize t8587_a
     return ((((t476_g))((t8588_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8588_a
         return (t8589_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8589_a
     return (((t8551_g))(t8588_a))(t8589_a)
 end
 end))(t8586_a))(t8587_a)
 end
 function t8585_g(t8590_a)
-    Base.Experimental.@force_compile
     @nospecialize t8590_a
     return (t8591_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8591_a
         return t8585_g(t8590_a, t8591_a)
 end
 end
 # source tactics.ml:192:256079
 function t8592_g(t8593_a, t8594_a)
-    Base.Experimental.@force_compile
     @nospecialize t8593_a
     @nospecialize t8594_a
     t8595_ar = (((t339_g))(t8593_a))(t8594_a)
     return t8581_g(t8595_ar)
 end
 function t8592_g(t8596_a)
-    Base.Experimental.@force_compile
     @nospecialize t8596_a
     return (t8597_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8597_a
         return t8592_g(t8596_a, t8597_a)
 end
 end
 # source tactics.ml:195:256130
 function t8598_g(t8599_a, t8600_a)
-    Base.Experimental.@force_compile
     @nospecialize t8599_a
     @nospecialize t8600_a
     t8601_ar = (((t339_g))(t8599_a))(t8600_a)
     return ((t8585_g))(t8601_ar)
 end
 function t8598_g(t8602_a)
-    Base.Experimental.@force_compile
     @nospecialize t8602_a
     return (t8603_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8603_a
         return t8598_g(t8602_a, t8603_a)
 end
 end
 # source tactics.ml:198:256181
 function t8604_g(t8605_a, t8606_a)
-    Base.Experimental.@force_compile
     @nospecialize t8605_a
     @nospecialize t8606_a
     t8607_lv = ((t8605_a))(t8606_a)
@@ -652,17 +576,14 @@ function t8604_g(t8605_a, t8606_a)
     return t8617_ifr
 end
 function t8604_g(t8618_a)
-    Base.Experimental.@force_compile
     @nospecialize t8618_a
     return (t8619_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8619_a
         return t8604_g(t8618_a, t8619_a)
 end
 end
 # source tactics.ml:204:256388
 function t8620_g(t8621_a, t8622_a)
-    Base.Experimental.@force_compile
     @nospecialize t8621_a
     @nospecialize t8622_a
     t8623_ifr = nothing
@@ -676,17 +597,14 @@ function t8620_g(t8621_a, t8622_a)
     return t8623_ifr
 end
 function t8620_g(t8626_a)
-    Base.Experimental.@force_compile
     @nospecialize t8626_a
     return (t8627_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8627_a
         return t8620_g(t8626_a, t8627_a)
 end
 end
 # source tactics.ml:211:256729
 function t8628_g(t8629_a, t8630_a, t8631_a)
-    Base.Experimental.@force_compile
     @nospecialize t8629_a
     @nospecialize t8630_a
     @nospecialize t8631_a
@@ -694,13 +612,10 @@ function t8628_g(t8629_a, t8630_a, t8631_a)
     return ((t8629_a))(t8632_ar)
 end
 function t8628_g(t8633_a)
-    Base.Experimental.@force_compile
     @nospecialize t8633_a
     return (t8634_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8634_a
         return (t8635_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8635_a
         return t8628_g(t8633_a, t8634_a, t8635_a)
 end
@@ -708,7 +623,6 @@ end
 end
 # source tactics.ml:214:256842
 function t8636_g(t8637_a, t8638_a, t8639_a, t8640_a)
-    Base.Experimental.@force_compile
     @nospecialize t8637_a
     @nospecialize t8638_a
     @nospecialize t8639_a
@@ -730,16 +644,12 @@ function t8636_g(t8637_a, t8638_a, t8639_a, t8640_a)
     return t8641_tryr
 end
 function t8636_g(t8644_a)
-    Base.Experimental.@force_compile
     @nospecialize t8644_a
     return (t8645_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8645_a
         return (t8646_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8646_a
         return (t8647_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8647_a
         return t8636_g(t8644_a, t8645_a, t8646_a, t8647_a)
 end
@@ -748,7 +658,6 @@ end
 end
 # source tactics.ml:218:256995
 function t8648_g(t8649_a, t8650_a, t8651_a)
-    Base.Experimental.@force_compile
     @nospecialize t8649_a
     @nospecialize t8650_a
     @nospecialize t8651_a
@@ -757,13 +666,10 @@ function t8648_g(t8649_a, t8650_a, t8651_a)
     return t8636_g(t8653_ar, t282_g, t8650_a, t8651_a)
 end
 function t8648_g(t8654_a)
-    Base.Experimental.@force_compile
     @nospecialize t8654_a
     return (t8655_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8655_a
         return (t8656_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8656_a
         return t8648_g(t8654_a, t8655_a, t8656_a)
 end
@@ -773,16 +679,12 @@ end
 const t8657_g = let
     t8658_cell = MLRef(nothing)
     t8658_cell[] = (t8659_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8659_a
         return (t8660_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8660_a
             return (t8661_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8661_a
                 return (t8662_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8662_a
                     t8663_tryr = nothing
                     try
@@ -812,29 +714,23 @@ const t8667_g = let
 end
 # source tactics.ml:229:257308
 function t8668_g(t8669_a, t8670_a)
-    Base.Experimental.@force_compile
     @nospecialize t8669_a
     @nospecialize t8670_a
     return ml_failwith("NO_THEN")
 end
 function t8668_g(t8671_a)
-    Base.Experimental.@force_compile
     @nospecialize t8671_a
     return (t8672_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8672_a
         return t8668_g(t8671_a, t8672_a)
 end
 end
 # source tactics.ml:232:257377
 function t8673_g(t8674_a)
-    Base.Experimental.@force_compile
     @nospecialize t8674_a
     return t450_g((t8675_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8675_a
         return (t8676_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8676_a
     return (((t8628_g))(t8675_a))(t8676_a)
 end
@@ -842,13 +738,10 @@ end, t8674_a, t8667_g)
 end
 # source tactics.ml:235:257456
 function t8677_g(t8678_a)
-    Base.Experimental.@force_compile
     @nospecialize t8678_a
     return t476_g((t8679_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8679_a
         return (t8680_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8680_a
     return (((t8636_g))(t8679_a))(t8680_a)
 end
@@ -856,17 +749,14 @@ end, t8678_a)
 end
 # source tactics.ml:244:257933
 function t8681_g(t8682_a, t8683_a, t8684_a)
-    Base.Experimental.@force_compile
     @nospecialize t8682_a
     @nospecialize t8683_a
     @nospecialize t8684_a
     l8685_asl = getfield((t8684_a), 1)
     l8686_w = getfield((t8684_a), 2)
     return (t8330_g, PCons((PCons((t8682_a, t8683_a), l8685_asl), l8686_w), NIL), (t8687_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8687_a
         return (t8688_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8688_a
             l8689_th = nothing
             if (((t8688_a) isa PCons) && ((getfield((t8688_a), :tail)) isa PNil))
@@ -880,13 +770,10 @@ end
 end)
 end
 function t8681_g(t8691_a)
-    Base.Experimental.@force_compile
     @nospecialize t8691_a
     return (t8692_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8692_a
         return (t8693_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8693_a
         return t8681_g(t8691_a, t8692_a, t8693_a)
 end
@@ -898,7 +785,6 @@ const t8694_g = let
 end
 # source tactics.ml:255:258360
 function t8695_g(t8696_a, t8697_a, t8698_a)
-    Base.Experimental.@force_compile
     @nospecialize t8696_a
     @nospecialize t8697_a
     @nospecialize t8698_a
@@ -906,7 +792,6 @@ function t8695_g(t8696_a, t8697_a, t8698_a)
     l8699_asl = getfield((t8698_a), 1)
     l8700_w = getfield((t8698_a), 2)
     t8705_ar = t684_g((t8702_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8702_a
         l8703_th = getfield((t8702_a), 2)
         t8704_ar = concl(l8703_th)
@@ -916,13 +801,10 @@ end, l8699_asl)
     return (((t8696_a))(t8706_ar))(l8701_g)
 end
 function t8695_g(t8707_a)
-    Base.Experimental.@force_compile
     @nospecialize t8707_a
     return (t8708_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8708_a
         return (t8709_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8709_a
         return t8695_g(t8707_a, t8708_a, t8709_a)
 end
@@ -930,7 +812,6 @@ end
 end
 # source tactics.ml:259:258498
 function t8710_g(t8711_a, t8712_a)
-    Base.Experimental.@force_compile
     @nospecialize t8711_a
     @nospecialize t8712_a
     t8713_m = nothing
@@ -957,17 +838,14 @@ function t8710_g(t8711_a, t8712_a)
     return t8713_m
 end
 function t8710_g(t8718_a)
-    Base.Experimental.@force_compile
     @nospecialize t8718_a
     return (t8719_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8719_a
         return t8710_g(t8718_a, t8719_a)
 end
 end
 # source tactics.ml:264:258658
 function t8720_g(t8721_a, t8722_a)
-    Base.Experimental.@force_compile
     @nospecialize t8721_a
     @nospecialize t8722_a
     l8723_asl = getfield((t8722_a), 1)
@@ -976,17 +854,14 @@ function t8720_g(t8721_a, t8722_a)
     return (((t8721_a))(t8725_ar))((l8723_asl, l8724_w))
 end
 function t8720_g(t8726_a)
-    Base.Experimental.@force_compile
     @nospecialize t8726_a
     return (t8727_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8727_a
         return t8720_g(t8726_a, t8727_a)
 end
 end
 # source tactics.ml:267:258767
 function t8728_g(t8729_a, t8730_a)
-    Base.Experimental.@force_compile
     @nospecialize t8729_a
     @nospecialize t8730_a
     l8731_asl = getfield((t8730_a), 1)
@@ -995,55 +870,46 @@ function t8728_g(t8729_a, t8730_a)
     return (((t8729_a))(t8733_ar))((NIL, l8732_w))
 end
 function t8728_g(t8734_a)
-    Base.Experimental.@force_compile
     @nospecialize t8734_a
     return (t8735_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8735_a
         return t8728_g(t8734_a, t8735_a)
 end
 end
 # source tactics.ml:270:258877
 function t8736_g(t8737_a)
-    Base.Experimental.@force_compile
     @nospecialize t8737_a
     t8738_ar = ((t8592_g))(t8737_a)
     return ((t8720_g))(t8738_ar)
 end
 # source tactics.ml:273:258964
 function t8739_g(t8740_a, t8741_a)
-    Base.Experimental.@force_compile
     @nospecialize t8740_a
     @nospecialize t8741_a
     l8744_g = t8741_a
     l8742_asl = getfield((t8741_a), 1)
     l8743_w = getfield((t8741_a), 2)
     return t695_g((t8745_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8745_a
         l8746_th = getfield((t8745_a), 2)
     return (((t8740_a))(l8746_th))(l8744_g)
 end, l8742_asl)
 end
 function t8739_g(t8747_a)
-    Base.Experimental.@force_compile
     @nospecialize t8747_a
     return (t8748_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8748_a
         return t8739_g(t8747_a, t8748_a)
 end
 end
 # source tactics.ml:276:259074
 function t8749_g(t8750_a, t8751_a)
-    Base.Experimental.@force_compile
     @nospecialize t8750_a
     @nospecialize t8751_a
     l8752_asl = getfield((t8751_a), 1)
     l8753_w = getfield((t8751_a), 2)
     t8754_ar = ((t374_g))(l8752_asl)
     t8759_ar = t8592_g((t8755_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8755_a
         l8756_s = getfield((t8755_a), 1)
         l8757_th = getfield((t8755_a), 2)
@@ -1055,17 +921,14 @@ end, t8754_ar)
     return ((((t8548_g))(t8761_ar))(t8759_ar))((l8752_asl, l8753_w))
 end
 function t8749_g(t8762_a)
-    Base.Experimental.@force_compile
     @nospecialize t8762_a
     return (t8763_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8763_a
         return t8749_g(t8762_a, t8763_a)
 end
 end
 # source tactics.ml:285:259538
 function t8764_g(t8765_a, t8766_a, t8767_a)
-    Base.Experimental.@force_compile
     @nospecialize t8765_a
     @nospecialize t8766_a
     @nospecialize t8767_a
@@ -1091,13 +954,10 @@ function t8764_g(t8765_a, t8766_a, t8767_a)
     return (((t8766_a))(l8775_th))(l8770_gl)
 end
 function t8764_g(t8776_a)
-    Base.Experimental.@force_compile
     @nospecialize t8776_a
     return (t8777_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8777_a
         return (t8778_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8778_a
         return t8764_g(t8776_a, t8777_a, t8778_a)
 end
@@ -1105,7 +965,6 @@ end
 end
 # source tactics.ml:291:259740
 function t8779_g(t8780_a, t8781_a, t8782_a)
-    Base.Experimental.@force_compile
     @nospecialize t8780_a
     @nospecialize t8781_a
     @nospecialize t8782_a
@@ -1137,13 +996,10 @@ function t8779_g(t8780_a, t8781_a, t8782_a)
     return (((t8781_a))(l8789_th))((l8796_asl_, l8784_w))
 end
 function t8779_g(t8797_a)
-    Base.Experimental.@force_compile
     @nospecialize t8797_a
     return (t8798_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8798_a
         return (t8799_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8799_a
         return t8779_g(t8797_a, t8798_a, t8799_a)
 end
@@ -1151,16 +1007,13 @@ end
 end
 # source tactics.ml:299:260038
 function t8800_g(t8801_a)
-    Base.Experimental.@force_compile
     @nospecialize t8801_a
     l8802_asl = getfield((t8801_a), 1)
     l8803_g = getfield((t8801_a), 2)
     l8804_idx = ml_ref(0)
     l8808_has = (t8805_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8805_a
     return t620_g((t8806_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8806_a
             l8807_name_ = getfield((t8806_a), 1)
     return ml_eq(t8805_a, l8807_name_)
@@ -1168,7 +1021,6 @@ end, l8802_asl)
 end
     t8809_cell = MLRef(nothing)
     t8809_cell[] = (t8810_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8810_a
         t8811_ar = ml_deref(l8804_idx)
         t8812_ar = ml_string_of_int(t8811_ar)
@@ -1185,7 +1037,6 @@ end
     return t8817_ifr
 end
     l8823_asl = (((t339_g))((t8818_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8818_a
         l8819_name = getfield((t8818_a), 1)
         l8820_a = getfield((t8818_a), 2)
@@ -1202,7 +1053,6 @@ end))(l8802_asl)
 end
 # source tactics.ml:319:260881
 function t8824_g(t8825_a, t8826_a, t8827_a)
-    Base.Experimental.@force_compile
     @nospecialize t8825_a
     @nospecialize t8826_a
     @nospecialize t8827_a
@@ -1214,13 +1064,10 @@ function t8824_g(t8825_a, t8826_a, t8827_a)
     return (((t8825_a))(t8832_ar))(l8830_g)
 end
 function t8824_g(t8833_a)
-    Base.Experimental.@force_compile
     @nospecialize t8833_a
     return (t8834_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8834_a
         return (t8835_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8835_a
         return t8824_g(t8833_a, t8834_a, t8835_a)
 end
@@ -1255,22 +1102,16 @@ const t8836_g = let
 end
     l8843_parse_using = ((t4763_g))(l8842_ident)
     l8850_HYP_LIST = (t8844_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8844_a
         return (t8845_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8845_a
     return t463_g((t8846_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8846_a
                 return (t8847_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8847_a
                     return (t8848_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8848_a
     return (((t8764_g))(t8846_a))((t8849_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8849_a
     return ((t8847_a))(PCons(t8849_a, t8848_a))
 end)
@@ -1280,10 +1121,8 @@ end, t8845_a, t8844_a)
 end
 end
     (t8851_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8851_a
         return (t8852_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8852_a
             t8853_ar = (((t4788_g))("Using pattern"))(l8843_parse_using)
             t8854_ar = (((t301_g))(t8853_ar))(t4916_g)
@@ -1303,13 +1142,10 @@ end
 # source tactics.ml:337:261639
 const t8859_g = let
     l8863_propagate_thm = (t8860_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8860_a
         return (t8861_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8861_a
             return (t8862_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8862_a
                 if ((t8862_a) isa PNil)
                 else
@@ -1320,10 +1156,8 @@ end
 end
 end
     (t8864_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8864_a
         return (t8865_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8865_a
             l8866_asl = getfield((t8865_a), 1)
             l8867_w = getfield((t8865_a), 2)
@@ -1343,10 +1177,8 @@ end
 const t8871_g = let
     l8872_t_tm = t5809_g("T")
     (t8873_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8873_a
         return (t8874_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8874_a
             l8877_g = t8874_a
             l8875_asl = getfield((t8874_a), 1)
@@ -1372,10 +1204,8 @@ const t8871_g = let
                     else
                         l8888_th_ = t5870_g(l8878_th)
                         t8886_ifr = (t8330_g, PCons((l8875_asl, l8883_r), NIL), (t8889_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8889_a
                             return (t8890_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8890_a
                                 l8891_th = nothing
                                 if (((t8890_a) isa PCons) && ((getfield((t8890_a), :tail)) isa PNil))
@@ -1398,7 +1228,6 @@ end
 end
 # source tactics.ml:366:262903
 function t8893_g(t8894_a)
-    Base.Experimental.@force_compile
     @nospecialize t8894_a
     l8897_g = t8894_a
     l8895_asl = getfield((t8894_a), 1)
@@ -1423,7 +1252,6 @@ function t8893_g(t8894_a)
 end
 # source tactics.ml:371:263032
 function t8903_g(t8904_a)
-    Base.Experimental.@force_compile
     @nospecialize t8904_a
     l8905_asl = getfield((t8904_a), 1)
     l8906_w = getfield((t8904_a), 2)
@@ -1450,10 +1278,8 @@ function t8903_g(t8904_a)
         t8934_c = (l8905_asl, t8933_tp)
         t8935_tp = PCons(t8934_c, NIL)
         t8907_tryr = (t8330_g, t8935_tp, (t8923_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8923_a
             return (t8924_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8924_a
                 l8925_th = nothing
                 if (((t8924_a) isa PCons) && ((getfield((t8924_a), :tail)) isa PNil))
@@ -1483,7 +1309,6 @@ end)
 end
 # source tactics.ml:383:263505
 function t8937_g(t8938_a)
-    Base.Experimental.@force_compile
     @nospecialize t8938_a
     l8939_asl = getfield((t8938_a), 1)
     l8940_gl = getfield((t8938_a), 2)
@@ -1505,10 +1330,8 @@ function t8937_g(t8938_a)
         t8960_c = (l8939_asl, t8959_tp)
         t8961_tp = PCons(t8960_c, t8958_c)
         t8941_tryr = (t8330_g, t8961_tp, (t8952_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8952_a
             return (t8953_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8953_a
                 l8955_th1 = nothing
                 l8954_th2 = nothing
@@ -1538,7 +1361,6 @@ end
 const t8963_g = let
     l8964_tac = (((t8549_g))(t8937_g))(PCons(t8893_g, PCons(t8567_g, NIL)))
     (t8965_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8965_a
         t8966_tryr = nothing
         try
@@ -1561,7 +1383,6 @@ end
 const t8969_g = let
     l8970_tac = (((t8549_g))(t8937_g))(PCons(t8567_g, PCons(t8893_g, NIL)))
     (t8971_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8971_a
         t8972_tryr = nothing
         try
@@ -1584,7 +1405,6 @@ end
 const t8975_g = let
     l8976_tac = (((t8549_g))(t8937_g))(PCons(t8963_g, PCons(t8567_g, NIL)))
     (t8977_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t8977_a
         t8978_tryr = nothing
         try
@@ -1605,14 +1425,12 @@ end
 end
 # source tactics.ml:404:264232
 function t8981_g(t8982_a)
-    Base.Experimental.@force_compile
     @nospecialize t8982_a
     t8983_ar = ((t6340_g))(PCons(t8982_a, NIL))
     return ((t8871_g))(t8983_ar)
 end
 # source tactics.ml:407:264303
 function t8984_g(t8985_a)
-    Base.Experimental.@force_compile
     @nospecialize t8985_a
     t8986_ar = t6379_g(PCons(t8985_a, NIL))
     t8987_ar = ((t8749_g))(t8986_ar)
@@ -1626,7 +1444,6 @@ const t8989_g = let
 end
 # source tactics.ml:416:264672
 function t8991_g(t8992_a)
-    Base.Experimental.@force_compile
     @nospecialize t8992_a
     t8993_tryr = nothing
     try
@@ -1704,7 +1521,6 @@ end
 const t9020_g = let
     l9021_f_tm = t5809_g("F")
     (t9022_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9022_a
         l9023_asl = getfield((t9022_a), 1)
         l9024_w = getfield((t9022_a), 2)
@@ -1715,10 +1531,8 @@ const t9020_g = let
             l9029_c = getfield((t9027_lv), 2)
             l9030_th1 = ASSUME(l9028_ant)
             t9025_tryr = (t8330_g, PCons((PCons(("", l9030_th1), l9023_asl), l9029_c), NIL), (t9031_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9031_a
                 return (t9032_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9032_a
                     l9033_th = nothing
                     if (((t9032_a) isa PCons) && ((getfield((t9032_a), :tail)) isa PNil))
@@ -1740,10 +1554,8 @@ end)
                         l9038_ant = t2161_g(l9024_w)
                         l9039_th1 = ASSUME(l9038_ant)
                         t9036_tryr = (t8330_g, PCons((PCons(("", l9039_th1), l9023_asl), l9021_f_tm), NIL), (t9040_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9040_a
                             return (t9041_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9041_a
                                 l9042_th = nothing
                                 if (((t9041_a) isa PCons) && ((getfield((t9041_a), :tail)) isa PNil))
@@ -1778,7 +1590,6 @@ end
 end
 # source tactics.ml:446:265805
 function t9046_g(t9047_a, t9048_a)
-    Base.Experimental.@force_compile
     @nospecialize t9047_a
     @nospecialize t9048_a
     l9049_asl = getfield((t9048_a), 1)
@@ -1789,10 +1600,8 @@ function t9046_g(t9047_a, t9048_a)
     t9058_c = (l9049_asl, t9057_tp)
     t9059_tp = PCons(t9058_c, NIL)
     return (t8330_g, t9059_tp, (t9051_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9051_a
         return (t9052_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9052_a
             l9053_th = nothing
             if (((t9052_a) isa PCons) && ((getfield((t9052_a), :tail)) isa PNil))
@@ -1806,17 +1615,14 @@ end
 end)
 end
 function t9046_g(t9060_a)
-    Base.Experimental.@force_compile
     @nospecialize t9060_a
     return (t9061_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9061_a
         return t9046_g(t9060_a, t9061_a)
 end
 end
 # source tactics.ml:451:265945
 function t9062_g(t9063_a)
-    Base.Experimental.@force_compile
     @nospecialize t9063_a
     l9064_asl = getfield((t9063_a), 1)
     l9065_w = getfield((t9063_a), 2)
@@ -1832,10 +1638,8 @@ function t9062_g(t9063_a)
         t9079_c = (l9064_asl, t9078_tp)
         t9080_tp = PCons(t9079_c, t9077_c)
         t9066_tryr = (t8330_g, t9080_tp, (t9071_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9071_a
             return (t9072_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9072_a
                 l9074_th1 = nothing
                 l9073_th2 = nothing
@@ -1863,7 +1667,6 @@ end)
 end
 # source tactics.ml:458:266168
 function t9082_g(t9083_a, t9084_a)
-    Base.Experimental.@force_compile
     @nospecialize t9083_a
     @nospecialize t9084_a
     l9085_asl = getfield((t9084_a), 1)
@@ -1871,7 +1674,6 @@ function t9082_g(t9083_a, t9084_a)
     t9087_tryr = nothing
     try
         t9092_lv = t710_g((t9089_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9089_a
             l9090_asm = getfield((t9089_a), 2)
             t9091_ar = concl(l9090_asm)
@@ -1884,10 +1686,8 @@ end, l9085_asl)
         t9101_c = (l9094_asl_, t9100_tp)
         t9102_tp = PCons(t9101_c, NIL)
         t9087_tryr = (t8330_g, t9102_tp, (t9096_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9096_a
             return (t9097_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9097_a
                 l9098_th = nothing
                 if (((t9097_a) isa PCons) && ((getfield((t9097_a), :tail)) isa PNil))
@@ -1913,17 +1713,14 @@ end)
     return t9087_tryr
 end
 function t9082_g(t9104_a)
-    Base.Experimental.@force_compile
     @nospecialize t9104_a
     return (t9105_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9105_a
         return t9082_g(t9104_a, t9105_a)
 end
 end
 # source tactics.ml:466:266463
 function t9106_g(t9107_a, t9108_a)
-    Base.Experimental.@force_compile
     @nospecialize t9107_a
     @nospecialize t9108_a
     l9109_t = getfield((t9107_a), 1)
@@ -1938,10 +1735,8 @@ function t9106_g(t9107_a, t9108_a)
         t9122_c = (l9111_asl, t9121_tp)
         t9123_tp = PCons(t9122_c, NIL)
         t9113_tryr = (t8330_g, t9123_tp, (t9115_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9115_a
             return (t9116_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9116_a
                 l9117_th = nothing
                 if (((t9116_a) isa PCons) && ((getfield((t9116_a), :tail)) isa PNil))
@@ -1967,10 +1762,8 @@ end)
     return t9113_tryr
 end
 function t9106_g(t9125_a)
-    Base.Experimental.@force_compile
     @nospecialize t9125_a
     return (t9126_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9126_a
         return t9106_g(t9125_a, t9126_a)
 end
@@ -1978,13 +1771,10 @@ end
 # source tactics.ml:472:266671
 const t9127_initres = let
     l9140_tactic_type_compatibility_check = (t9128_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9128_a
         return (t9129_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9129_a
             return (t9130_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9130_a
                 l9131_et = type_of(t9129_a)
                 l9132_gt = type_of(t9130_a)
@@ -2005,7 +1795,6 @@ end
 end
 end
     l9168_X_GEN_TAC = (t9141_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9141_a
         t9142_ar = is_var(t9141_a)
         t9143_ifr = nothing
@@ -2013,7 +1802,6 @@ end
             t9143_ifr = ml_failwith("X_GEN_TAC: not a variable")
         else
             t9143_ifr = (t9144_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9144_a
                 l9145_asl = getfield((t9144_a), 1)
                 l9146_w = getfield((t9144_a), 2)
@@ -2049,10 +1837,8 @@ end
                     t9166_c = (l9145_asl, t9165_tp)
                     t9167_tp = PCons(t9166_c, NIL)
                     t9158_ifr = (t8330_g, t9167_tp, (t9161_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9161_a
                         return (t9162_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9162_a
                             l9163_th = nothing
                             if (((t9162_a) isa PCons) && ((getfield((t9162_a), :tail)) isa PNil))
@@ -2071,10 +1857,8 @@ end
     return t9143_ifr
 end
     l9196_X_CHOOSE_TAC = (t9169_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9169_a
         return (t9170_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9170_a
             l9171_xtm = concl(t9170_a)
             t9172_tryr = nothing
@@ -2098,7 +1882,6 @@ end
             l9179_pat = vsubst(PCons((t9169_a, l9176_x), NIL), l9177_bod)
             l9180_xth_ = ASSUME(l9179_pat)
     return (t9181_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9181_a
                 l9182_asl = getfield((t9181_a), 1)
                 l9183_w = getfield((t9181_a), 2)
@@ -2113,10 +1896,8 @@ end
                     t9190_ifr = ml_failwith("X_CHOOSE_TAC: invalid variable")
                 else
                     t9190_ifr = (t8330_g, PCons((PCons(("", l9180_xth_), l9182_asl), l9183_w), NIL), (t9191_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9191_a
                         return (t9192_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9192_a
                             l9193_th = nothing
                             if (((t9192_a) isa PCons) && ((getfield((t9192_a), :tail)) isa PNil))
@@ -2135,10 +1916,8 @@ end
 end
 end
     l9217_EXISTS_TAC = (t9197_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9197_a
         return (t9198_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9198_a
             l9199_asl = getfield((t9198_a), 1)
             l9200_w = getfield((t9198_a), 2)
@@ -2164,10 +1943,8 @@ end
             t9215_c = (l9199_asl, t9214_tp)
             t9216_tp = PCons(t9215_c, NIL)
     return (t8330_g, t9216_tp, (t9208_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9208_a
                 return (t9209_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9209_a
                     l9210_th = nothing
                     if (((t9209_a) isa PCons) && ((getfield((t9209_a), :tail)) isa PNil))
@@ -2194,7 +1971,6 @@ const t9223_g = getfield(t9127_initres, 2)
 const t9224_g = getfield(t9127_initres, 3)
 # source tactics.ml:518:268984
 function t9225_g(t9226_a)
-    Base.Experimental.@force_compile
     @nospecialize t9226_a
     l9227_asl = getfield((t9226_a), 1)
     l9228_w = getfield((t9226_a), 2)
@@ -2214,10 +1990,8 @@ function t9225_g(t9226_a)
         t9246_c = (l9227_asl, t9245_tp)
         t9247_tp = PCons(t9246_c, NIL)
         t9229_tryr = (t8330_g, t9247_tp, (t9241_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9241_a
             return (t9242_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9242_a
                 l9243_th = nothing
                 if (((t9242_a) isa PCons) && ((getfield((t9242_a), :tail)) isa PNil))
@@ -2244,7 +2018,6 @@ end)
 end
 # source tactics.ml:528:269349
 function t9249_g(t9250_a)
-    Base.Experimental.@force_compile
     @nospecialize t9250_a
     t9251_tryr = nothing
     try
@@ -2252,7 +2025,6 @@ function t9249_g(t9250_a)
         t9254_ar = ((t2148_g))(t9253_ar)
         l9255_x = ml_fst(t9254_ar)
         t9251_tryr = (t9256_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9256_a
             l9257_asl = getfield((t9256_a), 1)
             l9258_w = getfield((t9256_a), 2)
@@ -2280,7 +2052,6 @@ end
 end
 # source tactics.ml:538:269722
 function t9267_g(t9268_a)
-    Base.Experimental.@force_compile
     @nospecialize t9268_a
     l9269_asl = getfield((t9268_a), 1)
     l9270_w = getfield((t9268_a), 2)
@@ -2290,10 +2061,8 @@ function t9267_g(t9268_a)
         l9274_l = getfield((t9273_lv), 1)
         l9275_r = getfield((t9273_lv), 2)
         t9271_tryr = (t8330_g, PCons((l9269_asl, l9274_l), PCons((l9269_asl, l9275_r), NIL)), (t9276_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9276_a
             return (t9277_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9277_a
                 l9279_th1 = nothing
                 l9278_th2 = nothing
@@ -2321,7 +2090,6 @@ end)
 end
 # source tactics.ml:544:269907
 function t9281_g(t9282_a)
-    Base.Experimental.@force_compile
     @nospecialize t9282_a
     l9283_asl = getfield((t9282_a), 1)
     l9284_w = getfield((t9282_a), 2)
@@ -2331,10 +2099,8 @@ function t9281_g(t9282_a)
         l9288_l = getfield((t9287_lv), 1)
         l9289_r = getfield((t9287_lv), 2)
         t9285_tryr = (t8330_g, PCons((l9283_asl, l9288_l), NIL), (t9290_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9290_a
             return (t9291_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9291_a
                 l9292_th = nothing
                 if (((t9291_a) isa PCons) && ((getfield((t9291_a), :tail)) isa PNil))
@@ -2361,7 +2127,6 @@ end)
 end
 # source tactics.ml:550:270096
 function t9295_g(t9296_a)
-    Base.Experimental.@force_compile
     @nospecialize t9296_a
     l9297_asl = getfield((t9296_a), 1)
     l9298_w = getfield((t9296_a), 2)
@@ -2371,10 +2136,8 @@ function t9295_g(t9296_a)
         l9302_l = getfield((t9301_lv), 1)
         l9303_r = getfield((t9301_lv), 2)
         t9299_tryr = (t8330_g, PCons((l9297_asl, l9303_r), NIL), (t9304_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9304_a
             return (t9305_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9305_a
                 l9306_th = nothing
                 if (((t9305_a) isa PCons) && ((getfield((t9305_a), :tail)) isa PNil))
@@ -2401,7 +2164,6 @@ end)
 end
 # source tactics.ml:556:270287
 function t9309_g(t9310_a)
-    Base.Experimental.@force_compile
     @nospecialize t9310_a
     t9311_tryr = nothing
     try
@@ -2412,15 +2174,12 @@ function t9309_g(t9310_a)
         l9317_thl = ASSUME(l9315_l)
         l9318_thr = ASSUME(l9316_r)
         t9311_tryr = (t9319_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9319_a
             l9320_asl = getfield((t9319_a), 1)
             l9321_w = getfield((t9319_a), 2)
     return (t8330_g, PCons((PCons(("", l9317_thl), l9320_asl), l9321_w), PCons((PCons(("", l9318_thr), l9320_asl), l9321_w), NIL)), (t9322_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9322_a
                 return (t9323_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9323_a
                     l9325_th1 = nothing
                     l9324_th2 = nothing
@@ -2451,13 +2210,10 @@ end
 # source tactics.ml:567:270660
 const t9328_g = let
     l9332_propagate_thm = (t9329_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9329_a
         return (t9330_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9330_a
             return (t9331_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9331_a
                 if ((t9331_a) isa PNil)
                 else
@@ -2468,10 +2224,8 @@ end
 end
 end
     (t9333_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9333_a
         return (t9334_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9334_a
             l9335_asl = getfield((t9334_a), 1)
             l9336_w = getfield((t9334_a), 2)
@@ -2498,13 +2252,10 @@ end
 # source tactics.ml:574:270881
 const t9342_g = let
     l9346_propagate_thm = (t9343_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9343_a
         return (t9344_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9344_a
             return (t9345_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9345_a
                 if ((t9345_a) isa PNil)
                 else
@@ -2515,10 +2266,8 @@ end
 end
 end
     l9356_rawtac = (t9347_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9347_a
         return (t9348_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9348_a
             l9349_asl = getfield((t9348_a), 1)
             l9350_w = getfield((t9348_a), 2)
@@ -2542,7 +2291,6 @@ end
 end
 end
     (t9357_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9357_a
         t9358_ar = ((l9356_rawtac))(t9357_a)
         t9359_ar = ((t8574_g))(t9225_g)
@@ -2551,7 +2299,6 @@ end
 end
 # source tactics.ml:582:271167
 function t9360_g(t9361_a)
-    Base.Experimental.@force_compile
     @nospecialize t9361_a
     t9362_tryr = nothing
     try
@@ -2566,7 +2313,6 @@ function t9360_g(t9361_a)
         l9372_th1 = t6823_g(l9366_avs, t9371_ar)
         l9373_th2 = t6678_g(l9372_th1)
         l9378_evs = t640_g((t9374_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9374_a
             t9375_bl = vfree_in(t9374_a, l9369_ant)
             t9376_br = false
@@ -2600,7 +2346,6 @@ end, l9366_avs)
     t9389_ar = (((t301_g))(ml_snd))(t2143_g)
     l9390_match_fun = (((t8158_g))(t9389_ar))(l9388_sth)
     return (t9391_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9391_a
         l9392_asl = getfield((t9391_a), 1)
         l9393_w = getfield((t9391_a), 2)
@@ -2611,10 +2356,8 @@ end, l9366_avs)
             t9398_ar = ((t2143_g))(t9397_ar)
             l9399_lant = ml_fst(t9398_ar)
             t9394_tryr = (t8330_g, PCons((l9392_asl, l9399_lant), NIL), (t9400_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9400_a
                 return (t9401_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9401_a
                     l9402_th = nothing
                     if (((t9401_a) isa PCons) && ((getfield((t9401_a), :tail)) isa PNil))
@@ -2642,7 +2385,6 @@ end
 end
 # source tactics.ml:603:272107
 function t9405_g(t9406_a)
-    Base.Experimental.@force_compile
     @nospecialize t9406_a
     t9407_ar = concl(t9406_a)
     t9408_ar = ((t2146_g))(t9407_ar)
@@ -2655,10 +2397,8 @@ function t9405_g(t9406_a)
     l9415_y = rand(l9412_cl)
     l9416_z = rand(l9413_cr)
     return (t9417_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9417_a
         return (t9418_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9418_a
             l9421_gl = t9418_a
             l9419_asl = getfield((t9418_a), 1)
@@ -2681,7 +2421,6 @@ end
 end
 # source tactics.ml:620:272815
 function t9434_g(t9435_a, t9436_a, t9437_a)
-    Base.Experimental.@force_compile
     @nospecialize t9435_a
     @nospecialize t9436_a
     @nospecialize t9437_a
@@ -2690,7 +2429,6 @@ function t9434_g(t9435_a, t9436_a, t9437_a)
     l9440_c1 = getfield((t9439_lv), 1)
     l9441_c2 = getfield((t9439_lv), 2)
     return (t9442_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9442_a
         t9443_ar = ASSUME(l9441_c2)
         t9444_ar = ((t9436_a))(t9443_ar)
@@ -2701,10 +2439,8 @@ function t9434_g(t9435_a, t9436_a, t9437_a)
         l9449_gls = getfield((t9447_lv), 2)
         l9450_jfn = getfield((t9447_lv), 3)
         l9459_jfn_ = (t9451_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9451_a
             return (t9452_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9452_a
                 t9453_ar = t7505_g(t9451_a, t9437_a)
                 t9454_lv = t6602_g(t9453_ar)
@@ -2719,13 +2455,10 @@ end
 end
 end
 function t9434_g(t9460_a)
-    Base.Experimental.@force_compile
     @nospecialize t9460_a
     return (t9461_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9461_a
         return (t9462_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9462_a
         return t9434_g(t9460_a, t9461_a, t9462_a)
 end
@@ -2737,7 +2470,6 @@ const t9463_g = let
 end
 # source tactics.ml:632:273276
 function t9464_g(t9465_a, t9466_a, t9467_a)
-    Base.Experimental.@force_compile
     @nospecialize t9465_a
     @nospecialize t9466_a
     @nospecialize t9467_a
@@ -2749,13 +2481,10 @@ function t9464_g(t9465_a, t9466_a, t9467_a)
     return (((t8549_g))(t9472_ar))(t9471_ar)
 end
 function t9464_g(t9473_a)
-    Base.Experimental.@force_compile
     @nospecialize t9473_a
     return (t9474_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9474_a
         return (t9475_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9475_a
         return t9464_g(t9473_a, t9474_a, t9475_a)
 end
@@ -2767,14 +2496,12 @@ const t9476_g = let
 end
 # source tactics.ml:639:273490
 function t9477_g(t9478_a)
-    Base.Experimental.@force_compile
     @nospecialize t9478_a
     t9479_ar = ((t8710_g))(t9478_a)
     return (((t8548_g))(t9020_g))(t9479_ar)
 end
 # source tactics.ml:642:273578
 function t9480_g(t9481_a, t9482_a, t9483_a)
-    Base.Experimental.@force_compile
     @nospecialize t9481_a
     @nospecialize t9482_a
     @nospecialize t9483_a
@@ -2783,13 +2510,10 @@ function t9480_g(t9481_a, t9482_a, t9483_a)
     return (((t8548_g))(t9485_ar))(t9484_ar)
 end
 function t9480_g(t9486_a)
-    Base.Experimental.@force_compile
     @nospecialize t9486_a
     return (t9487_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9487_a
         return (t9488_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9488_a
         return t9480_g(t9486_a, t9487_a, t9488_a)
 end
@@ -2797,7 +2521,6 @@ end
 end
 # source tactics.ml:645:273682
 function t9489_g(t9490_a, t9491_a)
-    Base.Experimental.@force_compile
     @nospecialize t9490_a
     @nospecialize t9491_a
     t9492_ar = ((t8710_g))(t9490_a)
@@ -2805,10 +2528,8 @@ function t9489_g(t9490_a, t9491_a)
     return (((t8548_g))(t9493_ar))(t9492_ar)
 end
 function t9489_g(t9494_a)
-    Base.Experimental.@force_compile
     @nospecialize t9494_a
     return (t9495_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9495_a
         return t9489_g(t9494_a, t9495_a)
 end
@@ -2819,14 +2540,11 @@ const t9496_g = let
 end
 # source tactics.ml:655:274094
 function t9497_g(t9498_a, t9499_a)
-    Base.Experimental.@force_compile
     @nospecialize t9498_a
     @nospecialize t9499_a
     return ((t8720_g))((t9500_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9500_a
         l9503_tacs = t669_g((t9501_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9501_a
             t9502_ar = (((t8160_g))(t9501_a))(t9499_a)
     return ((t9498_a))(t9502_ar)
@@ -2841,24 +2559,19 @@ end, t9500_a)
 end)
 end
 function t9497_g(t9505_a)
-    Base.Experimental.@force_compile
     @nospecialize t9505_a
     return (t9506_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9506_a
         return t9497_g(t9505_a, t9506_a)
 end
 end
 # source tactics.ml:663:274333
 function t9507_g(t9508_a, t9509_a)
-    Base.Experimental.@force_compile
     @nospecialize t9508_a
     @nospecialize t9509_a
     return ((t8720_g))((t9510_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9510_a
         l9513_tacs = t669_g((t9511_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9511_a
             t9512_ar = (((t8160_g))(t9509_a))(t9511_a)
     return ((t9508_a))(t9512_ar)
@@ -2873,10 +2586,8 @@ end, t9510_a)
 end)
 end
 function t9507_g(t9515_a)
-    Base.Experimental.@force_compile
     @nospecialize t9515_a
     return (t9516_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9516_a
         return t9507_g(t9515_a, t9516_a)
 end
@@ -2884,18 +2595,15 @@ end
 # source tactics.ml:671:274571
 const t9517_g = let
     l9528_DISCARD_TAC = (t9518_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9518_a
         l9519_tm = concl(t9518_a)
     return (t9520_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9520_a
             l9523_g = t9520_a
             l9521_asl = getfield((t9520_a), 1)
             l9522_w = getfield((t9520_a), 2)
             t9527_ifr = nothing
             if (t620_g((t9524_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9524_a
                 t9525_ar = ml_snd(t9524_a)
                 t9526_ar = concl(t9525_ar)
@@ -2909,7 +2617,6 @@ end, l9521_asl))
 end
 end
     (((t8648_g))(t9496_g))((t9529_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9529_a
         t9530_c = ((t8694_g))(t9529_a)
         t9531_c = PCons(t9530_c, NIL)
@@ -2924,14 +2631,12 @@ end)
 end
 # source tactics.ml:681:274936
 function t9538_g(t9539_a)
-    Base.Experimental.@force_compile
     @nospecialize t9539_a
     return (((t8648_g))(t9496_g))(t9539_a)
 end
 # source tactics.ml:683:274999
 const t9540_g = let
     t9538_g((t9541_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9541_a
         t9542_ar = ((t8694_g))(t9541_a)
         t9543_ar = t8981_g(t9541_a)
@@ -2940,7 +2645,6 @@ end)
 end
 # source tactics.ml:686:275095
 function t9544_g(t9545_a)
-    Base.Experimental.@force_compile
     @nospecialize t9545_a
     t9546_c = t9477_g(t9545_a)
     t9547_c = PCons(t9546_c, NIL)
@@ -2950,7 +2654,6 @@ function t9544_g(t9545_a)
 end
 # source tactics.ml:688:275169
 function t9550_g(t9551_a)
-    Base.Experimental.@force_compile
     @nospecialize t9551_a
     t9552_tryr = nothing
     try
@@ -2970,14 +2673,12 @@ function t9550_g(t9551_a)
 end
 # source tactics.ml:693:275295
 function t9555_g(t9556_a, t9557_a, t9558_a)
-    Base.Experimental.@force_compile
     @nospecialize t9556_a
     @nospecialize t9557_a
     @nospecialize t9558_a
     l9559_asl = getfield((t9558_a), 1)
     l9560_w = getfield((t9558_a), 2)
     t9564_lv = t710_g((t9561_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9561_a
         l9562_th = getfield((t9561_a), 2)
         t9563_ar = concl(l9562_th)
@@ -2989,13 +2690,10 @@ end, l9559_asl)
     return (((t9557_a))(t9567_ar))((l9566_asl_, l9560_w))
 end
 function t9555_g(t9568_a)
-    Base.Experimental.@force_compile
     @nospecialize t9568_a
     return (t9569_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9569_a
         return (t9570_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9570_a
         return t9555_g(t9568_a, t9569_a, t9570_a)
 end
@@ -3003,10 +2701,8 @@ end
 end
 # source tactics.ml:698:275466
 function t9571_g(t9572_a)
-    Base.Experimental.@force_compile
     @nospecialize t9572_a
     return ((t8739_g))((t9573_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9573_a
         t9574_ar = concl(t9573_a)
     return (((t9555_g))(t9574_ar))(t9572_a)
@@ -3014,7 +2710,6 @@ end)
 end
 # source tactics.ml:705:275791
 function t9575_g(t9576_a, t9577_a, t9578_a)
-    Base.Experimental.@force_compile
     @nospecialize t9576_a
     @nospecialize t9577_a
     @nospecialize t9578_a
@@ -3026,10 +2721,8 @@ function t9575_g(t9576_a, t9577_a, t9578_a)
     l9584_gl = getfield((t9582_lv), 2)
     l9585_just = getfield((t9582_lv), 3)
     return (l9583_meta, PCons((l9579_asl, t9576_a), l9584_gl), (t9586_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9586_a
         return (t9587_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9587_a
             t9588_ar = t332_g(t9587_a)
             t9589_ar = (((l9585_just))(t9586_a))(t9588_ar)
@@ -3039,13 +2732,10 @@ end
 end)
 end
 function t9575_g(t9591_a)
-    Base.Experimental.@force_compile
     @nospecialize t9591_a
     return (t9592_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9592_a
         return (t9593_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9593_a
         return t9575_g(t9591_a, t9592_a, t9593_a)
 end
@@ -3053,7 +2743,6 @@ end
 end
 # source tactics.ml:710:275987
 function t9594_g(t9595_a, t9596_a, t9597_a)
-    Base.Experimental.@force_compile
     @nospecialize t9595_a
     @nospecialize t9596_a
     @nospecialize t9597_a
@@ -3086,13 +2775,10 @@ function t9594_g(t9595_a, t9596_a, t9597_a)
     return t9599_m
 end
 function t9594_g(t9607_a)
-    Base.Experimental.@force_compile
     @nospecialize t9607_a
     return (t9608_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9608_a
         return (t9609_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9609_a
         return t9594_g(t9607_a, t9608_a, t9609_a)
 end
@@ -3100,7 +2786,6 @@ end
 end
 # source tactics.ml:716:276225
 function t9610_g(t9611_a, t9612_a, t9613_a)
-    Base.Experimental.@force_compile
     @nospecialize t9611_a
     @nospecialize t9612_a
     @nospecialize t9613_a
@@ -3113,10 +2798,8 @@ function t9610_g(t9611_a, t9612_a, t9613_a)
     l9620_gl = getfield((t9618_lv), 2)
     l9621_just = getfield((t9618_lv), 3)
     return (l9619_meta, l9620_gl, (t9622_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9622_a
         return (t9623_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9623_a
             t9624_ar = (((l9621_just))(t9622_a))(t9623_a)
     return t6468_g(t9612_a, t9624_ar)
@@ -3124,13 +2807,10 @@ end
 end)
 end
 function t9610_g(t9625_a)
-    Base.Experimental.@force_compile
     @nospecialize t9625_a
     return (t9626_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9626_a
         return (t9627_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9627_a
         return t9610_g(t9625_a, t9626_a, t9627_a)
 end
@@ -3138,7 +2818,6 @@ end
 end
 # source tactics.ml:725:276633
 function t9628_g(t9629_a, t9630_a)
-    Base.Experimental.@force_compile
     @nospecialize t9629_a
     @nospecialize t9630_a
     l9631_asl = getfield((t9630_a), 1)
@@ -3157,10 +2836,8 @@ function t9628_g(t9629_a, t9630_a)
             t9647_c = (l9631_asl, t9646_tp)
             t9648_tp = PCons(t9647_c, NIL)
             t9636_ifr = ((PCons(t9629_a, NIL), t8329_g), t9648_tp, (t9640_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9640_a
                 return (t9641_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9641_a
                     l9642_th = nothing
                     if (((t9641_a) isa PCons) && ((getfield((t9641_a), :tail)) isa PNil))
@@ -3190,17 +2867,14 @@ end)
     return t9633_tryr
 end
 function t9628_g(t9650_a)
-    Base.Experimental.@force_compile
     @nospecialize t9650_a
     return (t9651_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9651_a
         return t9628_g(t9650_a, t9651_a)
 end
 end
 # source tactics.ml:733:276941
 function t9652_g(t9653_a)
-    Base.Experimental.@force_compile
     @nospecialize t9653_a
     l9656_gl = t9653_a
     l9654_asl = getfield((t9653_a), 1)
@@ -3217,7 +2891,6 @@ function t9652_g(t9653_a)
 end
 # source tactics.ml:739:277146
 function t9665_g(t9666_a, t9667_a, t9668_a)
-    Base.Experimental.@force_compile
     @nospecialize t9666_a
     @nospecialize t9667_a
     @nospecialize t9668_a
@@ -3225,10 +2898,8 @@ function t9665_g(t9666_a, t9667_a, t9668_a)
     l9670_w = getfield((t9668_a), 2)
     l9671_sth = (((t6794_g))(t9666_a))(t9667_a)
     return ((PCons(t9666_a, NIL), t8329_g), PCons((PCons(("", l9671_sth), l9669_asl), l9670_w), NIL), (t9672_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9672_a
         return (t9673_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9673_a
             l9674_th = nothing
             if (((t9673_a) isa PCons) && ((getfield((t9673_a), :tail)) isa PNil))
@@ -3243,13 +2914,10 @@ end
 end)
 end
 function t9665_g(t9677_a)
-    Base.Experimental.@force_compile
     @nospecialize t9677_a
     return (t9678_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9678_a
         return (t9679_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9679_a
         return t9665_g(t9677_a, t9678_a, t9679_a)
 end
@@ -3257,7 +2925,6 @@ end
 end
 # source tactics.ml:749:277587
 function t9680_g(t9681_a)
-    Base.Experimental.@force_compile
     @nospecialize t9681_a
     l9682_asl = getfield((t9681_a), 1)
     l9683_w = getfield((t9681_a), 2)
@@ -3266,7 +2933,6 @@ function t9680_g(t9681_a)
 end
 # source tactics.ml:756:277906
 function t9685_g(t9686_a, t9687_a, t9688_a)
-    Base.Experimental.@force_compile
     @nospecialize t9686_a
     @nospecialize t9687_a
     @nospecialize t9688_a
@@ -3274,13 +2940,10 @@ function t9685_g(t9686_a, t9687_a, t9688_a)
     return (((t8859_g))(t9689_ar))(t9688_a)
 end
 function t9685_g(t9690_a)
-    Base.Experimental.@force_compile
     @nospecialize t9690_a
     return (t9691_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9691_a
         return (t9692_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9692_a
         return t9685_g(t9690_a, t9691_a, t9692_a)
 end
@@ -3308,10 +2971,8 @@ end
 # source tactics.ml:777:278859
 const t9706_initres = let
     l9765_with_color = (t9707_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9707_a
         l9713_string_of_int3 = (t9708_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9708_a
             t9709_ifr = nothing
             if (ml_lt(t9708_a, 10))
@@ -3330,13 +2991,10 @@ const t9706_initres = let
     return t9709_ifr
 end
         l9743_print_hyp = (t9714_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9714_a
             return (t9715_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9715_a
                 return (t9716_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9716_a
                     l9717_s = getfield((t9716_a), 1)
                     l9718_th = getfield((t9716_a), 2)
@@ -3394,13 +3052,10 @@ end
 end
         t9744_cell = MLRef(nothing)
         t9744_cell[] = (t9745_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9745_a
             return (t9746_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9746_a
                 return (t9747_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9747_a
                     t9748_ifr = nothing
                     if (ml_eq(t9747_a, NIL))
@@ -3417,10 +3072,8 @@ end
 end
 end
     return (t9753_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9753_a
             return (t9754_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9754_a
                 l9755_asl = getfield((t9754_a), 1)
                 l9756_w = getfield((t9754_a), 2)
@@ -3456,16 +3109,12 @@ const t9772_g = getfield(t9706_initres, 2)
 # source tactics.ml:814:280303
 const t9773_initres = let
     l9802_print_goalstate = (t9774_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9774_a
         return (t9775_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9775_a
             return (t9776_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9776_a
                 return (t9777_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9777_a
                     t9778_lv = t9777_a
                     l9779_gl = getfield((t9778_lv), 2)
@@ -3517,13 +3166,10 @@ end
 end
 end
     l9823_fn = (t9803_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9803_a
         return (t9804_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9804_a
             return (t9805_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9805_a
                 t9806_ifr = nothing
                 if (ml_eq(t9805_a, NIL))
@@ -3580,24 +3226,20 @@ const t9832_g = let
 end
 # source tactics.ml:843:281456
 function t9833_g(t9834_a)
-    Base.Experimental.@force_compile
     @nospecialize t9834_a
     t9835_disc = ((t9831_g))(t9834_a)
     return t8567_g(t9834_a)
 end
 # source tactics.ml:844:281523
 function t9836_g(t9837_a)
-    Base.Experimental.@force_compile
     @nospecialize t9837_a
     t9838_disc = (((t9772_g))(ml_format_std_formatter()))(t9837_a)
     return t8567_g(t9837_a)
 end
 # source tactics.ml:846:281634
 function t9839_g(t9840_a)
-    Base.Experimental.@force_compile
     @nospecialize t9840_a
     return (t9841_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9841_a
         t9842_disc = t1016_g(t9840_a)
     return t8567_g(t9841_a)
@@ -3605,7 +3247,6 @@ end
 end
 # source tactics.ml:852:281945
 function t9843_g(t9844_a, t9845_a)
-    Base.Experimental.@force_compile
     @nospecialize t9844_a
     @nospecialize t9845_a
     l9846_mvs = getfield((getfield((t9845_a), 1)), 1)
@@ -3630,10 +3271,8 @@ function t9843_g(t9844_a, t9845_a)
         t9862_ar = (((t339_g))(t9861_ar))(l9852_ogls)
         l9863_gls_ = ml_append_list(l9856_subgls, t9862_ar)
         l9872_just_ = (t9864_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9864_a
             return (t9865_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9865_a
                 l9866_i_ = t8362_g(l9860_inst_, t9864_a)
                 t9867_lv = t724_g(l9858_n, t9865_a)
@@ -3649,10 +3288,8 @@ end
     return t9850_ifr
 end
 function t9843_g(t9873_a)
-    Base.Experimental.@force_compile
     @nospecialize t9873_a
     return (t9874_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9874_a
         return t9843_g(t9873_a, t9874_a)
 end
@@ -3660,7 +3297,6 @@ end
 # source tactics.ml:873:282758
 const t9875_g = let
     l9890_rotate_p = (t9876_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9876_a
         l9877_meta = getfield((t9876_a), 1)
         l9878_sgs = getfield((t9876_a), 2)
@@ -3670,10 +3306,8 @@ const t9875_g = let
         t9882_ar = t332_g(l9878_sgs)
         l9883_sgs_ = ml_append_list(t9882_ar, t9881_ar)
         l9889_just_ = (t9884_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9884_a
             return (t9885_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9885_a
                 t9886_c = t358_g(t9885_a)
                 t9887_c = t350_g(t9885_a)
@@ -3684,7 +3318,6 @@ end
     return (l9877_meta, l9883_sgs_, l9889_just_)
 end
     l9905_rotate_n = (t9891_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9891_a
         l9892_meta = getfield((t9891_a), 1)
         l9893_sgs = getfield((t9891_a), 2)
@@ -3693,10 +3326,8 @@ end
         t9896_c = t350_g(l9893_sgs)
         l9897_sgs_ = PCons(t9896_c, t9895_c)
         l9904_just_ = (t9898_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9898_a
             return (t9899_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9899_a
                 t9900_c = t325_g(t9899_a)
                 t9901_ar = PCons(t9900_c, NIL)
@@ -3708,7 +3339,6 @@ end
     return (l9892_meta, l9897_sgs_, l9904_just_)
 end
     (t9906_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9906_a
         t9907_ifr = nothing
         if (ml_gt(t9906_a, 0))
@@ -3722,7 +3352,6 @@ end
 end
 # source tactics.ml:893:283476
 function t9909_g(t9910_a)
-    Base.Experimental.@force_compile
     @nospecialize t9910_a
     l9911_asl = getfield((t9910_a), 1)
     l9912_w = getfield((t9910_a), 2)
@@ -3730,10 +3359,8 @@ function t9909_g(t9910_a)
     t9914_ifr = nothing
     if (ml_eq(t9913_ar, bool_ty))
         t9914_ifr = (t8330_g, PCons((l9911_asl, l9912_w), NIL), (t9915_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9915_a
             return (t9916_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t9916_a
                 l9917_th = nothing
                 if (((t9916_a) isa PCons) && ((getfield((t9916_a), :tail)) isa PNil))
@@ -3751,7 +3378,6 @@ end)
 end
 # source tactics.ml:900:283690
 function t9918_g(t9919_a)
-    Base.Experimental.@force_compile
     @nospecialize t9919_a
     l9920_g = getfield((t9919_a), 1)
     l9921_tac = getfield((t9919_a), 2)
@@ -3769,7 +3395,6 @@ function t9918_g(t9919_a)
 end
 # source tactics.ml:907:283909
 function t9927_g(t9928_a)
-    Base.Experimental.@force_compile
     @nospecialize t9928_a
     l9929_t = getfield((t9928_a), 1)
     l9930_tac = getfield((t9928_a), 2)
@@ -3812,7 +3437,6 @@ const t9941_g = let
 end
 # source tactics.ml:921:284490
 function t9942_g(t9943_a)
-    Base.Experimental.@force_compile
     @nospecialize t9943_a
     l9944_l = ml_deref(t9941_g)
     t9945_ifr = nothing
@@ -3829,7 +3453,6 @@ function t9942_g(t9943_a)
 end
 # source tactics.ml:930:284725
 function t9950_g(t9951_a)
-    Base.Experimental.@force_compile
     @nospecialize t9951_a
     l9952_l = ml_deref(t9941_g)
     t9953_c = t325_g(l9952_l)
@@ -3838,7 +3461,6 @@ function t9950_g(t9951_a)
 end
 # source tactics.ml:934:284814
 function t9955_g(t9956_a)
-    Base.Experimental.@force_compile
     @nospecialize t9956_a
     t9957_ar = ((t8408_g))(t9956_a)
     t9958_ar = ((t9843_g))(t9957_ar)
@@ -3846,14 +3468,12 @@ function t9955_g(t9956_a)
 end
 # source tactics.ml:936:284851
 function t9959_g(t9960_a)
-    Base.Experimental.@force_compile
     @nospecialize t9960_a
     t9961_ar = ((t9875_g))(t9960_a)
     return t9942_g(t9961_ar)
 end
 # source tactics.ml:944:285361
 function t9962_g(t9963_a)
-    Base.Experimental.@force_compile
     @nospecialize t9963_a
     l9964_e_result = t9955_g(t9963_a)
     t9965_scrut = ml_deref(t9941_g)
@@ -3927,12 +3547,10 @@ function t9962_g(t9963_a)
 end
 # source tactics.ml:969:286298
 function t9996_g(t9997_a)
-    Base.Experimental.@force_compile
     @nospecialize t9997_a
     l9998_asl = getfield((t9997_a), 1)
     l9999_w = getfield((t9997_a), 2)
     t10002_tp = (((t339_g))((t10000_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10000_a
         t10001_tp = ASSUME(t10000_a)
     return ("", t10001_tp)
@@ -3945,7 +3563,6 @@ end))(l9998_asl)
 end
 # source tactics.ml:974:286421
 function t10007_g(t10008_a)
-    Base.Experimental.@force_compile
     @nospecialize t10008_a
     t10009_ar = frees(t10008_a)
     t10010_ar = (((t301_g))(ml_fst))(dest_var)
@@ -3954,10 +3571,8 @@ function t10007_g(t10008_a)
     t10013_ifr = nothing
     if (ml_neq(l10012_fvs, NIL))
         l10017_errmsg = t476_g((t10014_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10014_a
             return (t10015_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t10015_a
                 t10016_ar = ml_string_concat(", ", t10015_a)
     return ml_string_concat(t10014_a, t10016_ar)
@@ -3971,7 +3586,6 @@ end, l10012_fvs)
 end
 # source tactics.ml:982:286652
 function t10020_g(t10021_a)
-    Base.Experimental.@force_compile
     @nospecialize t10021_a
     l10022_l = ml_deref(t9941_g)
     t10023_ar = ((t632_g))(l10022_l)
@@ -3987,13 +3601,11 @@ function t10020_g(t10021_a)
 end
 # source tactics.ml:988:286809
 function t10027_g(t10028_a)
-    Base.Experimental.@force_compile
     @nospecialize t10028_a
     return ml_deref(t9941_g)
 end
 # source tactics.ml:991:286843
 function t10029_g(t10030_a)
-    Base.Experimental.@force_compile
     @nospecialize t10030_a
     t10031_scrut = ml_deref(t9941_g)
     t10032_m = nothing
@@ -4015,7 +3627,6 @@ function t10029_g(t10030_a)
 end
 # source tactics.ml:995:286927
 function t10036_g(t10037_a)
-    Base.Experimental.@force_compile
     @nospecialize t10037_a
     t10038_lv = t10029_g(nothing)
     l10039_asl = getfield((t10038_lv), 1)
@@ -4026,7 +3637,6 @@ function t10036_g(t10037_a)
 end
 # source tactics.ml:999:287005
 function t10043_g(t10044_a)
-    Base.Experimental.@force_compile
     @nospecialize t10044_a
     t10045_scrut = ml_deref(t9941_g)
     t10046_m = nothing

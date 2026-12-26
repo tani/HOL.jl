@@ -2,7 +2,7 @@
 module Slow
 Base.Experimental.@compiler_options compile=min
 using ..Port
-import ..Port: ml_tag, ml_fields, rand, throw
+import ..Port: ml_tag, ml_fields, ml_exn_name, rand, throw
 let _hollight_t0 = time(); include("001_hol_lib_prologue.jl"); if get(ENV, "HOLLIGHT_TIMED_LOAD", "") == "1"; println(stderr, "TIMED 001_hol_lib_prologue.jl ", time() - _hollight_t0); flush(stderr); end; end
 let _hollight_t0 = time(); include("002_system.jl"); if get(ENV, "HOLLIGHT_TIMED_LOAD", "") == "1"; println(stderr, "TIMED 002_system.jl ", time() - _hollight_t0); flush(stderr); end; end
 let _hollight_t0 = time(); include("003_lib.jl"); if get(ENV, "HOLLIGHT_TIMED_LOAD", "") == "1"; println(stderr, "TIMED 003_lib.jl ", time() - _hollight_t0); flush(stderr); end; end

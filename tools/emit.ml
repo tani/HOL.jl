@@ -179,6 +179,33 @@ let register_record_type td =
     ) lds
   end
 
+let string_bytes_literal s =
+  let n = String.length s in
+  let simple = ref true in
+  for i = 0 to n - 1 do
+    let c = Char.code s.[i] in
+    if (c < 32 && c <> 8 && c <> 9 && c <> 10 && c <> 13) || c >= 127 then simple := false
+  done;
+  if !simple then begin
+    let b = Buffer.create (n + 2) in
+    Buffer.add_char b '"';
+    String.iter (fun ch ->
+      match ch with
+      | '\\' -> Buffer.add_string b "\\\\"
+      | '"' -> Buffer.add_string b "\\\""
+      | '$' -> Buffer.add_string b "\\$"
+      | '\n' -> Buffer.add_string b "\\n"
+      | '\t' -> Buffer.add_string b "\\t"
+      | '\r' -> Buffer.add_string b "\\r"
+      | '\b' -> Buffer.add_string b "\\b"
+      | c -> Buffer.add_char b c) s;
+    Buffer.add_char b '"';
+    Buffer.contents b
+  end else begin
+    let codes = List.init n (fun i -> string_of_int (Char.code s.[i])) in
+    "ml_string_from_bytes(UInt8[" ^ String.concat ", " codes ^ "])"
+  end
+
 let exn_counter = ref 0
 let unify_exn_info : ctor_info option ref = ref None
 let register_exception ec =
@@ -198,17 +225,19 @@ let register_exception ec =
         let i = !exn_counter in incr exn_counter;
         let tag = 1000000 + i in
         let sym = fresh "E" in
+        let name_method =
+          Printf.sprintf "ml_exn_name(::%s) = %s\n" sym (string_bytes_literal exn_name) in
         let singleton =
           if nfields = 0 then begin
             let s = fresh "Es" in
             add_type_def (basename loc)
-              (Printf.sprintf "struct %s <: MLException end\nconst %s = %s()\nml_tag(::%s) = %d\nml_fields(::%s) = ()\n" sym s sym sym tag sym);
+              (Printf.sprintf "struct %s <: MLException end\nconst %s = %s()\nml_tag(::%s) = %d\nml_fields(::%s) = ()\n%s" sym s sym sym tag sym name_method);
             Some s
           end else begin
             let fields = String.concat "\n    " (List.init nfields (fun k -> Printf.sprintf "f%d;" (k+1))) in
             let ftuple = "(" ^ String.concat ", " (List.init nfields (fun k -> Printf.sprintf "x.f%d" (k+1))) ^ ")" in
             add_type_def (basename loc)
-              (Printf.sprintf "mutable struct %s <: MLException\n    %s\nend\nml_tag(::%s) = %d\nml_fields(x::%s) = %s\n" sym fields sym tag sym ftuple);
+              (Printf.sprintf "mutable struct %s <: MLException\n    %s\nend\nml_tag(::%s) = %d\nml_fields(x::%s) = %s\n%s" sym fields sym tag sym ftuple name_method);
             None
           end in
         let info = {
@@ -860,33 +889,6 @@ let () =
   fn "equals_thm" "equals_thm" 2;
   kernel_member_fn := (fun name -> Hashtbl.find_opt kernel_table name)
 
-let string_bytes_literal s =
-  let n = String.length s in
-  let simple = ref true in
-  for i = 0 to n - 1 do
-    let c = Char.code s.[i] in
-    if (c < 32 && c <> 8 && c <> 9 && c <> 10 && c <> 13) || c >= 127 then simple := false
-  done;
-  if !simple then begin
-    let b = Buffer.create (n + 2) in
-    Buffer.add_char b '"';
-    String.iter (fun ch ->
-      match ch with
-      | '\\' -> Buffer.add_string b "\\\\"
-      | '"' -> Buffer.add_string b "\\\""
-      | '$' -> Buffer.add_string b "\\$"
-      | '\n' -> Buffer.add_string b "\\n"
-      | '\t' -> Buffer.add_string b "\\t"
-      | '\r' -> Buffer.add_string b "\\r"
-      | '\b' -> Buffer.add_string b "\\b"
-      | c -> Buffer.add_char b c) s;
-    Buffer.add_char b '"';
-    Buffer.contents b
-  end else begin
-    let codes = List.init n (fun i -> string_of_int (Char.code s.[i])) in
-    "ml_string_from_bytes(UInt8[" ^ String.concat ", " codes ^ "])"
-  end
-
 let jconst_expr c =
   match c with
   | Const_int i -> string_of_int i
@@ -1408,36 +1410,20 @@ let emit_require_pattern ctx p scr loc =
   install_pat_locals ctx p;
   emit_require_alts ctx p scr alts loc
 
-let force_compile_files = [
-  "lib.ml"; "basics.ml"; "nets.ml"; "preterm.ml"; "parser.ml";
-  "equal.ml"; "drule.ml"; "bool.ml"; "tactics.ml"; "itab.ml"; "simp.ml";
-  "meson.ml"; "firstorder.ml"; "metis.ml";
-]
+let type_needs_nospecialize _env _ty = true
 
-let is_hot_loc loc = List.mem (basename loc) force_compile_files
+let pattern_needs_nospecialize (p : pattern) =
+  type_needs_nospecialize p.pat_env p.pat_type
 
-let type_needs_nospecialize _hot _env _ty = true
-
-let pattern_needs_nospecialize hot (p : pattern) =
-  type_needs_nospecialize hot p.pat_env p.pat_type
-
-let function_param_needs_nospecialize hot (fp : function_param) =
+let function_param_needs_nospecialize (fp : function_param) =
   match fp.fp_kind with
-  | Tparam_pat p -> pattern_needs_nospecialize hot p
-  | Tparam_optional_default (p, _) -> pattern_needs_nospecialize hot p
+  | Tparam_pat p -> pattern_needs_nospecialize p
+  | Tparam_optional_default (p, _) -> pattern_needs_nospecialize p
 
-let cases_need_nospecialize hot cases =
+let cases_need_nospecialize cases =
   match cases with
-  | c :: _ -> pattern_needs_nospecialize hot c.c_lhs
+  | c :: _ -> pattern_needs_nospecialize c.c_lhs
   | [] -> true
-
-let function_location params body =
-  match params with
-  | fp :: _ -> fp.fp_loc
-  | [] ->
-      match body with
-      | Tfunction_body e -> e.exp_loc
-      | Tfunction_cases { loc; _ } -> loc
 
 (* Begin mutually recursive expression code generation. *)
 let rec is_pure (e : expression) =
@@ -1610,7 +1596,6 @@ and emit_case_into ctx scrut pat guard rhs res donev =
       emit_line ctx "end"
 
 and make_lambda_value ctx params body =
-  let hot = is_hot_loc (function_location params body) in
   let stages =
     List.map (fun fp -> `Param fp) params @
     (match body with
@@ -1627,15 +1612,14 @@ and make_lambda_value ctx params body =
             let re = compile_exp bctx e in
             let buf = Buffer.contents bctx.out in
             "() -> begin\n" ^
-            (if hot then "    Base.Experimental.@force_compile\n" else "") ^
             buf ^ "    return " ^ re ^ "\nend"
          | None -> err Location.none "empty function stage")
     | stage :: rest ->
         let arg = fresh_name "a" in
         let nsflag =
           match stage with
-          | `Param fp -> function_param_needs_nospecialize hot fp
-          | `Cases (_, cases, _) -> cases_need_nospecialize hot cases
+          | `Param fp -> function_param_needs_nospecialize fp
+          | `Cases (_, cases, _) -> cases_need_nospecialize cases
         in
         let bctx = { parent_ctx with out = Buffer.create 256; ind = parent_ctx.ind + 1;
                      locals = Hashtbl.copy parent_ctx.locals } in
@@ -1661,7 +1645,6 @@ and make_lambda_value ctx params body =
               Some res in
         let buf = Buffer.contents bctx.out in
         "(" ^ arg ^ ") -> begin\n" ^
-        (if hot then "    Base.Experimental.@force_compile\n" else "") ^
         (if nsflag then "    @nospecialize " ^ arg ^ "\n" else "") ^ buf ^
         (match result_opt with Some re -> "    return " ^ re ^ "\n" | None -> "") ^
         "end"
@@ -2047,7 +2030,6 @@ let compile_function_def ctx name params body loc =
                locals = Hashtbl.create 32; local_context = false } in
   let (all_args, result) = compile_function_body fctx params body loc in
   emit_line fctx ("return " ^ result);
-  let hot = is_hot_loc loc in
   let param_flags =
     let nparams = List.length params in
     let final_case =
@@ -2056,14 +2038,13 @@ let compile_function_def ctx name params body loc =
       | _ -> None in
     List.mapi (fun i _ ->
       if i < nparams then
-        function_param_needs_nospecialize hot (List.nth params i)
+        function_param_needs_nospecialize (List.nth params i)
       else
         match final_case with
-        | Some p -> pattern_needs_nospecialize hot p
+        | Some p -> pattern_needs_nospecialize p
         | None -> true) all_args in
   let body_text = Buffer.contents fctx.out in
   Buffer.clear fctx.out;
-  if is_hot_loc loc then emit_line fctx "Base.Experimental.@force_compile";
   List.iter2 (fun a flag ->
     if flag then emit_line fctx ("@nospecialize " ^ a)) all_args param_flags;
   Buffer.add_string fctx.out body_text;
@@ -2076,7 +2057,6 @@ let compile_function_def ctx name params body loc =
     let first_ns = param_flags <> [] && List.hd param_flags in
     let uctx = { ctx with out = Buffer.create 512; ind = ctx.ind + 1;
                  locals = Hashtbl.create 16; local_context = false } in
-    if is_hot_loc loc then emit_line uctx "Base.Experimental.@force_compile";
     if first_ns then emit_line uctx ("@nospecialize " ^ first_arg);
     if params <> [] then emit_param_validation uctx (List.hd params) first_arg;
     let rec build i =
@@ -2092,7 +2072,6 @@ let compile_function_def ctx name params body loc =
         emit_line bctx ("return " ^ inner);
         let nsflag = List.nth param_flags i in
         "(" ^ a ^ ") -> begin\n" ^
-        (if is_hot_loc loc then "    Base.Experimental.@force_compile\n" else "") ^
         (if nsflag then "    @nospecialize " ^ a ^ "\n" else "") ^
         Buffer.contents bctx.out ^ "end"
       end in
@@ -2733,7 +2712,7 @@ let () =
     Buffer.add_string load_buf "module Slow\n";
     Buffer.add_string load_buf "Base.Experimental.@compiler_options compile=min\n";
     Buffer.add_string load_buf "using ..Port\n";
-    Buffer.add_string load_buf "import ..Port: ml_tag, ml_fields, rand, throw\n";
+    Buffer.add_string load_buf "import ..Port: ml_tag, ml_fields, ml_exn_name, rand, throw\n";
     List.iter (fun seg ->
       Buffer.add_string load_buf
         (Printf.sprintf "let _hollight_t0 = time(); include(%s); if get(ENV, \"HOLLIGHT_TIMED_LOAD\", \"\") == \"1\"; println(stderr, \"TIMED %s \", time() - _hollight_t0); flush(stderr); end; end\n"

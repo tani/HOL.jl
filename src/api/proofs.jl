@@ -84,13 +84,16 @@ const _STRING_OF_TERM = "string_of_term"
 const _STRING_OF_THM = "string_of_thm"
 
 function Base.show(io::IO, t::HolType)
-    print(io, _port_apply(_STRING_OF_TYPE, t)::AbstractString)
+    s = _with_big_stack(() -> _port_apply(_STRING_OF_TYPE, t))
+    print(io, s::AbstractString)
 end
 function Base.show(io::IO, t::Term)
-    print(io, _port_apply(_STRING_OF_TERM, t)::AbstractString)
+    s = _with_big_stack(() -> _port_apply(_STRING_OF_TERM, t))
+    print(io, s::AbstractString)
 end
 function Base.show(io::IO, th::Theorem)
-    print(io, _port_apply(_STRING_OF_THM, th)::AbstractString)
+    s = _with_big_stack(() -> _port_apply(_STRING_OF_THM, th))
+    print(io, s::AbstractString)
 end
 
 function _parse_type(s::AbstractString)::HolType

@@ -59,7 +59,6 @@ const t6430_evalres = let
 end
 # source bool.ml:39:202145
 function t6432_g(t6433_a)
-    Base.Experimental.@force_compile
     @nospecialize t6433_a
     t6434_scrut = t6433_a
     t6435_m = nothing
@@ -85,7 +84,6 @@ function t6432_g(t6433_a)
 end
 # source bool.ml:44:202268
 function t6439_g(t6440_a)
-    Base.Experimental.@force_compile
     @nospecialize t6440_a
     t6441_scrut = t6440_a
     t6442_m = nothing
@@ -113,7 +111,6 @@ end
 const t6446_g = let
     l6447_eq_tm = t5809_g("(<=>)")
     (t6448_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6448_a
         l6449_l = getfield((t6448_a), 1)
         l6450_r = getfield((t6448_a), 2)
@@ -124,7 +121,6 @@ end
 end
 # source bool.ml:57:202733
 function t6453_g(t6454_a, t6455_a)
-    Base.Experimental.@force_compile
     @nospecialize t6454_a
     @nospecialize t6455_a
     t6456_ar = ((ml_curried(inst, 2)))(t6454_a)
@@ -133,7 +129,6 @@ function t6453_g(t6454_a, t6455_a)
     l6459_iterm_fn = ((ml_curried(INST, 2)))(t6458_ar)
     l6460_itype_fn = ((ml_curried(INST_TYPE, 2)))(t6454_a)
     return (t6461_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6461_a
         t6462_tryr = nothing
         try
@@ -154,17 +149,14 @@ function t6453_g(t6454_a, t6455_a)
 end
 end
 function t6453_g(t6466_a)
-    Base.Experimental.@force_compile
     @nospecialize t6466_a
     return (t6467_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6467_a
         return t6453_g(t6466_a, t6467_a)
 end
 end
 # source bool.ml:67:203173
 function t6468_g(t6469_a, t6470_a)
-    Base.Experimental.@force_compile
     @nospecialize t6469_a
     @nospecialize t6470_a
     t6471_ar = hyp(t6470_a)
@@ -180,10 +172,8 @@ function t6468_g(t6469_a, t6470_a)
     return t6474_ifr
 end
 function t6468_g(t6476_a)
-    Base.Experimental.@force_compile
     @nospecialize t6476_a
     return (t6477_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6477_a
         return t6468_g(t6476_a, t6477_a)
 end
@@ -202,7 +192,6 @@ const t6480_g = let
 end
 # source bool.ml:81:203667
 function t6484_g(t6485_a)
-    Base.Experimental.@force_compile
     @nospecialize t6485_a
     t6486_tryr = nothing
     try
@@ -231,7 +220,6 @@ const t6490_g = let
     l6496_th2 = t6484_g(t6495_ar)
     l6497_pth = DEDUCT_ANTISYM_RULE(l6496_th2, l6493_th1)
     (t6498_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6498_a
         t6499_tp = concl(t6498_a)
         t6500_c = (t6499_tp, l6491_t)
@@ -287,10 +275,8 @@ const t6508_g = let
     l6537_pth2 = EQ_MP(t6536_ar, l6532_th2)
     l6538_pth = DEDUCT_ANTISYM_RULE(l6524_pth1, l6537_pth2)
     (t6539_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6539_a
         return (t6540_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6540_a
             t6541_tp = concl(t6540_a)
             t6542_c = (t6541_tp, l6511_q)
@@ -323,7 +309,6 @@ const t6550_g = let
     t6564_ar = ((t6375_g))(t6563_ar)
     l6565_pth = t6484_g(t6564_ar)
     (t6566_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6566_a
         t6567_tryr = nothing
         try
@@ -366,7 +351,6 @@ const t6576_g = let
     t6590_ar = ((t6375_g))(t6589_ar)
     l6591_pth = t6484_g(t6590_ar)
     (t6592_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6592_a
         t6593_tryr = nothing
         try
@@ -393,7 +377,6 @@ end
 end
 # source bool.ml:148:206107
 function t6602_g(t6603_a)
-    Base.Experimental.@force_compile
     @nospecialize t6603_a
     t6604_tryr = nothing
     try
@@ -454,10 +437,8 @@ const t6613_g = let
     l6637_qth = ((t6576_g))(t6636_ar)
     l6638_rth = DEDUCT_ANTISYM_RULE(l6627_pth, l6637_qth)
     (t6639_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6639_a
         return (t6640_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6640_a
             t6641_ar = concl(t6639_a)
             t6642_lv = ((t2143_g))(t6641_ar)
@@ -486,10 +467,8 @@ const t6650_g = let
     t6655_ar = ((t6375_g))(t6654_ar)
     l6656_pth = t5870_g(t6655_ar)
     (t6657_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6657_a
         return (t6658_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6658_a
             t6659_ar = ASSUME(t6657_a)
             l6660_th1 = (((t6508_g))(t6659_ar))(t6658_a)
@@ -508,7 +487,6 @@ end
 end
 # source bool.ml:192:207602
 function t6670_g(t6671_a)
-    Base.Experimental.@force_compile
     @nospecialize t6671_a
     t6672_tryr = nothing
     try
@@ -531,7 +509,6 @@ function t6670_g(t6671_a)
 end
 # source bool.ml:196:207692
 function t6678_g(t6679_a)
-    Base.Experimental.@force_compile
     @nospecialize t6679_a
     t6680_tryr = nothing
     try
@@ -555,7 +532,6 @@ function t6678_g(t6679_a)
 end
 # source bool.ml:200:207795
 function t6687_g(t6688_a)
-    Base.Experimental.@force_compile
     @nospecialize t6688_a
     t6689_ar = concl(t6688_a)
     t6690_ifr = nothing
@@ -597,10 +573,8 @@ const t6692_g = let
     l6718_pth6 = (((t6508_g))(t6717_ar))(t6713_ar)
     l6719_pth = DEDUCT_ANTISYM_RULE(l6718_pth6, l6705_pth3)
     (t6720_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6720_a
         return (t6721_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6721_a
             t6722_ar = concl(t6720_a)
             t6723_lv = ((t2143_g))(t6722_ar)
@@ -614,7 +588,6 @@ end
 end
 # source bool.ml:217:208499
 function t6728_g(t6729_a, t6730_a)
-    Base.Experimental.@force_compile
     @nospecialize t6729_a
     @nospecialize t6730_a
     t6731_ar = ASSUME(t6729_a)
@@ -622,10 +595,8 @@ function t6728_g(t6729_a, t6730_a)
     return (((t6613_g))(t6732_ar))(t6731_ar)
 end
 function t6728_g(t6733_a)
-    Base.Experimental.@force_compile
     @nospecialize t6733_a
     return (t6734_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6734_a
         return t6728_g(t6733_a, t6734_a)
 end
@@ -648,7 +619,6 @@ const t6735_g = let
     t6749_ar = (((t6650_g))(l6739_q))(t6748_ar)
     l6750_pth2 = (((t6650_g))(l6736_peq))(t6749_ar)
     (t6751_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6751_a
         t6752_ar = concl(t6751_a)
         t6753_lv = t6439_g(t6752_ar)
@@ -676,10 +646,8 @@ const t6760_g = let
     t6771_ar = (((t6613_g))(t6770_ar))(t6769_ar)
     l6772_pth = t450_g(t6650_g, PCons(l6761_pq, PCons(l6762_qr, PCons(l6764_p, NIL))), t6771_ar)
     (t6773_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6773_a
         return (t6774_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6774_a
             t6775_ar = concl(t6773_a)
             t6776_lv = ((t2143_g))(t6775_ar)
@@ -712,7 +680,6 @@ const t6788_g = let
 end
 # source bool.ml:247:209618
 function t6789_g(t6790_a)
-    Base.Experimental.@force_compile
     @nospecialize t6790_a
     l6791_vs = getfield((t6790_a), 1)
     l6792_bod = getfield((t6790_a), 2)
@@ -736,10 +703,8 @@ const t6794_g = let
     t6807_ar = t6484_g(l6806_th3)
     l6808_pth = t6670_g(t6807_ar)
     (t6809_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6809_a
         return (t6810_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6810_a
             t6811_tryr = nothing
             try
@@ -770,7 +735,6 @@ end
 end
 # source bool.ml:263:210162
 function t6823_g(t6824_a, t6825_a)
-    Base.Experimental.@force_compile
     @nospecialize t6824_a
     @nospecialize t6825_a
     t6826_tryr = nothing
@@ -790,17 +754,14 @@ function t6823_g(t6824_a, t6825_a)
     return t6826_tryr
 end
 function t6823_g(t6829_a)
-    Base.Experimental.@force_compile
     @nospecialize t6829_a
     return (t6830_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6830_a
         return t6823_g(t6829_a, t6830_a)
 end
 end
 # source bool.ml:267:210250
 function t6831_g(t6832_a)
-    Base.Experimental.@force_compile
     @nospecialize t6832_a
     t6833_ar = concl(t6832_a)
     t6834_ar = rand(t6833_ar)
@@ -814,10 +775,8 @@ end
 const t6839_g = let
     t6840_cell = MLRef(nothing)
     t6840_cell[] = (t6841_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6841_a
         return (t6842_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6842_a
             l6843_tm = concl(t6842_a)
             t6844_ar = ((t2144_g))(l6843_tm)
@@ -843,7 +802,6 @@ const t6839_g = let
 end
 end
     (t6853_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6853_a
         t6854_ar = concl(t6853_a)
         t6855_ifr = nothing
@@ -858,7 +816,6 @@ end
 end
 # source bool.ml:286:211069
 function t6857_g(t6858_a, t6859_a)
-    Base.Experimental.@force_compile
     @nospecialize t6858_a
     @nospecialize t6859_a
     t6860_tryr = nothing
@@ -914,17 +871,14 @@ function t6857_g(t6858_a, t6859_a)
     return t6873_tryr
 end
 function t6857_g(t6877_a)
-    Base.Experimental.@force_compile
     @nospecialize t6877_a
     return (t6878_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6878_a
         return t6857_g(t6877_a, t6878_a)
 end
 end
 # source bool.ml:294:211461
 function t6879_g(t6880_a, t6881_a)
-    Base.Experimental.@force_compile
     @nospecialize t6880_a
     @nospecialize t6881_a
     t6882_tryr = nothing
@@ -961,10 +915,8 @@ function t6879_g(t6880_a, t6881_a)
     return t6882_tryr
 end
 function t6879_g(t6897_a)
-    Base.Experimental.@force_compile
     @nospecialize t6897_a
     return (t6898_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6898_a
         return t6879_g(t6897_a, t6898_a)
 end
@@ -977,7 +929,6 @@ const t6899_g = let
     t6903_ar = t6333_g(t6902_ar, t6901_ar)
     l6904_pth = t5870_g(t6903_ar)
     (t6905_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6905_a
         t6906_ar = dest_var(t6905_a)
         t6907_tp = ml_snd(t6906_ar)
@@ -988,7 +939,6 @@ const t6899_g = let
         t6912_ar = rand(t6911_ar)
         l6913_ptm = rand(t6912_ar)
     return (t6914_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6914_a
             t6915_ar = ((t6490_g))(t6914_a)
             l6916_th_ = ABS(t6905_a, t6915_ar)
@@ -1005,7 +955,6 @@ const t6920_g = let
 end
 # source bool.ml:316:212187
 function t6921_g(t6922_a)
-    Base.Experimental.@force_compile
     @nospecialize t6922_a
     t6923_lv = dest_thm(t6922_a)
     l6924_asl = getfield((t6923_lv), 1)
@@ -1026,7 +975,6 @@ const t6931_g = let
 end
 # source bool.ml:329:212661
 function t6932_g(t6933_a)
-    Base.Experimental.@force_compile
     @nospecialize t6933_a
     l6934_vs = getfield((t6933_a), 1)
     l6935_bod = getfield((t6933_a), 2)
@@ -1054,12 +1002,10 @@ const t6937_g = let
     t6954_ar = t5870_g(l6942_th1)
     l6955_pth = EQ_MP(t6954_ar, t6953_ar)
     (t6956_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6956_a
         l6957_etm = getfield((t6956_a), 1)
         l6958_stm = getfield((t6956_a), 2)
         return (t6959_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6959_a
             t6960_tryr = nothing
             try
@@ -1092,7 +1038,6 @@ end
 end
 # source bool.ml:345:213292
 function t6974_g(t6975_a, t6976_a)
-    Base.Experimental.@force_compile
     @nospecialize t6975_a
     @nospecialize t6976_a
     t6977_tp = concl(t6976_a)
@@ -1102,10 +1047,8 @@ function t6974_g(t6975_a, t6976_a)
     return (((t6937_g))(t6980_ar))(t6976_a)
 end
 function t6974_g(t6981_a)
-    Base.Experimental.@force_compile
     @nospecialize t6981_a
     return (t6982_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6982_a
         return t6974_g(t6981_a, t6982_a)
 end
@@ -1127,12 +1070,10 @@ const t6983_g = let
     t6996_ar = (((t6650_g))(t6995_ar))(t6994_ar)
     l6997_pth = t6670_g(t6996_ar)
     (t6998_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t6998_a
         l6999_v = getfield((t6998_a), 1)
         l7000_th1 = getfield((t6998_a), 2)
         return (t7001_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7001_a
             t7002_tryr = nothing
             try
@@ -1177,7 +1118,6 @@ end
 end
 # source bool.ml:365:214048
 function t7028_g(t7029_a, t7030_a)
-    Base.Experimental.@force_compile
     @nospecialize t7029_a
     @nospecialize t7030_a
     t7031_ar = hyp(t7030_a)
@@ -1189,10 +1129,8 @@ function t7028_g(t7029_a, t7030_a)
     return (((t6983_g))(t7036_ar))(t7030_a)
 end
 function t7028_g(t7037_a)
-    Base.Experimental.@force_compile
     @nospecialize t7037_a
     return (t7038_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7038_a
         return t7028_g(t7037_a, t7038_a)
 end
@@ -1237,10 +1175,8 @@ const t7044_g = let
     t7066_ar = t5870_g(l7054_th2)
     l7067_pth = EQ_MP(t7066_ar, l7065_th4)
     (t7068_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7068_a
         return (t7069_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7069_a
             t7070_tryr = nothing
             try
@@ -1291,10 +1227,8 @@ const t7078_g = let
     t7100_ar = t5870_g(l7088_th2)
     l7101_pth = EQ_MP(t7100_ar, l7099_th4)
     (t7102_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7102_a
         return (t7103_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7103_a
             t7104_tryr = nothing
             try
@@ -1341,13 +1275,10 @@ const t7113_g = let
     t7130_ar = t6678_g(l7129_th3)
     l7131_pth = t6678_g(t7130_ar)
     (t7132_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7132_a
         return (t7133_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7133_a
             return (t7134_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7134_a
                 t7135_tryr = nothing
                 try
@@ -1389,7 +1320,6 @@ end
 end
 # source bool.ml:418:216212
 function t7152_g(t7153_a, t7154_a)
-    Base.Experimental.@force_compile
     @nospecialize t7153_a
     @nospecialize t7154_a
     t7155_ar = hyp(t7154_a)
@@ -1402,10 +1332,8 @@ function t7152_g(t7153_a, t7154_a)
     return ((((t7113_g))(t7161_ar))(t7153_a))(t7154_a)
 end
 function t7152_g(t7162_a)
-    Base.Experimental.@force_compile
     @nospecialize t7162_a
     return (t7163_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7163_a
         return t7152_g(t7162_a, t7163_a)
 end
@@ -1424,7 +1352,6 @@ end
 const t7168_g = let
     l7169_neg_tm = t5809_g("(~)")
     (t7170_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7170_a
         t7171_tryr = nothing
         try
@@ -1450,7 +1377,6 @@ const t7174_g = let
     t7177_ar = ((t5977_g))(t5839_g)
     l7178_pth = t6333_g(t7177_ar, t7176_ar)
     (t7179_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7179_a
         t7180_tryr = nothing
         try
@@ -1482,7 +1408,6 @@ const t7188_g = let
     t7192_ar = t6333_g(t7191_ar, t7190_ar)
     l7193_pth = t5870_g(t7192_ar)
     (t7194_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7194_a
         t7195_tryr = nothing
         try
@@ -1522,7 +1447,6 @@ const t7204_g = let
     t7215_ar = (((t6692_g))(l7208_th1))(l7214_th2)
     l7216_pth = t6670_g(t7215_ar)
     (t7217_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7217_a
         t7218_tryr = nothing
         try
@@ -1558,7 +1482,6 @@ const t7226_g = let
     t7234_ar = ((t7188_g))(t7233_ar)
     l7235_pth = t6670_g(t7234_ar)
     (t7236_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7236_a
         t7237_tryr = nothing
         try
@@ -1592,10 +1515,8 @@ const t7246_g = let
     t7251_ar = EQ_MP(t7164_g, t7250_ar)
     l7252_pth = (((t6794_g))(l7247_P))(t7251_ar)
     (t7253_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7253_a
         return (t7254_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7254_a
             t7255_ar = concl(t7254_a)
             t7256_ifr = nothing
@@ -1631,7 +1552,6 @@ const t7262_g = let
     t7270_ar = ((t6550_g))(l7269_th2)
     l7271_pth = t6670_g(t7270_ar)
     (t7272_a) -> begin
-    Base.Experimental.@force_compile
     @nospecialize t7272_a
         t7273_tryr = nothing
         try
@@ -1658,7 +1578,6 @@ end
 end
 # source bool.ml:502:219094
 function t7282_g(t7283_a)
-    Base.Experimental.@force_compile
     @nospecialize t7283_a
     t7284_disc = t878_g(t2838_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
     t7285_tp = t5809_g("T")
@@ -1679,7 +1598,6 @@ function t7282_g(t7283_a)
 end
 # source bool.ml:510:219427
 function t7299_g(t7300_a)
-    Base.Experimental.@force_compile
     @nospecialize t7300_a
     t7301_disc = t878_g(t2837_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
     return t878_g(t4079_g, PCons("true", PCons("false", PCons("forall", PCons("exists", PCons("existsunique", NIL))))))

@@ -28,6 +28,7 @@ mutable struct _E209 <: MLException
 end
 ml_tag(::_E209) = 1000009
 ml_fields(x::_E209) = (x.f1)
+ml_exn_name(::_E209) = "Dead_code"
 mutable struct _C210
     f1;
 end
@@ -157,6 +158,7 @@ struct _E236 <: MLException end
 const _Es237 = _E236()
 ml_tag(::_E236) = 1000010
 ml_fields(::_E236) = ()
+ml_exn_name(::_E236) = "No_match"
 mutable struct _R238
     f1;
     f2;
