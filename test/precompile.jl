@@ -8,8 +8,8 @@ const Port = HOL.Port
     try
         Port._PRECOMPILING_DEPENDENT[] = true
         for extend in (() -> Port.new_type("zz_precompile_ty", 0),
-                       () -> Port.new_constant("zz_precompile_c", parse_type("bool")),
-                       () -> Port.new_axiom(parse_term("T")))
+                       () -> Port.new_constant("zz_precompile_c", parse(HolType, "bool")),
+                       () -> Port.new_axiom(parse(Term, "T")))
             err = try
                 extend()
                 nothing
@@ -81,7 +81,7 @@ end
                 using HOL
                 using $name
                 definition($name.dep_double) isa Theorem && println("DEF_OK")
-                HOL.Port.is_const(parse_term("dep_double")) && println("CONST_OK")
+                HOL.Port.is_const(parse(Term, "dep_double")) && println("CONST_OK")
                 """)
             @test code == 0
             @test occursin("DEF_OK", output)

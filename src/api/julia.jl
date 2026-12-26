@@ -1,18 +1,12 @@
 import Base: conj
 
 export @variables, ∧, ∨, ¬, ⟹, ≐, ∀, ∃, imply, conj, destruct,
-       ProofGoal, intro!, exact!, split!, simp!, arith!, rewrite!, meson!, solve!
-
-Base.parse(::Type{Term}, s::AbstractString) = parse_term(s)
-Base.parse(::Type{HolType}, s::AbstractString) = parse_type(s)
-Variable(name::Symbol, ty::HolType) = variable(String(name), ty)
-(f::Term)(x::Term, xs::Term...) = apply(f, x, xs...)
-(f::Theorem)(x::Theorem) = mp(f, x)
-(f::Theorem)(x::Term) = spec(x, f)
+       ProofGoal, intro!, exact!, split!, simp!, arith!, rewrite!, meson!, solve!,
+       itaut!, sat!, refl!, metis!, leancop!, nanocop!, smt!
 
 function _variable_type(mod, annotation)
     ctx = _Context(mod, :variables, _Ty[], _meta(), Dict{String,_Ty}())
-    parse_type(_holty(_annotation(ctx, annotation)))
+    parse(HolType, _holty(_annotation(ctx, annotation)))
 end
 
 """Declare local HOL variables, e.g. `@variables p::Bool n::Nat`."""
@@ -32,41 +26,33 @@ macro variables(decls...)
     block
 end
 
-const ∧ = conjunction
-const ∨ = disjunction
-const ¬ = negate
-const ⟹ = implies
-const ≐ = equals
-const ∀ = forall
-const ∃ = exists
-
 function _natural(n::Integer)
     n isa Bool && throw(ArgumentError("expected a natural number"))
     n < 0 && throw(DomainError(n))
-    parse_term("($(BigInt(n)):num)")
+    parse(Term, "($(BigInt(n)):num)")
 end
 
 for (op, name) in ((:+, "+"), (:-, "-"), (:*, "*"), (:^, "EXP"),
                    (:<, "<"), (:<=, "<="), (:>, ">"), (:>=, ">="))
     @eval begin
-        Base.$op(x::Term, y::Term) = constant($name)(x, y)
+        Base.$op(x::Term, y::Term) = Constant($name)(x, y)
         Base.$op(x::Term, y::Integer) = Base.$op(x, _natural(y))
         Base.$op(x::Integer, y::Term) = Base.$op(_natural(x), y)
     end
 end
-equals(x::Term, y::Integer) = equals(x, _natural(y))
-equals(x::Integer, y::Term) = equals(_natural(x), y)
+≐(x::Term, y::Integer) = ≐(x, _natural(y))
+≐(x::Integer, y::Term) = ≐(_natural(x), y)
 
 # Match all argument types together before specializing a polymorphic constant.
 function _symbolic_call(name, args::Term...)
-    ty = type_of(constant(name))
+    ty = type_of(Constant(name))
     env = Dict{String,HolType}()
     for arg in args
         Port._matches_const_instance(ty.args[1], type_of(arg), env) ||
             throw(ArgumentError("incompatible HOL arguments to $name"))
         ty = ty.args[2]
     end
-    constant(name, [TypeVariable(k) => v for (k,v) in env])(args...)
+    Constant(name, [TypeVariable(k) => v for (k,v) in env])(args...)
 end
 
 """Discharge the assumption supplied to the callback, retaining any other hypotheses."""
@@ -77,10 +63,11 @@ destruct(h::Theorem) = (_port_apply("CONJUNCT1", h)::Theorem,
 
 """A single-use goal in a local proof. Its children share no interactive stack."""
 mutable struct ProofGoal
-    goal::Goal
-    state::Union{Nothing,GoalState}
+    assumptions::Port.PList
+    target::Term
+    justify::Any
     children::Vector{ProofGoal}
-    ProofGoal(g::Goal) = new(g, nothing, ProofGoal[])
+    ProofGoal(asl, target) = new(asl, target, nothing, ProofGoal[])
 end
 
 function _focus(g::ProofGoal)
@@ -92,63 +79,75 @@ end
 
 function _refine!(g::ProofGoal, tac, count)
     g = _focus(g)
-    isnothing(g.state) || throw(ArgumentError("goal already refined"))
-    state = tac(g.goal)::GoalState
-    length(state.goals) in count || throw(ArgumentError(
-        "expected $count subgoals, got $(length(state.goals))"))
-    g.children = ProofGoal.(state.goals)
-    g.state = state
+    isnothing(g.justify) || throw(ArgumentError("goal already refined"))
+    _, goals, justify = tac((g.assumptions, g.target))
+    subgoals = Port.pvector(goals)
+    length(subgoals) in count || throw(ArgumentError(
+        "expected $count subgoals, got $(length(subgoals))"))
+    g.children = ProofGoal[ProofGoal(asl, t) for (asl, t) in subgoals]
+    g.justify = justify
     g.children
 end
 
 function _finish(g::ProofGoal)::Theorem
-    isnothing(g.state) && throw(ArgumentError("unfinished goal: $(g.goal.target)"))
-    g.state.justify(Instantiation(), Theorem[_finish(c) for c in g.children])
+    isnothing(g.justify) && throw(ArgumentError("unfinished goal: $(g.target)"))
+    # The justification takes the instantiation supplied by subsequent steps.
+    # Local proofs reconstruct concrete children with no pending substitutions.
+    empty_inst = (Port.NIL, Port.NIL, Port.NIL)
+    g.justify(empty_inst)(Port.plist(Theorem[_finish(c) for c in g.children]))
 end
 
 """Run a local proof and check the reconstructed closed theorem against the goal."""
 function prove(f::Function, target::Term)
     _with_big_stack() do
-        root = ProofGoal(Goal(target))
+        root = ProofGoal(Port.NIL, target)
         f(root)
         th = _finish(root)
         isempty(hypotheses(th)) || throw(ArgumentError("undischarged hypotheses"))
-        prove(target, accept_tac(th))
+        _port_apply("prove", (target, _port_apply("ACCEPT_TAC", th)))::Theorem
     end
 end
 
 """Introduce an implication or universal binder and return the hypothesis or fresh variable."""
 function intro!(g::ProofGoal)
     g = _focus(g)
-    t = g.goal.target
+    t = g.target
     if t isa Application && t.fn isa Constant && t.fn.name == "!"
-        avoid = Term[t, (conclusion(h) for (_, h) in g.goal.assumptions)...]
+        avoid = Term[t, (conclusion(h) for (_, h) in Port.pvector(g.assumptions))...]
         v = Port.variant(avoid, t.arg.binder)
-        tac = _port_tactic_to_api(_port_apply("X_GEN_TAC", v))
+        tac = _port_apply("X_GEN_TAC", v)
         result = v
     else
-        tac = disch_tac
+        tac = Port.binding("DISCH_TAC")
         result = nothing
     end
     # Keep the old node for reconstruction; the caller's handle advances.
     child = only(_refine!(g, tac, 1))
-    return isnothing(result) ? last(first(child.goal.assumptions)) : result
+    return isnothing(result) ? child.assumptions.head[2]::Theorem : result
 end
 
-split!(g::ProofGoal) = Tuple(_refine!(g, conj_tac, 2))
+split!(g::ProofGoal) = Tuple(_refine!(g, Port.binding("CONJ_TAC"), 2))
 function solve!(g::ProofGoal, tac)
     _refine!(g, tac, 0)
     nothing
 end
-exact!(g::ProofGoal, th::Theorem) = solve!(g, accept_tac(th))
-arith!(g::ProofGoal) = solve!(g, arith_tac)
-meson!(g::ProofGoal, ths::Theorem...) = solve!(g, meson_tac(collect(Theorem, ths)))
+exact!(g::ProofGoal, th::Theorem) = solve!(g, _port_apply("ACCEPT_TAC", th))
 
-function simp!(g::ProofGoal, ths::Theorem...)
-    _refine!(g, simp_tac(collect(Theorem, ths)), 0:1)
-    nothing
+for (method, name) in ((:arith!, "ARITH_TAC"), (:itaut!, "ITAUT_TAC"),
+                       (:sat!, "SAT_TAC"), (:refl!, "REFL_TAC"))
+    @eval $method(g::ProofGoal) = solve!(g, Port.binding($name))
 end
-function rewrite!(g::ProofGoal, ths::Theorem...)
-    _refine!(g, rewrite_tac(collect(Theorem, ths)), 0:1)
-    nothing
+
+for (method, name) in ((:meson!, "MESON_TAC"), (:metis!, "METIS_TAC"),
+                       (:leancop!, "LEANCOP_TAC"), (:nanocop!, "NANOCOP_TAC"),
+                       (:smt!, "SMT_TAC"))
+    @eval $method(g::ProofGoal, ths::Theorem...) =
+        solve!(g, _port_apply($name, Port.plist(ths)))
+end
+
+for (method, name) in ((:simp!, "SIMP_TAC"), (:rewrite!, "REWRITE_TAC"))
+    @eval function $method(g::ProofGoal, ths::Theorem...)
+        _refine!(g, _port_apply($name, Port.plist(ths)), 0:1)
+        nothing
+    end
 end

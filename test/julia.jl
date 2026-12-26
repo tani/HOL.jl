@@ -18,22 +18,22 @@ end
     @variables p::Bool q::Bool x::Nat y::Nat
     @test p == Variable(:p, parse(HolType, "bool"))
     @test (p ∧ q ⟹ p) == parse(Term, "p /\\ q ==> p")
-    @test (¬p ∨ q) == hol"~p \/ q"
-    @test ∃(x, x ≐ 1) == hol"?x:num. x = 1"
-    @test (x ≤ y ⟹ x + 1 ≤ y + 1) == hol"x:num <= y ==> x + 1 <= y + 1"
-    @test (2 * x - 1) == hol"2 * x - 1:num"
+    @test (¬p ∨ q) == parse(Term, raw"~p \/ q")
+    @test ∃(x, x ≐ 1) == parse(Term, raw"?x:num. x = 1")
+    @test (x ≤ y ⟹ x + 1 ≤ y + 1) == parse(Term, raw"x:num <= y ==> x + 1 <= y + 1")
+    @test (2 * x - 1) == parse(Term, raw"2 * x - 1:num")
     @test_throws DomainError x + (-1)
     @test twice_nat(3) == 6
     @test fact_nat(5) == 120
-    @test fact_nat(x) == hol"fact_nat x"
+    @test fact_nat(x) == parse(Term, raw"fact_nat x")
     @test definition(fact_nat) isa Theorem
-    @test twice_nat(x) == hol"twice_nat x"
+    @test twice_nat(x) == parse(Term, raw"twice_nat x")
     @test_throws ArgumentError twice_nat(p)
     @variables xs::Vector{Nat}
-    @test NativeExamples.hol_length(xs) == hol"LENGTH (xs:num list)"
-    @test NativeExamples.list_size(xs) == hol"list_size (xs:num list)"
-    @test (x ^ 2) == hol"x EXP 2"
-    @test lambda(x, x)(y) == apply(lambda(x, x), y)
+    @test NativeExamples.hol_length(xs) == parse(Term, raw"LENGTH (xs:num list)")
+    @test NativeExamples.list_size(xs) == parse(Term, raw"list_size (xs:num list)")
+    @test (x ^ 2) == parse(Term, raw"x EXP 2")
+    @test lambda(x, x)(y) == HOL.Port.mk_comb((lambda(x, x), y))
 end
 
 @testset "Natural deduction and local goals" begin

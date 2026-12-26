@@ -86,18 +86,22 @@ module RejectHD end
     @test all(x -> isempty(hypotheses(x)), bdef)
 
     # Logical proofs from the checked definitions.
-    th_double = prove(hol"!n:num. double n = n + n",
-                      rewrite_tac([tdef]))
+    @variables n::Nat
+    th_double = prove(∀(n, NativeExamples.double(n) ≐ n + n)) do g
+        rewrite!(g, tdef)
+    end
     @test isempty(hypotheses(th_double))
     @test alpha_equivalent(conclusion(th_double),
-                           parse_term("!n:num. double n = n + n"))
-    th_tree = prove(hol"leaves (Node (Leaf 3) (Leaf 4)) = 2",
-                    rewrite_tac([NativeExamples.definition(NativeExamples.leaves)]),
-                    arith_tac)
+                           parse(Term, "!n:num. double n = n + n"))
+    th_tree = prove(parse(Term, "leaves (Node (Leaf 3) (Leaf 4)) = 2")) do g
+        rewrite!(g, definition(NativeExamples.leaves))
+        arith!(g)
+    end
     @test isempty(hypotheses(th_tree))
-    th_list = prove(hol"list_size [2;3;4] = 3",
-                    rewrite_tac([NativeExamples.definition(NativeExamples.list_size)]),
-                    arith_tac)
+    th_list = prove(parse(Term, "list_size [2;3;4] = 3")) do g
+        rewrite!(g, definition(NativeExamples.list_size))
+        arith!(g)
+    end
     @test isempty(hypotheses(th_list))
 
     # Benign identical repeat returns existing theorem without new axioms.
@@ -141,7 +145,7 @@ module RejectHD end
     @test !isdefined(RejectHD, :bad_hd)
 
     # Symbolic choice stays a HOL term; no fabricated native value.
-    @test parse_term("(@x:num. x = 0)") isa Term
+    @test parse(Term, "(@x:num. x = 0)") isa Term
     @test_throws ArgumentError native_function!(RejectHD, :bad_choice,
                                                  theorem("SELECT_AX"))
     @test !isdefined(RejectHD, :bad_choice)

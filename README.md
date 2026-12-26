@@ -81,8 +81,7 @@ end
 
 The callback's return value is ignored. The proof tree reconstructs the
 theorem using tactic justifications. Unfinished branches, reused handles and
-undischarged hypotheses are rejected. Local proofs leave the interactive
-stack untouched.
+undischarged hypotheses are rejected. Each proof owns its goal tree.
 
 ### Expressions and definitions
 
@@ -111,61 +110,36 @@ A unary natural definition guarded by `if n == 0` is lowered to zero and
 successor equations before checking structural descent. Inside `@define`,
 `==` is parsed as logical equality. Calls with all HOL term arguments build
 a type-checked symbolic application. Calls on Julia values run generated
-Julia code. For raw HOL syntax, `hol"..."` and `holtype"..."` parse at
-execution time with the currently registered notation.
+Julia code. To read HOL syntax with the current theory's notation, use
+`parse(Term, "p ==> p")` or `parse(HolType, "bool -> bool")`.
 
 ## Public API
 
-The package exports a Julia-first API rather than the full ML namespace. The
-exact compatibility layer remains reachable through `HOL.Port` and
-`Port.binding("name")`.
+Version 0.2 removes the legacy proof macros, tactic combinators and global
+goal stack from the Julia API. Write a local proof with `prove(target) do g`
+or construct a theorem directly with `imply`. Use ordinary Julia functions
+to share proof steps across proofs.
 
 ### Types, terms, and theorems
 
-- `HolType`, `TypeVariable`, `TypeApplication`
-- `Term`, `Variable`, `Constant`, `Application`, `Abstraction`
-- `Theorem`, `HolError`
-- `parse_type`, `parse_term`, `type_of`, `free_variables`,
-  `alpha_equivalent`, `hypotheses`, `conclusion`, `theorem`
-- `axioms`, `definitions`, `check_axioms`
+- `HolType`, `TypeVariable`, `TypeApplication`, `Term`, `Variable`, `Constant`,
+  `Application`, `Abstraction`, `Theorem`, `HolError`
+- `@variables`, `Variable(:p, ty)`, `Constant("SUC")`, `lambda(x, body)`,
+  `f(x)`, `≐`, `⟹`, `∧`, `∨`, `¬`, `∀`, `∃`
+- `type_of`, `free_variables`, `alpha_equivalent`, `hypotheses`, `conclusion`,
+  `theorem`, `axioms`, `definitions`, `check_axioms`
+- `substitute`, `instantiate_types`, `define_type!`, `define!`
+- `imply`, `conj`, `destruct`, `assume`, `refl`, `trans`, `congruence`,
+  `abstract_rule`, `beta`, `eq_mp`, `deduct_antisym`, `sym`, `beta_conv`,
+  `gen`, `rewrite`
 
-Constructors and inference rules:
+### Closing goals
 
-- `variable`, `constant`, `apply`, `lambda`
-- `equals`, `implies`, `conjunction`, `disjunction`, `negate`, `forall`, `exists`
-- `substitute`, `instantiate_types`
-- `refl`, `trans`, `congruence`, `abstract_rule`, `beta`, `assume`, `eq_mp`,
-  `deduct_antisym`, `sym`, `beta_conv`, `mp`, `gen`, `spec`, `rewrite`
-- `define_type!`, `define!`
-
-### Compatibility API and interactive goal stack
-
-Existing tactic scripts and `@prove` blocks remain supported. Tactics are ordinary callables with signature `Goal -> GoalState`.
-`prove(goal, first, rest...)` composes tactics and validates the resulting
-theorem without modifying the interactive goal stack.
-
-Available tactic combinators include `sequence`, `branches`, and `or_else`.
-Built-in tactics include `disch_tac`, `gen_tac`, `refl_tac`, `conj_tac`,
-`arith_tac`, `itaut_tac`, `sat_tac`, `accept_tac`, `first_assum`,
-`rewrite_tac`, `simp_tac`, `meson_tac`, `metis_tac`, `leancop_tac`,
-`nanocop_tac`, and `smt_tac`.
-
-```julia
-set_goal!(implies(p, p))
-step!(disch_tac)
-step!(first_assum(accept_tac))
-th = top_theorem()
-```
-
-`set_goal!`, `step!`, `undo!`, `top_goal`, and `top_theorem` drive the
-interactive stack.
-
-### Literal and proof macros
-
-- `hol"..."` parses a HOL term at execution time.
-- `holtype"..."` parses a HOL type at execution time.
-- `@prove goal begin ... end` expands its nonempty tactic block to a `prove`
-  call; each tactic expression is evaluated once, left to right.
+In addition to the steps above, `refl!`, `itaut!` and `sat!` take a single
+`ProofGoal`. The automated provers `metis!`, `leancop!`, `nanocop!` and
+`smt!` also accept theorem arguments. For low-level integration,
+`solve!(g, tac)` accepts a port tactic such as `HOL.Port.binding("REFL_TAC")`
+and requires it to leave no subgoals.
 
 ### Native Julia DSL
 
@@ -289,7 +263,7 @@ Generated code is loaded in a minimized-compilation module so that loading the
 full proof stack does not compile thousands of one-shot functions. At runtime
 the generated module is switched to normal lazy compilation, so called
 functions compile on demand instead of remaining interpreted. Public entry
-points such as `parse_term`, `parse_type`, `prove`, and `step!` run in a
+points such as `parse(Term, s)`, `parse(HolType, s)` and `prove` run in a
 256 MB-stack task to accommodate deeply recursive terms and proofs; nested
 public calls reuse the current big-stack task, and exceptions are rethrown with
 their original type (`HolError`, `MLException`, etc.).

@@ -1,6 +1,6 @@
 name = "HOL"
 uuid = "e1eaf0bb-3946-4d91-b6fe-4b8d779f796c"
-version = "0.1.0"
+version = "0.2.0"
 
 [deps]
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"

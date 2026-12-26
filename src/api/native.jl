@@ -1043,9 +1043,9 @@ function _equation_term(name::String, clauses, argtys, retty)
         binders = join(("($v:$(_holty(t)))" for (v, (_, t)) in zip(r.names, cl.vars)), " ")
         "(!$binders. $eq)"
     end
-    tm = parse_term(join(parts, " /\\ "))
-    expected = Set{Tuple{String,HolType}}((c, parse_type(t)) for (c, t) in constants)
-    _verify_term(tm, name, parse_type(ftype), expected)
+    tm = parse(Term, join(parts, " /\\ "))
+    expected = Set{Tuple{String,HolType}}((c, parse(HolType, t)) for (c, t) in constants)
+    _verify_term(tm, name, parse(HolType, ftype), expected)
     return tm
 end
 
