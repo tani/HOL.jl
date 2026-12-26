@@ -149,6 +149,15 @@ ml_equal(a::Term, b::Term) = _compare_term(a, b) == 0
 
 const _THE_TYPE_CONSTANTS = MLRef(plist([("bool", 0), ("fun", 2)]))
 
+# A plain `ErrorException`, not a `HolError`: proof search must not swallow it.
+function _reject_precompile_extension!(what::AbstractString)
+    _PRECOMPILING_DEPENDENT[] && error(
+        what, ": HOLLight theory extensions are not allowed during dependent-package ",
+        "precompilation, because they would be lost from the package image; ",
+        "add `__precompile__(false)` to the package module.")
+    return nothing
+end
+
 function mk_type(tyop::AbstractString, args::Tuple)
     name = String(tyop)
     arity = _lookup_type_arity(name)
@@ -211,6 +220,7 @@ function get_type_arity(s::AbstractString)
 end
 types() = _THE_TYPE_CONSTANTS.contents
 function _declare_type!(name::String, arity::Int)
+    _reject_precompile_extension!("new_type")
     _lookup_type_arity(name) !== nothing &&
         throw(HolError("new_type: type " * name * " has already been declared"))
     _THE_TYPE_CONSTANTS.contents = PCons((name, arity), _THE_TYPE_CONSTANTS.contents)
@@ -420,6 +430,7 @@ function get_const_type(s::AbstractString)
     return t
 end
 function _declare_constant!(name::String, ty::HolType)
+    _reject_precompile_extension!("new_constant")
     _lookup_const_type(name) !== nothing &&
         throw(HolError("new_constant: constant " * name * " has already been declared"))
     _THE_TERM_CONSTANTS.contents = PCons((name, ty), _THE_TERM_CONSTANTS.contents)
@@ -988,6 +999,7 @@ struct Theorem
     end
 
     function Theorem(::Val{:AXIOM}, tm::Term)
+        _reject_precompile_extension!("new_axiom")
         is_exact_term(tm) || throw(HolError("new_axiom: Not a proposition"))
         _compare_type(type_of(tm), bool_ty) == 0 ||
             throw(HolError("new_axiom: Not a proposition"))

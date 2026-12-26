@@ -43,11 +43,30 @@ if ccall(:jl_generating_output, Cint, ()) != 0
     end
 end
 
+# Generated code is loaded under `compile=min` so loading the proof stack does not
+# spend time compiling thousands of one-shot functions. At runtime, enable normal
+# lazy compilation for the generated module: called functions then compile on
+# demand instead of remaining interpreted (which makes large term parsing and
+# printing orders of magnitude slower).
+function _enable_generated_compilation!()
+    isdefined(@__MODULE__, :Slow) || return nothing
+    ccall(:jl_set_module_compile, Cvoid, (Any, Cint), getfield(@__MODULE__, :Slow), 1)
+    return nothing
+end
+
+if ccall(:jl_generating_output, Cint, ()) == 0
+    _enable_generated_compilation!()
+end
+
 # Generated unit-taking entry point plus the zero-argument kernel-facing form.
 check_axioms() = binding("check_axioms")(nothing)
 
+# Not run while HOLLight builds its own image, so generated output at this point
+# means that a dependent package is being precompiled.
 function __init__()
     _ml_throw_reset!()
+    _PRECOMPILING_DEPENDENT[] = ccall(:jl_generating_output, Cint, ()) != 0
+    _enable_generated_compilation!()
     return nothing
 end
 

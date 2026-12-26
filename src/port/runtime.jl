@@ -8,6 +8,10 @@
 # repository root. See LICENSE for the complete notice.
 # =============================================================================
 
+# Set by `Port.__init__` while Julia precompiles a dependent package; theory
+# extensions are rejected then because they would not survive in its image.
+const _PRECOMPILING_DEPENDENT = Ref{Bool}(false)
+
 abstract type MLException <: Exception end
 
 struct HolError <: MLException
