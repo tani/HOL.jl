@@ -1,0 +1,22 @@
+[tools]
+julia = "1.13.5"
+
+[tools."github:ocaml/opam"]
+version = "2.6.1"
+bin = "opam"
+platforms.linux-arm64.asset_pattern = "opam-2.6.1-arm64-linux"
+platforms.linux-arm64.checksum = "sha256:8b24ef2f3f44a31763f54878454fb52afa1f2db7e00abed58b8d4e7ee7e290a6"
+
+[env]
+OPAMROOT = "{{config_root}}/.cache/opam"
+OPAMSWITCH = false
+_.path = ["{{config_root}}/_opam/bin"]
+
+[tasks.setup]
+run = "bash tools/setup.sh"
+[tasks.generate]
+run = "bash tools/generate.sh"
+[tasks.test]
+run = 'JULIA_PKG_OFFLINE=true PATH="$(dirname "$(command -v julia)")" julia --startup-file=no --project=. test/runtests.jl'
+[tasks.parity]
+run = "bash tools/parity.sh"
