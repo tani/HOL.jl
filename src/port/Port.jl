@@ -61,7 +61,7 @@ end
 # Generated unit-taking entry point plus the zero-argument kernel-facing form.
 check_axioms() = binding("check_axioms")(nothing)
 
-# Not run while HOLLight builds its own image, so generated output at this point
+# Not run while HOL builds its own image, so generated output at this point
 # means that a dependent package is being precompiled.
 function __init__()
     _ml_throw_reset!()

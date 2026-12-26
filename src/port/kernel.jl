@@ -152,7 +152,7 @@ const _THE_TYPE_CONSTANTS = MLRef(plist([("bool", 0), ("fun", 2)]))
 # A plain `ErrorException`, not a `HolError`: proof search must not swallow it.
 function _reject_precompile_extension!(what::AbstractString)
     _PRECOMPILING_DEPENDENT[] && error(
-        what, ": HOLLight theory extensions are not allowed during dependent-package ",
+        what, ": HOL theory extensions are not allowed during dependent-package ",
         "precompilation, because they would be lost from the package image; ",
         "add `__precompile__(false)` to the package module.")
     return nothing

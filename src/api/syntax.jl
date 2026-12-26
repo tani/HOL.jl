@@ -1,7 +1,7 @@
 # =============================================================================
 # Hygienic HOL literal and proof-block syntax.
 #
-# The macros expand to ordinary calls into `HOLLight`; parsing happens at
+# The macros expand to ordinary calls into `HOL`; parsing happens at
 # execution time so declarations and notation visible at that point apply.
 # =============================================================================
 

@@ -1,4 +1,4 @@
-module HOLLight
+module HOL
 
 include("port/Port.jl")
 include("api/proofs.jl")

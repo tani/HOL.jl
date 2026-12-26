@@ -1,5 +1,5 @@
 using Test
-using HOLLight
+using HOL
 
 @testset "public term constructors and rules" begin
     bool = parse_type("bool")

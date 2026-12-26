@@ -1,5 +1,5 @@
 using Test
-using HOLLight
+using HOL
 
 module FreshKernel end
 

@@ -1,6 +1,6 @@
 using Test
-using HOLLight
-const Port = HOLLight.Port
+using HOL
+const Port = HOL.Port
 
 @testset "theory extensions are rejected while precompiling a dependent" begin
     types, constants, axioms = Port.types(), Port.constants(), Port.axioms()
@@ -41,49 +41,57 @@ end
     mktempdir() do tmp
         pkgs = joinpath(tmp, "packages")
         mkpath(pkgs)
-        symlink(normpath(joinpath(@__DIR__, "..")), joinpath(pkgs, "HOLLight"))
+        symlink(normpath(joinpath(@__DIR__, "..")), joinpath(pkgs, "HOL"))
 
         # A unique name, so no cached image of the dependent can exist.
         stamp = time_ns()
         name = string("DepPrecompile", getpid(), "x", stamp)
-        id = string(UInt128(stamp) << 64 | getpid(); base=16, pad=32)
-        uuid = join((id[1:8], id[9:12], id[13:16], id[17:20], id[21:32]), '-')
-        mkpath(joinpath(pkgs, name, "src"))
-        write(joinpath(pkgs, name, "Project.toml"), """
-            name = "$name"
-            uuid = "$uuid"
-            version = "0.1.0"
+        try
+            id = string(UInt128(stamp) << 64 | getpid(); base=16, pad=32)
+            uuid = join((id[1:8], id[9:12], id[13:16], id[17:20], id[21:32]), '-')
+            mkpath(joinpath(pkgs, name, "src"))
+            write(joinpath(pkgs, name, "Project.toml"), """
+                name = "$name"
+                uuid = "$uuid"
+                version = "0.1.0"
 
-            [deps]
-            HOLLight = "e1eaf0bb-3946-4d91-b6fe-4b8d779f796c"
-            """)
-        source = joinpath(pkgs, name, "src", "$name.jl")
-        body = """
-            module $name
-            using HOLLight
-            @define dep_double(n::Nat) = n + n
+                [deps]
+                HOL = "e1eaf0bb-3946-4d91-b6fe-4b8d779f796c"
+                """)
+            source = joinpath(pkgs, name, "src", "$name.jl")
+            body = """
+                module $name
+                using HOL
+                @define dep_double(n::Nat) = n + n
+                end
+                """
+            log = joinpath(tmp, "julia.log")
+
+            write(source, body)
+            code, output = _run_dependent(pkgs, log, """
+                pushfirst!(LOAD_PATH, ARGS[1])
+                using $name
+                """)
+            @test code != 0
+            @test occursin("__precompile__(false)", output)
+
+            write(source, "__precompile__(false)\n" * body)
+            code, output = _run_dependent(pkgs, log, """
+                pushfirst!(LOAD_PATH, ARGS[1])
+                using HOL
+                using $name
+                definition($name.dep_double) isa Theorem && println("DEF_OK")
+                HOL.Port.is_const(parse_term("dep_double")) && println("CONST_OK")
+                """)
+            @test code == 0
+            @test occursin("DEF_OK", output)
+            @test occursin("CONST_OK", output)
+        finally
+            for depot in DEPOT_PATH
+                cache = joinpath(depot, "compiled",
+                                 "v$(VERSION.major).$(VERSION.minor)", name)
+                rm(cache; recursive=true, force=true)
             end
-            """
-        log = joinpath(tmp, "julia.log")
-
-        write(source, body)
-        code, output = _run_dependent(pkgs, log, """
-            pushfirst!(LOAD_PATH, ARGS[1])
-            using $name
-            """)
-        @test code != 0
-        @test occursin("__precompile__(false)", output)
-
-        write(source, "__precompile__(false)\n" * body)
-        code, output = _run_dependent(pkgs, log, """
-            pushfirst!(LOAD_PATH, ARGS[1])
-            using HOLLight
-            using $name
-            definition($name.dep_double) isa Theorem && println("DEF_OK")
-            HOLLight.Port.is_const(parse_term("dep_double")) && println("CONST_OK")
-            """)
-        @test code == 0
-        @test occursin("DEF_OK", output)
-        @test occursin("CONST_OK", output)
+        end
     end
 end

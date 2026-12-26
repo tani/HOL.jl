@@ -1,7 +1,7 @@
 # =============================================================================
-# Public, Julia-standard proof and tactic API for `HOLLight`.
+# Public, Julia-standard proof and tactic API for `HOL`.
 #
-# All kernel objects and all proof construction stay in `HOLLight.Port`; this
+# All kernel objects and all proof construction stay in `HOL.Port`; this
 # file only adapts the generated port's tuple/curried boundary to ordinary
 # Julia collections, callables, dispatchable types and checked entry points.
 # =============================================================================

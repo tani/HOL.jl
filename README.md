@@ -1,4 +1,4 @@
-# HOLLight.jl
+# HOL.jl
 
 A native Julia implementation of the [HOL Light](https://github.com/jrh13/hol-light)
 standard stack through `define.ml`.
@@ -11,10 +11,17 @@ standard library; OCaml is not used at runtime.
 
 Upstream revision: `2363e2280b480f751c65f1f1975070b42eec37a2`.
 
+## Installation
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/tani/HOL.jl")
+```
+
 ## Quick start
 
 ```julia
-using HOLLight
+using HOL
 
 p = variable("p", parse_type("bool"))
 
@@ -42,7 +49,7 @@ Malformed syntax and failed logical operations raise `HolError`.
 ## Public API
 
 The package exports a Julia-first API rather than the full ML namespace. The
-exact compatibility layer remains reachable through `HOLLight.Port` and
+exact compatibility layer remains reachable through `HOL.Port` and
 `Port.binding("name")`.
 
 ### Types, terms, and theorems
@@ -99,7 +106,7 @@ definitions and ordinary Julia code. Use them at module top level.
 
 ```julia
 module Example
-using HOLLight
+using HOL
 
 @datatype BTree{A} begin
     Leaf(value::A)
@@ -193,11 +200,16 @@ upstream checkout, or the network.
 
 ## Precompilation and stack usage
 
-Package precompilation is enabled. The generated proof stack is evaluated once
-while creating the package image, so the first `using HOLLight` after a source
-change performs the full upstream load (about 10–11 minutes on the reference
-ARM64 environment); subsequent loads use the precompiled image and take about
-one second.
+Package precompilation is enabled. On Linux, the generated proof stack is
+evaluated once while creating the package image, so the first `using HOL` after
+a source change performs the full upstream load (about 10–11 minutes on the
+reference Linux ARM64 environment); subsequent loads use the precompiled image
+and take about one second.
+
+The accelerated exception path resolves `throw_internal` by parsing ELF symbol
+tables and is therefore Linux-only. On macOS and Windows it falls back to
+`Core.throw`, which is prohibitively slow for exception-heavy proof search.
+This release targets Julia 1.13 (`~1.13`).
 
 Generated code is loaded in a minimized-compilation module so that loading the
 full proof stack does not compile thousands of one-shot functions. At runtime
@@ -210,7 +222,7 @@ their original type (`HolError`, `MLException`, etc.).
 
 ### Dependent packages
 
-HOLLight itself is precompilable, but its theory is global state, and Julia does
+HOL itself is precompilable, but its theory is global state, and Julia does
 not preserve changes to it made while precompiling another package. A package
 that extends the theory at top level (`@datatype`, `@define`, `define_type!`,
 `define!`, `new_type`, `new_constant`, `new_axiom`, or `native_function!`
@@ -220,7 +232,7 @@ registrations) must therefore disable its own precompilation:
 __precompile__(false)
 
 module MyTheory
-using HOLLight
+using HOL
 @define double(n::Nat) = n + n
 end
 ```
@@ -229,7 +241,7 @@ Alternatively, make the declarations at runtime. Declaring a type, constant, or
 axiom during dependent-package precompilation throws an error with this
 instruction. `native_function!` does not extend the theory and so does not
 throw, but its `definition` registration is still not preserved. Packages that
-only call HOLLight from their functions can be precompiled as usual.
+only call HOL from their functions can be precompiled as usual.
 
 ## Verification
 
@@ -262,7 +274,7 @@ mise exec -- julia --startup-file=no --project=. -e '
 
 ```text
 src/
-  HOLLight.jl             package entry point
+  HOL.jl                  package entry point
   port/                   runtime, checked kernel, and generated-port shim
   generated/              checked-in Julia translation through define.ml
   api/                    Julia proof API, macros, and native DSL

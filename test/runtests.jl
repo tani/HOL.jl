@@ -1,6 +1,6 @@
 using Test
-using HOLLight
-const Port = HOLLight.Port
+using HOL
+const Port = HOL.Port
 
 include("kernel.jl")
 include("proofs.jl")

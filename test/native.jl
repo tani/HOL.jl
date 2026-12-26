@@ -1,8 +1,8 @@
 using Test
-using HOLLight
+using HOL
 
 module NativeExamples
-using HOLLight
+using HOL
 
 @datatype BTree{A} begin
     Leaf(value::A)
@@ -102,7 +102,7 @@ module RejectHD end
 
     # Benign identical repeat returns existing theorem without new axioms.
     n_axioms = length(axioms())
-    repeated = HOLLight.declare_function!(NativeExamples,
+    repeated = HOL.declare_function!(NativeExamples,
                                           :(double(n::Nat) = n + n))
     @test repeated isa Theorem
     @test alpha_equivalent(conclusion(repeated), conclusion(tdef))
@@ -110,12 +110,12 @@ module RejectHD end
     @test NativeExamples.double(5) == 10
 
     # Conflicting repeat / missing branch / nondecreasing recursion.
-    @test_throws ArgumentError HOLLight.declare_function!(
+    @test_throws ArgumentError HOL.declare_function!(
         NativeExamples, :(double(n::Nat) = n * n))
-    @test_throws ArgumentError HOLLight.declare_function!(
+    @test_throws ArgumentError HOL.declare_function!(
         NativeExamples, :(bad_leaves(Leaf(x)) = 1))
     @test !isdefined(NativeExamples, :bad_leaves)
-    @test_throws ArgumentError HOLLight.declare_function!(
+    @test_throws ArgumentError HOL.declare_function!(
         NativeExamples,
         quote
             bad_rec(0) = 0
@@ -128,7 +128,7 @@ module RejectHD end
     marker = Any[]
     evil_rhs = Expr(:block, Expr(:call, :push!, marker, 1), :x)
     evil_expr = Expr(:(=), :(unsupported_fn(x::Nat)), evil_rhs)
-    @test_throws ArgumentError HOLLight.declare_function!(NativeExamples,
+    @test_throws ArgumentError HOL.declare_function!(NativeExamples,
                                                           evil_expr)
     @test isempty(marker)
     @test !isdefined(NativeExamples, :unsupported_fn)
