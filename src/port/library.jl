@@ -21,6 +21,16 @@ struct Nested{Args} <: Function
     f::Function
 end
 
+# Julia 1.12 lacks Core.declare_const. Bind the value itself, even if it
+# happens to be a Symbol or Expr, just as we do when restoring globals.
+@static if isdefined(Core, :declare_const)
+    const _bind_const! = Core.declare_const
+else
+    function _bind_const!(mod::Module, name::Symbol, @nospecialize(value))
+        Core.eval(mod, :(const $name = $(QuoteNode(value))))
+    end
+end
+
 # While precompiling a consumer Julia closes the dependency's modules to
 # eval. Read-only operations such as parsing still work: lower the method
 # in a temporary module with the same globals, not in the package image.
@@ -32,12 +42,12 @@ function _context(scope)
         # A detached Module() would itself be closed to incremental eval.
         owner = Base.root_module(only(keys(Base.package_locks)))
         m = Core.eval(owner,Expr(:module,true,gensym(:Translated),Expr(:block)))
-        Core.declare_const(m,:Port,@__MODULE__)
+        _bind_const!(m, :Port, @__MODULE__)
         Core.eval(m, :(using .Port))
         Core.eval(m, :(import .Port: ml_tag, ml_fields, ml_exn_name, rand, throw))
         for name in names(scope; all=true)
             Base.isidentifier(name) && isdefined(scope,name) && !isdefined(m,name) &&
-                Core.declare_const(m,name,getfield(scope,name))
+                _bind_const!(m, name, getfield(scope, name))
         end
         m
     end

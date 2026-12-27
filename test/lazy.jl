@@ -18,6 +18,8 @@ end
 @testset "only the eager prefix is loaded" begin
     @test check_axioms() === nothing
     @test Port.binding("REFL") === Port.REFL
+    @test isconst(Port, :SYM)
+    @test Port.SYM === Port.binding("SYM")
     for name in ("ADD_SYM", "WF_MEASURE")
         msg = _deferred_error(name)
         @test msg !== nothing && occursin("load!", msg)
@@ -36,6 +38,8 @@ _meson_between_loads()
 @testset "load! stops after its target" begin
     _meson_between_loads()
     @test Port.binding("ADD_SYM") isa Theorem
+    @test isconst(Port, :ADD_SYM)
+    @test Port.ADD_SYM === Port.binding("ADD_SYM")
     @test _deferred_error("WF_MEASURE") !== nothing
 end
 

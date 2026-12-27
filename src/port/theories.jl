@@ -34,7 +34,7 @@ function _publish!()
         if alias
             sym = Symbol(name)
             isdefined(@__MODULE__, sym) || isdefined(Base, sym) || isdefined(Core, sym) ||
-                Core.declare_const(@__MODULE__, sym, value)
+                _bind_const!(@__MODULE__, sym, value)
         end
         return false
     end
