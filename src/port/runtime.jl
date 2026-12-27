@@ -298,8 +298,8 @@ end
 ml_tag(x::Bool) = x ? 1 : 0
 ml_tag(x::UInt8) = Int(x)
 ml_tag(x::PList) = x isa PNil ? 0 : 1
-ml_tag(x::Tuple) = 0
-ml_tag(x::Some) = 0
+ml_tag(::Tuple) = 0
+ml_tag(::Some) = 0
 
 ml_fields(x::PCons) = (x.head, x.tail)
 ml_fields(x::Tuple) = x
@@ -347,6 +347,9 @@ function ml_compare(a, b)::Int
         return ml_compare(a.data, b.data)
     elseif a isa MLBytes && b isa MLBytes
         return ml_compare(a.data, b.data)
+    elseif a isa Union{HolType, Term} || b isa Union{HolType, Term}
+        # Same-kind kernel values dispatch to kernel.jl's methods.
+        throw(ArgumentError("compare: mismatched kernel values"))
     end
     ta = ml_tag(a); tb = ml_tag(b)
     ta != tb && return cmp(ta, tb)
@@ -409,6 +412,28 @@ function ml_equal(a::PList, b::PList)::Bool
     end
 end
 
+# Array storage orders by length first, then elementwise, as OCaml blocks do;
+# byte storage orders lexicographically, as OCaml bytes do.
+function ml_compare(a::Vector{Any}, b::Vector{Any})::Int
+    a === b && return 0
+    length(a) == length(b) || return cmp(length(a), length(b))
+    for i in eachindex(a, b)
+        c = ml_compare(a[i], b[i])
+        c != 0 && return c
+    end
+    return 0
+end
+function ml_equal(a::Vector{Any}, b::Vector{Any})::Bool
+    a === b && return true
+    length(a) == length(b) || return false
+    for i in eachindex(a, b)
+        ml_equal(a[i], b[i]) || return false
+    end
+    return true
+end
+ml_compare(a::Vector{UInt8}, b::Vector{UInt8})::Int = cmp(a, b)
+ml_equal(a::Vector{UInt8}, b::Vector{UInt8})::Bool = a == b
+
 # 30-bit nonnegative structural hash used by lib.ml Patricia trees and Hashtbl.
 function ml_hash(x)::Int
     @nospecialize x
@@ -428,11 +453,7 @@ function ml_hash_rec(x)::Int
     elseif x isa UInt8
         return Int(x) + 7
     elseif x isa String
-        h = 11
-        for b in codeunits(x)
-            h = mod(h * 1000003 + Int(b), 0x3fffffff)
-        end
-        return h
+        return ml_hash_rec(codeunits(x))
     elseif x isa Tuple
         h = 17
         for y in x
@@ -458,6 +479,21 @@ function ml_hash_rec(x)::Int
     end
     h = 31 * ml_tag(x) + 1
     for y in ml_fields(x)
+        h = mod(h * 1000003 + ml_hash_rec(y), 0x3fffffff)
+    end
+    return h
+end
+# Strings and bytes with the same contents hash alike; arrays hash as tuples.
+function ml_hash_rec(x::Union{Vector{UInt8}, Base.CodeUnits{UInt8, String}})::Int
+    h = 11
+    for b in x
+        h = mod(h * 1000003 + Int(b), 0x3fffffff)
+    end
+    return h
+end
+function ml_hash_rec(x::Vector{Any})::Int
+    h = 17
+    for y in x
         h = mod(h * 1000003 + ml_hash_rec(y), 0x3fffffff)
     end
     return h

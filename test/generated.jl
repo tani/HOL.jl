@@ -1,3 +1,16 @@
+@testset "Array and bytes structural semantics" begin
+    array(xs...) = Port.MLArray(Any[xs...])
+    bytes(s) = Port.ml_bytes_of_string(s)
+    # Arrays order by length first; bytes order lexicographically.
+    @test Port.ml_compare(array(2), array(1, 1)) == -1
+    @test Port.ml_compare(array(1, 2), array(1, 3)) == -1
+    @test Port.ml_compare(bytes("b"), bytes("aa")) == 1
+    @test Port.ml_equal(array("a", array(1)), array("a", array(1)))
+    @test !Port.ml_equal(array(1), array(1, 2))
+    @test Port.ml_hash(array(1, "a")) == Port.ml_hash(array(1, "a"))
+    @test Port.ml_hash(bytes("abc")) == Port.ml_hash("abc")
+end
+
 @testset "Typedtree translation" begin
     parse_term = Port.binding("parse_term")
     sym = Port.binding("SYM")
