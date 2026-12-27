@@ -1,5 +1,7 @@
 # HOL.jl
 
+[![CI](https://github.com/tani/HOL.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/tani/HOL.jl/actions/workflows/CI.yml)
+
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tani/HOL.jl/blob/main/HOL.ipynb)
 
 **Define a function once, prove properties about it, and call it from Julia.**
@@ -63,5 +65,8 @@ Only contributors rebuilding the standard library need OCaml. Run `mise run setu
 
 ## License
 
-Julia implementation and original contributions © 2026 Masaya Taniguchi.
-See [LICENSE](LICENSE) for the BSD 2-Clause terms and upstream HOL Light notices.
+Original Julia contributions © 2026 Masaya Taniguchi, under the [BSD 2-Clause license](LICENSE).
+The HOL Light translations and proof records retain the [upstream notices](LICENSE-HOL-Light).
+The OCaml standard library adaptations in `src/port/format.jl` and `src/port/stdmap.jl`
+are covered by [LGPL 2.1 with the OCaml linking exception](LICENSE-OCaml).
+See [third-party notices](THIRD_PARTY_NOTICES) for source attribution.

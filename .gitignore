@@ -2,3 +2,5 @@
 /.cache/
 /Manifest.toml
 /tools/__pycache__/
+/tools/emit.cmi
+/tools/emit.cmo

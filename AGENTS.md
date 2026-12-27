@@ -40,6 +40,14 @@ mise run generate
 sha256sum -c .cache/library.sha256
 ```
 
+### Registering HOL in General
+
+Keep the package name `HOL`, the repository `HOL.jl` and the existing UUID. For a new release, check `Project.toml` and refresh `THIRD_PARTY_NOTICES` against the pinned sources. Merge workflow changes before the release commit. Wait for both Julia versions to pass CI on the exact commit being registered.
+
+1. Confirm the [Registrator app](https://github.com/apps/juliateam-registrator/installations/new) has access to `tani/HOL.jl`. Comment `@JuliaRegistrator register` on the release commit, not on a moving branch.
+2. The first registration needs manual review: `HOL` is shorter than five characters and has no lowercase letter. In the [General](https://github.com/JuliaRegistries/General) pull request explain: “HOL is the established abbreviation for Higher-Order Logic and the name of a family of theorem provers, including HOL Light. We request manual review to keep the conventional spelling HOL.” Check the actual registry diagnostics for any other issues.
+3. After General merges the registration, verify that TagBot created the matching tag and release. In a fresh Julia project, try `import Pkg; Pkg.add("HOL"); using HOL; check_axioms()` before switching installation examples from the Git URL to the registered name.
+
 ### Release checks
 
 1. After changing translation or recording, run `mise run generate`. This reruns proof search and can take several minutes. Review and commit affected generated sources and `.hol` files with their generator changes.
