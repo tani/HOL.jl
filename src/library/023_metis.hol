@@ -1,4 +1,4 @@
-HOL3 289d3b2e
+HOL3 801bd0d6
 COMB t11.52 t20.460
 COMB t20.29 t18.1056
 COMB t11.52 t2
@@ -674,7 +674,7 @@ global 0 :_std_map_bindings
 bind :t19971_g o11
 global 1 :t19977_g
 bind :t19989_g o12
-arrow :stdmap.jl 469 :cmp
+arrow :stdmap.jl 472 :cmp
 closure f1 1 o8
 record 0 :StdMapCurry2 1 o13
 bind :t19994_g o14
@@ -690,23 +690,23 @@ bind :t20080_g o17
 bind :t20085_g o14
 bind :t20116_g o16
 bind :t20121_g o8
-arrow :stdmap.jl 869 :cmp
+arrow :stdmap.jl 874 :cmp
 closure f2 1 o8
 record 0 :StdMapCurry2 1 o18
 bind :t20123_g o19
 global 1 :t20129_g
 bind :t20138_g o20
-arrow :stdmap.jl 849 :cmp
+arrow :stdmap.jl 854 :cmp
 closure f3 1 o8
 record 0 :StdMapCurry2 1 o21
 bind :t20139_g o22
 record 0 :StdSetEmpty 0
 bind :t20140_g o23
-arrow :stdmap.jl 854 :cmp
+arrow :stdmap.jl 859 :cmp
 closure f4 1 o8
 record 0 :StdMapCurry2 1 o24
 bind :t20141_g o25
-arrow :stdmap.jl 856 :cmp
+arrow :stdmap.jl 861 :cmp
 closure f5 1 o8
 record 0 :StdMapCurry2 1 o26
 bind :t20142_g o27
@@ -720,18 +720,18 @@ global 0 :_std_set_cardinal
 bind :t20146_g o31
 global 0 :_std_set_min_elt
 bind :t20147_g o32
-arrow :stdmap.jl 868 :cmp
+arrow :stdmap.jl 873 :cmp
 closure f6 1 o8
 record 0 :StdMapCurry2 1 o33
 bind :t20148_g o34
 global 0 :_std_set_exists
 record 0 :StdMapCurry2 1 o35
 bind :t20149_g o36
-arrow :stdmap.jl 857 :cmp
+arrow :stdmap.jl 862 :cmp
 closure f7 1 o8
 record 0 :StdMapCurry2 1 o37
 bind :t20157_g o38
-arrow :stdmap.jl 855 :cmp
+arrow :stdmap.jl 860 :cmp
 closure f8 1 o8
 record 0 :StdMapCurry2 1 o39
 bind :t20158_g o40

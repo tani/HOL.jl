@@ -1,4 +1,4 @@
-HOL3 fc67b0ed
+HOL3 cd5c73b6
 TYPE :fun 2 y16.14 y16.15
 CONST := y1
 VAR :WF y16.14

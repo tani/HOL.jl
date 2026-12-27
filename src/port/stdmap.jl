@@ -81,16 +81,19 @@ function _std_map_bal(l, k, v, r)
     @nospecialize l k v r
     hl = _std_map_height(l)
     hr = _std_map_height(r)
-    if hl > hr + 2
+    # Each rotation pivot is strictly taller than its sibling, hence nonempty.
+    if l isa StdMapNode && hl > hr + 2
         ll, lr = l.l, l.r
         _std_map_height(ll) >= _std_map_height(lr) &&
             return _std_map_create(ll, l.k, l.v, _std_map_create(lr, k, v, r))
+        lr::StdMapNode
         return _std_map_create(_std_map_create(ll, l.k, l.v, lr.l), lr.k, lr.v,
                                _std_map_create(lr.r, k, v, r))
-    elseif hr > hl + 2
+    elseif r isa StdMapNode && hr > hl + 2
         rl, rr = r.l, r.r
         _std_map_height(rr) >= _std_map_height(rl) &&
             return _std_map_create(_std_map_create(l, k, v, rl), r.k, r.v, rr)
+        rl::StdMapNode
         return _std_map_create(_std_map_create(l, k, v, rl.l), rl.k, rl.v,
                                _std_map_create(rl.r, r.k, r.v, rr))
     end
@@ -523,16 +526,18 @@ _std_set_singleton(v) = StdSetNode(STD_SET_EMPTY, v, STD_SET_EMPTY, 1)
 function _std_set_bal(l, v, r)
     hl = _std_set_height(l)
     hr = _std_set_height(r)
-    if hl > hr + 2
+    if l isa StdSetNode && hl > hr + 2
         ll, lr = l.l, l.r
         _std_set_height(ll) >= _std_set_height(lr) &&
             return _std_set_create(ll, l.v, _std_set_create(lr, v, r))
+        lr::StdSetNode
         return _std_set_create(_std_set_create(ll, l.v, lr.l), lr.v,
                                _std_set_create(lr.r, v, r))
-    elseif hr > hl + 2
+    elseif r isa StdSetNode && hr > hl + 2
         rl, rr = r.l, r.r
         _std_set_height(rr) >= _std_set_height(rl) &&
             return _std_set_create(_std_set_create(l, v, rl), r.v, rr)
+        rl::StdSetNode
         return _std_set_create(_std_set_create(l, v, rl.l), rl.v,
                                _std_set_create(rl.r, r.v, rr))
     end
