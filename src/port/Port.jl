@@ -8,9 +8,10 @@ include("kernel.jl")
 include("glue.jl")
 include("stdmap.jl")
 include("exports.jl")
+include("theories.jl")
 let mod = @__MODULE__
-    load_path = normpath(joinpath(@__DIR__, "..", "generated", "load.jl"))
-    task = Task(() -> Base.include(mod, load_path), 256 * 1024 * 1024)
+    task = Task(() -> Base.include(_stage_loader, mod, joinpath(_GENERATED, "load.jl")),
+                256 * 1024 * 1024)
     schedule(task)
     wait(task)
 end
