@@ -70,9 +70,12 @@ const _FUNCTIONS_BY_HOL = Dict{String,_FunInfo}()
 const _DECLARED = Dict{Tuple{Module,Symbol},Tuple{Any,Any,Any}}()
 
 function _resolve(t::_Ty)
-    t.link === nothing && return t
-    t.link = _resolve(t.link)
-    return t.link
+    link = t.link
+    link === nothing && return t
+    # Return the local root: rereading the field would widen it to `Nothing`.
+    root = _resolve(link)
+    t.link = root
+    return root
 end
 
 function _tystr(t::_Ty)
@@ -443,6 +446,7 @@ struct _Node
     args::Vector{_Node}
     ty::_Ty
     data::Any   # variable index, literal value, `_CtorInfo` or `_FunInfo`
+    _Node(op::Symbol, args::Vector{_Node}, ty::_Ty, data) = new(op, args, ty, data)
 end
 
 _Node(op::Symbol, ty::_Ty, args::_Node...; data=nothing) =
@@ -701,9 +705,11 @@ function _primitive(ctx::_Context, scope::_Scope, f::Symbol, args)::_Node
         return _Node(:neg, _Ty(:int), operand(1, _Ty(:int)))
     elseif f === :+ || f === :*
         length(args) >= 2 || _bad("wrong number of arguments to $f")
-        ty = _meta(numeric=true)
-        op = f === :+ ? :add : :mul
-        return foldl((a, b) -> _Node(op, ty, a, b), _Node[operand(i, ty) for i in eachindex(args)])
+        # Captured by closures: single-assignment names avoid boxing.
+        numty = _meta(numeric=true)
+        fold_op = f === :+ ? :add : :mul
+        return foldl((a, b) -> _Node(fold_op, numty, a, b),
+                     _Node[operand(i, numty) for i in eachindex(args)])
     elseif f === :- || f === :div || f === :÷ || f === :mod
         arity(2)
         ty = _meta(numeric=true)
@@ -729,8 +735,9 @@ function _primitive(ctx::_Context, scope::_Scope, f::Symbol, args)::_Node
         return _Node(:suc, _Ty(:num), operand(1, _Ty(:num)))
     elseif f === :vcat
         length(args) >= 2 || _bad("vcat expects at least two lists")
-        ty = _listty(_meta())
-        return foldr((a, b) -> _Node(:append, ty, a, b), _Node[operand(i, ty) for i in eachindex(args)])
+        listty = _listty(_meta())
+        return foldr((a, b) -> _Node(:append, listty, a, b),
+                     _Node[operand(i, listty) for i in eachindex(args)])
     end
     arity(1)
     elem = _meta()
@@ -1035,15 +1042,20 @@ end
 function _equation_term(name::String, clauses, argtys, retty)
     ftype = isempty(argtys) ? _holty(retty) : _holfun(argtys, retty)
     constants = Set{Tuple{String,String}}()
-    parts = map(clauses) do cl
+    equations = IOBuffer()
+    for (i, cl) in enumerate(clauses)
+        i > 1 && print(equations, " /\\ ")
         r = _Render(name, ftype, _variable_names(cl.vars, name), constants)
         lhs = _app("($name:$ftype)", String[_render(r, p) for p in cl.pats])
-        eq = "($lhs = $(_render(r, cl.rhs)))"
-        isempty(cl.vars) && return eq
-        binders = join(("($v:$(_holty(t)))" for (v, (_, t)) in zip(r.names, cl.vars)), " ")
-        "(!$binders. $eq)"
+        if !isempty(cl.vars)
+            print(equations, "(!")
+            join(equations, ("($v:$(_holty(t)))" for (v, (_, t)) in zip(r.names, cl.vars)), " ")
+            print(equations, ". ")
+        end
+        print(equations, '(', lhs, " = ", _render(r, cl.rhs), ')')
+        isempty(cl.vars) || print(equations, ')')
     end
-    tm = parse(Term, join(parts, " /\\ "))
+    tm = parse(Term, String(take!(equations)))
     expected = Set{Tuple{String,HolType}}((c, parse(HolType, t)) for (c, t) in constants)
     _verify_term(tm, name, parse(HolType, ftype), expected)
     return tm
