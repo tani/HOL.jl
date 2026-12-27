@@ -49,14 +49,14 @@ walks through proofs, recursive functions and datatypes.
 
 Give `auto` the statement and the lemmas that matter. It discovers defining
 equations, chooses induction variables and constructs a kernel-checked proof.
-For example, the only supplied fact here says how reversal distributes over
-list concatenation.
+In this example it conjectures and proves the laws of concatenation and
+the way reversal distributes over it.
 
 ```julia
 using HOL
 
 goal = parse(Term, "!xs:A list. REVERSE (REVERSE xs) = xs")
-th = auto(goal, theorem("REVERSE_APPEND"))
+th = auto(goal)
 @assert isempty(hypotheses(th)) && alpha_equivalent(conclusion(th), goal)
 ```
 
@@ -64,7 +64,10 @@ You can also supply a list of **unproved statements**. Each must be proved
 before it can be used. See [the complete example](docs/auto.md) for the same
 proof starting from three intermediate statements in reverse dependency
 order. Use `auto!(g, lemmas...)` in an existing proof. The search is written
-in Julia and has configurable limits.
+in Julia and defaults to a finite work budget. With `max_steps=nothing`
+it continues enumerating primitive HOL proofs, which may never terminate on
+unprovable inputs. See the [completeness argument](docs/auto.md#proof-enumeration)
+and the [48-goal development benchmark](docs/auto-candidates.md).
 
 ## How much mathematics can it express?
 

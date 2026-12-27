@@ -137,6 +137,7 @@ end
     n_types = length(Port.pvector(Port.types()))
     n_consts = length(Port.pvector(Port.constants()))
     n_defs = length(definitions())
+    n_type_rules = length(Port._TYPE_DEFINITION_RULES)
 
     # Open RHS is rejected without touching registries.
     @test_throws HolError Port.new_basic_definition(
@@ -178,6 +179,7 @@ end
     @test length(Port.pvector(Port.types())) == n_types
     @test length(Port.pvector(Port.constants())) == n_consts
     @test length(definitions()) == n_defs
+    @test length(Port._TYPE_DEFINITION_RULES) == n_type_rules
 
     # Valid type-bijection witness: P is equality partially applied to the
     # closed identity; REFL(id) has conclusion P id.
@@ -191,6 +193,7 @@ end
     repname = "zz_test_bij_rep"
     th1, th2 = Port.new_basic_type_definition(tyname,
                                                (absname, repname), witness)
+    @test Port._TYPE_DEFINITION_RULES[(n_type_rules + 1):end] == [th1, th2]
     @test isempty(hypotheses(th1))
     @test isempty(hypotheses(th2))
     c1 = conclusion(th1)

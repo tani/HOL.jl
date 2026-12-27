@@ -56,6 +56,7 @@ end
 function run(
         target, context, lemmas; max_steps::Int = 200_000, max_rounds::Int = 8,
         max_instances::Int = 128, max_depth::Int = 48, max_inductions::Int = 1,
+        proved = nothing, extended::Bool = true, remaining::Union{Nothing, Ref{Int}} = nothing,
         definitions::Bool = true, trace::Union{Nothing, IO} = nothing
     )
     type_of(target) == Port.bool_ty || throw(ArgumentError("auto: expected a proposition"))
@@ -95,42 +96,53 @@ function run(
         end
     end
     s = Search(
-        max_steps, max_rounds, max_instances, max_depth, trace,
+        extended, max_steps, max_rounds, max_instances, max_depth, trace,
         unique!(hints), principles, Set{Tuple{Term, Int, Int}}()
     )
-    function prove_one(goal)
-        # Try the non-inductive search first, then deepen one induction
-        # at a time. All attempts share the same work budget.
-        for n in 0:max_inductions
-            proof = search(s, goal, context, n)
-            isnothing(proof) && continue
-            alpha_equivalent(conclusion(proof), goal) && admissible(proof) ||
-                error("auto: invalid reconstructed sequent")
-            report(s, "proved", goal)
-            return proof
-        end
-        return nothing
-    end
-
-    # Statements are proof obligations. Only the checked result of an
-    # earlier success enters the context, so even cyclic input is safe.
-    while !isempty(pending)
-        deferred = Term[]
-        for p in pending
-            th = prove_one(p)
-            if isnothing(th)
-                report(s, "deferred", p)
-                push!(deferred, p)
-            else
-                remember!(th)
+    try
+        function prove_one(goal)
+            # Try the non-inductive search first, then deepen one induction
+            # at a time. All attempts share the same work budget.
+            for n in 0:max_inductions
+                proof = search(s, goal, context, n)
+                isnothing(proof) && continue
+                alpha_equivalent(conclusion(proof), goal) && admissible(proof) ||
+                    error("auto: invalid reconstructed sequent")
+                report(s, "proved", goal)
+                return proof
             end
+            return nothing
         end
-        length(deferred) == length(pending) &&
-            throw(AutoFailure("could not prove intermediate lemma: $(first(deferred))"))
-        pending = deferred
+
+        # Statements are proof obligations. Only the checked result of an
+        # earlier success enters the context, so even cyclic input is safe.
+        while !isempty(pending)
+            deferred = Term[]
+            for p in pending
+                th = prove_one(p)
+                if isnothing(th)
+                    report(s, "deferred", p)
+                    push!(deferred, p)
+                else
+                    remember!(th)
+                    isnothing(proved) || (proved[p] = th)
+                end
+            end
+            length(deferred) == length(pending) &&
+                throw(AutoFailure("could not prove intermediate lemma: $(first(deferred))"))
+            pending = deferred
+        end
+        result = prove_one(target)
+        isnothing(result) && throw(AutoFailure("no proof found within search limits"))
+        return result
+    finally
+        isnothing(remaining) || (remaining[] = max(0, s.remaining))
     end
-    result = prove_one(target)
-    isnothing(result) && throw(AutoFailure("no proof found within search limits"))
-    return result
 end
+
+include("normalization.jl")
+include("transport.jl")
+include("discovery.jl")
+include("enumeration.jl")
+include("schedule.jl")
 end

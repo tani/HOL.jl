@@ -1,4 +1,5 @@
 mutable struct Search
+    extended::Bool
     remaining::Int
     rounds::Int
     instances::Int
@@ -8,6 +9,8 @@ mutable struct Search
     schemes::Vector{Theorem}
     active::Set{Tuple{Term, Int, Int}}
 end
+
+include("conditionals.jl")
 
 function (s::Search)()
     s.remaining -= 1
@@ -99,6 +102,7 @@ function attempt(s, goal::Term, context, inductions, depth)
     end
     th = saturate!(s, db, goal)
     isnothing(th) || return th
+    s.extended && guard_congruences!(s, db)
     expanded = expose(db.cc, goal)
     rhs = conclusion(expanded).arg
     if rhs != goal
@@ -107,6 +111,11 @@ function attempt(s, goal::Term, context, inductions, depth)
     end
     th = prop_proof(goal, db.facts, s)
     isnothing(th) || return th
+
+    if s.extended && depth < s.depth
+        th = split_conditional(s, db, goal, context, inductions, depth)
+        isnothing(th) || return th
+    end
 
     if unary(goal, "~")
         bot = search(s, Constant("F"), [context; assume(goal.arg)], inductions, depth + 1)

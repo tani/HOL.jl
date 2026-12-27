@@ -118,6 +118,10 @@ function propagate!(s, db, cursor)
             if t isa Application && t.fn isa Abstraction
                 s()
                 merge!(db.cc, beta_conv(t))
+            elseif s.extended && Port.is_eq(t) && alpha_equivalent(t.fn.arg, t.arg)
+                # A predicate definition may reduce its premise to x = x.
+                s()
+                merge!(db.cc, _port_apply("EQT_INTRO", trans(refl(t.fn.arg), refl(t.arg))))
             end
         end
         close!(db.cc)
@@ -140,8 +144,31 @@ function propagate!(s, db, cursor)
     return cursor
 end
 
+# Specialize choice only at predicates and arguments already present.
+# Generating a new Hilbert term for every predicate would self-trigger.
+function choice_instances!(s, db)
+    nodes = terms(db.cc)
+    any(t -> unary(t, "@"), nodes) || return
+    candidates = copy(nodes)
+    for t in candidates
+        unary(t, "@") || continue
+        ty = type_of(t)
+        rule = instantiate_types(theorem("SELECT_AX"), [Port.aty => ty])(t.arg)
+        for x in candidates
+            s()
+            length(db.fired) >= s.instances && return
+            x != t && type_of(x) == ty || continue
+            h = rule(x)
+            push!(db.fired, conclusion(h))
+            add!(db, h)
+        end
+    end
+    return
+end
+
 function saturate!(s, db, goal)
     intern!(db.cc, goal)
+    s.extended && s.rounds > 0 && choice_instances!(s, db)
     cursor = 1
     for round in 0:s.rounds
         cursor = propagate!(s, db, cursor)

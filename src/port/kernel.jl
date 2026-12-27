@@ -1125,6 +1125,7 @@ struct Theorem
         _declare_type!(tyname_s, length(tyvarslist))
         _declare_constant!(absname, absty)
         _declare_constant!(repname, repty)
+        push!(_TYPE_DEFINITION_RULES, th1, th2)
         return (th1, th2)
     end
 end
@@ -1136,6 +1137,9 @@ function _fun_parts(t::HolType)
     return nothing
 end
 
+# Preserve the two checked results of each type extension for proof search.
+# HOL Light's definitions() only exposes constant definitions.
+const _TYPE_DEFINITION_RULES = Theorem[]
 const _THE_AXIOMS = MLRef(NIL)
 const _THE_DEFINITIONS = MLRef(NIL)
 
