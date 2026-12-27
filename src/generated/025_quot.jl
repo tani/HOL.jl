@@ -1,8 +1,7 @@
 # Generated from HOL Light source `quot.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # source quot.ml:23:0
-function t34012_g(t34013_a, t34014_a, t34015_a)
-    @nospecialize t34013_a
+function t34012_g(t34013_a::String, t34014_a::Tuple{String, String}, t34015_a::Term)
     @nospecialize t34014_a
     @nospecialize t34015_a
     l34016_absname = getfield((t34014_a), 1)
@@ -36,15 +35,8 @@ function t34012_g(t34013_a, t34014_a, t34015_a)
     t34044_tp = t6333_g(t34043_ar, l34042_rep)
     return (l34041_abs, t34044_tp)
 end
-function t34012_g(t34045_a)
-    @nospecialize t34045_a
-    return (t34046_a) -> begin
-    @nospecialize t34046_a
-        return (t34047_a) -> begin
-    @nospecialize t34047_a
-        return t34012_g(t34045_a, t34046_a, t34047_a)
-end
-end
+function t34012_g(t34045_a::String)
+    return Port._Bound3(t34012_g, t34045_a)
 end
 # source quot.ml:52:0
 const t34048_g = let
@@ -56,8 +48,7 @@ const t34048_g = let
     t34054_tp = t5809_g("!x:A. (@y. x = y) = x")
     t34055_ar = (t34054_tp, t34053_tp)
     l34056_SELECT_LEMMA = t9927_g(t34055_ar)
-    (t34057_a) -> begin
-    @nospecialize t34057_a
+    (t34057_a::Theorem) -> begin
         t34058_ar = concl(t34057_a)
         t34059_lv = dest_comb(t34058_ar)
         l34060_tybl = getfield((t34059_lv), 1)
@@ -77,14 +68,12 @@ const t34048_g = let
         l34074_mrt = getfield((t34072_lv), 2)
         l34075_mk = rator(l34074_mrt)
         l34076_ety = type_of(l34074_mrt)
-    return (t34077_a) -> begin
+    return (t34077_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t34077_a
             l34078_refl_th = getfield((t34077_a), 1)
             l34079_trans_th = getfield((t34077_a), 2)
-            return (t34080_a) -> begin
-    @nospecialize t34080_a
-                return (t34081_a) -> begin
-    @nospecialize t34081_a
+            return (t34080_a::String) -> begin
+                return (t34081_a::Theorem) -> begin
                     t34082_ar = concl(t34081_a)
                     t34083_ar = (((t301_g))(ml_snd))(t2145_g)
                     l34084_wtm = t441_g(t34083_ar, t34082_ar)
@@ -112,7 +101,7 @@ const t34048_g = let
                     l34095_rels = getfield((t34093_lv), 2)
                     l34096_rvs = (((t339_g))(t5817_g))(l34095_rels)
                     l34097_qvs = (((t339_g))(t5818_g))(l34094_eqs)
-                    t34102_ar = (((t339_g))((t34098_a) -> begin
+                    t34102_ar = (((t339_g))((t34098_a::Term) -> begin
     @nospecialize t34098_a
                         t34099_ar = dest_var(t34098_a)
                         t34100_tp = ml_fst(t34099_ar)
@@ -120,9 +109,9 @@ const t34048_g = let
     return mk_var(t34101_ar)
 end))(l34096_rvs)
                     l34103_evs = t1862_g(l34085_wfvs, t34102_ar)
-                    l34108_mems = t384_g((t34104_a) -> begin
+                    l34108_mems = t384_g((t34104_a::Term) -> begin
     @nospecialize t34104_a
-                        return (t34105_a) -> begin
+                        return (t34105_a::Term) -> begin
     @nospecialize t34105_a
                             t34106_tp = mk_comb((l34073_dest, t34105_a))
                             t34107_ar = (t34106_tp, t34104_a)
@@ -148,7 +137,7 @@ end, l34096_rvs, l34103_evs)
                         t34121_ifr = mk_comb((l34075_mk, l34120_datm))
                     end
                     l34122_def = t34121_ifr
-                    l34129_newargs = (((t339_g))((t34123_a) -> begin
+                    l34129_newargs = (((t339_g))((t34123_a::Term) -> begin
     @nospecialize t34123_a
                         t34124_tryr = nothing
                         try
@@ -174,16 +163,15 @@ end))(l34091_hyps)
                     l34133_ldef = mk_var(t34132_ar)
                     t34134_ar = mk_eq((l34133_ldef, l34130_rdef))
                     l34135_dth = t8298_g(t34134_ar)
-                    l34140_eth = t463_g((t34136_a) -> begin
+                    l34140_eth = t463_g((t34136_a::Term) -> begin
     @nospecialize t34136_a
-                        return (t34137_a) -> begin
-    @nospecialize t34137_a
+                        return (t34137_a::Theorem) -> begin
                             t34138_ar = t5860_g(t34137_a, t34136_a)
                             t34139_ar = ((t5977_g))(t5839_g)
     return t6333_g(t34139_ar, t34138_ar)
 end
 end, l34129_newargs, l34135_dth)
-                    l34144_targs = (((t339_g))((t34141_a) -> begin
+                    l34144_targs = (((t339_g))((t34141_a::Term) -> begin
     @nospecialize t34141_a
                         t34142_tp = mk_comb((l34067_eqv, t34141_a))
                         t34143_ar = (l34075_mk, t34142_tp)
@@ -198,7 +186,7 @@ end))(l34096_rvs)
                     l34151_dme_th = EQ_MP(l34145_th, t34150_ar)
                     t34152_ar = t842_g(l34144_targs, l34103_evs)
                     l34153_ith = INST(t34152_ar, l34140_eth)
-                    t34155_ar = (((t339_g))((t34154_a) -> begin
+                    t34155_ar = (((t339_g))((t34154_a::Term) -> begin
     @nospecialize t34154_a
     return INST(PCons((t34154_a, l34068_xtm), NIL), l34151_dme_th)
 end))(l34096_rvs)
@@ -214,7 +202,7 @@ end))(l34096_rvs)
                     l34165_bod = getfield((t34163_lv), 2)
                     l34166_th1 = ASSUME(l34165_bod)
                     t34167_ifr = nothing
-                    if (ml_eq(l34164_evs, NIL))
+                    if ((l34164_evs === NIL))
                         t34167_ifr = l34166_th1
                     else
                         t34168_lv = t6602_g(l34166_th1)
@@ -223,7 +211,7 @@ end))(l34096_rvs)
                         t34171_ar = (((t339_g))(REFL))(l34097_qvs)
                         t34172_ar = ((t6609_g))(l34170_th2b)
                         l34173_ethlist = ml_append_list(t34172_ar, t34171_ar)
-                        t34179_ar = (((t339_g))((t34174_a) -> begin
+                        t34179_ar = (((t339_g))((t34174_a::Term) -> begin
     @nospecialize t34174_a
                             t34175_ar = ((t5817_g))(t34174_a)
                             t34176_ar = ((ml_curried(ml_eq, 2)))(t34175_ar)
@@ -288,8 +276,7 @@ end
 const t34209_g = let
     t34210_ar = ((t17434_g))(NIL)
     t34211_ar = ((t8871_g))(t13592_g)
-    t34213_ar = ((t8739_g))((t34212_a) -> begin
-    @nospecialize t34212_a
+    t34213_ar = ((t8739_g))((t34212_a::Theorem) -> begin
     return t11311_g(t282_g, PCons(t34212_a, NIL))
 end)
     t34214_c = ((t6377_g))(t13483_g)
@@ -302,8 +289,7 @@ end)
     t34221_ar = (((t9575_g))(t34220_ar))(t8981_g)
     t34222_ar = t5809_g("x:Repty")
     t34223_ar = ((t9222_g))(t34222_ar)
-    t34227_ar = t9477_g((t34224_a) -> begin
-    @nospecialize t34224_a
+    t34227_ar = t9477_g((t34224_a::Theorem) -> begin
         t34225_c = ((t6377_g))(t34224_a)
         t34226_ar = PCons(t34225_c, NIL)
     return t11320_g(t34226_ar)
@@ -338,9 +324,9 @@ end)
     t34255_tp = t5809_g("(!x:Repty. R x x) /\\\n     (!x y. R x y <=> R y x) /\\\n     (!x y z. R x y /\\ R y z ==> R x z) /\\\n     (!a. mk(dest a) = a) /\\\n     (!r. (?x. r = R x) <=> (dest(mk r) = r))\n     ==> (!x y. R x y <=> (mk(R x) = mk(R y))) /\\\n         (!P. (!x. P(mk(R x))) <=> (!x. P x)) /\\\n         (!P. (?x. P(mk(R x))) <=> (?x. P x)) /\\\n         (!x:Absty. mk(R((@)(dest x))) = x)")
     t34256_ar = (t34255_tp, t34254_tp)
     l34257_pth = t9927_g(t34256_ar)
-    (t34258_a) -> begin
+    (t34258_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t34258_a
-        return (t34259_a) -> begin
+        return (t34259_a::Tuple{Theorem, Theorem, Theorem}) -> begin
     @nospecialize t34259_a
             l34260_refl_th = getfield((t34259_a), 1)
             l34261_sym_th = getfield((t34259_a), 2)
@@ -351,7 +337,7 @@ end)
             l34266_tybij2 = t6921_g(t34265_ar)
             l34267_cth = t476_g(t6508_g, PCons(l34260_refl_th, PCons(l34261_sym_th, PCons(l34262_trans_th, PCons(l34264_tybij1, PCons(l34266_tybij2, NIL))))))
             l34268_ith = (((t8160_g))(l34257_pth))(l34267_cth)
-    return (t34269_a) -> begin
+    return (t34269_a::PList) -> begin
     @nospecialize t34269_a
     return t11270_g(PCons(l34268_ith, t34269_a))
 end

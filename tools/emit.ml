@@ -115,6 +115,52 @@ let add_type_def file code =
 
 let is_fusion_file loc = basename loc = "fusion.ml"
 
+(* Only lower types with a known runtime representation. In particular an
+   OCaml arrow can be any callable object, and lists erase their element type.
+   Use the identities introduced by [include Hol], never a bare type name. *)
+let kernel_types = ref Ident.empty
+
+let register_kernel_types signature =
+  List.iter (function
+    | Types.Sig_type (id, _, _, _) ->
+        let ty = match Ident.name id with
+          | "term" -> Some "Term"
+          | "hol_type" -> Some "HolType"
+          | "thm" -> Some "Theorem"
+          | _ -> None in
+        Option.iter (fun t -> kernel_types := Ident.add id t !kernel_types) ty
+    | _ -> ()) signature
+
+let primitive_types = Predef.[
+  path_int, "Int"; path_char, "UInt8"; path_string, "String";
+  path_float, "Float64"; path_bool, "Bool"; path_unit, "Nothing";
+  path_list, "PList"; path_array, "MLArray"; path_bytes, "MLBytes"
+]
+
+let rec julia_type ty =
+  match Types.get_desc ty with
+  | Types.Tconstr (path, _, _) ->
+      (match List.find_opt (fun (p, _) -> Path.same path p) primitive_types with
+       | Some (_, t) -> Some t
+       | None ->
+           (match path with
+            | Path.Pident id -> (try Some (Ident.find_same id !kernel_types) with Not_found -> None)
+            | _ -> None))
+  | Types.Ttuple fields ->
+      let types = List.map (fun (_, t) ->
+        Option.value ~default:"Any" (julia_type t)) fields in
+      Some ("Tuple{" ^ String.concat ", " types ^ "}")
+  | _ -> None
+
+let typed_name name = function
+  | None -> name
+  | Some t -> name ^ "::" ^ t
+
+let field_declarations types =
+  List.mapi (fun i t ->
+    typed_name (Printf.sprintf "f%d" (i+1)) (julia_type t.ctyp_type) ^ ";") types
+  |> String.concat "\n    "
+
 let ctor_descriptor_tag cd =
   match cd.Data_types.cstr_tag with
   | Data_types.Cstr_constant i -> `Const i
@@ -129,9 +175,10 @@ let register_variant_type td =
     let const_i = ref 0 and block_i = ref 0 in
     List.iter (fun cd ->
       let is_const = (match cd.cd_args with Typedtree.Cstr_tuple [] -> true | _ -> false) in
-      let nfields = match cd.cd_args with
-        | Typedtree.Cstr_tuple ts -> List.length ts
-        | Typedtree.Cstr_record lds -> List.length lds in
+      let field_types = match cd.cd_args with
+        | Typedtree.Cstr_tuple ts -> ts
+        | Typedtree.Cstr_record lds -> List.map (fun ld -> ld.ld_type) lds in
+      let nfields = List.length field_types in
       let tag = if is_const then (let i = !const_i in incr const_i; i)
                 else (let i = !block_i in incr block_i; 1000000 + i) in
       let sym = fresh "C" in
@@ -142,7 +189,7 @@ let register_variant_type td =
             (Printf.sprintf "struct %s end\nconst %s = %s()\nml_tag(::%s) = %d\nml_fields(::%s) = ()\n" sym s sym sym tag sym);
           Some s
         end else begin
-          let fields = String.concat "\n    " (List.init nfields (fun i -> Printf.sprintf "f%d;" (i+1))) in
+          let fields = field_declarations field_types in
           let ftuple = "(" ^ String.concat ", " (List.init nfields (fun i -> Printf.sprintf "x.f%d" (i+1))) ^ ")" in
           add_type_def (basename loc)
             (Printf.sprintf "mutable struct %s\n    %s\nend\nml_tag(::%s) = %d\nml_fields(x::%s) = %s\n" sym fields sym tag sym ftuple);
@@ -163,9 +210,8 @@ let register_record_type td =
   let loc = td.typ_loc in
   if is_fusion_file loc then () else begin
     let lds = match td.typ_kind with Ttype_record lds -> lds | _ -> [] in
-    let mutable_ = List.exists (fun ld -> ld.ld_mutable = Mutable) lds in
     let sym = fresh "R" in
-    let fields = String.concat "\n    " (List.init (List.length lds) (fun i -> Printf.sprintf "f%d;" (i+1))) in
+    let fields = field_declarations (List.map (fun ld -> ld.ld_type) lds) in
     let ftuple = "(" ^ String.concat ", " (List.init (List.length lds) (fun i -> Printf.sprintf "x.f%d" (i+1))) ^ ")" in
     let kw = "mutable struct" in
     add_type_def (basename loc)
@@ -262,7 +308,9 @@ let rec prepass_structure_items items =
     | Tstr_exception ec -> register_exception ec
     | Tstr_module mb -> prepass_module mb.mb_expr
     | Tstr_recmodule mbs -> List.iter (fun mb -> prepass_module mb.mb_expr) mbs
-    | Tstr_include inc -> prepass_module inc.incl_mod
+    | Tstr_include inc ->
+        if is_fusion_file it.str_loc then register_kernel_types inc.incl_type;
+        prepass_module inc.incl_mod
     | Tstr_value (_, vbs) -> List.iter (fun vb -> prepass_expr vb.vb_expr) vbs
     | Tstr_eval (e, _) -> prepass_expr e
     | _ -> ()) items
@@ -1334,7 +1382,8 @@ let direct_target ctx (f : expression) =
       (try
          let b = resolve_value_path ctx p f.exp_loc in
          match b with
-         | BGen (s, Some a) -> Some (DGen (s, a))
+         | BGen (s, Some a) | BLocal (s, Some a) | BExpr (s, Some a) ->
+             Some (DGen (s, a))
          | BKernel (s, Some a) -> Some (DKernel (s, a))
          | BExt key ->
              (match lookup_external key with
@@ -1410,20 +1459,63 @@ let emit_require_pattern ctx p scr loc =
   install_pat_locals ctx p;
   emit_require_alts ctx p scr alts loc
 
-let type_needs_nospecialize _env _ty = true
-
-let pattern_needs_nospecialize (p : pattern) =
-  type_needs_nospecialize p.pat_env p.pat_type
-
-let function_param_needs_nospecialize (fp : function_param) =
+let param_type fp =
   match fp.fp_kind with
-  | Tparam_pat p -> pattern_needs_nospecialize p
-  | Tparam_optional_default (p, _) -> pattern_needs_nospecialize p
+  | Tparam_pat p | Tparam_optional_default (p, _) -> julia_type p.pat_type
 
-let cases_need_nospecialize cases =
-  match cases with
-  | c :: _ -> pattern_needs_nospecialize c.c_lhs
-  | [] -> true
+let cases_type = function
+  | c :: _ -> julia_type c.c_lhs.pat_type
+  | [] -> None
+
+let function_types params body =
+  List.map param_type params @
+  (match body with
+   | Tfunction_body _ -> []
+   | Tfunction_cases { cases; _ } -> [cases_type cases])
+
+(* Avoid specializing on every subtype of abstract arguments and on each
+   distinct higher-order function while replaying the theory. *)
+let nospecialize = function
+  | Some ("Int" | "UInt8" | "String" | "Float64" | "Bool" | "Nothing"
+         | "MLArray" | "MLBytes" | "Theorem") -> false
+  | _ -> true
+
+let arity_of_function params body =
+  List.length params + (match body with Tfunction_cases _ -> 1 | _ -> 0)
+
+(* A local function can have a single multi-argument entry point if no
+   occurrence escapes or under-applies it. Check identifiers, not names,
+   including uses inside nested closures and mutually recursive bindings. *)
+let local_arity id rhs scope =
+  match rhs.exp_desc with
+  | Texp_function (params, body) ->
+      let n = arity_of_function params body in
+      let rec safe_prefix i = function
+        | _ when i = n -> true
+        | { fp_kind = Tparam_pat p; _ } :: rest ->
+            pattern_irrefutable p && safe_prefix (i + 1) rest
+        | _ -> false in
+      if n <= 1 || not (safe_prefix 1 params) then None else
+      let is_self e = match e.exp_desc with
+        | Texp_ident (Path.Pident v, _, _) -> Ident.same v id
+        | _ -> false in
+      let default = Tast_iterator.default_iterator in
+      let exception Escapes in
+      let expr (self : Tast_iterator.iterator) e =
+        match e.exp_desc with
+        | Texp_apply (f, args) when is_self f && List.length args = n ->
+            List.iter (function
+              | Nolabel, Arg x -> self.expr self x
+              | _ -> raise Escapes) args
+        | _ when is_self e -> raise Escapes
+        | _ -> default.expr self e in
+      let iter = { default with expr } in
+      (try List.iter (iter.expr iter) scope; Some n with Escapes -> None)
+  | _ -> None
+
+let emit_parameter_hints ctx args types =
+  List.iter2 (fun a ty ->
+    if nospecialize ty then emit_line ctx ("@nospecialize " ^ a)) args types
 
 (* Begin mutually recursive expression code generation. *)
 let rec is_pure (e : expression) =
@@ -1528,6 +1620,18 @@ and compile_function_body ctx params body exp_loc =
   let all_args = List.map snd args @ (match extra_case with Some (a, _, _) -> [a] | None -> []) in
   (all_args, result)
 
+and local_function ctx arity rhs =
+  match arity, rhs.exp_desc with
+  | Some _, Texp_function (params, body) ->
+      let bctx = copy_ctx ~ind_delta:1 ctx in
+      let args, result = compile_function_body bctx params body rhs.exp_loc in
+      let types = function_types params body in
+      let hints = copy_ctx ctx in
+      emit_parameter_hints hints args types;
+      "(" ^ String.concat ", " (List.map2 typed_name args types) ^ ") -> begin\n" ^
+      Buffer.contents hints.out ^ Buffer.contents bctx.out ^ "    return " ^ result ^ "\nend"
+  | _ -> compile_exp ctx rhs
+
 and emit_param_match ctx fp arg =
   Hashtbl.replace ctx.locals (ident_key fp.fp_param) (BLocal (arg, None));
   match fp.fp_kind with
@@ -1545,21 +1649,45 @@ and emit_param_match ctx fp arg =
       err fp.fp_loc "optional function parameters unsupported in generated port"
 
 and compile_match_cases ctx scrut (cases : (pattern * expression option * expression) list) fail_loc =
+  (* Without guards the first matching alternative wins. A single branch
+     chain avoids a flag, binder initialization and repeated fallthrough tests. *)
   let res = fresh_name "m" and donev = fresh_name "md" in
-  emit_line ctx (res ^ " = nothing");
-  emit_line ctx (donev ^ " = false");
-  List.iter (fun (pat, guard, rhs) ->
+  if cases <> [] && List.for_all (fun (_, guard, _) -> Option.is_none guard) cases then begin
+    let first = ref true in
+    List.iter (fun (pat, _, rhs) ->
+      let alts = pattern_alts ctx pat scrut in
+      List.iter (fun alt ->
+        let kw = if !first then "if " else "elseif " in
+        first := false;
+        emit_line ctx (kw ^ "(" ^ alt.cond ^ ")");
+        let bctx = copy_ctx ~ind_delta:1 ctx in
+        install_pat_locals bctx pat;
+        emit_alt_binds bctx alt.binds;
+        let re = compile_exp bctx rhs in
+        emit_line bctx (res ^ " = " ^ re);
+        append_ctx ctx bctx) alts) cases;
+    emit_line ctx "else";
+    let fctx = copy_ctx ~ind_delta:1 ctx in
+    emit_throw_match fctx fail_loc;
+    append_ctx ctx fctx;
+    emit_line ctx "end";
+    res
+  end else begin
+    emit_line ctx (res ^ " = nothing");
+    emit_line ctx (donev ^ " = false");
+    List.iter (fun (pat, guard, rhs) ->
+      emit_line ctx ("if !" ^ donev);
+      let cctx = copy_ctx ~ind_delta:1 ctx in
+      emit_case_into cctx scrut pat guard rhs res donev;
+      append_ctx ctx cctx;
+      emit_line ctx "end") cases;
     emit_line ctx ("if !" ^ donev);
-    let cctx = copy_ctx ~ind_delta:1 ctx in
-    emit_case_into cctx scrut pat guard rhs res donev;
-    append_ctx ctx cctx;
-    emit_line ctx "end") cases;
-  emit_line ctx ("if !" ^ donev);
-  let fctx = copy_ctx ~ind_delta:1 ctx in
-  emit_throw_match fctx fail_loc;
-  append_ctx ctx fctx;
-  emit_line ctx "end";
-  res
+    let fctx = copy_ctx ~ind_delta:1 ctx in
+    emit_throw_match fctx fail_loc;
+    append_ctx ctx fctx;
+    emit_line ctx "end";
+    res
+  end
 
 and emit_case_into ctx scrut pat guard rhs res donev =
   let alts = pattern_alts ctx pat scrut in
@@ -1616,11 +1744,9 @@ and make_lambda_value ctx params body =
          | None -> err Location.none "empty function stage")
     | stage :: rest ->
         let arg = fresh_name "a" in
-        let nsflag =
-          match stage with
-          | `Param fp -> function_param_needs_nospecialize fp
-          | `Cases (_, cases, _) -> cases_need_nospecialize cases
-        in
+        let ty = match stage with
+          | `Param fp -> param_type fp
+          | `Cases (_, cases, _) -> cases_type cases in
         let bctx = { parent_ctx with out = Buffer.create 256; ind = parent_ctx.ind + 1;
                      locals = Hashtbl.copy parent_ctx.locals } in
         let result_opt =
@@ -1644,8 +1770,8 @@ and make_lambda_value ctx params body =
                   (List.map (fun c -> (c.c_lhs, c.c_guard, c.c_rhs)) cases) loc in
               Some res in
         let buf = Buffer.contents bctx.out in
-        "(" ^ arg ^ ") -> begin\n" ^
-        (if nsflag then "    @nospecialize " ^ arg ^ "\n" else "") ^ buf ^
+        "(" ^ typed_name arg ty ^ ") -> begin\n" ^
+        (if nospecialize ty then "    @nospecialize " ^ arg ^ "\n" else "") ^ buf ^
         (match result_opt with Some re -> "    return " ^ re ^ "\n" | None -> "") ^
         "end"
   in
@@ -1859,10 +1985,11 @@ and compile_exp ctx (e : expression) : string =
                    let d = fresh_name "d" in emit_line ctx (d ^ " = " ^ ex)
                  end
              | Tpat_var (id, _, _) ->
-                 let ex = compile_exp ctx vb.vb_expr in
+                 let arity = local_arity id vb.vb_expr [body] in
+                 let ex = local_function ctx arity vb.vb_expr in
                  let jv = jlocal id in
                  emit_line ctx (jv ^ " = " ^ ex);
-                 Hashtbl.replace ctx.locals (ident_key id) (BLocal (jv, None))
+                 Hashtbl.replace ctx.locals (ident_key id) (BLocal (jv, arity))
              | _ ->
                  let ex = compile_exp ctx vb.vb_expr in
                  let tmp = fresh_name "lv" in
@@ -1878,20 +2005,19 @@ and compile_exp ctx (e : expression) : string =
            ) vbs;
            compile_exp ctx body
        | Recursive ->
+           let scope = body :: List.map (fun vb -> vb.vb_expr) vbs in
            let cells = List.map (fun vb ->
              match vb.vb_pat.pat_desc with
              | Tpat_var (id, _, _) ->
                  let cell = fresh_name "cell" in
                  emit_line ctx (cell ^ " = MLRef(nothing)");
-                 Hashtbl.replace ctx.locals (ident_key id) (BExpr (cell ^ "[]", None));
-                 Some (cell, id)
+                 let arity = local_arity id vb.vb_expr scope in
+                 Hashtbl.replace ctx.locals (ident_key id) (BExpr (cell ^ "[]", arity));
+                 (cell, arity)
              | _ -> err vb.vb_loc "recursive pattern binding unsupported") vbs in
-           List.iter2 (fun vb cellopt ->
-             match cellopt with
-             | Some (cell, _) ->
-                 let ex = compile_exp ctx vb.vb_expr in
-                 emit_line ctx (cell ^ "[] = " ^ ex)
-             | None -> ()) vbs cells;
+           List.iter2 (fun vb (cell, arity) ->
+             let ex = local_function ctx arity vb.vb_expr in
+             emit_line ctx (cell ^ "[] = " ^ ex)) vbs cells;
            compile_exp ctx body)
   | Texp_apply (f, args) ->
       compile_apply ctx e f args
@@ -1978,7 +2104,20 @@ and compile_generic_apply ctx whole f args =
   done;
   let arg_arr = Array.to_list vals in
   let direct = direct_target ctx f in
+  (* Only use Julia identity where it coincides with OCaml equality.
+     In particular, keep structural comparison for terms and nonempty
+     lists and OCaml's numeric equality for floating-point values. *)
+  let immediate = match arg_list, arg_arr with
+    | [x; _], [a; b] ->
+        (match julia_type x.exp_type with
+         | Some ("Int" | "Bool" | "UInt8" | "Nothing") -> true
+         | Some "PList" -> a = "NIL" || b = "NIL"
+         | _ -> false)
+    | _ -> false in
   match direct with
+  | Some (DExt (("ml_eq" | "ml_neq") as op, 2)) when immediate ->
+      let op = if op = "ml_eq" then " === " else " !== " in
+      "(" ^ String.concat op arg_arr ^ ")"
   | Some (DGen (sym, a)) when nargs = a ->
       sym ^ "(" ^ String.concat ", " arg_arr ^ ")"
   | Some (DExt (jn, a)) when nargs = a ->
@@ -2005,9 +2144,6 @@ and compile_generic_apply ctx whole f args =
 (* Function definitions, values, modules, and structure traversal             *)
 (* ------------------------------------------------------------------------- *)
 
-let arity_of_function params body =
-  List.length params + (match body with Tfunction_cases _ -> 1 | _ -> 0)
-
 let emit_param_validation ctx fp arg =
   match fp.fp_kind with
   | Tparam_pat p ->
@@ -2030,31 +2166,20 @@ let compile_function_def ctx name params body loc =
                locals = Hashtbl.create 32; local_context = false } in
   let (all_args, result) = compile_function_body fctx params body loc in
   emit_line fctx ("return " ^ result);
-  let param_flags =
-    let nparams = List.length params in
-    let final_case =
-      match body with
-      | Tfunction_cases { cases = c :: _; _ } -> Some c.c_lhs
-      | _ -> None in
-    List.mapi (fun i _ ->
-      if i < nparams then
-        function_param_needs_nospecialize (List.nth params i)
-      else
-        match final_case with
-        | Some p -> pattern_needs_nospecialize p
-        | None -> true) all_args in
+  let types = function_types params body in
+  let param_flags = List.map nospecialize types in
+  let declarations = List.map2 typed_name all_args types in
   let body_text = Buffer.contents fctx.out in
   Buffer.clear fctx.out;
-  List.iter2 (fun a flag ->
-    if flag then emit_line fctx ("@nospecialize " ^ a)) all_args param_flags;
+  emit_parameter_hints fctx all_args types;
   Buffer.add_string fctx.out body_text;
-  emit_line ctx ("function " ^ name ^ "(" ^ String.concat ", " all_args ^ ")");
+  emit_line ctx ("function " ^ name ^ "(" ^ String.concat ", " declarations ^ ")");
   append_ctx ctx fctx;
   emit_line ctx "end";
   if arity > 1 then begin
     let argnames = Array.init arity (fun _ -> fresh_name "a") in
     let first_arg = argnames.(0) in
-    let first_ns = param_flags <> [] && List.hd param_flags in
+    let first_ns = List.hd param_flags in
     let uctx = { ctx with out = Buffer.create 512; ind = ctx.ind + 1;
                  locals = Hashtbl.create 16; local_context = false } in
     if first_ns then emit_line uctx ("@nospecialize " ^ first_arg);
@@ -2071,13 +2196,19 @@ let compile_function_def ctx name params body loc =
         let inner = build (i + 1) in
         emit_line bctx ("return " ^ inner);
         let nsflag = List.nth param_flags i in
-        "(" ^ a ^ ") -> begin\n" ^
+        "(" ^ typed_name a (List.nth types i) ^ ") -> begin\n" ^
         (if nsflag then "    @nospecialize " ^ a ^ "\n" else "") ^
         Buffer.contents bctx.out ^ "end"
       end in
-    let chain = build 1 in
+    (* The first argument was checked above. A refutable middle
+       pattern still needs the staged closure to fail at the right time. *)
+    let chain = match arity, params with
+      | 2, _ -> Printf.sprintf "Port._Bound2(%s, %s)" name first_arg
+      | 3, _ :: { fp_kind = Tparam_pat p; _ } :: _ when pattern_irrefutable p ->
+          Printf.sprintf "Port._Bound3(%s, %s)" name first_arg
+      | _ -> build 1 in
     emit_line uctx ("return " ^ chain);
-    emit_line ctx ("function " ^ name ^ "(" ^ first_arg ^ ")");
+    emit_line ctx ("function " ^ name ^ "(" ^ typed_name first_arg (List.hd types) ^ ")");
     append_ctx ctx uctx;
     emit_line ctx "end"
   end

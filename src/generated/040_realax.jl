@@ -157,8 +157,7 @@ const t58971_evalres = let
     nothing
 end
 # source realax.ml:48:0
-function t58994_g(t58995_a)
-    @nospecialize t58995_a
+function t58994_g(t58995_a::Nothing)
     t58996_ar = mk_type(("num", NIL))
     return t4132_g(t58996_ar)
 end
@@ -294,8 +293,7 @@ end
 # source realax.ml:125:0
 const t59087_initres = let
     l59088_conv = (((t8193_g))(PCons(t46960_g, PCons(t14093_g, PCons(t59047_g, NIL)))))(false)
-    t59100_ar = t9477_g((t59089_a) -> begin
-    @nospecialize t59089_a
+    t59100_ar = t9477_g((t59089_a::Theorem) -> begin
         t59090_ar = concl(t59089_a)
         t59091_lv = dest_eq(t59090_ar)
         l59092_l = getfield((t59091_lv), 1)
@@ -2575,8 +2573,7 @@ const t60857_g = let
     t61131_ar = (((t301_g))(t61130_ar))(t61127_ar)
     t61132_ar = t9477_g(t61131_ar)
     t61142_ar = t5809_g("r:num->num")
-    t61143_ar = (((t9480_g))(t61142_ar))((t61133_a) -> begin
-    @nospecialize t61133_a
+    t61143_ar = (((t9480_g))(t61142_ar))((t61133_a::Theorem) -> begin
         t61134_ar = t5809_g("n:num")
         t61135_ar = (((t6794_g))(t61134_ar))(t61133_a)
         t61136_lv = t6602_g(t61135_ar)
@@ -2842,8 +2839,7 @@ end
 const t61381_g = let
     t61382_ar = t11320_g(PCons(t44351_g, NIL))
     t61383_ar = t11311_g(t5990_g, PCons(t43833_g, NIL))
-    t61388_ar = t9477_g((t61384_a) -> begin
-    @nospecialize t61384_a
+    t61388_ar = t9477_g((t61384_a::Theorem) -> begin
         t61385_ar = ((t6839_g))(t61384_a)
         t61386_c = ((t6550_g))(t61385_ar)
         t61387_ar = PCons(t61386_c, NIL)
@@ -3667,29 +3663,27 @@ const t62157_g = let
 end
 # source realax.ml:1224:0
 const t62161_g = let
-    l62171_TAC = (t62162_a) -> begin
+    l62171_TAC = (t62162_a::Term, t62163_a::PList) -> begin
     @nospecialize t62162_a
-        return (t62163_a) -> begin
     @nospecialize t62163_a
-            t62164_c = ((t17434_g))(t62163_a)
-            t62165_c = PCons(t62164_c, NIL)
-            t62166_ar = PCons(t8567_g, t62165_c)
-            t62167_ar = ((t9224_g))(t62162_a)
-            t62168_ar = t9360_g(t59791_g)
-            t62169_ar = (((t8548_g))(t62168_ar))(t62167_ar)
-            t62170_ar = (((t8548_g))(t62169_ar))(t9267_g)
+        t62164_c = ((t17434_g))(t62163_a)
+        t62165_c = PCons(t62164_c, NIL)
+        t62166_ar = PCons(t8567_g, t62165_c)
+        t62167_ar = ((t9224_g))(t62162_a)
+        t62168_ar = t9360_g(t59791_g)
+        t62169_ar = (((t8548_g))(t62168_ar))(t62167_ar)
+        t62170_ar = (((t8548_g))(t62169_ar))(t9267_g)
     return (((t8549_g))(t62170_ar))(t62166_ar)
-end
 end
     t62172_ar = ((t17434_g))(PCons(t62067_g, PCons(t60533_g, PCons(t59776_g, PCons(t60481_g, PCons(t59791_g, PCons(t59781_g, NIL)))))))
     t62173_ar = t5809_g("(inv(y) ** y) ** inv(x)")
-    t62174_ar = (((l62171_TAC))(t62173_ar))(PCons(t60473_g, PCons(t60407_g, PCons(t59791_g, PCons(t60533_g, PCons(t59776_g, NIL))))))
+    t62174_ar = l62171_TAC(t62173_ar, PCons(t60473_g, PCons(t60407_g, PCons(t59791_g, PCons(t60533_g, PCons(t59776_g, NIL))))))
     t62175_ar = t5809_g("inv(y) ** (inv(x) ** y)")
-    t62176_ar = (((l62171_TAC))(t62175_ar))(PCons(t60533_g, PCons(t59776_g, PCons(t59781_g, NIL))))
+    t62176_ar = l62171_TAC(t62175_ar, PCons(t60533_g, PCons(t59776_g, PCons(t59781_g, NIL))))
     t62177_ar = t5809_g("inv(y) ** (inv(x) ** x)")
-    t62178_ar = (((l62171_TAC))(t62177_ar))(PCons(t62067_g, PCons(t60533_g, PCons(t59776_g, NIL))))
+    t62178_ar = l62171_TAC(t62177_ar, PCons(t62067_g, PCons(t60533_g, PCons(t59776_g, NIL))))
     t62179_ar = t5809_g("inv(y) ** &1")
-    t62180_ar = (((l62171_TAC))(t62179_ar))(PCons(t60407_g, PCons(t60481_g, PCons(t59791_g, NIL))))
+    t62180_ar = l62171_TAC(t62179_ar, PCons(t60407_g, PCons(t60481_g, PCons(t59791_g, NIL))))
     t62181_c = ((t17434_g))(PCons(t59791_g, PCons(t59781_g, NIL)))
     t62182_ar = PCons(t62181_c, PCons(t8567_g, NIL))
     t62183_ar = t5809_g("~(y === &0)")
@@ -4356,8 +4350,7 @@ const t62645_g = let
     t62654_ar = t9360_g(t62321_g)
     t62655_ar = t11311_g(t5977_g, PCons(t62313_g, NIL))
     t62656_ar = t11320_g(PCons(t62320_g, NIL))
-    t62662_ar = t9477_g((t62657_a) -> begin
-    @nospecialize t62657_a
+    t62662_ar = t9477_g((t62657_a::Theorem) -> begin
         t62658_ar = (((t301_g))(t5990_g))(t5977_g)
         t62659_ar = t11311_g(t62658_ar, PCons(t62657_a, NIL))
         t62660_ar = t5870_g(t62657_a)
@@ -4904,8 +4897,7 @@ const t63066_evalres = let
     nothing
 end
 # source realax.ml:1757:0
-function t63113_g(t63114_a)
-    @nospecialize t63114_a
+function t63113_g(t63114_a::Nothing)
     t63115_ar = mk_type(("real", NIL))
     return t4132_g(t63115_ar)
 end
@@ -5116,8 +5108,7 @@ const t63275_g = let
     t63286_c = (((t8548_g))(t63285_ar))(t8963_g)
     t63287_c = PCons(t63286_c, NIL)
     t63289_ar = t5809_g("(r:hreal->real)(h C) = C")
-    t63290_ar = (((t9575_g))(t63289_ar))((t63288_a) -> begin
-    @nospecialize t63288_a
+    t63290_ar = (((t9575_g))(t63289_ar))((t63288_a::Theorem) -> begin
     return ((t11330_g))(PCons(t63288_a, NIL))
 end)
     t63291_ar = ((t11330_g))(NIL)
@@ -5154,8 +5145,7 @@ end)
     t63322_ar = t5809_g("(P:real->bool) z")
     t63323_ar = ((t9082_g))(t63322_ar)
     t63324_ar = ((t8739_g))(t9360_g)
-    t63328_ar = ((t8739_g))((t63325_a) -> begin
-    @nospecialize t63325_a
+    t63328_ar = ((t8739_g))((t63325_a::Theorem) -> begin
         t63326_c = ((t6377_g))(t63325_a)
         t63327_ar = PCons(t63326_c, NIL)
     return t11311_g(t282_g, t63327_ar)

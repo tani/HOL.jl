@@ -17,11 +17,11 @@ function t8331_g(t8332_a, t8333_a)
     l8335_w = getfield((t8332_a), 2)
     l8336_a_ = getfield((t8333_a), 1)
     l8337_w_ = getfield((t8333_a), 2)
-    t8346_bl = t604_g((t8338_a) -> begin
+    t8346_bl = t604_g((t8338_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8338_a
         l8339_s = getfield((t8338_a), 1)
         l8340_th = getfield((t8338_a), 2)
-        return (t8341_a) -> begin
+        return (t8341_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8341_a
             l8342_s_ = getfield((t8341_a), 1)
             l8343_th_ = getfield((t8341_a), 2)
@@ -36,16 +36,13 @@ end, l8334_a, l8336_a_)
     t8347_br = false
     if t8346_bl
         t8348_ar = ml_compare(l8335_w, l8337_w_)
-        t8347_br = ml_eq(t8348_ar, 0)
+        t8347_br = (t8348_ar === 0)
     end
     return t8347_br
 end
 function t8331_g(t8349_a)
     @nospecialize t8349_a
-    return (t8350_a) -> begin
-    @nospecialize t8350_a
-        return t8331_g(t8349_a, t8350_a)
-end
+    return Port._Bound2(t8331_g, t8349_a)
 end
 # source tactics.ml:39:0
 # source tactics.ml:46:0
@@ -55,7 +52,7 @@ end
 # source tactics.ml:74:0
 # source tactics.ml:76:0
 # source tactics.ml:82:0
-function t8351_g(t8352_a, t8353_a)
+function t8351_g(t8352_a, t8353_a::Tuple{PList, Term})
     @nospecialize t8352_a
     @nospecialize t8353_a
     l8354_thms = getfield((t8353_a), 1)
@@ -68,13 +65,10 @@ function t8351_g(t8352_a, t8353_a)
 end
 function t8351_g(t8360_a)
     @nospecialize t8360_a
-    return (t8361_a) -> begin
-    @nospecialize t8361_a
-        return t8351_g(t8360_a, t8361_a)
-end
+    return Port._Bound2(t8351_g, t8360_a)
 end
 # source tactics.ml:90:0
-function t8362_g(t8363_a, t8364_a)
+function t8362_g(t8363_a::Tuple{PList, PList, PList}, t8364_a::Tuple{PList, PList, PList})
     @nospecialize t8363_a
     @nospecialize t8364_a
     l8365_pats1 = getfield((t8363_a), 1)
@@ -91,14 +85,14 @@ function t8362_g(t8363_a, t8364_a)
     t8376_ar = ((ml_curried(type_subst, 2)))(l8370_tyin2)
     t8377_ar = (((t309_g))(t8376_ar))(t282_g)
     l8378_tyin = (((t339_g))(t8377_ar))(l8367_tyin1)
-    l8383_tmin_ = t640_g((t8379_a) -> begin
+    l8383_tmin_ = t640_g((t8379_a::Tuple{Term, Term}) -> begin
     @nospecialize t8379_a
         l8380_x = getfield((t8379_a), 2)
         t8381_ar = ((t829_g))(l8380_x)
         t8382_ar = t416_g(t8381_ar, l8375_tmin)
     return ml_not(t8382_ar)
 end, l8369_tmin2)
-    l8388_tyin_ = t640_g((t8384_a) -> begin
+    l8388_tyin_ = t640_g((t8384_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t8384_a
         l8385_a = getfield((t8384_a), 2)
         t8386_ar = ((t829_g))(l8385_a)
@@ -110,12 +104,9 @@ end, l8370_tyin2)
     t8391_tp = ml_append_list(l8365_pats1, l8368_pats2)
     return (t8391_tp, t8390_tp, t8389_tp)
 end
-function t8362_g(t8392_a)
+function t8362_g(t8392_a::Tuple{PList, PList, PList})
     @nospecialize t8392_a
-    return (t8393_a) -> begin
-    @nospecialize t8393_a
-        return t8362_g(t8392_a, t8393_a)
-end
+    return Port._Bound2(t8362_g, t8392_a)
 end
 # source tactics.ml:102:0
 const t8394_g = let
@@ -129,7 +120,7 @@ const t8396_g = let
     l8399_pth = t6678_g(t8398_ar)
     t8400_ar = t5809_g("_FALSITY_")
     l8401_qth = ASSUME(t8400_ar)
-    (t8402_a) -> begin
+    (t8402_a::Tuple{PList, Term}) -> begin
     @nospecialize t8402_a
         l8403_asl = getfield((t8402_a), 1)
         l8404_c = getfield((t8402_a), 2)
@@ -141,7 +132,7 @@ end
 end
 # source tactics.ml:114:0
 const t8408_g = let
-    l8415_fake_thm = (t8409_a) -> begin
+    l8415_fake_thm = (t8409_a::Tuple{PList, Term}) -> begin
     @nospecialize t8409_a
         l8410_asl = getfield((t8409_a), 1)
         l8411_w = getfield((t8409_a), 2)
@@ -153,7 +144,7 @@ end
     l8416_false_tm = t5809_g("_FALSITY_")
     (t8417_a) -> begin
     @nospecialize t8417_a
-        return (t8418_a) -> begin
+        return (t8418_a::Tuple{PList, Term}) -> begin
     @nospecialize t8418_a
             l8419_asl = getfield((t8418_a), 1)
             l8420_w = getfield((t8418_a), 2)
@@ -171,7 +162,7 @@ end
             t8432_lv = t8351_g(l8423_i, (l8419_asl, l8420_w))
             l8433_asl__ = getfield((t8432_lv), 1)
             l8434_w__ = getfield((t8432_lv), 2)
-            l8440_maxasms = t450_g((t8435_a) -> begin
+            l8440_maxasms = t450_g((t8435_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8435_a
                 l8436_th = getfield((t8435_a), 2)
                 t8437_ar = hyp(l8436_th)
@@ -183,7 +174,7 @@ end, l8433_asl__, NIL)
             t8442_br = false
             if t8441_bl
                 t8443_ar = t796_g(l8430_asl_, PCons(l8416_false_tm, NIL))
-                t8442_br = t592_g((t8444_a) -> begin
+                t8442_br = t592_g((t8444_a::Term) -> begin
     @nospecialize t8444_a
                     t8445_ar = ((ml_curried(aconv, 2)))(t8444_a)
     return t620_g(t8445_ar, l8440_maxasms)
@@ -203,7 +194,7 @@ end
 const t8447_initres = let
     l8450_propagate_empty = (t8448_a) -> begin
     @nospecialize t8448_a
-        return (t8449_a) -> begin
+        return (t8449_a::PList) -> begin
     @nospecialize t8449_a
             if ((t8449_a) isa PNil)
             else
@@ -212,11 +203,10 @@ const t8447_initres = let
     return NIL
 end
 end
-    l8454_propagate_thm = (t8451_a) -> begin
-    @nospecialize t8451_a
+    l8454_propagate_thm = (t8451_a::Theorem) -> begin
         return (t8452_a) -> begin
     @nospecialize t8452_a
-            return (t8453_a) -> begin
+            return (t8453_a::PList) -> begin
     @nospecialize t8453_a
                 if ((t8453_a) isa PNil)
                 else
@@ -226,8 +216,7 @@ end
 end
 end
 end
-    l8467_compose_justs = (t8455_a) -> begin
-    @nospecialize t8455_a
+    l8467_compose_justs = (t8455_a::Int) -> begin
         return (t8456_a) -> begin
     @nospecialize t8456_a
             return (t8457_a) -> begin
@@ -236,7 +225,7 @@ end
     @nospecialize t8458_a
                     return (t8459_a) -> begin
     @nospecialize t8459_a
-                        return (t8460_a) -> begin
+                        return (t8460_a::PList) -> begin
     @nospecialize t8460_a
                             t8461_lv = t724_g(t8455_a, t8460_a)
                             l8462_ths1 = getfield((t8461_lv), 1)
@@ -252,62 +241,44 @@ end
 end
 end
     t8468_cell = MLRef(nothing)
-    t8468_cell[] = (t8469_a) -> begin
+    t8468_cell[] = (t8469_a::PList, t8470_a::PList) -> begin
     @nospecialize t8469_a
-        return (t8470_a) -> begin
     @nospecialize t8470_a
-            t8471_scrut = (t8469_a, t8470_a)
-            t8472_m = nothing
-            t8473_md = false
-            if !t8473_md
-                if (((getfield((t8471_scrut), 1)) isa PNil) && ((getfield((t8471_scrut), 2)) isa PNil))
-                    t8472_m = (t8330_g, NIL, l8450_propagate_empty)
-                    t8473_md = true
-                end
-            end
-            if !t8473_md
-                l8475_tac = nothing
-                l8474_tacs = nothing
-                l8477_goal = nothing
-                l8476_goals = nothing
-                if (((getfield((t8471_scrut), 1)) isa PCons) && ((getfield((t8471_scrut), 2)) isa PCons))
-                    l8475_tac = getfield((getfield((t8471_scrut), 1)), :head)
-                    l8474_tacs = getfield((getfield((t8471_scrut), 1)), :tail)
-                    l8477_goal = getfield((getfield((t8471_scrut), 2)), :head)
-                    l8476_goals = getfield((getfield((t8471_scrut), 2)), :tail)
-                    t8478_lv = ((l8475_tac))(l8477_goal)
-                    l8479_mvs1 = getfield((getfield((t8478_lv), 1)), 1)
-                    l8480_insts1 = getfield((getfield((t8478_lv), 1)), 2)
-                    l8481_gls1 = getfield((t8478_lv), 2)
-                    l8482_just1 = getfield((t8478_lv), 3)
-                    t8483_ar = ((t8351_g))(l8480_insts1)
-                    l8484_goals_ = (((t339_g))(t8483_ar))(l8476_goals)
-                    t8485_lv = (((t8468_cell[]))(l8474_tacs))(l8484_goals_)
-                    l8486_mvs2 = getfield((getfield((t8485_lv), 1)), 1)
-                    l8487_insts2 = getfield((getfield((t8485_lv), 1)), 2)
-                    l8488_gls2 = getfield((t8485_lv), 2)
-                    l8489_just2 = getfield((t8485_lv), 3)
-                    t8490_ar = ((t632_g))(l8481_gls1)
-                    t8491_tp = (((((l8467_compose_justs))(t8490_ar))(l8482_just1))(l8489_just2))(l8487_insts2)
-                    t8492_ar = ((t8351_g))(l8487_insts2)
-                    t8493_ar = (((t339_g))(t8492_ar))(l8481_gls1)
-                    t8494_tp = ml_append_list(t8493_ar, l8488_gls2)
-                    t8495_tp = t8362_g(l8480_insts1, l8487_insts2)
-                    t8496_tp = t783_g(l8479_mvs1, l8486_mvs2)
-                    t8497_tp = (t8496_tp, t8495_tp)
-                    t8472_m = (t8497_tp, t8494_tp, t8491_tp)
-                    t8473_md = true
-                end
-            end
-            if !t8473_md
-                t8472_m = ml_failwith("seqapply: Length mismatch")
-                t8473_md = true
-            end
-            if !t8473_md
-                throw(Match_failure("tactics.ml", 140, 27))
-            end
+        t8471_scrut = (t8469_a, t8470_a)
+        if (((getfield((t8471_scrut), 1)) isa PNil) && ((getfield((t8471_scrut), 2)) isa PNil))
+            t8472_m = (t8330_g, NIL, l8450_propagate_empty)
+        elseif (((getfield((t8471_scrut), 1)) isa PCons) && ((getfield((t8471_scrut), 2)) isa PCons))
+            l8475_tac = getfield((getfield((t8471_scrut), 1)), :head)
+            l8474_tacs = getfield((getfield((t8471_scrut), 1)), :tail)
+            l8477_goal = getfield((getfield((t8471_scrut), 2)), :head)
+            l8476_goals = getfield((getfield((t8471_scrut), 2)), :tail)
+            t8478_lv = ((l8475_tac))(l8477_goal)
+            l8479_mvs1 = getfield((getfield((t8478_lv), 1)), 1)
+            l8480_insts1 = getfield((getfield((t8478_lv), 1)), 2)
+            l8481_gls1 = getfield((t8478_lv), 2)
+            l8482_just1 = getfield((t8478_lv), 3)
+            t8483_ar = ((t8351_g))(l8480_insts1)
+            l8484_goals_ = (((t339_g))(t8483_ar))(l8476_goals)
+            t8485_lv = t8468_cell[](l8474_tacs, l8484_goals_)
+            l8486_mvs2 = getfield((getfield((t8485_lv), 1)), 1)
+            l8487_insts2 = getfield((getfield((t8485_lv), 1)), 2)
+            l8488_gls2 = getfield((t8485_lv), 2)
+            l8489_just2 = getfield((t8485_lv), 3)
+            t8490_ar = ((t632_g))(l8481_gls1)
+            t8491_tp = (((((l8467_compose_justs))(t8490_ar))(l8482_just1))(l8489_just2))(l8487_insts2)
+            t8492_ar = ((t8351_g))(l8487_insts2)
+            t8493_ar = (((t339_g))(t8492_ar))(l8481_gls1)
+            t8494_tp = ml_append_list(t8493_ar, l8488_gls2)
+            t8495_tp = t8362_g(l8480_insts1, l8487_insts2)
+            t8496_tp = t783_g(l8479_mvs1, l8486_mvs2)
+            t8497_tp = (t8496_tp, t8495_tp)
+            t8472_m = (t8497_tp, t8494_tp, t8491_tp)
+        elseif (true)
+            t8472_m = ml_failwith("seqapply: Length mismatch")
+        else
+            throw(Match_failure("tactics.ml", 140, 27))
+        end
     return t8472_m
-end
 end
     l8505_justsequence = (t8498_a) -> begin
     @nospecialize t8498_a
@@ -327,33 +298,31 @@ end
 end
 end
 end
-    l8524_tacsequence = (t8506_a) -> begin
+    l8524_tacsequence = (t8506_a::Tuple{Tuple{PList, Any}, PList, Any}, t8507_a::PList) -> begin
     @nospecialize t8506_a
-        l8507_mvs1 = getfield((getfield((t8506_a), 1)), 1)
-        l8508_insts1 = getfield((getfield((t8506_a), 1)), 2)
-        l8509_gls1 = getfield((t8506_a), 2)
-        l8510_just1 = getfield((t8506_a), 3)
-        return (t8511_a) -> begin
-    @nospecialize t8511_a
-            t8512_lv = (((t8468_cell[]))(t8511_a))(l8509_gls1)
-            l8513_mvs2 = getfield((getfield((t8512_lv), 1)), 1)
-            l8514_insts2 = getfield((getfield((t8512_lv), 1)), 2)
-            l8515_gls2 = getfield((t8512_lv), 2)
-            l8516_just2 = getfield((t8512_lv), 3)
-            l8517_jst = ((((l8505_justsequence))(l8510_just1))(l8516_just2))(l8514_insts2)
-            t8518_ifr = nothing
-            if (ml_eq(l8515_gls2, NIL))
-                t8519_ar = (((l8517_jst))(t8329_g))(NIL)
-                t8518_ifr = ((l8454_propagate_thm))(t8519_ar)
-            else
-                t8518_ifr = l8517_jst
-            end
-            l8520_just = t8518_ifr
-            t8521_tp = t8362_g(l8508_insts1, l8514_insts2)
-            t8522_tp = t783_g(l8507_mvs1, l8513_mvs2)
-            t8523_tp = (t8522_tp, t8521_tp)
+    @nospecialize t8507_a
+        l8508_mvs1 = getfield((getfield((t8506_a), 1)), 1)
+        l8509_insts1 = getfield((getfield((t8506_a), 1)), 2)
+        l8510_gls1 = getfield((t8506_a), 2)
+        l8511_just1 = getfield((t8506_a), 3)
+        t8512_lv = t8468_cell[](t8507_a, l8510_gls1)
+        l8513_mvs2 = getfield((getfield((t8512_lv), 1)), 1)
+        l8514_insts2 = getfield((getfield((t8512_lv), 1)), 2)
+        l8515_gls2 = getfield((t8512_lv), 2)
+        l8516_just2 = getfield((t8512_lv), 3)
+        l8517_jst = ((((l8505_justsequence))(l8511_just1))(l8516_just2))(l8514_insts2)
+        t8518_ifr = nothing
+        if ((l8515_gls2 === NIL))
+            t8519_ar = (((l8517_jst))(t8329_g))(NIL)
+            t8518_ifr = ((l8454_propagate_thm))(t8519_ar)
+        else
+            t8518_ifr = l8517_jst
+        end
+        l8520_just = t8518_ifr
+        t8521_tp = t8362_g(l8509_insts1, l8514_insts2)
+        t8522_tp = t783_g(l8508_mvs1, l8513_mvs2)
+        t8523_tp = (t8522_tp, t8521_tp)
     return (t8523_tp, l8515_gls2, l8520_just)
-end
 end
     l8533_then_ = (t8525_a) -> begin
     @nospecialize t8525_a
@@ -366,13 +335,13 @@ end
                 l8529_gls = getfield((t8528_lv), 2)
                 t8531_ar = ((t632_g))(l8529_gls)
                 t8532_ar = t576_g(t8526_a, t8531_ar)
-    return (((l8524_tacsequence))(l8530_gstate))(t8532_ar)
+    return l8524_tacsequence(l8530_gstate, t8532_ar)
 end
 end
 end
     l8541_thenl_ = (t8534_a) -> begin
     @nospecialize t8534_a
-        return (t8535_a) -> begin
+        return (t8535_a::PList) -> begin
     @nospecialize t8535_a
             return (t8536_a) -> begin
     @nospecialize t8536_a
@@ -380,10 +349,10 @@ end
                 l8539_gstate = t8537_lv
                 l8538_gls = getfield((t8537_lv), 2)
                 t8540_ifr = nothing
-                if (ml_eq(l8538_gls, NIL))
-                    t8540_ifr = (((l8524_tacsequence))(l8539_gstate))(NIL)
+                if ((l8538_gls === NIL))
+                    t8540_ifr = l8524_tacsequence(l8539_gstate, NIL)
                 else
-                    t8540_ifr = (((l8524_tacsequence))(l8539_gstate))(t8535_a)
+                    t8540_ifr = l8524_tacsequence(l8539_gstate, t8535_a)
                 end
     return t8540_ifr
 end
@@ -427,26 +396,15 @@ function t8551_g(t8552_a, t8553_a, t8554_a)
 end
 function t8551_g(t8558_a)
     @nospecialize t8558_a
-    return (t8559_a) -> begin
-    @nospecialize t8559_a
-        return (t8560_a) -> begin
-    @nospecialize t8560_a
-        return t8551_g(t8558_a, t8559_a, t8560_a)
-end
-end
+    return Port._Bound3(t8551_g, t8558_a)
 end
 # source tactics.ml:171:0
-function t8561_g(t8562_a, t8563_a)
-    @nospecialize t8562_a
+function t8561_g(t8562_a::String, t8563_a)
     @nospecialize t8563_a
     return ml_failwith(t8562_a)
 end
-function t8561_g(t8564_a)
-    @nospecialize t8564_a
-    return (t8565_a) -> begin
-    @nospecialize t8565_a
-        return t8561_g(t8564_a, t8565_a)
-end
+function t8561_g(t8564_a::String)
+    return Port._Bound2(t8561_g, t8564_a)
 end
 # source tactics.ml:174:0
 const t8566_g = let
@@ -457,7 +415,7 @@ function t8567_g(t8568_a)
     @nospecialize t8568_a
     return (t8330_g, PCons(t8568_a, NIL), (t8569_a) -> begin
     @nospecialize t8569_a
-        return (t8570_a) -> begin
+        return (t8570_a::PList) -> begin
     @nospecialize t8570_a
             l8571_th = nothing
             if (((t8570_a) isa PCons) && ((getfield((t8570_a), :tail)) isa PNil))
@@ -484,13 +442,10 @@ function t8574_g(t8575_a, t8576_a)
 end
 function t8574_g(t8579_a)
     @nospecialize t8579_a
-    return (t8580_a) -> begin
-    @nospecialize t8580_a
-        return t8574_g(t8579_a, t8580_a)
-end
+    return Port._Bound2(t8574_g, t8579_a)
 end
 # source tactics.ml:186:0
-function t8581_g(t8582_a)
+function t8581_g(t8582_a::PList)
     @nospecialize t8582_a
     return t450_g((t8583_a) -> begin
     @nospecialize t8583_a
@@ -501,7 +456,7 @@ end
 end, t8582_a, t8567_g)
 end
 # source tactics.ml:189:0
-function t8585_g(t8586_a, t8587_a)
+function t8585_g(t8586_a::PList, t8587_a)
     @nospecialize t8586_a
     @nospecialize t8587_a
     return ((((t476_g))((t8588_a) -> begin
@@ -512,15 +467,12 @@ function t8585_g(t8586_a, t8587_a)
 end
 end))(t8586_a))(t8587_a)
 end
-function t8585_g(t8590_a)
+function t8585_g(t8590_a::PList)
     @nospecialize t8590_a
-    return (t8591_a) -> begin
-    @nospecialize t8591_a
-        return t8585_g(t8590_a, t8591_a)
-end
+    return Port._Bound2(t8585_g, t8590_a)
 end
 # source tactics.ml:192:0
-function t8592_g(t8593_a, t8594_a)
+function t8592_g(t8593_a, t8594_a::PList)
     @nospecialize t8593_a
     @nospecialize t8594_a
     t8595_ar = (((t339_g))(t8593_a))(t8594_a)
@@ -528,13 +480,10 @@ function t8592_g(t8593_a, t8594_a)
 end
 function t8592_g(t8596_a)
     @nospecialize t8596_a
-    return (t8597_a) -> begin
-    @nospecialize t8597_a
-        return t8592_g(t8596_a, t8597_a)
-end
+    return Port._Bound2(t8592_g, t8596_a)
 end
 # source tactics.ml:195:0
-function t8598_g(t8599_a, t8600_a)
+function t8598_g(t8599_a, t8600_a::PList)
     @nospecialize t8599_a
     @nospecialize t8600_a
     t8601_ar = (((t339_g))(t8599_a))(t8600_a)
@@ -542,10 +491,7 @@ function t8598_g(t8599_a, t8600_a)
 end
 function t8598_g(t8602_a)
     @nospecialize t8602_a
-    return (t8603_a) -> begin
-    @nospecialize t8603_a
-        return t8598_g(t8602_a, t8603_a)
-end
+    return Port._Bound2(t8598_g, t8602_a)
 end
 # source tactics.ml:198:0
 function t8604_g(t8605_a, t8606_a)
@@ -559,7 +505,7 @@ function t8604_g(t8605_a, t8606_a)
     t8612_br = false
     if t8611_bl
         t8613_ar = ((t632_g))(l8609_gl)
-        t8614_bl = ml_eq(t8613_ar, 1)
+        t8614_bl = (t8613_ar === 1)
         t8615_br = false
         if t8614_bl
             t8616_ar = t325_g(l8609_gl)
@@ -577,14 +523,10 @@ function t8604_g(t8605_a, t8606_a)
 end
 function t8604_g(t8618_a)
     @nospecialize t8618_a
-    return (t8619_a) -> begin
-    @nospecialize t8619_a
-        return t8604_g(t8618_a, t8619_a)
-end
+    return Port._Bound2(t8604_g, t8618_a)
 end
 # source tactics.ml:204:0
-function t8620_g(t8621_a, t8622_a)
-    @nospecialize t8621_a
+function t8620_g(t8621_a::Int, t8622_a)
     @nospecialize t8622_a
     t8623_ifr = nothing
     if (ml_le(t8621_a, 0))
@@ -596,12 +538,8 @@ function t8620_g(t8621_a, t8622_a)
     end
     return t8623_ifr
 end
-function t8620_g(t8626_a)
-    @nospecialize t8626_a
-    return (t8627_a) -> begin
-    @nospecialize t8627_a
-        return t8620_g(t8626_a, t8627_a)
-end
+function t8620_g(t8626_a::Int)
+    return Port._Bound2(t8620_g, t8626_a)
 end
 # source tactics.ml:211:0
 function t8628_g(t8629_a, t8630_a, t8631_a)
@@ -613,20 +551,13 @@ function t8628_g(t8629_a, t8630_a, t8631_a)
 end
 function t8628_g(t8633_a)
     @nospecialize t8633_a
-    return (t8634_a) -> begin
-    @nospecialize t8634_a
-        return (t8635_a) -> begin
-    @nospecialize t8635_a
-        return t8628_g(t8633_a, t8634_a, t8635_a)
-end
-end
+    return Port._Bound3(t8628_g, t8633_a)
 end
 # source tactics.ml:214:0
-function t8636_g(t8637_a, t8638_a, t8639_a, t8640_a)
+function t8636_g(t8637_a, t8638_a, t8639_a, t8640_a::Theorem)
     @nospecialize t8637_a
     @nospecialize t8638_a
     @nospecialize t8639_a
-    @nospecialize t8640_a
     t8641_tryr = nothing
     try
         t8641_tryr = (((t8637_a))(t8639_a))(t8640_a)
@@ -649,31 +580,23 @@ function t8636_g(t8644_a)
     @nospecialize t8645_a
         return (t8646_a) -> begin
     @nospecialize t8646_a
-        return (t8647_a) -> begin
-    @nospecialize t8647_a
+        return (t8647_a::Theorem) -> begin
         return t8636_g(t8644_a, t8645_a, t8646_a, t8647_a)
 end
 end
 end
 end
 # source tactics.ml:218:0
-function t8648_g(t8649_a, t8650_a, t8651_a)
+function t8648_g(t8649_a, t8650_a, t8651_a::Theorem)
     @nospecialize t8649_a
     @nospecialize t8650_a
-    @nospecialize t8651_a
     t8652_ar = ((t8648_g))(t8649_a)
     t8653_ar = (((t8628_g))(t8649_a))(t8652_ar)
     return t8636_g(t8653_ar, t282_g, t8650_a, t8651_a)
 end
 function t8648_g(t8654_a)
     @nospecialize t8654_a
-    return (t8655_a) -> begin
-    @nospecialize t8655_a
-        return (t8656_a) -> begin
-    @nospecialize t8656_a
-        return t8648_g(t8654_a, t8655_a, t8656_a)
-end
-end
+    return Port._Bound3(t8648_g, t8654_a)
 end
 # source tactics.ml:221:0
 const t8657_g = let
@@ -713,20 +636,16 @@ const t8667_g = let
     t282_g
 end
 # source tactics.ml:229:0
-function t8668_g(t8669_a, t8670_a)
+function t8668_g(t8669_a, t8670_a::Theorem)
     @nospecialize t8669_a
-    @nospecialize t8670_a
     return ml_failwith("NO_THEN")
 end
 function t8668_g(t8671_a)
     @nospecialize t8671_a
-    return (t8672_a) -> begin
-    @nospecialize t8672_a
-        return t8668_g(t8671_a, t8672_a)
-end
+    return Port._Bound2(t8668_g, t8671_a)
 end
 # source tactics.ml:232:0
-function t8673_g(t8674_a)
+function t8673_g(t8674_a::PList)
     @nospecialize t8674_a
     return t450_g((t8675_a) -> begin
     @nospecialize t8675_a
@@ -737,7 +656,7 @@ end
 end, t8674_a, t8667_g)
 end
 # source tactics.ml:235:0
-function t8677_g(t8678_a)
+function t8677_g(t8678_a::PList)
     @nospecialize t8678_a
     return t476_g((t8679_a) -> begin
     @nospecialize t8679_a
@@ -748,15 +667,13 @@ end
 end, t8678_a)
 end
 # source tactics.ml:244:0
-function t8681_g(t8682_a, t8683_a, t8684_a)
-    @nospecialize t8682_a
-    @nospecialize t8683_a
+function t8681_g(t8682_a::String, t8683_a::Theorem, t8684_a::Tuple{PList, Term})
     @nospecialize t8684_a
     l8685_asl = getfield((t8684_a), 1)
     l8686_w = getfield((t8684_a), 2)
     return (t8330_g, PCons((PCons((t8682_a, t8683_a), l8685_asl), l8686_w), NIL), (t8687_a) -> begin
     @nospecialize t8687_a
-        return (t8688_a) -> begin
+        return (t8688_a::PList) -> begin
     @nospecialize t8688_a
             l8689_th = nothing
             if (((t8688_a) isa PCons) && ((getfield((t8688_a), :tail)) isa PNil))
@@ -769,29 +686,22 @@ function t8681_g(t8682_a, t8683_a, t8684_a)
 end
 end)
 end
-function t8681_g(t8691_a)
-    @nospecialize t8691_a
-    return (t8692_a) -> begin
-    @nospecialize t8692_a
-        return (t8693_a) -> begin
-    @nospecialize t8693_a
-        return t8681_g(t8691_a, t8692_a, t8693_a)
-end
-end
+function t8681_g(t8691_a::String)
+    return Port._Bound3(t8681_g, t8691_a)
 end
 # source tactics.ml:249:0
 const t8694_g = let
     ((t8681_g))("")
 end
 # source tactics.ml:255:0
-function t8695_g(t8696_a, t8697_a, t8698_a)
+function t8695_g(t8696_a, t8697_a::Term, t8698_a::Tuple{PList, Term})
     @nospecialize t8696_a
     @nospecialize t8697_a
     @nospecialize t8698_a
     l8701_g = t8698_a
     l8699_asl = getfield((t8698_a), 1)
     l8700_w = getfield((t8698_a), 2)
-    t8705_ar = t684_g((t8702_a) -> begin
+    t8705_ar = t684_g((t8702_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8702_a
         l8703_th = getfield((t8702_a), 2)
         t8704_ar = concl(l8703_th)
@@ -802,50 +712,30 @@ end, l8699_asl)
 end
 function t8695_g(t8707_a)
     @nospecialize t8707_a
-    return (t8708_a) -> begin
-    @nospecialize t8708_a
-        return (t8709_a) -> begin
-    @nospecialize t8709_a
-        return t8695_g(t8707_a, t8708_a, t8709_a)
-end
-end
+    return Port._Bound3(t8695_g, t8707_a)
 end
 # source tactics.ml:259:0
-function t8710_g(t8711_a, t8712_a)
+function t8710_g(t8711_a, t8712_a::Tuple{PList, Term})
     @nospecialize t8711_a
     @nospecialize t8712_a
-    t8713_m = nothing
-    t8714_md = false
-    if !t8714_md
-        l8716_th = nothing
-        l8715_asl = nothing
-        l8717_w = nothing
-        if ((getfield((t8712_a), 1)) isa PCons)
-            l8716_th = getfield((getfield((getfield((t8712_a), 1)), :head)), 2)
-            l8715_asl = getfield((getfield((t8712_a), 1)), :tail)
-            l8717_w = getfield((t8712_a), 2)
-            t8713_m = (((t8711_a))(l8716_th))((l8715_asl, l8717_w))
-            t8714_md = true
-        end
-    end
-    if !t8714_md
+    if ((getfield((t8712_a), 1)) isa PCons)
+        l8716_th = getfield((getfield((getfield((t8712_a), 1)), :head)), 2)
+        l8715_asl = getfield((getfield((t8712_a), 1)), :tail)
+        l8717_w = getfield((t8712_a), 2)
+        t8713_m = (((t8711_a))(l8716_th))((l8715_asl, l8717_w))
+    elseif (true)
         t8713_m = ml_failwith("POP_ASSUM: No assumption to pop")
-        t8714_md = true
-    end
-    if !t8714_md
+    else
         throw(Match_failure("_none_", 1, -1))
     end
     return t8713_m
 end
 function t8710_g(t8718_a)
     @nospecialize t8718_a
-    return (t8719_a) -> begin
-    @nospecialize t8719_a
-        return t8710_g(t8718_a, t8719_a)
-end
+    return Port._Bound2(t8710_g, t8718_a)
 end
 # source tactics.ml:264:0
-function t8720_g(t8721_a, t8722_a)
+function t8720_g(t8721_a, t8722_a::Tuple{PList, Term})
     @nospecialize t8721_a
     @nospecialize t8722_a
     l8723_asl = getfield((t8722_a), 1)
@@ -855,13 +745,10 @@ function t8720_g(t8721_a, t8722_a)
 end
 function t8720_g(t8726_a)
     @nospecialize t8726_a
-    return (t8727_a) -> begin
-    @nospecialize t8727_a
-        return t8720_g(t8726_a, t8727_a)
-end
+    return Port._Bound2(t8720_g, t8726_a)
 end
 # source tactics.ml:267:0
-function t8728_g(t8729_a, t8730_a)
+function t8728_g(t8729_a, t8730_a::Tuple{PList, Term})
     @nospecialize t8729_a
     @nospecialize t8730_a
     l8731_asl = getfield((t8730_a), 1)
@@ -871,10 +758,7 @@ function t8728_g(t8729_a, t8730_a)
 end
 function t8728_g(t8734_a)
     @nospecialize t8734_a
-    return (t8735_a) -> begin
-    @nospecialize t8735_a
-        return t8728_g(t8734_a, t8735_a)
-end
+    return Port._Bound2(t8728_g, t8734_a)
 end
 # source tactics.ml:270:0
 function t8736_g(t8737_a)
@@ -883,13 +767,13 @@ function t8736_g(t8737_a)
     return ((t8720_g))(t8738_ar)
 end
 # source tactics.ml:273:0
-function t8739_g(t8740_a, t8741_a)
+function t8739_g(t8740_a, t8741_a::Tuple{PList, Term})
     @nospecialize t8740_a
     @nospecialize t8741_a
     l8744_g = t8741_a
     l8742_asl = getfield((t8741_a), 1)
     l8743_w = getfield((t8741_a), 2)
-    return t695_g((t8745_a) -> begin
+    return t695_g((t8745_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8745_a
         l8746_th = getfield((t8745_a), 2)
     return (((t8740_a))(l8746_th))(l8744_g)
@@ -897,19 +781,16 @@ end, l8742_asl)
 end
 function t8739_g(t8747_a)
     @nospecialize t8747_a
-    return (t8748_a) -> begin
-    @nospecialize t8748_a
-        return t8739_g(t8747_a, t8748_a)
-end
+    return Port._Bound2(t8739_g, t8747_a)
 end
 # source tactics.ml:276:0
-function t8749_g(t8750_a, t8751_a)
+function t8749_g(t8750_a, t8751_a::Tuple{PList, Term})
     @nospecialize t8750_a
     @nospecialize t8751_a
     l8752_asl = getfield((t8751_a), 1)
     l8753_w = getfield((t8751_a), 2)
     t8754_ar = ((t374_g))(l8752_asl)
-    t8759_ar = t8592_g((t8755_a) -> begin
+    t8759_ar = t8592_g((t8755_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8755_a
         l8756_s = getfield((t8755_a), 1)
         l8757_th = getfield((t8755_a), 2)
@@ -922,14 +803,10 @@ end, t8754_ar)
 end
 function t8749_g(t8762_a)
     @nospecialize t8762_a
-    return (t8763_a) -> begin
-    @nospecialize t8763_a
-        return t8749_g(t8762_a, t8763_a)
-end
+    return Port._Bound2(t8749_g, t8762_a)
 end
 # source tactics.ml:285:0
-function t8764_g(t8765_a, t8766_a, t8767_a)
-    @nospecialize t8765_a
+function t8764_g(t8765_a::String, t8766_a, t8767_a::Tuple{PList, Term})
     @nospecialize t8766_a
     @nospecialize t8767_a
     l8770_gl = t8767_a
@@ -953,19 +830,11 @@ function t8764_g(t8765_a, t8766_a, t8767_a)
     l8775_th = t8771_tryr
     return (((t8766_a))(l8775_th))(l8770_gl)
 end
-function t8764_g(t8776_a)
-    @nospecialize t8776_a
-    return (t8777_a) -> begin
-    @nospecialize t8777_a
-        return (t8778_a) -> begin
-    @nospecialize t8778_a
-        return t8764_g(t8776_a, t8777_a, t8778_a)
-end
-end
+function t8764_g(t8776_a::String)
+    return Port._Bound3(t8764_g, t8776_a)
 end
 # source tactics.ml:291:0
-function t8779_g(t8780_a, t8781_a, t8782_a)
-    @nospecialize t8780_a
+function t8779_g(t8780_a::String, t8781_a, t8782_a::Tuple{PList, Term})
     @nospecialize t8781_a
     @nospecialize t8782_a
     l8783_asl = getfield((t8782_a), 1)
@@ -995,33 +864,24 @@ function t8779_g(t8780_a, t8781_a, t8782_a)
     l8796_asl_ = ml_append_list(l8793_asl1, t8795_ar)
     return (((t8781_a))(l8789_th))((l8796_asl_, l8784_w))
 end
-function t8779_g(t8797_a)
-    @nospecialize t8797_a
-    return (t8798_a) -> begin
-    @nospecialize t8798_a
-        return (t8799_a) -> begin
-    @nospecialize t8799_a
-        return t8779_g(t8797_a, t8798_a, t8799_a)
-end
-end
+function t8779_g(t8797_a::String)
+    return Port._Bound3(t8779_g, t8797_a)
 end
 # source tactics.ml:299:0
-function t8800_g(t8801_a)
+function t8800_g(t8801_a::Tuple{PList, Term})
     @nospecialize t8801_a
     l8802_asl = getfield((t8801_a), 1)
     l8803_g = getfield((t8801_a), 2)
     l8804_idx = ml_ref(0)
-    l8808_has = (t8805_a) -> begin
-    @nospecialize t8805_a
-    return t620_g((t8806_a) -> begin
+    l8808_has = (t8805_a::String) -> begin
+    return t620_g((t8806_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8806_a
             l8807_name_ = getfield((t8806_a), 1)
     return ml_eq(t8805_a, l8807_name_)
 end, l8802_asl)
 end
     t8809_cell = MLRef(nothing)
-    t8809_cell[] = (t8810_a) -> begin
-    @nospecialize t8810_a
+    t8809_cell[] = (t8810_a::Nothing) -> begin
         t8811_ar = ml_deref(l8804_idx)
         t8812_ar = ml_string_of_int(t8811_ar)
         l8813_n = ml_string_concat("H", t8812_ar)
@@ -1036,7 +896,7 @@ end
         end
     return t8817_ifr
 end
-    l8823_asl = (((t339_g))((t8818_a) -> begin
+    l8823_asl = (((t339_g))((t8818_a::Tuple{String, Theorem}) -> begin
     @nospecialize t8818_a
         l8819_name = getfield((t8818_a), 1)
         l8820_a = getfield((t8818_a), 2)
@@ -1052,7 +912,7 @@ end))(l8802_asl)
     return t8567_g((l8823_asl, l8803_g))
 end
 # source tactics.ml:319:0
-function t8824_g(t8825_a, t8826_a, t8827_a)
+function t8824_g(t8825_a, t8826_a::PList, t8827_a::Tuple{PList, Term})
     @nospecialize t8825_a
     @nospecialize t8826_a
     @nospecialize t8827_a
@@ -1065,17 +925,11 @@ function t8824_g(t8825_a, t8826_a, t8827_a)
 end
 function t8824_g(t8833_a)
     @nospecialize t8833_a
-    return (t8834_a) -> begin
-    @nospecialize t8834_a
-        return (t8835_a) -> begin
-    @nospecialize t8835_a
-        return t8824_g(t8833_a, t8834_a, t8835_a)
-end
-end
+    return Port._Bound3(t8824_g, t8833_a)
 end
 # source tactics.ml:322:0
 const t8836_g = let
-    l8842_ident = (t8837_a) -> begin
+    l8842_ident = (t8837_a::PList) -> begin
     @nospecialize t8837_a
         t8838_m = nothing
         t8839_md = false
@@ -1101,37 +955,32 @@ const t8836_g = let
     return t8838_m
 end
     l8843_parse_using = ((t4763_g))(l8842_ident)
-    l8850_HYP_LIST = (t8844_a) -> begin
+    l8850_HYP_LIST = (t8844_a, t8845_a::PList) -> begin
     @nospecialize t8844_a
-        return (t8845_a) -> begin
     @nospecialize t8845_a
-    return t463_g((t8846_a) -> begin
-    @nospecialize t8846_a
-                return (t8847_a) -> begin
+    return t463_g((t8846_a::String) -> begin
+            return (t8847_a) -> begin
     @nospecialize t8847_a
-                    return (t8848_a) -> begin
+                return (t8848_a::PList) -> begin
     @nospecialize t8848_a
-    return (((t8764_g))(t8846_a))((t8849_a) -> begin
-    @nospecialize t8849_a
+    return (((t8764_g))(t8846_a))((t8849_a::Theorem) -> begin
     return ((t8847_a))(PCons(t8849_a, t8848_a))
 end)
 end
 end
 end, t8845_a, t8844_a)
 end
-end
     (t8851_a) -> begin
     @nospecialize t8851_a
-        return (t8852_a) -> begin
-    @nospecialize t8852_a
+        return (t8852_a::String) -> begin
             t8853_ar = (((t4788_g))("Using pattern"))(l8843_parse_using)
             t8854_ar = (((t301_g))(t8853_ar))(t4916_g)
             t8855_lv = t301_g(t8854_ar, t926_g, t8852_a)
             l8856_l = getfield((t8855_lv), 1)
             l8857_rest = getfield((t8855_lv), 2)
             t8858_ifr = nothing
-            if (ml_eq(l8857_rest, NIL))
-                t8858_ifr = (((l8850_HYP_LIST))(t8851_a))(l8856_l)
+            if ((l8857_rest === NIL))
+                t8858_ifr = l8850_HYP_LIST(t8851_a, l8856_l)
             else
                 t8858_ifr = ml_failwith("Invalid using pattern")
             end
@@ -1141,11 +990,10 @@ end
 end
 # source tactics.ml:337:0
 const t8859_g = let
-    l8863_propagate_thm = (t8860_a) -> begin
-    @nospecialize t8860_a
+    l8863_propagate_thm = (t8860_a::Theorem) -> begin
         return (t8861_a) -> begin
     @nospecialize t8861_a
-            return (t8862_a) -> begin
+            return (t8862_a::PList) -> begin
     @nospecialize t8862_a
                 if ((t8862_a) isa PNil)
                 else
@@ -1155,9 +1003,8 @@ const t8859_g = let
 end
 end
 end
-    (t8864_a) -> begin
-    @nospecialize t8864_a
-        return (t8865_a) -> begin
+    (t8864_a::Theorem) -> begin
+        return (t8865_a::Tuple{PList, Term}) -> begin
     @nospecialize t8865_a
             l8866_asl = getfield((t8865_a), 1)
             l8867_w = getfield((t8865_a), 2)
@@ -1178,7 +1025,7 @@ const t8871_g = let
     l8872_t_tm = t5809_g("T")
     (t8873_a) -> begin
     @nospecialize t8873_a
-        return (t8874_a) -> begin
+        return (t8874_a::Tuple{PList, Term}) -> begin
     @nospecialize t8874_a
             l8877_g = t8874_a
             l8875_asl = getfield((t8874_a), 1)
@@ -1205,7 +1052,7 @@ const t8871_g = let
                         l8888_th_ = t5870_g(l8878_th)
                         t8886_ifr = (t8330_g, PCons((l8875_asl, l8883_r), NIL), (t8889_a) -> begin
     @nospecialize t8889_a
-                            return (t8890_a) -> begin
+                            return (t8890_a::PList) -> begin
     @nospecialize t8890_a
                                 l8891_th = nothing
                                 if (((t8890_a) isa PCons) && ((getfield((t8890_a), :tail)) isa PNil))
@@ -1227,7 +1074,7 @@ end
 end
 end
 # source tactics.ml:366:0
-function t8893_g(t8894_a)
+function t8893_g(t8894_a::Tuple{PList, Term})
     @nospecialize t8894_a
     l8897_g = t8894_a
     l8895_asl = getfield((t8894_a), 1)
@@ -1251,7 +1098,7 @@ function t8893_g(t8894_a)
     return t8898_tryr
 end
 # source tactics.ml:371:0
-function t8903_g(t8904_a)
+function t8903_g(t8904_a::Tuple{PList, Term})
     @nospecialize t8904_a
     l8905_asl = getfield((t8904_a), 1)
     l8906_w = getfield((t8904_a), 2)
@@ -1279,7 +1126,7 @@ function t8903_g(t8904_a)
         t8935_tp = PCons(t8934_c, NIL)
         t8907_tryr = (t8330_g, t8935_tp, (t8923_a) -> begin
     @nospecialize t8923_a
-            return (t8924_a) -> begin
+            return (t8924_a::PList) -> begin
     @nospecialize t8924_a
                 l8925_th = nothing
                 if (((t8924_a) isa PCons) && ((getfield((t8924_a), :tail)) isa PNil))
@@ -1308,7 +1155,7 @@ end)
     return t8907_tryr
 end
 # source tactics.ml:383:0
-function t8937_g(t8938_a)
+function t8937_g(t8938_a::Tuple{PList, Term})
     @nospecialize t8938_a
     l8939_asl = getfield((t8938_a), 1)
     l8940_gl = getfield((t8938_a), 2)
@@ -1331,7 +1178,7 @@ function t8937_g(t8938_a)
         t8961_tp = PCons(t8960_c, t8958_c)
         t8941_tryr = (t8330_g, t8961_tp, (t8952_a) -> begin
     @nospecialize t8952_a
-            return (t8953_a) -> begin
+            return (t8953_a::PList) -> begin
     @nospecialize t8953_a
                 l8955_th1 = nothing
                 l8954_th2 = nothing
@@ -1424,14 +1271,12 @@ const t8975_g = let
 end
 end
 # source tactics.ml:404:0
-function t8981_g(t8982_a)
-    @nospecialize t8982_a
+function t8981_g(t8982_a::Theorem)
     t8983_ar = ((t6340_g))(PCons(t8982_a, NIL))
     return ((t8871_g))(t8983_ar)
 end
 # source tactics.ml:407:0
-function t8984_g(t8985_a)
-    @nospecialize t8985_a
+function t8984_g(t8985_a::Theorem)
     t8986_ar = t6379_g(PCons(t8985_a, NIL))
     t8987_ar = ((t8749_g))(t8986_ar)
     t8988_ar = t8981_g(t8985_a)
@@ -1443,8 +1288,7 @@ const t8989_g = let
     ((t8871_g))(t8990_ar)
 end
 # source tactics.ml:416:0
-function t8991_g(t8992_a)
-    @nospecialize t8992_a
+function t8991_g(t8992_a::Theorem)
     t8993_tryr = nothing
     try
         t8995_lv = dest_thm(t8992_a)
@@ -1520,7 +1364,7 @@ end
 # source tactics.ml:432:0
 const t9020_g = let
     l9021_f_tm = t5809_g("F")
-    (t9022_a) -> begin
+    (t9022_a::Tuple{PList, Term}) -> begin
     @nospecialize t9022_a
         l9023_asl = getfield((t9022_a), 1)
         l9024_w = getfield((t9022_a), 2)
@@ -1532,7 +1376,7 @@ const t9020_g = let
             l9030_th1 = ASSUME(l9028_ant)
             t9025_tryr = (t8330_g, PCons((PCons(("", l9030_th1), l9023_asl), l9029_c), NIL), (t9031_a) -> begin
     @nospecialize t9031_a
-                return (t9032_a) -> begin
+                return (t9032_a::PList) -> begin
     @nospecialize t9032_a
                     l9033_th = nothing
                     if (((t9032_a) isa PCons) && ((getfield((t9032_a), :tail)) isa PNil))
@@ -1555,7 +1399,7 @@ end)
                         l9039_th1 = ASSUME(l9038_ant)
                         t9036_tryr = (t8330_g, PCons((PCons(("", l9039_th1), l9023_asl), l9021_f_tm), NIL), (t9040_a) -> begin
     @nospecialize t9040_a
-                            return (t9041_a) -> begin
+                            return (t9041_a::PList) -> begin
     @nospecialize t9041_a
                                 l9042_th = nothing
                                 if (((t9041_a) isa PCons) && ((getfield((t9041_a), :tail)) isa PNil))
@@ -1589,8 +1433,7 @@ end)
 end
 end
 # source tactics.ml:446:0
-function t9046_g(t9047_a, t9048_a)
-    @nospecialize t9047_a
+function t9046_g(t9047_a::Theorem, t9048_a::Tuple{PList, Term})
     @nospecialize t9048_a
     l9049_asl = getfield((t9048_a), 1)
     l9050_w = getfield((t9048_a), 2)
@@ -1601,7 +1444,7 @@ function t9046_g(t9047_a, t9048_a)
     t9059_tp = PCons(t9058_c, NIL)
     return (t8330_g, t9059_tp, (t9051_a) -> begin
     @nospecialize t9051_a
-        return (t9052_a) -> begin
+        return (t9052_a::PList) -> begin
     @nospecialize t9052_a
             l9053_th = nothing
             if (((t9052_a) isa PCons) && ((getfield((t9052_a), :tail)) isa PNil))
@@ -1614,15 +1457,11 @@ function t9046_g(t9047_a, t9048_a)
 end
 end)
 end
-function t9046_g(t9060_a)
-    @nospecialize t9060_a
-    return (t9061_a) -> begin
-    @nospecialize t9061_a
-        return t9046_g(t9060_a, t9061_a)
-end
+function t9046_g(t9060_a::Theorem)
+    return Port._Bound2(t9046_g, t9060_a)
 end
 # source tactics.ml:451:0
-function t9062_g(t9063_a)
+function t9062_g(t9063_a::Tuple{PList, Term})
     @nospecialize t9063_a
     l9064_asl = getfield((t9063_a), 1)
     l9065_w = getfield((t9063_a), 2)
@@ -1639,7 +1478,7 @@ function t9062_g(t9063_a)
         t9080_tp = PCons(t9079_c, t9077_c)
         t9066_tryr = (t8330_g, t9080_tp, (t9071_a) -> begin
     @nospecialize t9071_a
-            return (t9072_a) -> begin
+            return (t9072_a::PList) -> begin
     @nospecialize t9072_a
                 l9074_th1 = nothing
                 l9073_th2 = nothing
@@ -1666,14 +1505,14 @@ end)
     return t9066_tryr
 end
 # source tactics.ml:458:0
-function t9082_g(t9083_a, t9084_a)
+function t9082_g(t9083_a::Term, t9084_a::Tuple{PList, Term})
     @nospecialize t9083_a
     @nospecialize t9084_a
     l9085_asl = getfield((t9084_a), 1)
     l9086_w = getfield((t9084_a), 2)
     t9087_tryr = nothing
     try
-        t9092_lv = t710_g((t9089_a) -> begin
+        t9092_lv = t710_g((t9089_a::Tuple{String, Theorem}) -> begin
     @nospecialize t9089_a
             l9090_asm = getfield((t9089_a), 2)
             t9091_ar = concl(l9090_asm)
@@ -1687,7 +1526,7 @@ end, l9085_asl)
         t9102_tp = PCons(t9101_c, NIL)
         t9087_tryr = (t8330_g, t9102_tp, (t9096_a) -> begin
     @nospecialize t9096_a
-            return (t9097_a) -> begin
+            return (t9097_a::PList) -> begin
     @nospecialize t9097_a
                 l9098_th = nothing
                 if (((t9097_a) isa PCons) && ((getfield((t9097_a), :tail)) isa PNil))
@@ -1712,15 +1551,12 @@ end)
     end
     return t9087_tryr
 end
-function t9082_g(t9104_a)
+function t9082_g(t9104_a::Term)
     @nospecialize t9104_a
-    return (t9105_a) -> begin
-    @nospecialize t9105_a
-        return t9082_g(t9104_a, t9105_a)
-end
+    return Port._Bound2(t9082_g, t9104_a)
 end
 # source tactics.ml:466:0
-function t9106_g(t9107_a, t9108_a)
+function t9106_g(t9107_a::Tuple{Term, Term}, t9108_a::Tuple{PList, Term})
     @nospecialize t9107_a
     @nospecialize t9108_a
     l9109_t = getfield((t9107_a), 1)
@@ -1736,7 +1572,7 @@ function t9106_g(t9107_a, t9108_a)
         t9123_tp = PCons(t9122_c, NIL)
         t9113_tryr = (t8330_g, t9123_tp, (t9115_a) -> begin
     @nospecialize t9115_a
-            return (t9116_a) -> begin
+            return (t9116_a::PList) -> begin
     @nospecialize t9116_a
                 l9117_th = nothing
                 if (((t9116_a) isa PCons) && ((getfield((t9116_a), :tail)) isa PNil))
@@ -1761,47 +1597,39 @@ end)
     end
     return t9113_tryr
 end
-function t9106_g(t9125_a)
+function t9106_g(t9125_a::Tuple{Term, Term})
     @nospecialize t9125_a
-    return (t9126_a) -> begin
-    @nospecialize t9126_a
-        return t9106_g(t9125_a, t9126_a)
-end
+    return Port._Bound2(t9106_g, t9125_a)
 end
 # source tactics.ml:472:0
 const t9127_initres = let
-    l9140_tactic_type_compatibility_check = (t9128_a) -> begin
-    @nospecialize t9128_a
-        return (t9129_a) -> begin
+    l9140_tactic_type_compatibility_check = (t9128_a::String, t9129_a::Term, t9130_a::Term) -> begin
     @nospecialize t9129_a
-            return (t9130_a) -> begin
     @nospecialize t9130_a
-                l9131_et = type_of(t9129_a)
-                l9132_gt = type_of(t9130_a)
-                t9133_ifr = nothing
-                if (ml_eq(l9131_et, l9132_gt))
-                    t9133_ifr = nothing
-                else
-                    t9134_ar = ((t4040_g))(l9132_gt)
-                    t9135_ar = ml_string_concat(" but got :", t9134_ar)
-                    t9136_ar = ((t4040_g))(l9131_et)
-                    t9137_ar = ml_string_concat(t9136_ar, t9135_ar)
-                    t9138_ar = ml_string_concat(": expected type :", t9137_ar)
-                    t9139_ar = ml_string_concat(t9128_a, t9138_ar)
-                    t9133_ifr = ml_failwith(t9139_ar)
-                end
+        l9131_et = type_of(t9129_a)
+        l9132_gt = type_of(t9130_a)
+        t9133_ifr = nothing
+        if (ml_eq(l9131_et, l9132_gt))
+            t9133_ifr = nothing
+        else
+            t9134_ar = ((t4040_g))(l9132_gt)
+            t9135_ar = ml_string_concat(" but got :", t9134_ar)
+            t9136_ar = ((t4040_g))(l9131_et)
+            t9137_ar = ml_string_concat(t9136_ar, t9135_ar)
+            t9138_ar = ml_string_concat(": expected type :", t9137_ar)
+            t9139_ar = ml_string_concat(t9128_a, t9138_ar)
+            t9133_ifr = ml_failwith(t9139_ar)
+        end
     return t9133_ifr
 end
-end
-end
-    l9168_X_GEN_TAC = (t9141_a) -> begin
+    l9168_X_GEN_TAC = (t9141_a::Term) -> begin
     @nospecialize t9141_a
         t9142_ar = is_var(t9141_a)
         t9143_ifr = nothing
         if (ml_not(t9142_ar))
             t9143_ifr = ml_failwith("X_GEN_TAC: not a variable")
         else
-            t9143_ifr = (t9144_a) -> begin
+            t9143_ifr = (t9144_a::Tuple{PList, Term}) -> begin
     @nospecialize t9144_a
                 l9145_asl = getfield((t9144_a), 1)
                 l9146_w = getfield((t9144_a), 2)
@@ -1822,7 +1650,7 @@ end
                 t9150_lv = t9147_tryr
                 l9151_x = getfield((t9150_lv), 1)
                 l9152_bod = getfield((t9150_lv), 2)
-                t9153_d = ((((l9140_tactic_type_compatibility_check))("X_GEN_TAC"))(l9151_x))(t9141_a)
+                t9153_d = l9140_tactic_type_compatibility_check("X_GEN_TAC", l9151_x, t9141_a)
                 t9154_ar = frees(l9146_w)
                 t9155_ar = (((t301_g))(t783_g))(t2020_g)
                 t9156_ar = (((t301_g))(t9155_ar))(ml_snd)
@@ -1838,7 +1666,7 @@ end
                     t9167_tp = PCons(t9166_c, NIL)
                     t9158_ifr = (t8330_g, t9167_tp, (t9161_a) -> begin
     @nospecialize t9161_a
-                        return (t9162_a) -> begin
+                        return (t9162_a::PList) -> begin
     @nospecialize t9162_a
                             l9163_th = nothing
                             if (((t9162_a) isa PCons) && ((getfield((t9162_a), :tail)) isa PNil))
@@ -1856,10 +1684,9 @@ end
         end
     return t9143_ifr
 end
-    l9196_X_CHOOSE_TAC = (t9169_a) -> begin
+    l9196_X_CHOOSE_TAC = (t9169_a::Term) -> begin
     @nospecialize t9169_a
-        return (t9170_a) -> begin
-    @nospecialize t9170_a
+        return (t9170_a::Theorem) -> begin
             l9171_xtm = concl(t9170_a)
             t9172_tryr = nothing
             try
@@ -1878,10 +1705,10 @@ end
             t9175_lv = t9172_tryr
             l9176_x = getfield((t9175_lv), 1)
             l9177_bod = getfield((t9175_lv), 2)
-            t9178_d = ((((l9140_tactic_type_compatibility_check))("X_CHOOSE_TAC"))(l9176_x))(t9169_a)
+            t9178_d = l9140_tactic_type_compatibility_check("X_CHOOSE_TAC", l9176_x, t9169_a)
             l9179_pat = vsubst(PCons((t9169_a, l9176_x), NIL), l9177_bod)
             l9180_xth_ = ASSUME(l9179_pat)
-    return (t9181_a) -> begin
+    return (t9181_a::Tuple{PList, Term}) -> begin
     @nospecialize t9181_a
                 l9182_asl = getfield((t9181_a), 1)
                 l9183_w = getfield((t9181_a), 2)
@@ -1897,7 +1724,7 @@ end
                 else
                     t9190_ifr = (t8330_g, PCons((PCons(("", l9180_xth_), l9182_asl), l9183_w), NIL), (t9191_a) -> begin
     @nospecialize t9191_a
-                        return (t9192_a) -> begin
+                        return (t9192_a::PList) -> begin
     @nospecialize t9192_a
                             l9193_th = nothing
                             if (((t9192_a) isa PCons) && ((getfield((t9192_a), :tail)) isa PNil))
@@ -1915,9 +1742,9 @@ end)
 end
 end
 end
-    l9217_EXISTS_TAC = (t9197_a) -> begin
+    l9217_EXISTS_TAC = (t9197_a::Term) -> begin
     @nospecialize t9197_a
-        return (t9198_a) -> begin
+        return (t9198_a::Tuple{Any, Term}) -> begin
     @nospecialize t9198_a
             l9199_asl = getfield((t9198_a), 1)
             l9200_w = getfield((t9198_a), 2)
@@ -1938,13 +1765,13 @@ end
             t9204_lv = t9201_tryr
             l9205_v = getfield((t9204_lv), 1)
             l9206_bod = getfield((t9204_lv), 2)
-            t9207_d = ((((l9140_tactic_type_compatibility_check))("EXISTS_TAC"))(l9205_v))(t9197_a)
+            t9207_d = l9140_tactic_type_compatibility_check("EXISTS_TAC", l9205_v, t9197_a)
             t9214_tp = vsubst(PCons((t9197_a, l9205_v), NIL), l9206_bod)
             t9215_c = (l9199_asl, t9214_tp)
             t9216_tp = PCons(t9215_c, NIL)
     return (t8330_g, t9216_tp, (t9208_a) -> begin
     @nospecialize t9208_a
-                return (t9209_a) -> begin
+                return (t9209_a::PList) -> begin
     @nospecialize t9209_a
                     l9210_th = nothing
                     if (((t9209_a) isa PCons) && ((getfield((t9209_a), :tail)) isa PNil))
@@ -1970,7 +1797,7 @@ const t9222_g = getfield(t9127_initres, 1)
 const t9223_g = getfield(t9127_initres, 2)
 const t9224_g = getfield(t9127_initres, 3)
 # source tactics.ml:518:0
-function t9225_g(t9226_a)
+function t9225_g(t9226_a::Tuple{PList, Term})
     @nospecialize t9226_a
     l9227_asl = getfield((t9226_a), 1)
     l9228_w = getfield((t9226_a), 2)
@@ -1991,7 +1818,7 @@ function t9225_g(t9226_a)
         t9247_tp = PCons(t9246_c, NIL)
         t9229_tryr = (t8330_g, t9247_tp, (t9241_a) -> begin
     @nospecialize t9241_a
-            return (t9242_a) -> begin
+            return (t9242_a::PList) -> begin
     @nospecialize t9242_a
                 l9243_th = nothing
                 if (((t9242_a) isa PCons) && ((getfield((t9242_a), :tail)) isa PNil))
@@ -2017,14 +1844,13 @@ end)
     return t9229_tryr
 end
 # source tactics.ml:528:0
-function t9249_g(t9250_a)
-    @nospecialize t9250_a
+function t9249_g(t9250_a::Theorem)
     t9251_tryr = nothing
     try
         t9253_ar = concl(t9250_a)
         t9254_ar = ((t2148_g))(t9253_ar)
         l9255_x = ml_fst(t9254_ar)
-        t9251_tryr = (t9256_a) -> begin
+        t9251_tryr = (t9256_a::Tuple{PList, Term}) -> begin
     @nospecialize t9256_a
             l9257_asl = getfield((t9256_a), 1)
             l9258_w = getfield((t9256_a), 2)
@@ -2051,7 +1877,7 @@ end
     return t9251_tryr
 end
 # source tactics.ml:538:0
-function t9267_g(t9268_a)
+function t9267_g(t9268_a::Tuple{PList, Term})
     @nospecialize t9268_a
     l9269_asl = getfield((t9268_a), 1)
     l9270_w = getfield((t9268_a), 2)
@@ -2062,7 +1888,7 @@ function t9267_g(t9268_a)
         l9275_r = getfield((t9273_lv), 2)
         t9271_tryr = (t8330_g, PCons((l9269_asl, l9274_l), PCons((l9269_asl, l9275_r), NIL)), (t9276_a) -> begin
     @nospecialize t9276_a
-            return (t9277_a) -> begin
+            return (t9277_a::PList) -> begin
     @nospecialize t9277_a
                 l9279_th1 = nothing
                 l9278_th2 = nothing
@@ -2089,7 +1915,7 @@ end)
     return t9271_tryr
 end
 # source tactics.ml:544:0
-function t9281_g(t9282_a)
+function t9281_g(t9282_a::Tuple{PList, Term})
     @nospecialize t9282_a
     l9283_asl = getfield((t9282_a), 1)
     l9284_w = getfield((t9282_a), 2)
@@ -2100,7 +1926,7 @@ function t9281_g(t9282_a)
         l9289_r = getfield((t9287_lv), 2)
         t9285_tryr = (t8330_g, PCons((l9283_asl, l9288_l), NIL), (t9290_a) -> begin
     @nospecialize t9290_a
-            return (t9291_a) -> begin
+            return (t9291_a::PList) -> begin
     @nospecialize t9291_a
                 l9292_th = nothing
                 if (((t9291_a) isa PCons) && ((getfield((t9291_a), :tail)) isa PNil))
@@ -2126,7 +1952,7 @@ end)
     return t9285_tryr
 end
 # source tactics.ml:550:0
-function t9295_g(t9296_a)
+function t9295_g(t9296_a::Tuple{PList, Term})
     @nospecialize t9296_a
     l9297_asl = getfield((t9296_a), 1)
     l9298_w = getfield((t9296_a), 2)
@@ -2137,7 +1963,7 @@ function t9295_g(t9296_a)
         l9303_r = getfield((t9301_lv), 2)
         t9299_tryr = (t8330_g, PCons((l9297_asl, l9303_r), NIL), (t9304_a) -> begin
     @nospecialize t9304_a
-            return (t9305_a) -> begin
+            return (t9305_a::PList) -> begin
     @nospecialize t9305_a
                 l9306_th = nothing
                 if (((t9305_a) isa PCons) && ((getfield((t9305_a), :tail)) isa PNil))
@@ -2163,8 +1989,7 @@ end)
     return t9299_tryr
 end
 # source tactics.ml:556:0
-function t9309_g(t9310_a)
-    @nospecialize t9310_a
+function t9309_g(t9310_a::Theorem)
     t9311_tryr = nothing
     try
         l9313_dtm = concl(t9310_a)
@@ -2173,13 +1998,13 @@ function t9309_g(t9310_a)
         l9316_r = getfield((t9314_lv), 2)
         l9317_thl = ASSUME(l9315_l)
         l9318_thr = ASSUME(l9316_r)
-        t9311_tryr = (t9319_a) -> begin
+        t9311_tryr = (t9319_a::Tuple{PList, Term}) -> begin
     @nospecialize t9319_a
             l9320_asl = getfield((t9319_a), 1)
             l9321_w = getfield((t9319_a), 2)
     return (t8330_g, PCons((PCons(("", l9317_thl), l9320_asl), l9321_w), PCons((PCons(("", l9318_thr), l9320_asl), l9321_w), NIL)), (t9322_a) -> begin
     @nospecialize t9322_a
-                return (t9323_a) -> begin
+                return (t9323_a::PList) -> begin
     @nospecialize t9323_a
                     l9325_th1 = nothing
                     l9324_th2 = nothing
@@ -2209,11 +2034,10 @@ end
 end
 # source tactics.ml:567:0
 const t9328_g = let
-    l9332_propagate_thm = (t9329_a) -> begin
-    @nospecialize t9329_a
+    l9332_propagate_thm = (t9329_a::Theorem) -> begin
         return (t9330_a) -> begin
     @nospecialize t9330_a
-            return (t9331_a) -> begin
+            return (t9331_a::PList) -> begin
     @nospecialize t9331_a
                 if ((t9331_a) isa PNil)
                 else
@@ -2223,9 +2047,8 @@ const t9328_g = let
 end
 end
 end
-    (t9333_a) -> begin
-    @nospecialize t9333_a
-        return (t9334_a) -> begin
+    (t9333_a::Theorem) -> begin
+        return (t9334_a::Tuple{PList, Term}) -> begin
     @nospecialize t9334_a
             l9335_asl = getfield((t9334_a), 1)
             l9336_w = getfield((t9334_a), 2)
@@ -2251,11 +2074,10 @@ end
 end
 # source tactics.ml:574:0
 const t9342_g = let
-    l9346_propagate_thm = (t9343_a) -> begin
-    @nospecialize t9343_a
+    l9346_propagate_thm = (t9343_a::Theorem) -> begin
         return (t9344_a) -> begin
     @nospecialize t9344_a
-            return (t9345_a) -> begin
+            return (t9345_a::PList) -> begin
     @nospecialize t9345_a
                 if ((t9345_a) isa PNil)
                 else
@@ -2265,9 +2087,8 @@ const t9342_g = let
 end
 end
 end
-    l9356_rawtac = (t9347_a) -> begin
-    @nospecialize t9347_a
-        return (t9348_a) -> begin
+    l9356_rawtac = (t9347_a::Theorem) -> begin
+        return (t9348_a::Tuple{Any, Term}) -> begin
     @nospecialize t9348_a
             l9349_asl = getfield((t9348_a), 1)
             l9350_w = getfield((t9348_a), 2)
@@ -2290,16 +2111,14 @@ end
     return t9351_tryr
 end
 end
-    (t9357_a) -> begin
-    @nospecialize t9357_a
+    (t9357_a::Theorem) -> begin
         t9358_ar = ((l9356_rawtac))(t9357_a)
         t9359_ar = ((t8574_g))(t9225_g)
     return (((t8548_g))(t9359_ar))(t9358_ar)
 end
 end
 # source tactics.ml:582:0
-function t9360_g(t9361_a)
-    @nospecialize t9361_a
+function t9360_g(t9361_a::Theorem)
     t9362_tryr = nothing
     try
         l9364_tm = concl(t9361_a)
@@ -2312,7 +2131,7 @@ function t9360_g(t9361_a)
         t9371_ar = ASSUME(l9364_tm)
         l9372_th1 = t6823_g(l9366_avs, t9371_ar)
         l9373_th2 = t6678_g(l9372_th1)
-        l9378_evs = t640_g((t9374_a) -> begin
+        l9378_evs = t640_g((t9374_a::Term) -> begin
     @nospecialize t9374_a
             t9375_bl = vfree_in(t9374_a, l9369_ant)
             t9376_br = false
@@ -2345,7 +2164,7 @@ end, l9366_avs)
     l9388_sth = t9362_tryr
     t9389_ar = (((t301_g))(ml_snd))(t2143_g)
     l9390_match_fun = (((t8158_g))(t9389_ar))(l9388_sth)
-    return (t9391_a) -> begin
+    return (t9391_a::Tuple{PList, Term}) -> begin
     @nospecialize t9391_a
         l9392_asl = getfield((t9391_a), 1)
         l9393_w = getfield((t9391_a), 2)
@@ -2357,7 +2176,7 @@ end, l9366_avs)
             l9399_lant = ml_fst(t9398_ar)
             t9394_tryr = (t8330_g, PCons((l9392_asl, l9399_lant), NIL), (t9400_a) -> begin
     @nospecialize t9400_a
-                return (t9401_a) -> begin
+                return (t9401_a::PList) -> begin
     @nospecialize t9401_a
                     l9402_th = nothing
                     if (((t9401_a) isa PCons) && ((getfield((t9401_a), :tail)) isa PNil))
@@ -2384,8 +2203,7 @@ end)
 end
 end
 # source tactics.ml:603:0
-function t9405_g(t9406_a)
-    @nospecialize t9406_a
+function t9405_g(t9406_a::Theorem)
     t9407_ar = concl(t9406_a)
     t9408_ar = ((t2146_g))(t9407_ar)
     l9409_ctm = ml_snd(t9408_ar)
@@ -2396,9 +2214,9 @@ function t9405_g(t9406_a)
     l9414_x = ((t5817_g))(l9412_cl)
     l9415_y = rand(l9412_cl)
     l9416_z = rand(l9413_cr)
-    return (t9417_a) -> begin
+    return (t9417_a::Term) -> begin
     @nospecialize t9417_a
-        return (t9418_a) -> begin
+        return (t9418_a::Tuple{PList, Term}) -> begin
     @nospecialize t9418_a
             l9421_gl = t9418_a
             l9419_asl = getfield((t9418_a), 1)
@@ -2420,10 +2238,9 @@ end
 end
 end
 # source tactics.ml:620:0
-function t9434_g(t9435_a, t9436_a, t9437_a)
+function t9434_g(t9435_a, t9436_a, t9437_a::Theorem)
     @nospecialize t9435_a
     @nospecialize t9436_a
-    @nospecialize t9437_a
     t9438_ar = concl(t9437_a)
     t9439_lv = ((t2140_g))(t9438_ar)
     l9440_c1 = getfield((t9439_lv), 1)
@@ -2440,7 +2257,7 @@ function t9434_g(t9435_a, t9436_a, t9437_a)
         l9450_jfn = getfield((t9447_lv), 3)
         l9459_jfn_ = (t9451_a) -> begin
     @nospecialize t9451_a
-            return (t9452_a) -> begin
+            return (t9452_a::PList) -> begin
     @nospecialize t9452_a
                 t9453_ar = t7505_g(t9451_a, t9437_a)
                 t9454_lv = t6602_g(t9453_ar)
@@ -2456,23 +2273,16 @@ end
 end
 function t9434_g(t9460_a)
     @nospecialize t9460_a
-    return (t9461_a) -> begin
-    @nospecialize t9461_a
-        return (t9462_a) -> begin
-    @nospecialize t9462_a
-        return t9434_g(t9460_a, t9461_a, t9462_a)
-end
-end
+    return Port._Bound3(t9434_g, t9460_a)
 end
 # source tactics.ml:629:0
 const t9463_g = let
     ((t296_g))(t9434_g)
 end
 # source tactics.ml:632:0
-function t9464_g(t9465_a, t9466_a, t9467_a)
+function t9464_g(t9465_a, t9466_a, t9467_a::Theorem)
     @nospecialize t9465_a
     @nospecialize t9466_a
-    @nospecialize t9467_a
     t9468_c = ((t8710_g))(t9466_a)
     t9469_c = PCons(t9468_c, NIL)
     t9470_c = ((t8710_g))(t9465_a)
@@ -2482,13 +2292,7 @@ function t9464_g(t9465_a, t9466_a, t9467_a)
 end
 function t9464_g(t9473_a)
     @nospecialize t9473_a
-    return (t9474_a) -> begin
-    @nospecialize t9474_a
-        return (t9475_a) -> begin
-    @nospecialize t9475_a
-        return t9464_g(t9473_a, t9474_a, t9475_a)
-end
-end
+    return Port._Bound3(t9464_g, t9473_a)
 end
 # source tactics.ml:636:0
 const t9476_g = let
@@ -2501,56 +2305,43 @@ function t9477_g(t9478_a)
     return (((t8548_g))(t9020_g))(t9479_ar)
 end
 # source tactics.ml:642:0
-function t9480_g(t9481_a, t9482_a, t9483_a)
+function t9480_g(t9481_a::Term, t9482_a, t9483_a::Theorem)
     @nospecialize t9481_a
     @nospecialize t9482_a
-    @nospecialize t9483_a
     t9484_ar = ((t8710_g))(t9482_a)
     t9485_ar = (((t9223_g))(t9481_a))(t9483_a)
     return (((t8548_g))(t9485_ar))(t9484_ar)
 end
-function t9480_g(t9486_a)
+function t9480_g(t9486_a::Term)
     @nospecialize t9486_a
-    return (t9487_a) -> begin
-    @nospecialize t9487_a
-        return (t9488_a) -> begin
-    @nospecialize t9488_a
-        return t9480_g(t9486_a, t9487_a, t9488_a)
-end
-end
+    return Port._Bound3(t9480_g, t9486_a)
 end
 # source tactics.ml:645:0
-function t9489_g(t9490_a, t9491_a)
+function t9489_g(t9490_a, t9491_a::Theorem)
     @nospecialize t9490_a
-    @nospecialize t9491_a
     t9492_ar = ((t8710_g))(t9490_a)
     t9493_ar = t9249_g(t9491_a)
     return (((t8548_g))(t9493_ar))(t9492_ar)
 end
 function t9489_g(t9494_a)
     @nospecialize t9494_a
-    return (t9495_a) -> begin
-    @nospecialize t9495_a
-        return t9489_g(t9494_a, t9495_a)
-end
+    return Port._Bound2(t9489_g, t9494_a)
 end
 # source tactics.ml:652:0
 const t9496_g = let
     t8677_g(PCons(t9463_g, PCons(t9476_g, PCons(t9489_g, NIL))))
 end
 # source tactics.ml:655:0
-function t9497_g(t9498_a, t9499_a)
+function t9497_g(t9498_a, t9499_a::Theorem)
     @nospecialize t9498_a
-    @nospecialize t9499_a
-    return ((t8720_g))((t9500_a) -> begin
+    return ((t8720_g))((t9500_a::PList) -> begin
     @nospecialize t9500_a
-        l9503_tacs = t669_g((t9501_a) -> begin
-    @nospecialize t9501_a
+        l9503_tacs = t669_g((t9501_a::Theorem) -> begin
             t9502_ar = (((t8160_g))(t9501_a))(t9499_a)
     return ((t9498_a))(t9502_ar)
 end, t9500_a)
         t9504_ifr = nothing
-        if (ml_eq(l9503_tacs, NIL))
+        if ((l9503_tacs === NIL))
             t9504_ifr = ml_failwith("IMP_RES_THEN")
         else
             t9504_ifr = t8581_g(l9503_tacs)
@@ -2560,24 +2351,19 @@ end)
 end
 function t9497_g(t9505_a)
     @nospecialize t9505_a
-    return (t9506_a) -> begin
-    @nospecialize t9506_a
-        return t9497_g(t9505_a, t9506_a)
-end
+    return Port._Bound2(t9497_g, t9505_a)
 end
 # source tactics.ml:663:0
-function t9507_g(t9508_a, t9509_a)
+function t9507_g(t9508_a, t9509_a::Theorem)
     @nospecialize t9508_a
-    @nospecialize t9509_a
-    return ((t8720_g))((t9510_a) -> begin
+    return ((t8720_g))((t9510_a::PList) -> begin
     @nospecialize t9510_a
-        l9513_tacs = t669_g((t9511_a) -> begin
-    @nospecialize t9511_a
+        l9513_tacs = t669_g((t9511_a::Theorem) -> begin
             t9512_ar = (((t8160_g))(t9509_a))(t9511_a)
     return ((t9508_a))(t9512_ar)
 end, t9510_a)
         t9514_ifr = nothing
-        if (ml_eq(l9513_tacs, NIL))
+        if ((l9513_tacs === NIL))
             t9514_ifr = ml_failwith("IMP_RES_THEN")
         else
             t9514_ifr = t8581_g(l9513_tacs)
@@ -2587,23 +2373,19 @@ end)
 end
 function t9507_g(t9515_a)
     @nospecialize t9515_a
-    return (t9516_a) -> begin
-    @nospecialize t9516_a
-        return t9507_g(t9515_a, t9516_a)
-end
+    return Port._Bound2(t9507_g, t9515_a)
 end
 # source tactics.ml:671:0
 const t9517_g = let
-    l9528_DISCARD_TAC = (t9518_a) -> begin
-    @nospecialize t9518_a
+    l9528_DISCARD_TAC = (t9518_a::Theorem) -> begin
         l9519_tm = concl(t9518_a)
-    return (t9520_a) -> begin
+    return (t9520_a::Tuple{PList, Term}) -> begin
     @nospecialize t9520_a
             l9523_g = t9520_a
             l9521_asl = getfield((t9520_a), 1)
             l9522_w = getfield((t9520_a), 2)
             t9527_ifr = nothing
-            if (t620_g((t9524_a) -> begin
+            if (t620_g((t9524_a::Tuple{String, Theorem}) -> begin
     @nospecialize t9524_a
                 t9525_ar = ml_snd(t9524_a)
                 t9526_ar = concl(t9525_ar)
@@ -2616,8 +2398,7 @@ end, l9521_asl))
     return t9527_ifr
 end
 end
-    (((t8648_g))(t9496_g))((t9529_a) -> begin
-    @nospecialize t9529_a
+    (((t8648_g))(t9496_g))((t9529_a::Theorem) -> begin
         t9530_c = ((t8694_g))(t9529_a)
         t9531_c = PCons(t9530_c, NIL)
         t9532_c = ((l9528_DISCARD_TAC))(t9529_a)
@@ -2636,8 +2417,7 @@ function t9538_g(t9539_a)
 end
 # source tactics.ml:683:0
 const t9540_g = let
-    t9538_g((t9541_a) -> begin
-    @nospecialize t9541_a
+    t9538_g((t9541_a::Theorem) -> begin
         t9542_ar = ((t8694_g))(t9541_a)
         t9543_ar = t8981_g(t9541_a)
     return (((t8551_g))(t9543_ar))(t9542_ar)
@@ -2672,13 +2452,13 @@ function t9550_g(t9551_a)
     return t9552_tryr
 end
 # source tactics.ml:693:0
-function t9555_g(t9556_a, t9557_a, t9558_a)
+function t9555_g(t9556_a::Term, t9557_a, t9558_a::Tuple{PList, Term})
     @nospecialize t9556_a
     @nospecialize t9557_a
     @nospecialize t9558_a
     l9559_asl = getfield((t9558_a), 1)
     l9560_w = getfield((t9558_a), 2)
-    t9564_lv = t710_g((t9561_a) -> begin
+    t9564_lv = t710_g((t9561_a::Tuple{String, Theorem}) -> begin
     @nospecialize t9561_a
         l9562_th = getfield((t9561_a), 2)
         t9563_ar = concl(l9562_th)
@@ -2689,27 +2469,20 @@ end, l9559_asl)
     t9567_ar = ml_snd(l9565_thp)
     return (((t9557_a))(t9567_ar))((l9566_asl_, l9560_w))
 end
-function t9555_g(t9568_a)
+function t9555_g(t9568_a::Term)
     @nospecialize t9568_a
-    return (t9569_a) -> begin
-    @nospecialize t9569_a
-        return (t9570_a) -> begin
-    @nospecialize t9570_a
-        return t9555_g(t9568_a, t9569_a, t9570_a)
-end
-end
+    return Port._Bound3(t9555_g, t9568_a)
 end
 # source tactics.ml:698:0
 function t9571_g(t9572_a)
     @nospecialize t9572_a
-    return ((t8739_g))((t9573_a) -> begin
-    @nospecialize t9573_a
+    return ((t8739_g))((t9573_a::Theorem) -> begin
         t9574_ar = concl(t9573_a)
     return (((t9555_g))(t9574_ar))(t9572_a)
 end)
 end
 # source tactics.ml:705:0
-function t9575_g(t9576_a, t9577_a, t9578_a)
+function t9575_g(t9576_a::Term, t9577_a, t9578_a::Tuple{PList, Term})
     @nospecialize t9576_a
     @nospecialize t9577_a
     @nospecialize t9578_a
@@ -2722,7 +2495,7 @@ function t9575_g(t9576_a, t9577_a, t9578_a)
     l9585_just = getfield((t9582_lv), 3)
     return (l9583_meta, PCons((l9579_asl, t9576_a), l9584_gl), (t9586_a) -> begin
     @nospecialize t9586_a
-        return (t9587_a) -> begin
+        return (t9587_a::PList) -> begin
     @nospecialize t9587_a
             t9588_ar = t332_g(t9587_a)
             t9589_ar = (((l9585_just))(t9586_a))(t9588_ar)
@@ -2731,63 +2504,36 @@ function t9575_g(t9576_a, t9577_a, t9578_a)
 end
 end)
 end
-function t9575_g(t9591_a)
+function t9575_g(t9591_a::Term)
     @nospecialize t9591_a
-    return (t9592_a) -> begin
-    @nospecialize t9592_a
-        return (t9593_a) -> begin
-    @nospecialize t9593_a
-        return t9575_g(t9591_a, t9592_a, t9593_a)
-end
-end
+    return Port._Bound3(t9575_g, t9591_a)
 end
 # source tactics.ml:710:0
-function t9594_g(t9595_a, t9596_a, t9597_a)
-    @nospecialize t9595_a
+function t9594_g(t9595_a::String, t9596_a::Term, t9597_a::PList)
     @nospecialize t9596_a
     @nospecialize t9597_a
     t9598_scrut = t9597_a
-    t9599_m = nothing
-    t9600_md = false
-    if !t9600_md
-        l9602_p = nothing
-        l9601_ps = nothing
-        if ((t9598_scrut) isa PCons)
-            l9602_p = getfield((t9598_scrut), :head)
-            l9601_ps = getfield((t9598_scrut), :tail)
-            t9603_ar = ml_neq(l9601_ps, NIL)
-            t9604_disc = t1007_g(t9603_ar, "SUBGOAL_TAC: additional subproofs ignored")
-            t9605_ar = ((t8681_g))(t9595_a)
-            t9606_ar = (((t9575_g))(t9596_a))(t9605_ar)
-            t9599_m = (((t8549_g))(t9606_ar))(PCons(l9602_p, PCons(t8567_g, NIL)))
-            t9600_md = true
-        end
-    end
-    if !t9600_md
-        if ((t9598_scrut) isa PNil)
-            t9599_m = ml_failwith("SUBGOAL_TAC: no subproof given")
-            t9600_md = true
-        end
-    end
-    if !t9600_md
+    if ((t9598_scrut) isa PCons)
+        l9602_p = getfield((t9598_scrut), :head)
+        l9601_ps = getfield((t9598_scrut), :tail)
+        t9603_ar = (l9601_ps !== NIL)
+        t9604_disc = t1007_g(t9603_ar, "SUBGOAL_TAC: additional subproofs ignored")
+        t9605_ar = ((t8681_g))(t9595_a)
+        t9606_ar = (((t9575_g))(t9596_a))(t9605_ar)
+        t9599_m = (((t8549_g))(t9606_ar))(PCons(l9602_p, PCons(t8567_g, NIL)))
+    elseif ((t9598_scrut) isa PNil)
+        t9599_m = ml_failwith("SUBGOAL_TAC: no subproof given")
+    else
         throw(Match_failure("tactics.ml", 711, 2))
     end
     return t9599_m
 end
-function t9594_g(t9607_a)
-    @nospecialize t9607_a
-    return (t9608_a) -> begin
-    @nospecialize t9608_a
-        return (t9609_a) -> begin
-    @nospecialize t9609_a
-        return t9594_g(t9607_a, t9608_a, t9609_a)
-end
-end
+function t9594_g(t9607_a::String)
+    return Port._Bound3(t9594_g, t9607_a)
 end
 # source tactics.ml:716:0
-function t9610_g(t9611_a, t9612_a, t9613_a)
+function t9610_g(t9611_a, t9612_a::Theorem, t9613_a::Tuple{PList, Term})
     @nospecialize t9611_a
-    @nospecialize t9612_a
     @nospecialize t9613_a
     l9614_asl = getfield((t9613_a), 1)
     l9615_w = getfield((t9613_a), 2)
@@ -2799,7 +2545,7 @@ function t9610_g(t9611_a, t9612_a, t9613_a)
     l9621_just = getfield((t9618_lv), 3)
     return (l9619_meta, l9620_gl, (t9622_a) -> begin
     @nospecialize t9622_a
-        return (t9623_a) -> begin
+        return (t9623_a::PList) -> begin
     @nospecialize t9623_a
             t9624_ar = (((l9621_just))(t9622_a))(t9623_a)
     return t6468_g(t9612_a, t9624_ar)
@@ -2808,16 +2554,10 @@ end)
 end
 function t9610_g(t9625_a)
     @nospecialize t9625_a
-    return (t9626_a) -> begin
-    @nospecialize t9626_a
-        return (t9627_a) -> begin
-    @nospecialize t9627_a
-        return t9610_g(t9625_a, t9626_a, t9627_a)
-end
-end
+    return Port._Bound3(t9610_g, t9625_a)
 end
 # source tactics.ml:725:0
-function t9628_g(t9629_a, t9630_a)
+function t9628_g(t9629_a::Term, t9630_a::Tuple{PList, Term})
     @nospecialize t9629_a
     @nospecialize t9630_a
     l9631_asl = getfield((t9630_a), 1)
@@ -2837,7 +2577,7 @@ function t9628_g(t9629_a, t9630_a)
             t9648_tp = PCons(t9647_c, NIL)
             t9636_ifr = ((PCons(t9629_a, NIL), t8329_g), t9648_tp, (t9640_a) -> begin
     @nospecialize t9640_a
-                return (t9641_a) -> begin
+                return (t9641_a::PList) -> begin
     @nospecialize t9641_a
                     l9642_th = nothing
                     if (((t9641_a) isa PCons) && ((getfield((t9641_a), :tail)) isa PNil))
@@ -2866,15 +2606,12 @@ end)
     end
     return t9633_tryr
 end
-function t9628_g(t9650_a)
+function t9628_g(t9650_a::Term)
     @nospecialize t9650_a
-    return (t9651_a) -> begin
-    @nospecialize t9651_a
-        return t9628_g(t9650_a, t9651_a)
-end
+    return Port._Bound2(t9628_g, t9650_a)
 end
 # source tactics.ml:733:0
-function t9652_g(t9653_a)
+function t9652_g(t9653_a::Tuple{PList, Term})
     @nospecialize t9653_a
     l9656_gl = t9653_a
     l9654_asl = getfield((t9653_a), 1)
@@ -2890,16 +2627,15 @@ function t9652_g(t9653_a)
     return t9628_g(l9664_v_, l9656_gl)
 end
 # source tactics.ml:739:0
-function t9665_g(t9666_a, t9667_a, t9668_a)
+function t9665_g(t9666_a::Term, t9667_a::Theorem, t9668_a::Tuple{PList, Term})
     @nospecialize t9666_a
-    @nospecialize t9667_a
     @nospecialize t9668_a
     l9669_asl = getfield((t9668_a), 1)
     l9670_w = getfield((t9668_a), 2)
     l9671_sth = (((t6794_g))(t9666_a))(t9667_a)
     return ((PCons(t9666_a, NIL), t8329_g), PCons((PCons(("", l9671_sth), l9669_asl), l9670_w), NIL), (t9672_a) -> begin
     @nospecialize t9672_a
-        return (t9673_a) -> begin
+        return (t9673_a::PList) -> begin
     @nospecialize t9673_a
             l9674_th = nothing
             if (((t9673_a) isa PCons) && ((getfield((t9673_a), :tail)) isa PNil))
@@ -2913,18 +2649,12 @@ function t9665_g(t9666_a, t9667_a, t9668_a)
 end
 end)
 end
-function t9665_g(t9677_a)
+function t9665_g(t9677_a::Term)
     @nospecialize t9677_a
-    return (t9678_a) -> begin
-    @nospecialize t9678_a
-        return (t9679_a) -> begin
-    @nospecialize t9679_a
-        return t9665_g(t9677_a, t9678_a, t9679_a)
-end
-end
+    return Port._Bound3(t9665_g, t9677_a)
 end
 # source tactics.ml:749:0
-function t9680_g(t9681_a)
+function t9680_g(t9681_a::Tuple{PList, Term})
     @nospecialize t9681_a
     l9682_asl = getfield((t9681_a), 1)
     l9683_w = getfield((t9681_a), 2)
@@ -2941,13 +2671,7 @@ function t9685_g(t9686_a, t9687_a, t9688_a)
 end
 function t9685_g(t9690_a)
     @nospecialize t9690_a
-    return (t9691_a) -> begin
-    @nospecialize t9691_a
-        return (t9692_a) -> begin
-    @nospecialize t9692_a
-        return t9685_g(t9690_a, t9691_a, t9692_a)
-end
-end
+    return Port._Bound3(t9685_g, t9690_a)
 end
 # source tactics.ml:762:0
 const t9693_g = let
@@ -2970,10 +2694,8 @@ const t9705_g = let
 end
 # source tactics.ml:777:0
 const t9706_initres = let
-    l9765_with_color = (t9707_a) -> begin
-    @nospecialize t9707_a
-        l9713_string_of_int3 = (t9708_a) -> begin
-    @nospecialize t9708_a
+    l9765_with_color = (t9707_a::Bool) -> begin
+        l9713_string_of_int3 = (t9708_a::Int) -> begin
             t9709_ifr = nothing
             if (ml_lt(t9708_a, 10))
                 t9710_ar = ml_string_of_int(t9708_a)
@@ -2990,98 +2712,77 @@ const t9706_initres = let
             end
     return t9709_ifr
 end
-        l9743_print_hyp = (t9714_a) -> begin
-    @nospecialize t9714_a
-            return (t9715_a) -> begin
-    @nospecialize t9715_a
-                return (t9716_a) -> begin
-    @nospecialize t9716_a
-                    l9717_s = getfield((t9716_a), 1)
-                    l9718_th = getfield((t9716_a), 2)
-                    t9719_disc = ml_format_pp_open_hbox(t9714_a, nothing)
-                    t9720_ar = ((l9713_string_of_int3))(t9715_a)
-                    t9721_disc = ml_format_pp_print_string(t9714_a, t9720_ar)
-                    t9722_disc = ml_format_pp_print_string(t9714_a, " [")
-                    t9723_disc = ml_format_pp_open_hvbox(t9714_a, 0)
-                    l9724_old_max_boxes = ml_format_pp_get_max_boxes(t9714_a, nothing)
-                    t9725_scrut = ml_deref(t9705_g)
-                    t9726_m = nothing
-                    t9727_md = false
-                    if !t9727_md
-                        if ((t9725_scrut) === nothing)
-                            t9726_m = nothing
-                            t9727_md = true
-                        end
-                    end
-                    if !t9727_md
-                        l9728_hb = nothing
-                        if ((t9725_scrut) isa Some)
-                            l9728_hb = getfield((t9725_scrut), :value)
-                            t9726_m = ml_format_pp_set_max_boxes(t9714_a, l9728_hb)
-                            t9727_md = true
-                        end
-                    end
-                    if !t9727_md
-                        throw(Match_failure("tactics.ml", 790, 6))
-                    end
-                    t9729_disc = t9726_m
-                    t9730_ar = concl(l9718_th)
-                    t9731_ifr = nothing
-                    if (t9707_a)
-                        t9731_ifr = t3975_g
-                    else
-                        t9731_ifr = t3974_g
-                    end
-                    t9732_fn = t9731_ifr
-                    t9733_disc = (((t9732_fn))(t9714_a))(t9730_ar)
-                    t9734_disc = ml_format_pp_set_max_boxes(t9714_a, l9724_old_max_boxes)
-                    t9735_disc = ml_format_pp_close_box(t9714_a, nothing)
-                    t9736_disc = ml_format_pp_print_string(t9714_a, "]")
-                    t9737_ar = ml_eq(l9717_s, "")
-                    t9738_ifr = nothing
-                    if (ml_not(t9737_ar))
-                        t9739_ar = ml_string_concat(l9717_s, ")")
-                        t9740_ar = ml_string_concat(" (", t9739_ar)
-                        t9738_ifr = ml_format_pp_print_string(t9714_a, t9740_ar)
-                    end
-                    t9741_disc = t9738_ifr
-                    t9742_disc = ml_format_pp_close_box(t9714_a, nothing)
+        l9743_print_hyp = (t9714_a, t9715_a::Int, t9716_a::Tuple{String, Theorem}) -> begin
+        @nospecialize t9714_a
+        @nospecialize t9716_a
+            l9717_s = getfield((t9716_a), 1)
+            l9718_th = getfield((t9716_a), 2)
+            t9719_disc = ml_format_pp_open_hbox(t9714_a, nothing)
+            t9720_ar = ((l9713_string_of_int3))(t9715_a)
+            t9721_disc = ml_format_pp_print_string(t9714_a, t9720_ar)
+            t9722_disc = ml_format_pp_print_string(t9714_a, " [")
+            t9723_disc = ml_format_pp_open_hvbox(t9714_a, 0)
+            l9724_old_max_boxes = ml_format_pp_get_max_boxes(t9714_a, nothing)
+            t9725_scrut = ml_deref(t9705_g)
+            if ((t9725_scrut) === nothing)
+                t9726_m = nothing
+            elseif ((t9725_scrut) isa Some)
+                l9728_hb = getfield((t9725_scrut), :value)
+                t9726_m = ml_format_pp_set_max_boxes(t9714_a, l9728_hb)
+            else
+                throw(Match_failure("tactics.ml", 790, 6))
+            end
+            t9729_disc = t9726_m
+            t9730_ar = concl(l9718_th)
+            t9731_ifr = nothing
+            if (t9707_a)
+                t9731_ifr = t3975_g
+            else
+                t9731_ifr = t3974_g
+            end
+            t9732_fn = t9731_ifr
+            t9733_disc = (((t9732_fn))(t9714_a))(t9730_ar)
+            t9734_disc = ml_format_pp_set_max_boxes(t9714_a, l9724_old_max_boxes)
+            t9735_disc = ml_format_pp_close_box(t9714_a, nothing)
+            t9736_disc = ml_format_pp_print_string(t9714_a, "]")
+            t9737_ar = ml_eq(l9717_s, "")
+            t9738_ifr = nothing
+            if (ml_not(t9737_ar))
+                t9739_ar = ml_string_concat(l9717_s, ")")
+                t9740_ar = ml_string_concat(" (", t9739_ar)
+                t9738_ifr = ml_format_pp_print_string(t9714_a, t9740_ar)
+            end
+            t9741_disc = t9738_ifr
+            t9742_disc = ml_format_pp_close_box(t9714_a, nothing)
     return ml_format_pp_print_newline(t9714_a, nothing)
 end
-end
-end
         t9744_cell = MLRef(nothing)
-        t9744_cell[] = (t9745_a) -> begin
-    @nospecialize t9745_a
-            return (t9746_a) -> begin
-    @nospecialize t9746_a
-                return (t9747_a) -> begin
-    @nospecialize t9747_a
-                    t9748_ifr = nothing
-                    if (ml_eq(t9747_a, NIL))
-                        t9748_ifr = nothing
-                    else
-                        t9749_ar = t325_g(t9747_a)
-                        t9750_disc = ((((l9743_print_hyp))(t9745_a))(t9746_a))(t9749_ar)
-                        t9751_ar = t332_g(t9747_a)
-                        t9752_ar = ml_iadd(t9746_a, 1)
-                        t9748_ifr = ((((t9744_cell[]))(t9745_a))(t9752_ar))(t9751_ar)
-                    end
+        t9744_cell[] = (t9745_a, t9746_a::Int, t9747_a::PList) -> begin
+        @nospecialize t9745_a
+        @nospecialize t9747_a
+            t9748_ifr = nothing
+            if ((t9747_a === NIL))
+                t9748_ifr = nothing
+            else
+                t9749_ar = t325_g(t9747_a)
+                t9750_disc = l9743_print_hyp(t9745_a, t9746_a, t9749_ar)
+                t9751_ar = t332_g(t9747_a)
+                t9752_ar = ml_iadd(t9746_a, 1)
+                t9748_ifr = t9744_cell[](t9745_a, t9752_ar, t9751_ar)
+            end
     return t9748_ifr
-end
-end
 end
     return (t9753_a) -> begin
     @nospecialize t9753_a
-            return (t9754_a) -> begin
+            return (t9754_a::Tuple{PList, Term}) -> begin
     @nospecialize t9754_a
                 l9755_asl = getfield((t9754_a), 1)
                 l9756_w = getfield((t9754_a), 2)
                 t9757_disc = ml_format_pp_print_newline(t9753_a, nothing)
                 t9758_ifr = nothing
-                if (ml_neq(l9755_asl, NIL))
+                if ((l9755_asl !== NIL))
                     t9759_ar = ((t374_g))(l9755_asl)
-                    t9760_disc = ((((t9744_cell[]))(t9753_a))(0))(t9759_ar)
+                    t9760_disc = t9744_cell[](t9753_a, 0, t9759_ar)
                     t9758_ifr = ml_format_pp_print_newline(t9753_a, nothing)
                 end
                 t9761_disc = t9758_ifr
@@ -3108,80 +2809,71 @@ const t9771_g = getfield(t9706_initres, 1)
 const t9772_g = getfield(t9706_initres, 2)
 # source tactics.ml:814:0
 const t9773_initres = let
-    l9802_print_goalstate = (t9774_a) -> begin
-    @nospecialize t9774_a
-        return (t9775_a) -> begin
+    l9802_print_goalstate = (t9774_a::Bool, t9775_a, t9776_a::Int, t9777_a::Tuple{Any, PList, Any}) -> begin
     @nospecialize t9775_a
-            return (t9776_a) -> begin
-    @nospecialize t9776_a
-                return (t9777_a) -> begin
     @nospecialize t9777_a
-                    t9778_lv = t9777_a
-                    l9779_gl = getfield((t9778_lv), 2)
-                    l9780_n = ((t632_g))(l9779_gl)
-                    t9781_ifr = nothing
-                    if (ml_eq(l9780_n, 0))
-                        t9781_ifr = "No subgoals"
-                    else
-                        t9782_ar = ml_string_of_int(l9780_n)
-                        t9783_ar = ml_string_concat(t9782_ar, " total)")
-                        t9784_ar = ml_string_concat(" (", t9783_ar)
-                        t9785_ifr = nothing
-                        if (ml_gt(t9776_a, 1))
-                            t9785_ifr = "s"
-                        else
-                            t9785_ifr = ""
-                        end
-                        t9786_ar = t9785_ifr
-                        t9787_ar = ml_string_concat(t9786_ar, t9784_ar)
-                        t9788_ar = ml_string_concat(" subgoal", t9787_ar)
-                        t9789_ar = ml_string_of_int(t9776_a)
-                        t9781_ifr = ml_string_concat(t9789_ar, t9788_ar)
-                    end
-                    l9790_s = t9781_ifr
-                    t9791_disc = ml_format_pp_print_string(t9775_a, l9790_s)
-                    t9792_disc = ml_format_pp_print_newline(t9775_a, nothing)
-                    t9793_ifr = nothing
-                    if (ml_eq(l9779_gl, NIL))
-                        t9793_ifr = nothing
-                    else
-                        t9794_ar = ml_isub(t9776_a, 1)
-                        t9795_ar = t584_g(0, t9794_ar)
-                        t9796_ar = ((t374_g))(t9795_ar)
-                        t9797_ar = (((t289_g))(t366_g))(l9779_gl)
-                        t9798_ifr = nothing
-                        if (t9774_a)
-                            t9798_ifr = t9772_g
-                        else
-                            t9798_ifr = t9771_g
-                        end
-                        t9799_fn = t9798_ifr
-                        t9800_ar = ((t9799_fn))(t9775_a)
-                        t9801_ar = (((t301_g))(t9800_ar))(t9797_ar)
-                        t9793_ifr = t878_g(t9801_ar, t9796_ar)
-                    end
+        t9778_lv = t9777_a
+        l9779_gl = getfield((t9778_lv), 2)
+        l9780_n = ((t632_g))(l9779_gl)
+        t9781_ifr = nothing
+        if ((l9780_n === 0))
+            t9781_ifr = "No subgoals"
+        else
+            t9782_ar = ml_string_of_int(l9780_n)
+            t9783_ar = ml_string_concat(t9782_ar, " total)")
+            t9784_ar = ml_string_concat(" (", t9783_ar)
+            t9785_ifr = nothing
+            if (ml_gt(t9776_a, 1))
+                t9785_ifr = "s"
+            else
+                t9785_ifr = ""
+            end
+            t9786_ar = t9785_ifr
+            t9787_ar = ml_string_concat(t9786_ar, t9784_ar)
+            t9788_ar = ml_string_concat(" subgoal", t9787_ar)
+            t9789_ar = ml_string_of_int(t9776_a)
+            t9781_ifr = ml_string_concat(t9789_ar, t9788_ar)
+        end
+        l9790_s = t9781_ifr
+        t9791_disc = ml_format_pp_print_string(t9775_a, l9790_s)
+        t9792_disc = ml_format_pp_print_newline(t9775_a, nothing)
+        t9793_ifr = nothing
+        if ((l9779_gl === NIL))
+            t9793_ifr = nothing
+        else
+            t9794_ar = ml_isub(t9776_a, 1)
+            t9795_ar = t584_g(0, t9794_ar)
+            t9796_ar = ((t374_g))(t9795_ar)
+            t9797_ar = (((t289_g))(t366_g))(l9779_gl)
+            t9798_ifr = nothing
+            if (t9774_a)
+                t9798_ifr = t9772_g
+            else
+                t9798_ifr = t9771_g
+            end
+            t9799_fn = t9798_ifr
+            t9800_ar = ((t9799_fn))(t9775_a)
+            t9801_ar = (((t301_g))(t9800_ar))(t9797_ar)
+            t9793_ifr = t878_g(t9801_ar, t9796_ar)
+        end
     return t9793_ifr
 end
-end
-end
-end
-    l9823_fn = (t9803_a) -> begin
-    @nospecialize t9803_a
+    l9823_fn = (t9803_a::Bool) -> begin
         return (t9804_a) -> begin
     @nospecialize t9804_a
-            return (t9805_a) -> begin
+            return (t9805_a::PList) -> begin
     @nospecialize t9805_a
                 t9806_ifr = nothing
-                if (ml_eq(t9805_a, NIL))
+                if ((t9805_a === NIL))
                     t9806_ifr = ml_format_pp_print_string(t9804_a, "Empty goalstack")
                 else
                     t9807_ar = t332_g(t9805_a)
                     t9808_ifr = nothing
-                    if (ml_eq(t9807_ar, NIL))
+                    if ((t9807_ar === NIL))
                         t9809_lv = t325_g(t9805_a)
                         l9811_gs = t9809_lv
                         l9810_gl = getfield((t9809_lv), 2)
-                        t9808_ifr = (((((l9802_print_goalstate))(t9803_a))(t9804_a))(1))(l9811_gs)
+                        t9808_ifr = l9802_print_goalstate(t9803_a, t9804_a, 1, l9811_gs)
                     else
                         t9812_lv = t325_g(t9805_a)
                         l9814_gs = t9812_lv
@@ -3199,7 +2891,7 @@ end
                             t9821_ifr = ml_iadd(l9820_p, 1)
                         end
                         l9822_p_ = t9821_ifr
-                        t9808_ifr = (((((l9802_print_goalstate))(t9803_a))(t9804_a))(l9822_p_))(l9814_gs)
+                        t9808_ifr = l9802_print_goalstate(t9803_a, t9804_a, l9822_p_, l9814_gs)
                     end
                     t9806_ifr = t9808_ifr
                 end
@@ -3237,8 +2929,7 @@ function t9836_g(t9837_a)
     return t8567_g(t9837_a)
 end
 # source tactics.ml:846:0
-function t9839_g(t9840_a)
-    @nospecialize t9840_a
+function t9839_g(t9840_a::String)
     return (t9841_a) -> begin
     @nospecialize t9841_a
         t9842_disc = t1016_g(t9840_a)
@@ -3246,7 +2937,7 @@ function t9839_g(t9840_a)
 end
 end
 # source tactics.ml:852:0
-function t9843_g(t9844_a, t9845_a)
+function t9843_g(t9844_a, t9845_a::Tuple{Tuple{PList, Any}, PList, Any})
     @nospecialize t9844_a
     @nospecialize t9845_a
     l9846_mvs = getfield((getfield((t9845_a), 1)), 1)
@@ -3254,7 +2945,7 @@ function t9843_g(t9844_a, t9845_a)
     l9848_gls = getfield((t9845_a), 2)
     l9849_just = getfield((t9845_a), 3)
     t9850_ifr = nothing
-    if (ml_eq(l9848_gls, NIL))
+    if ((l9848_gls === NIL))
         t9850_ifr = ml_failwith("No goal set")
     else
         l9851_g = t325_g(l9848_gls)
@@ -3272,7 +2963,7 @@ function t9843_g(t9844_a, t9845_a)
         l9863_gls_ = ml_append_list(l9856_subgls, t9862_ar)
         l9872_just_ = (t9864_a) -> begin
     @nospecialize t9864_a
-            return (t9865_a) -> begin
+            return (t9865_a::PList) -> begin
     @nospecialize t9865_a
                 l9866_i_ = t8362_g(l9860_inst_, t9864_a)
                 t9867_lv = t724_g(l9858_n, t9865_a)
@@ -3289,14 +2980,11 @@ end
 end
 function t9843_g(t9873_a)
     @nospecialize t9873_a
-    return (t9874_a) -> begin
-    @nospecialize t9874_a
-        return t9843_g(t9873_a, t9874_a)
-end
+    return Port._Bound2(t9843_g, t9873_a)
 end
 # source tactics.ml:873:0
 const t9875_g = let
-    l9890_rotate_p = (t9876_a) -> begin
+    l9890_rotate_p = (t9876_a::Tuple{Any, PList, Any}) -> begin
     @nospecialize t9876_a
         l9877_meta = getfield((t9876_a), 1)
         l9878_sgs = getfield((t9876_a), 2)
@@ -3307,7 +2995,7 @@ const t9875_g = let
         l9883_sgs_ = ml_append_list(t9882_ar, t9881_ar)
         l9889_just_ = (t9884_a) -> begin
     @nospecialize t9884_a
-            return (t9885_a) -> begin
+            return (t9885_a::PList) -> begin
     @nospecialize t9885_a
                 t9886_c = t358_g(t9885_a)
                 t9887_c = t350_g(t9885_a)
@@ -3317,7 +3005,7 @@ end
 end
     return (l9877_meta, l9883_sgs_, l9889_just_)
 end
-    l9905_rotate_n = (t9891_a) -> begin
+    l9905_rotate_n = (t9891_a::Tuple{Any, PList, Any}) -> begin
     @nospecialize t9891_a
         l9892_meta = getfield((t9891_a), 1)
         l9893_sgs = getfield((t9891_a), 2)
@@ -3327,7 +3015,7 @@ end
         l9897_sgs_ = PCons(t9896_c, t9895_c)
         l9904_just_ = (t9898_a) -> begin
     @nospecialize t9898_a
-            return (t9899_a) -> begin
+            return (t9899_a::PList) -> begin
     @nospecialize t9899_a
                 t9900_c = t325_g(t9899_a)
                 t9901_ar = PCons(t9900_c, NIL)
@@ -3338,8 +3026,7 @@ end
 end
     return (l9892_meta, l9897_sgs_, l9904_just_)
 end
-    (t9906_a) -> begin
-    @nospecialize t9906_a
+    (t9906_a::Int) -> begin
         t9907_ifr = nothing
         if (ml_gt(t9906_a, 0))
             t9907_ifr = (((t431_g))(t9906_a))(l9890_rotate_p)
@@ -3351,7 +3038,7 @@ end
 end
 end
 # source tactics.ml:893:0
-function t9909_g(t9910_a)
+function t9909_g(t9910_a::Tuple{PList, Term})
     @nospecialize t9910_a
     l9911_asl = getfield((t9910_a), 1)
     l9912_w = getfield((t9910_a), 2)
@@ -3360,7 +3047,7 @@ function t9909_g(t9910_a)
     if (ml_eq(t9913_ar, bool_ty))
         t9914_ifr = (t8330_g, PCons((l9911_asl, l9912_w), NIL), (t9915_a) -> begin
     @nospecialize t9915_a
-            return (t9916_a) -> begin
+            return (t9916_a::PList) -> begin
     @nospecialize t9916_a
                 l9917_th = nothing
                 if (((t9916_a) isa PCons) && ((getfield((t9916_a), :tail)) isa PNil))
@@ -3377,7 +3064,7 @@ end)
     return t9914_ifr
 end
 # source tactics.ml:900:0
-function t9918_g(t9919_a)
+function t9918_g(t9919_a::Tuple{Any, Any})
     @nospecialize t9919_a
     l9920_g = getfield((t9919_a), 1)
     l9921_tac = getfield((t9919_a), 2)
@@ -3386,7 +3073,7 @@ function t9918_g(t9919_a)
     l9924_sgs = getfield((t9923_lv), 2)
     l9925_just = getfield((t9923_lv), 3)
     t9926_ifr = nothing
-    if (ml_eq(l9924_sgs, NIL))
+    if ((l9924_sgs === NIL))
         t9926_ifr = (((l9925_just))(t8329_g))(NIL)
     else
         t9926_ifr = ml_failwith("TAC_PROOF: Unsolved goals")
@@ -3394,7 +3081,7 @@ function t9918_g(t9919_a)
     return t9926_ifr
 end
 # source tactics.ml:907:0
-function t9927_g(t9928_a)
+function t9927_g(t9928_a::Tuple{Term, Any})
     @nospecialize t9928_a
     l9929_t = getfield((t9928_a), 1)
     l9930_tac = getfield((t9928_a), 2)
@@ -3403,7 +3090,7 @@ function t9927_g(t9928_a)
     l9933_asl = getfield((t9932_lv), 1)
     l9934_t_ = getfield((t9932_lv), 2)
     t9935_ifr = nothing
-    if (ml_neq(l9933_asl, NIL))
+    if ((l9933_asl !== NIL))
         t9935_ifr = ml_failwith("prove: additional assumptions in result")
     else
         t9936_ifr = nothing
@@ -3452,8 +3139,7 @@ function t9942_g(t9943_a)
     return t9945_ifr
 end
 # source tactics.ml:930:0
-function t9950_g(t9951_a)
-    @nospecialize t9951_a
+function t9950_g(t9951_a::Nothing)
     l9952_l = ml_deref(t9941_g)
     t9953_c = t325_g(l9952_l)
     t9954_ar = PCons(t9953_c, NIL)
@@ -3467,8 +3153,7 @@ function t9955_g(t9956_a)
     return t9942_g(t9958_ar)
 end
 # source tactics.ml:936:0
-function t9959_g(t9960_a)
-    @nospecialize t9960_a
+function t9959_g(t9960_a::Int)
     t9961_ar = ((t9875_g))(t9960_a)
     return t9942_g(t9961_ar)
 end
@@ -3477,42 +3162,32 @@ function t9962_g(t9963_a)
     @nospecialize t9963_a
     l9964_e_result = t9955_g(t9963_a)
     t9965_scrut = ml_deref(t9941_g)
-    t9966_m = nothing
-    t9967_md = false
-    if !t9967_md
-        l9969_gl = nothing
-        l9968_glprev = nothing
-        if (((t9965_scrut) isa PCons) && ((getfield((t9965_scrut), :tail)) isa PCons))
-            l9969_gl = getfield((getfield((t9965_scrut), :head)), 2)
-            l9968_glprev = getfield((getfield((getfield((t9965_scrut), :tail)), :head)), 2)
-            l9970_n_subgoals = ((t632_g))(l9969_gl)
-            t9971_ifr = nothing
-            if (ml_eq(l9970_n_subgoals, 0))
-                t9971_ifr = (0, 0)
-            else
-                t9972_ar = ((t632_g))(l9968_glprev)
-                t9973_ar = ml_isub(l9970_n_subgoals, t9972_ar)
-                t9974_tp = ml_iadd(t9973_ar, 1)
-                t9971_ifr = (t9974_tp, l9970_n_subgoals)
-            end
-            t9966_m = t9971_ifr
-            t9967_md = true
+    if (((t9965_scrut) isa PCons) && ((getfield((t9965_scrut), :tail)) isa PCons))
+        l9969_gl = getfield((getfield((t9965_scrut), :head)), 2)
+        l9968_glprev = getfield((getfield((getfield((t9965_scrut), :tail)), :head)), 2)
+        l9970_n_subgoals = ((t632_g))(l9969_gl)
+        t9971_ifr = nothing
+        if ((l9970_n_subgoals === 0))
+            t9971_ifr = (0, 0)
+        else
+            t9972_ar = ((t632_g))(l9968_glprev)
+            t9973_ar = ml_isub(l9970_n_subgoals, t9972_ar)
+            t9974_tp = ml_iadd(t9973_ar, 1)
+            t9971_ifr = (t9974_tp, l9970_n_subgoals)
         end
-    end
-    if !t9967_md
+        t9966_m = t9971_ifr
+    elseif (true)
         t9966_m = ml_failwith("current_goalstack must have at least 2 items after 'e'")
-        t9967_md = true
-    end
-    if !t9967_md
+    else
         throw(Match_failure("tactics.ml", 947, 4))
     end
     t9975_lv = t9966_m
     l9976_n_subgoals_to_rotate = getfield((t9975_lv), 1)
     l9977_n_subgoals = getfield((t9975_lv), 2)
-    t9978_bl = ml_eq(l9976_n_subgoals_to_rotate, 0)
+    t9978_bl = (l9976_n_subgoals_to_rotate === 0)
     t9979_br = true
     if !(t9978_bl)
-        t9979_br = ml_eq(l9977_n_subgoals, 1)
+        t9979_br = (l9977_n_subgoals === 1)
     end
     t9980_ifr = nothing
     if (t9979_br)
@@ -3526,7 +3201,7 @@ function t9962_g(t9963_a)
         end
         t9984_disc = t9982_ifr
         t9985_ifr = nothing
-        if (ml_eq(l9976_n_subgoals_to_rotate, 1))
+        if ((l9976_n_subgoals_to_rotate === 1))
             t9985_ifr = ""
         else
             t9985_ifr = "s"
@@ -3546,11 +3221,11 @@ function t9962_g(t9963_a)
     return t9980_ifr
 end
 # source tactics.ml:969:0
-function t9996_g(t9997_a)
+function t9996_g(t9997_a::Tuple{PList, Term})
     @nospecialize t9997_a
     l9998_asl = getfield((t9997_a), 1)
     l9999_w = getfield((t9997_a), 2)
-    t10002_tp = (((t339_g))((t10000_a) -> begin
+    t10002_tp = (((t339_g))((t10000_a::Term) -> begin
     @nospecialize t10000_a
         t10001_tp = ASSUME(t10000_a)
     return ("", t10001_tp)
@@ -3562,18 +3237,16 @@ end))(l9998_asl)
     return ml_deref(t9941_g)
 end
 # source tactics.ml:974:0
-function t10007_g(t10008_a)
+function t10007_g(t10008_a::Term)
     @nospecialize t10008_a
     t10009_ar = frees(t10008_a)
     t10010_ar = (((t301_g))(ml_fst))(dest_var)
     t10011_ar = (((t339_g))(t10010_ar))(t10009_ar)
     l10012_fvs = t889_g(ml_curried(ml_lt, 2), t10011_ar)
     t10013_ifr = nothing
-    if (ml_neq(l10012_fvs, NIL))
-        l10017_errmsg = t476_g((t10014_a) -> begin
-    @nospecialize t10014_a
-            return (t10015_a) -> begin
-    @nospecialize t10015_a
+    if ((l10012_fvs !== NIL))
+        l10017_errmsg = t476_g((t10014_a::String) -> begin
+            return (t10015_a::String) -> begin
                 t10016_ar = ml_string_concat(", ", t10015_a)
     return ml_string_concat(t10014_a, t10016_ar)
 end
@@ -3585,12 +3258,11 @@ end, l10012_fvs)
     return t9996_g((NIL, t10008_a))
 end
 # source tactics.ml:982:0
-function t10020_g(t10021_a)
-    @nospecialize t10021_a
+function t10020_g(t10021_a::Nothing)
     l10022_l = ml_deref(t9941_g)
     t10023_ar = ((t632_g))(l10022_l)
     t10024_ifr = nothing
-    if (ml_eq(t10023_ar, 1))
+    if ((t10023_ar === 1))
         t10024_ifr = ml_failwith("Can't back up any more")
     else
         t10025_ar = t332_g(l10022_l)
@@ -3600,34 +3272,23 @@ function t10020_g(t10021_a)
     return ml_deref(t9941_g)
 end
 # source tactics.ml:988:0
-function t10027_g(t10028_a)
-    @nospecialize t10028_a
+function t10027_g(t10028_a::Nothing)
     return ml_deref(t9941_g)
 end
 # source tactics.ml:991:0
-function t10029_g(t10030_a)
-    @nospecialize t10030_a
+function t10029_g(t10030_a::Nothing)
     t10031_scrut = ml_deref(t9941_g)
-    t10032_m = nothing
-    t10033_md = false
-    if !t10033_md
-        l10034_asl = nothing
-        l10035_w = nothing
-        if (((t10031_scrut) isa PCons) && ((getfield((getfield((t10031_scrut), :head)), 2)) isa PCons))
-            l10034_asl = getfield((getfield((getfield((getfield((t10031_scrut), :head)), 2)), :head)), 1)
-            l10035_w = getfield((getfield((getfield((getfield((t10031_scrut), :head)), 2)), :head)), 2)
-            t10032_m = (l10034_asl, l10035_w)
-            t10033_md = true
-        end
-    end
-    if !t10033_md
+    if (((t10031_scrut) isa PCons) && ((getfield((getfield((t10031_scrut), :head)), 2)) isa PCons))
+        l10034_asl = getfield((getfield((getfield((getfield((t10031_scrut), :head)), 2)), :head)), 1)
+        l10035_w = getfield((getfield((getfield((getfield((t10031_scrut), :head)), 2)), :head)), 2)
+        t10032_m = (l10034_asl, l10035_w)
+    else
         throw(Match_failure("tactics.ml", 992, 2))
     end
     return t10032_m
 end
 # source tactics.ml:995:0
-function t10036_g(t10037_a)
-    @nospecialize t10037_a
+function t10036_g(t10037_a::Nothing)
     t10038_lv = t10029_g(nothing)
     l10039_asl = getfield((t10038_lv), 1)
     l10040_w = getfield((t10038_lv), 2)
@@ -3636,20 +3297,12 @@ function t10036_g(t10037_a)
     return (t10042_tp, l10040_w)
 end
 # source tactics.ml:999:0
-function t10043_g(t10044_a)
-    @nospecialize t10044_a
+function t10043_g(t10044_a::Nothing)
     t10045_scrut = ml_deref(t9941_g)
-    t10046_m = nothing
-    t10047_md = false
-    if !t10047_md
-        l10048_f = nothing
-        if (((t10045_scrut) isa PCons) && ((getfield((getfield((t10045_scrut), :head)), 2)) isa PNil))
-            l10048_f = getfield((getfield((t10045_scrut), :head)), 3)
-            t10046_m = (((l10048_f))(t8329_g))(NIL)
-            t10047_md = true
-        end
-    end
-    if !t10047_md
+    if (((t10045_scrut) isa PCons) && ((getfield((getfield((t10045_scrut), :head)), 2)) isa PNil))
+        l10048_f = getfield((getfield((t10045_scrut), :head)), 3)
+        t10046_m = (((l10048_f))(t8329_g))(NIL)
+    else
         throw(Match_failure("tactics.ml", 1000, 2))
     end
     return t10046_m

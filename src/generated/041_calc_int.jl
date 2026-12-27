@@ -1,78 +1,50 @@
 # Generated from HOL Light source `calc_int.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # source calc_int.ml:16:0
-function t63661_g(t63662_a)
+function t63661_g(t63662_a::Term)
     @nospecialize t63662_a
     t63663_scrut = t63662_a
-    t63664_m = nothing
-    t63665_md = false
-    if !t63665_md
-        l63666_n = nothing
-        if (((t63663_scrut) isa Application) && (((getfield((t63663_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63663_scrut), :fn)), :name)), "real_of_num"))))
-            l63666_n = getfield((t63663_scrut), :arg)
-            t63664_m = ((t43361_g))(l63666_n)
-            t63665_md = true
+    if (((t63663_scrut) isa Application) && (((getfield((t63663_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63663_scrut), :fn)), :name)), "real_of_num"))))
+        l63666_n = getfield((t63663_scrut), :arg)
+        t63664_m = ((t43361_g))(l63666_n)
+    elseif (((t63663_scrut) isa Application) && ((((getfield((t63663_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63663_scrut), :fn)), :name)), "real_neg"))) && (((getfield((t63663_scrut), :arg)) isa Application) && (((getfield((getfield((t63663_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63663_scrut), :arg)), :fn)), :name)), "real_of_num"))))))
+        l63667_n = getfield((getfield((t63663_scrut), :arg)), :arg)
+        t63668_bl = ((t43361_g))(l63667_n)
+        t63669_br = false
+        if t63668_bl
+            t63670_ar = ((t2188_g))(l63667_n)
+            t63671_ar = bn_eq_slash(t63670_ar, t948_g)
+            t63669_br = ml_not(t63671_ar)
         end
-    end
-    if !t63665_md
-        l63667_n = nothing
-        if (((t63663_scrut) isa Application) && ((((getfield((t63663_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63663_scrut), :fn)), :name)), "real_neg"))) && (((getfield((t63663_scrut), :arg)) isa Application) && (((getfield((getfield((t63663_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63663_scrut), :arg)), :fn)), :name)), "real_of_num"))))))
-            l63667_n = getfield((getfield((t63663_scrut), :arg)), :arg)
-            t63668_bl = ((t43361_g))(l63667_n)
-            t63669_br = false
-            if t63668_bl
-                t63670_ar = ((t2188_g))(l63667_n)
-                t63671_ar = bn_eq_slash(t63670_ar, t948_g)
-                t63669_br = ml_not(t63671_ar)
-            end
-            t63664_m = t63669_br
-            t63665_md = true
-        end
-    end
-    if !t63665_md
+        t63664_m = t63669_br
+    elseif (true)
         t63664_m = false
-        t63665_md = true
-    end
-    if !t63665_md
+    else
         throw(Match_failure("calc_int.ml", 17, 2))
     end
     return t63664_m
 end
 # source calc_int.ml:23:0
-function t63672_g(t63673_a)
+function t63672_g(t63673_a::Term)
     @nospecialize t63673_a
     t63674_scrut = t63673_a
-    t63675_m = nothing
-    t63676_md = false
-    if !t63676_md
-        l63677_n = nothing
-        if (((t63674_scrut) isa Application) && (((getfield((t63674_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63674_scrut), :fn)), :name)), "real_of_num"))))
-            l63677_n = getfield((t63674_scrut), :arg)
-            t63675_m = ((t2188_g))(l63677_n)
-            t63676_md = true
+    if (((t63674_scrut) isa Application) && (((getfield((t63674_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63674_scrut), :fn)), :name)), "real_of_num"))))
+        l63677_n = getfield((t63674_scrut), :arg)
+        t63675_m = ((t2188_g))(l63677_n)
+    elseif (((t63674_scrut) isa Application) && ((((getfield((t63674_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63674_scrut), :fn)), :name)), "real_neg"))) && (((getfield((t63674_scrut), :arg)) isa Application) && (((getfield((getfield((t63674_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63674_scrut), :arg)), :fn)), :name)), "real_of_num"))))))
+        l63678_n = getfield((getfield((t63674_scrut), :arg)), :arg)
+        l63679_nn = ((t2188_g))(l63678_n)
+        t63680_ifr = nothing
+        if (bn_neq_slash(l63679_nn, t948_g))
+            t63681_ar = ((t2188_g))(l63678_n)
+            t63680_ifr = bn_minus_num(t63681_ar)
+        else
+            t63680_ifr = ml_failwith("dest_realintconst")
         end
-    end
-    if !t63676_md
-        l63678_n = nothing
-        if (((t63674_scrut) isa Application) && ((((getfield((t63674_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t63674_scrut), :fn)), :name)), "real_neg"))) && (((getfield((t63674_scrut), :arg)) isa Application) && (((getfield((getfield((t63674_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63674_scrut), :arg)), :fn)), :name)), "real_of_num"))))))
-            l63678_n = getfield((getfield((t63674_scrut), :arg)), :arg)
-            l63679_nn = ((t2188_g))(l63678_n)
-            t63680_ifr = nothing
-            if (bn_neq_slash(l63679_nn, t948_g))
-                t63681_ar = ((t2188_g))(l63678_n)
-                t63680_ifr = bn_minus_num(t63681_ar)
-            else
-                t63680_ifr = ml_failwith("dest_realintconst")
-            end
-            t63675_m = t63680_ifr
-            t63676_md = true
-        end
-    end
-    if !t63676_md
+        t63675_m = t63680_ifr
+    elseif (true)
         t63675_m = ml_failwith("dest_realintconst")
-        t63676_md = true
-    end
-    if !t63676_md
+    else
         throw(Match_failure("calc_int.ml", 24, 2))
     end
     return t63675_m
@@ -102,83 +74,63 @@ end
 end
 end
 # source calc_int.ml:38:0
-function t63694_g(t63695_a)
+function t63694_g(t63695_a::Term)
     @nospecialize t63695_a
     t63696_scrut = t63695_a
-    t63697_m = nothing
-    t63698_md = false
-    if !t63698_md
-        l63699_p = nothing
-        l63700_q = nothing
-        if (((t63696_scrut) isa Application) && (((getfield((t63696_scrut), :fn)) isa Application) && (((getfield((getfield((t63696_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63696_scrut), :fn)), :fn)), :name)), "real_div")))))
-            l63699_p = getfield((getfield((t63696_scrut), :fn)), :arg)
-            l63700_q = getfield((t63696_scrut), :arg)
-            t63701_bl = t63661_g(l63699_p)
-            t63702_br = false
-            if t63701_bl
-                t63703_bl = t63661_g(l63700_q)
-                t63704_br = false
-                if t63703_bl
-                    l63705_m = t63672_g(l63699_p)
-                    l63706_n = t63672_g(l63700_q)
-                    t63707_bl = bn_gt_slash(l63706_n, t949_g)
-                    t63708_br = false
-                    if t63707_bl
-                        t63709_ar = bn_gcd_num(l63705_m, l63706_n)
-                        t63708_br = bn_eq_slash(t63709_ar, t949_g)
-                    end
-                    t63704_br = t63708_br
+    if (((t63696_scrut) isa Application) && (((getfield((t63696_scrut), :fn)) isa Application) && (((getfield((getfield((t63696_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63696_scrut), :fn)), :fn)), :name)), "real_div")))))
+        l63699_p = getfield((getfield((t63696_scrut), :fn)), :arg)
+        l63700_q = getfield((t63696_scrut), :arg)
+        t63701_bl = t63661_g(l63699_p)
+        t63702_br = false
+        if t63701_bl
+            t63703_bl = t63661_g(l63700_q)
+            t63704_br = false
+            if t63703_bl
+                l63705_m = t63672_g(l63699_p)
+                l63706_n = t63672_g(l63700_q)
+                t63707_bl = bn_gt_slash(l63706_n, t949_g)
+                t63708_br = false
+                if t63707_bl
+                    t63709_ar = bn_gcd_num(l63705_m, l63706_n)
+                    t63708_br = bn_eq_slash(t63709_ar, t949_g)
                 end
-                t63702_br = t63704_br
+                t63704_br = t63708_br
             end
-            t63697_m = t63702_br
-            t63698_md = true
+            t63702_br = t63704_br
         end
-    end
-    if !t63698_md
+        t63697_m = t63702_br
+    elseif (true)
         t63697_m = t63661_g(t63695_a)
-        t63698_md = true
-    end
-    if !t63698_md
+    else
         throw(Match_failure("calc_int.ml", 39, 2))
     end
     return t63697_m
 end
 # source calc_int.ml:46:0
-function t63710_g(t63711_a)
+function t63710_g(t63711_a::Term)
     @nospecialize t63711_a
     t63712_scrut = t63711_a
-    t63713_m = nothing
-    t63714_md = false
-    if !t63714_md
-        l63715_p = nothing
-        l63716_q = nothing
-        if (((t63712_scrut) isa Application) && (((getfield((t63712_scrut), :fn)) isa Application) && (((getfield((getfield((t63712_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63712_scrut), :fn)), :fn)), :name)), "real_div")))))
-            l63715_p = getfield((getfield((t63712_scrut), :fn)), :arg)
-            l63716_q = getfield((t63712_scrut), :arg)
-            l63717_m = t63672_g(l63715_p)
-            l63718_n = t63672_g(l63716_q)
-            t63719_bl = bn_gt_slash(l63718_n, t949_g)
-            t63720_br = false
-            if t63719_bl
-                t63721_ar = bn_gcd_num(l63717_m, l63718_n)
-                t63720_br = bn_eq_slash(t63721_ar, t949_g)
-            end
-            t63722_ifr = nothing
-            if (t63720_br)
-                t63722_ifr = bn_div_slash(l63717_m, l63718_n)
-            else
-                t63722_ifr = ml_failwith("rat_of_term")
-            end
-            t63713_m = t63722_ifr
-            t63714_md = true
+    if (((t63712_scrut) isa Application) && (((getfield((t63712_scrut), :fn)) isa Application) && (((getfield((getfield((t63712_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t63712_scrut), :fn)), :fn)), :name)), "real_div")))))
+        l63715_p = getfield((getfield((t63712_scrut), :fn)), :arg)
+        l63716_q = getfield((t63712_scrut), :arg)
+        l63717_m = t63672_g(l63715_p)
+        l63718_n = t63672_g(l63716_q)
+        t63719_bl = bn_gt_slash(l63718_n, t949_g)
+        t63720_br = false
+        if t63719_bl
+            t63721_ar = bn_gcd_num(l63717_m, l63718_n)
+            t63720_br = bn_eq_slash(t63721_ar, t949_g)
         end
-    end
-    if !t63714_md
+        t63722_ifr = nothing
+        if (t63720_br)
+            t63722_ifr = bn_div_slash(l63717_m, l63718_n)
+        else
+            t63722_ifr = ml_failwith("rat_of_term")
+        end
+        t63713_m = t63722_ifr
+    elseif (true)
         t63713_m = t63672_g(t63711_a)
-        t63714_md = true
-    end
-    if !t63714_md
+    else
         throw(Match_failure("calc_int.ml", 47, 2))
     end
     return t63713_m
@@ -460,178 +412,128 @@ const t63911_initres = let
     t63929_tp = t5809_g("(--(&m) <= &n <=> T) /\\\n     (&m <= &n <=> m <= n) /\\\n     (--(&m) <= --(&n) <=> n <= m) /\\\n     (&m <= --(&n) <=> (m = 0) /\\ (n = 0))")
     t63930_ar = (t63929_tp, t63928_tp)
     t63931_scrut = t301_g(t6609_g, t9927_g, t63930_ar)
-    t63932_m = nothing
-    t63933_md = false
-    if !t63933_md
-        l63937_pth_le1 = nothing
-        l63936_pth_le2a = nothing
-        l63935_pth_le2b = nothing
-        l63934_pth_le3 = nothing
-        if (((t63931_scrut) isa PCons) && (((getfield((t63931_scrut), :tail)) isa PCons) && (((getfield((getfield((t63931_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-            l63937_pth_le1 = getfield((t63931_scrut), :head)
-            l63936_pth_le2a = getfield((getfield((t63931_scrut), :tail)), :head)
-            l63935_pth_le2b = getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :head)
-            l63934_pth_le3 = getfield((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)), :head)
-            t63938_ar = t11246_g(t282_g, PCons(l63934_pth_le3, NIL))
-            t63939_c = (((t5919_g))(t63938_ar))(l63918_NUM2_EQ_CONV)
-            t63940_c = PCons(t63939_c, NIL)
-            t63941_ar = t11246_g(t282_g, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, NIL)))
-            t63942_c = (((t5919_g))(t63941_ar))(t50256_g)
-            t63943_c = PCons(t63942_c, t63940_c)
-            t63944_c = t11246_g(t282_g, PCons(l63937_pth_le1, NIL))
-            t63945_ar = PCons(t63944_c, t63943_c)
-            l63946_REAL_INT_LE_CONV = ((t5940_g))(t63945_ar)
-            t63947_ar = ((t8871_g))(t14044_g)
-            t63948_c = ((t6377_g))(t44179_g)
-            t63949_c = PCons(t63948_c, PCons(t63118_g, NIL))
-            t63950_c = PCons(l63934_pth_le3, t63949_c)
-            t63951_c = PCons(l63935_pth_le2b, t63950_c)
-            t63952_c = PCons(l63936_pth_le2a, t63951_c)
-            t63953_ar = PCons(l63937_pth_le1, t63952_c)
-            t63954_ar = t11320_g(t63953_ar)
-            t63955_tp = (((t8548_g))(t63954_ar))(t63947_ar)
-            t63956_tp = t5809_g("(&m < --(&n) <=> F) /\\\n     (&m < &n <=> m < n) /\\\n     (--(&m) < --(&n) <=> n < m) /\\\n     (--(&m) < &n <=> ~((m = 0) /\\ (n = 0)))")
-            t63957_ar = (t63956_tp, t63955_tp)
-            t63958_scrut = t301_g(t6609_g, t9927_g, t63957_ar)
-            t63959_m = nothing
-            t63960_md = false
-            if !t63960_md
-                l63964_pth_lt1 = nothing
-                l63963_pth_lt2a = nothing
-                l63962_pth_lt2b = nothing
-                l63961_pth_lt3 = nothing
-                if (((t63958_scrut) isa PCons) && (((getfield((t63958_scrut), :tail)) isa PCons) && (((getfield((getfield((t63958_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-                    l63964_pth_lt1 = getfield((t63958_scrut), :head)
-                    l63963_pth_lt2a = getfield((getfield((t63958_scrut), :tail)), :head)
-                    l63962_pth_lt2b = getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :head)
-                    l63961_pth_lt3 = getfield((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)), :head)
-                    t63965_ar = t11246_g(t282_g, PCons(l63961_pth_lt3, NIL))
-                    t63966_c = (((t5919_g))(t63965_ar))(l63921_NUM2_NE_CONV)
-                    t63967_c = PCons(t63966_c, NIL)
-                    t63968_ar = t11246_g(t282_g, PCons(l63963_pth_lt2a, PCons(l63962_pth_lt2b, NIL)))
-                    t63969_c = (((t5919_g))(t63968_ar))(t50255_g)
-                    t63970_c = PCons(t63969_c, t63967_c)
-                    t63971_c = t11246_g(t282_g, PCons(l63964_pth_lt1, NIL))
-                    t63972_ar = PCons(t63971_c, t63970_c)
-                    l63973_REAL_INT_LT_CONV = ((t5940_g))(t63972_ar)
-                    t63974_ar = ((t8871_g))(t14044_g)
-                    t63975_ar = t11320_g(PCons(l63937_pth_le1, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, PCons(l63934_pth_le3, PCons(t63120_g, NIL))))))
-                    t63976_tp = (((t8548_g))(t63975_ar))(t63974_ar)
-                    t63977_tp = t5809_g("(&m >= --(&n) <=> T) /\\\n     (&m >= &n <=> n <= m) /\\\n     (--(&m) >= --(&n) <=> m <= n) /\\\n     (--(&m) >= &n <=> (m = 0) /\\ (n = 0))")
-                    t63978_ar = (t63977_tp, t63976_tp)
-                    t63979_scrut = t301_g(t6609_g, t9927_g, t63978_ar)
-                    t63980_m = nothing
-                    t63981_md = false
-                    if !t63981_md
-                        l63985_pth_ge1 = nothing
-                        l63984_pth_ge2a = nothing
-                        l63983_pth_ge2b = nothing
-                        l63982_pth_ge3 = nothing
-                        if (((t63979_scrut) isa PCons) && (((getfield((t63979_scrut), :tail)) isa PCons) && (((getfield((getfield((t63979_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-                            l63985_pth_ge1 = getfield((t63979_scrut), :head)
-                            l63984_pth_ge2a = getfield((getfield((t63979_scrut), :tail)), :head)
-                            l63983_pth_ge2b = getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :head)
-                            l63982_pth_ge3 = getfield((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)), :head)
-                            t63986_ar = t11246_g(t282_g, PCons(l63982_pth_ge3, NIL))
-                            t63987_c = (((t5919_g))(t63986_ar))(l63918_NUM2_EQ_CONV)
-                            t63988_c = PCons(t63987_c, NIL)
-                            t63989_ar = t11246_g(t282_g, PCons(l63984_pth_ge2a, PCons(l63983_pth_ge2b, NIL)))
-                            t63990_c = (((t5919_g))(t63989_ar))(t50256_g)
-                            t63991_c = PCons(t63990_c, t63988_c)
-                            t63992_c = t11246_g(t282_g, PCons(l63985_pth_ge1, NIL))
-                            t63993_ar = PCons(t63992_c, t63991_c)
-                            l63994_REAL_INT_GE_CONV = ((t5940_g))(t63993_ar)
-                            t63995_ar = ((t8871_g))(t14044_g)
-                            t63996_ar = t11320_g(PCons(l63964_pth_lt1, PCons(l63963_pth_lt2a, PCons(l63962_pth_lt2b, PCons(l63961_pth_lt3, PCons(t63122_g, NIL))))))
-                            t63997_tp = (((t8548_g))(t63996_ar))(t63995_ar)
-                            t63998_tp = t5809_g("(--(&m) > &n <=> F) /\\\n     (&m > &n <=> n < m) /\\\n     (--(&m) > --(&n) <=> m < n) /\\\n     (&m > --(&n) <=> ~((m = 0) /\\ (n = 0)))")
-                            t63999_ar = (t63998_tp, t63997_tp)
-                            t64000_scrut = t301_g(t6609_g, t9927_g, t63999_ar)
-                            t64001_m = nothing
-                            t64002_md = false
-                            if !t64002_md
-                                l64006_pth_gt1 = nothing
-                                l64005_pth_gt2a = nothing
-                                l64004_pth_gt2b = nothing
-                                l64003_pth_gt3 = nothing
-                                if (((t64000_scrut) isa PCons) && (((getfield((t64000_scrut), :tail)) isa PCons) && (((getfield((getfield((t64000_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-                                    l64006_pth_gt1 = getfield((t64000_scrut), :head)
-                                    l64005_pth_gt2a = getfield((getfield((t64000_scrut), :tail)), :head)
-                                    l64004_pth_gt2b = getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :head)
-                                    l64003_pth_gt3 = getfield((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)), :head)
-                                    t64007_ar = t11246_g(t282_g, PCons(l64003_pth_gt3, NIL))
-                                    t64008_c = (((t5919_g))(t64007_ar))(l63921_NUM2_NE_CONV)
-                                    t64009_c = PCons(t64008_c, NIL)
-                                    t64010_ar = t11246_g(t282_g, PCons(l64005_pth_gt2a, PCons(l64004_pth_gt2b, NIL)))
-                                    t64011_c = (((t5919_g))(t64010_ar))(t50255_g)
-                                    t64012_c = PCons(t64011_c, t64009_c)
-                                    t64013_c = t11246_g(t282_g, PCons(l64006_pth_gt1, NIL))
-                                    t64014_ar = PCons(t64013_c, t64012_c)
-                                    l64015_REAL_INT_GT_CONV = ((t5940_g))(t64014_ar)
-                                    t64016_ar = ((t8871_g))(t14044_g)
-                                    t64017_ar = t11320_g(PCons(l63937_pth_le1, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, PCons(l63934_pth_le3, PCons(t43982_g, PCons(t44018_g, NIL)))))))
-                                    t64018_c = ((t6377_g))(t44043_g)
-                                    t64019_c = PCons(t64018_c, NIL)
-                                    t64020_c = ((t6377_g))(t63049_g)
-                                    t64021_ar = PCons(t64020_c, t64019_c)
-                                    t64022_ar = t11320_g(t64021_ar)
-                                    t64023_ar = (((t8548_g))(t64022_ar))(t64017_ar)
-                                    t64024_tp = (((t8548_g))(t64023_ar))(t64016_ar)
-                                    t64025_tp = t5809_g("((&m = &n) <=> (m = n)) /\\\n     ((--(&m) = --(&n)) <=> (m = n)) /\\\n     ((--(&m) = &n) <=> (m = 0) /\\ (n = 0)) /\\\n     ((&m = --(&n)) <=> (m = 0) /\\ (n = 0))")
-                                    t64026_ar = (t64025_tp, t64024_tp)
-                                    t64027_scrut = t301_g(t6609_g, t9927_g, t64026_ar)
-                                    t64028_m = nothing
-                                    t64029_md = false
-                                    if !t64029_md
-                                        l64033_pth_eq1a = nothing
-                                        l64032_pth_eq1b = nothing
-                                        l64031_pth_eq2a = nothing
-                                        l64030_pth_eq2b = nothing
-                                        if (((t64027_scrut) isa PCons) && (((getfield((t64027_scrut), :tail)) isa PCons) && (((getfield((getfield((t64027_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-                                            l64033_pth_eq1a = getfield((t64027_scrut), :head)
-                                            l64032_pth_eq1b = getfield((getfield((t64027_scrut), :tail)), :head)
-                                            l64031_pth_eq2a = getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :head)
-                                            l64030_pth_eq2b = getfield((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)), :head)
-                                            t64034_ar = t11246_g(t282_g, PCons(l64031_pth_eq2a, PCons(l64030_pth_eq2b, NIL)))
-                                            t64035_c = (((t5919_g))(t64034_ar))(l63918_NUM2_EQ_CONV)
-                                            t64036_c = PCons(t64035_c, NIL)
-                                            t64037_ar = t11246_g(t282_g, PCons(l64033_pth_eq1a, PCons(l64032_pth_eq1b, NIL)))
-                                            t64038_c = (((t5919_g))(t64037_ar))(t50257_g)
-                                            t64039_ar = PCons(t64038_c, t64036_c)
-                                            l64040_REAL_INT_EQ_CONV = ((t5940_g))(t64039_ar)
-                                            t64028_m = (l63946_REAL_INT_LE_CONV, l63973_REAL_INT_LT_CONV, l63994_REAL_INT_GE_CONV, l64015_REAL_INT_GT_CONV, l64040_REAL_INT_EQ_CONV)
-                                            t64029_md = true
-                                        end
-                                    end
-                                    if !t64029_md
-                                        throw(Match_failure("calc_int.ml", 234, 2))
-                                    end
-                                    t64001_m = t64028_m
-                                    t64002_md = true
-                                end
-                            end
-                            if !t64002_md
-                                throw(Match_failure("calc_int.ml", 223, 2))
-                            end
-                            t63980_m = t64001_m
-                            t63981_md = true
-                        end
+    if (((t63931_scrut) isa PCons) && (((getfield((t63931_scrut), :tail)) isa PCons) && (((getfield((getfield((t63931_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+        l63937_pth_le1 = getfield((t63931_scrut), :head)
+        l63936_pth_le2a = getfield((getfield((t63931_scrut), :tail)), :head)
+        l63935_pth_le2b = getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :head)
+        l63934_pth_le3 = getfield((getfield((getfield((getfield((t63931_scrut), :tail)), :tail)), :tail)), :head)
+        t63938_ar = t11246_g(t282_g, PCons(l63934_pth_le3, NIL))
+        t63939_c = (((t5919_g))(t63938_ar))(l63918_NUM2_EQ_CONV)
+        t63940_c = PCons(t63939_c, NIL)
+        t63941_ar = t11246_g(t282_g, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, NIL)))
+        t63942_c = (((t5919_g))(t63941_ar))(t50256_g)
+        t63943_c = PCons(t63942_c, t63940_c)
+        t63944_c = t11246_g(t282_g, PCons(l63937_pth_le1, NIL))
+        t63945_ar = PCons(t63944_c, t63943_c)
+        l63946_REAL_INT_LE_CONV = ((t5940_g))(t63945_ar)
+        t63947_ar = ((t8871_g))(t14044_g)
+        t63948_c = ((t6377_g))(t44179_g)
+        t63949_c = PCons(t63948_c, PCons(t63118_g, NIL))
+        t63950_c = PCons(l63934_pth_le3, t63949_c)
+        t63951_c = PCons(l63935_pth_le2b, t63950_c)
+        t63952_c = PCons(l63936_pth_le2a, t63951_c)
+        t63953_ar = PCons(l63937_pth_le1, t63952_c)
+        t63954_ar = t11320_g(t63953_ar)
+        t63955_tp = (((t8548_g))(t63954_ar))(t63947_ar)
+        t63956_tp = t5809_g("(&m < --(&n) <=> F) /\\\n     (&m < &n <=> m < n) /\\\n     (--(&m) < --(&n) <=> n < m) /\\\n     (--(&m) < &n <=> ~((m = 0) /\\ (n = 0)))")
+        t63957_ar = (t63956_tp, t63955_tp)
+        t63958_scrut = t301_g(t6609_g, t9927_g, t63957_ar)
+        if (((t63958_scrut) isa PCons) && (((getfield((t63958_scrut), :tail)) isa PCons) && (((getfield((getfield((t63958_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+            l63964_pth_lt1 = getfield((t63958_scrut), :head)
+            l63963_pth_lt2a = getfield((getfield((t63958_scrut), :tail)), :head)
+            l63962_pth_lt2b = getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :head)
+            l63961_pth_lt3 = getfield((getfield((getfield((getfield((t63958_scrut), :tail)), :tail)), :tail)), :head)
+            t63965_ar = t11246_g(t282_g, PCons(l63961_pth_lt3, NIL))
+            t63966_c = (((t5919_g))(t63965_ar))(l63921_NUM2_NE_CONV)
+            t63967_c = PCons(t63966_c, NIL)
+            t63968_ar = t11246_g(t282_g, PCons(l63963_pth_lt2a, PCons(l63962_pth_lt2b, NIL)))
+            t63969_c = (((t5919_g))(t63968_ar))(t50255_g)
+            t63970_c = PCons(t63969_c, t63967_c)
+            t63971_c = t11246_g(t282_g, PCons(l63964_pth_lt1, NIL))
+            t63972_ar = PCons(t63971_c, t63970_c)
+            l63973_REAL_INT_LT_CONV = ((t5940_g))(t63972_ar)
+            t63974_ar = ((t8871_g))(t14044_g)
+            t63975_ar = t11320_g(PCons(l63937_pth_le1, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, PCons(l63934_pth_le3, PCons(t63120_g, NIL))))))
+            t63976_tp = (((t8548_g))(t63975_ar))(t63974_ar)
+            t63977_tp = t5809_g("(&m >= --(&n) <=> T) /\\\n     (&m >= &n <=> n <= m) /\\\n     (--(&m) >= --(&n) <=> m <= n) /\\\n     (--(&m) >= &n <=> (m = 0) /\\ (n = 0))")
+            t63978_ar = (t63977_tp, t63976_tp)
+            t63979_scrut = t301_g(t6609_g, t9927_g, t63978_ar)
+            if (((t63979_scrut) isa PCons) && (((getfield((t63979_scrut), :tail)) isa PCons) && (((getfield((getfield((t63979_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+                l63985_pth_ge1 = getfield((t63979_scrut), :head)
+                l63984_pth_ge2a = getfield((getfield((t63979_scrut), :tail)), :head)
+                l63983_pth_ge2b = getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :head)
+                l63982_pth_ge3 = getfield((getfield((getfield((getfield((t63979_scrut), :tail)), :tail)), :tail)), :head)
+                t63986_ar = t11246_g(t282_g, PCons(l63982_pth_ge3, NIL))
+                t63987_c = (((t5919_g))(t63986_ar))(l63918_NUM2_EQ_CONV)
+                t63988_c = PCons(t63987_c, NIL)
+                t63989_ar = t11246_g(t282_g, PCons(l63984_pth_ge2a, PCons(l63983_pth_ge2b, NIL)))
+                t63990_c = (((t5919_g))(t63989_ar))(t50256_g)
+                t63991_c = PCons(t63990_c, t63988_c)
+                t63992_c = t11246_g(t282_g, PCons(l63985_pth_ge1, NIL))
+                t63993_ar = PCons(t63992_c, t63991_c)
+                l63994_REAL_INT_GE_CONV = ((t5940_g))(t63993_ar)
+                t63995_ar = ((t8871_g))(t14044_g)
+                t63996_ar = t11320_g(PCons(l63964_pth_lt1, PCons(l63963_pth_lt2a, PCons(l63962_pth_lt2b, PCons(l63961_pth_lt3, PCons(t63122_g, NIL))))))
+                t63997_tp = (((t8548_g))(t63996_ar))(t63995_ar)
+                t63998_tp = t5809_g("(--(&m) > &n <=> F) /\\\n     (&m > &n <=> n < m) /\\\n     (--(&m) > --(&n) <=> m < n) /\\\n     (&m > --(&n) <=> ~((m = 0) /\\ (n = 0)))")
+                t63999_ar = (t63998_tp, t63997_tp)
+                t64000_scrut = t301_g(t6609_g, t9927_g, t63999_ar)
+                if (((t64000_scrut) isa PCons) && (((getfield((t64000_scrut), :tail)) isa PCons) && (((getfield((getfield((t64000_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+                    l64006_pth_gt1 = getfield((t64000_scrut), :head)
+                    l64005_pth_gt2a = getfield((getfield((t64000_scrut), :tail)), :head)
+                    l64004_pth_gt2b = getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :head)
+                    l64003_pth_gt3 = getfield((getfield((getfield((getfield((t64000_scrut), :tail)), :tail)), :tail)), :head)
+                    t64007_ar = t11246_g(t282_g, PCons(l64003_pth_gt3, NIL))
+                    t64008_c = (((t5919_g))(t64007_ar))(l63921_NUM2_NE_CONV)
+                    t64009_c = PCons(t64008_c, NIL)
+                    t64010_ar = t11246_g(t282_g, PCons(l64005_pth_gt2a, PCons(l64004_pth_gt2b, NIL)))
+                    t64011_c = (((t5919_g))(t64010_ar))(t50255_g)
+                    t64012_c = PCons(t64011_c, t64009_c)
+                    t64013_c = t11246_g(t282_g, PCons(l64006_pth_gt1, NIL))
+                    t64014_ar = PCons(t64013_c, t64012_c)
+                    l64015_REAL_INT_GT_CONV = ((t5940_g))(t64014_ar)
+                    t64016_ar = ((t8871_g))(t14044_g)
+                    t64017_ar = t11320_g(PCons(l63937_pth_le1, PCons(l63936_pth_le2a, PCons(l63935_pth_le2b, PCons(l63934_pth_le3, PCons(t43982_g, PCons(t44018_g, NIL)))))))
+                    t64018_c = ((t6377_g))(t44043_g)
+                    t64019_c = PCons(t64018_c, NIL)
+                    t64020_c = ((t6377_g))(t63049_g)
+                    t64021_ar = PCons(t64020_c, t64019_c)
+                    t64022_ar = t11320_g(t64021_ar)
+                    t64023_ar = (((t8548_g))(t64022_ar))(t64017_ar)
+                    t64024_tp = (((t8548_g))(t64023_ar))(t64016_ar)
+                    t64025_tp = t5809_g("((&m = &n) <=> (m = n)) /\\\n     ((--(&m) = --(&n)) <=> (m = n)) /\\\n     ((--(&m) = &n) <=> (m = 0) /\\ (n = 0)) /\\\n     ((&m = --(&n)) <=> (m = 0) /\\ (n = 0))")
+                    t64026_ar = (t64025_tp, t64024_tp)
+                    t64027_scrut = t301_g(t6609_g, t9927_g, t64026_ar)
+                    if (((t64027_scrut) isa PCons) && (((getfield((t64027_scrut), :tail)) isa PCons) && (((getfield((getfield((t64027_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+                        l64033_pth_eq1a = getfield((t64027_scrut), :head)
+                        l64032_pth_eq1b = getfield((getfield((t64027_scrut), :tail)), :head)
+                        l64031_pth_eq2a = getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :head)
+                        l64030_pth_eq2b = getfield((getfield((getfield((getfield((t64027_scrut), :tail)), :tail)), :tail)), :head)
+                        t64034_ar = t11246_g(t282_g, PCons(l64031_pth_eq2a, PCons(l64030_pth_eq2b, NIL)))
+                        t64035_c = (((t5919_g))(t64034_ar))(l63918_NUM2_EQ_CONV)
+                        t64036_c = PCons(t64035_c, NIL)
+                        t64037_ar = t11246_g(t282_g, PCons(l64033_pth_eq1a, PCons(l64032_pth_eq1b, NIL)))
+                        t64038_c = (((t5919_g))(t64037_ar))(t50257_g)
+                        t64039_ar = PCons(t64038_c, t64036_c)
+                        l64040_REAL_INT_EQ_CONV = ((t5940_g))(t64039_ar)
+                        t64028_m = (l63946_REAL_INT_LE_CONV, l63973_REAL_INT_LT_CONV, l63994_REAL_INT_GE_CONV, l64015_REAL_INT_GT_CONV, l64040_REAL_INT_EQ_CONV)
+                    else
+                        throw(Match_failure("calc_int.ml", 234, 2))
                     end
-                    if !t63981_md
-                        throw(Match_failure("calc_int.ml", 212, 2))
-                    end
-                    t63959_m = t63980_m
-                    t63960_md = true
+                    t64001_m = t64028_m
+                else
+                    throw(Match_failure("calc_int.ml", 223, 2))
                 end
+                t63980_m = t64001_m
+            else
+                throw(Match_failure("calc_int.ml", 212, 2))
             end
-            if !t63960_md
-                throw(Match_failure("calc_int.ml", 200, 2))
-            end
-            t63932_m = t63959_m
-            t63933_md = true
+            t63959_m = t63980_m
+        else
+            throw(Match_failure("calc_int.ml", 200, 2))
         end
-    end
-    if !t63933_md
+        t63932_m = t63959_m
+    else
         throw(Match_failure("calc_int.ml", 187, 2))
     end
     t64041_lv = t63932_m
@@ -711,186 +613,174 @@ const t64081_g = let
     t64106_tp = t5809_g("(--(&m) + --(&n) = --(&(m + n))) /\\\n     (--(&m) + &(m + n) = &n) /\\\n     (--(&(m + n)) + &m = --(&n)) /\\\n     (&(m + n) + --(&m) = &n) /\\\n     (&m + --(&(m + n)) = --(&n)) /\\\n     (&m + &n = &(m + n))")
     t64107_ar = (t64106_tp, t64105_tp)
     t64108_scrut = t301_g(t6609_g, t9927_g, t64107_ar)
-    t64109_m = nothing
-    t64110_md = false
-    if !t64110_md
-        l64116_pth1 = nothing
-        l64115_pth2 = nothing
-        l64114_pth3 = nothing
-        l64113_pth4 = nothing
-        l64112_pth5 = nothing
-        l64111_pth6 = nothing
-        if (((t64108_scrut) isa PCons) && (((getfield((t64108_scrut), :tail)) isa PCons) && (((getfield((getfield((t64108_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)), :tail)) isa PNil)))))))
-            l64116_pth1 = getfield((t64108_scrut), :head)
-            l64115_pth2 = getfield((getfield((t64108_scrut), :tail)), :head)
-            l64114_pth3 = getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :head)
-            l64113_pth4 = getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :head)
-            l64112_pth5 = getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :head)
-            l64111_pth6 = getfield((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)), :head)
-            t64229_ar = t11246_g(t282_g, PCons(l64092_pth0, NIL))
-            t64109_m = (((t5930_g))(t64229_ar))((t64117_a) -> begin
+    if (((t64108_scrut) isa PCons) && (((getfield((t64108_scrut), :tail)) isa PCons) && (((getfield((getfield((t64108_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)), :tail)) isa PNil)))))))
+        l64116_pth1 = getfield((t64108_scrut), :head)
+        l64115_pth2 = getfield((getfield((t64108_scrut), :tail)), :head)
+        l64114_pth3 = getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :head)
+        l64113_pth4 = getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :head)
+        l64112_pth5 = getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :head)
+        l64111_pth6 = getfield((getfield((getfield((getfield((getfield((getfield((t64108_scrut), :tail)), :tail)), :tail)), :tail)), :tail)), :head)
+        t64229_ar = t11246_g(t282_g, PCons(l64092_pth0, NIL))
+        t64109_m = (((t5930_g))(t64229_ar))((t64117_a::Term) -> begin
     @nospecialize t64117_a
-                t64118_tryr = nothing
-                try
-                    t64120_lv = ((l64086_dest))(t64117_a)
-                    l64121_l = getfield((t64120_lv), 1)
-                    l64122_r = getfield((t64120_lv), 2)
-                    t64123_ar = t63661_g(l64121_l)
-                    t64124_bl = ml_not(t64123_ar)
-                    t64125_br = true
-                    if !(t64124_bl)
-                        t64126_ar = t63661_g(l64122_r)
-                        t64125_br = ml_not(t64126_ar)
-                    end
-                    t64127_ifr = nothing
-                    if (t64125_br)
-                        t64127_ifr = ml_failwith("")
-                    else
-                        t64128_ar = rator(l64121_l)
-                        t64129_ifr = nothing
-                        if (ml_eq(t64128_ar, l64082_neg_tm))
-                            t64130_ar = rator(l64122_r)
-                            t64131_ifr = nothing
-                            if (ml_eq(t64130_ar, l64082_neg_tm))
-                                t64132_ar = rand(l64122_r)
-                                t64133_tp = rand(t64132_ar)
-                                t64134_c = (t64133_tp, l64088_n_tm)
-                                t64135_c = PCons(t64134_c, NIL)
-                                t64136_ar = rand(l64121_l)
-                                t64137_tp = rand(t64136_ar)
-                                t64138_c = (t64137_tp, l64087_m_tm)
-                                t64139_ar = PCons(t64138_c, t64135_c)
-                                l64140_th1 = INST(t64139_ar, l64116_pth1)
-                                t64141_ar = concl(l64140_th1)
-                                t64142_ar = rand(t64141_ar)
-                                t64143_ar = rand(t64142_ar)
-                                l64144_tm1 = rand(t64143_ar)
-                                t64145_ar = ((t50252_g))(l64144_tm1)
-                                t64146_ar = (((t5853_g))(l64083_amp_tm))(t64145_ar)
-                                l64147_th2 = (((t5853_g))(l64082_neg_tm))(t64146_ar)
-                                t64131_ifr = TRANS(l64140_th1, l64147_th2)
-                            else
-                                t64148_ar = rand(l64121_l)
-                                l64149_m = rand(t64148_ar)
-                                l64150_n = rand(l64122_r)
-                                l64151_m_ = ((t2188_g))(l64149_m)
-                                l64152_n_ = ((t2188_g))(l64150_n)
-                                t64153_ifr = nothing
-                                if (bn_le_slash(l64151_m_, l64152_n_))
-                                    t64154_ar = bn_sub_slash(l64152_n_, l64151_m_)
-                                    l64155_p = ((t43244_g))(t64154_ar)
-                                    l64156_th1 = INST(PCons((l64149_m, l64087_m_tm), PCons((l64155_p, l64088_n_tm), NIL)), l64115_pth2)
-                                    t64157_ar = concl(l64156_th1)
-                                    t64158_ar = ((t5817_g))(t64157_ar)
-                                    t64159_ar = rand(t64158_ar)
-                                    t64160_ar = rand(t64159_ar)
-                                    l64161_th2 = ((t50252_g))(t64160_ar)
-                                    t64162_ar = t5870_g(l64161_th2)
-                                    t64163_ar = (((t5853_g))(l64083_amp_tm))(t64162_ar)
-                                    t64164_ar = rator(t64117_a)
-                                    l64165_th3 = (((t5853_g))(t64164_ar))(t64163_ar)
-                                    t64153_ifr = TRANS(l64165_th3, l64156_th1)
-                                else
-                                    t64166_ar = bn_sub_slash(l64151_m_, l64152_n_)
-                                    l64167_p = ((t43244_g))(t64166_ar)
-                                    l64168_th1 = INST(PCons((l64150_n, l64087_m_tm), PCons((l64167_p, l64088_n_tm), NIL)), l64114_pth3)
-                                    t64169_ar = concl(l64168_th1)
-                                    t64170_ar = ((t5817_g))(t64169_ar)
-                                    t64171_ar = ((t5817_g))(t64170_ar)
-                                    t64172_ar = rand(t64171_ar)
-                                    t64173_ar = rand(t64172_ar)
-                                    l64174_th2 = ((t50252_g))(t64173_ar)
-                                    t64175_ar = t5870_g(l64174_th2)
-                                    t64176_ar = (((t5853_g))(l64083_amp_tm))(t64175_ar)
-                                    l64177_th3 = (((t5853_g))(l64082_neg_tm))(t64176_ar)
-                                    t64178_ar = rand(t64117_a)
-                                    t64179_ar = (((t5853_g))(l64084_add_tm))(l64177_th3)
-                                    l64180_th4 = t5860_g(t64179_ar, t64178_ar)
-                                    t64153_ifr = TRANS(l64180_th4, l64168_th1)
-                                end
-                                t64131_ifr = t64153_ifr
-                            end
-                            t64129_ifr = t64131_ifr
-                        else
-                            t64181_ar = rator(l64122_r)
-                            t64182_ifr = nothing
-                            if (ml_eq(t64181_ar, l64082_neg_tm))
-                                l64183_m = rand(l64121_l)
-                                t64184_ar = rand(l64122_r)
-                                l64185_n = rand(t64184_ar)
-                                l64186_m_ = ((t2188_g))(l64183_m)
-                                l64187_n_ = ((t2188_g))(l64185_n)
-                                t64188_ifr = nothing
-                                if (bn_le_slash(l64187_n_, l64186_m_))
-                                    t64189_ar = bn_sub_slash(l64186_m_, l64187_n_)
-                                    l64190_p = ((t43244_g))(t64189_ar)
-                                    l64191_th1 = INST(PCons((l64185_n, l64087_m_tm), PCons((l64190_p, l64088_n_tm), NIL)), l64113_pth4)
-                                    t64192_ar = concl(l64191_th1)
-                                    t64193_ar = ((t5817_g))(t64192_ar)
-                                    t64194_ar = ((t5817_g))(t64193_ar)
-                                    t64195_ar = rand(t64194_ar)
-                                    l64196_th2 = ((t50252_g))(t64195_ar)
-                                    t64197_ar = t5870_g(l64196_th2)
-                                    t64198_ar = (((t5853_g))(l64083_amp_tm))(t64197_ar)
-                                    l64199_th3 = (((t5853_g))(l64084_add_tm))(t64198_ar)
-                                    t64200_ar = rand(t64117_a)
-                                    l64201_th4 = t5860_g(l64199_th3, t64200_ar)
-                                    t64188_ifr = TRANS(l64201_th4, l64191_th1)
-                                else
-                                    t64202_ar = bn_sub_slash(l64187_n_, l64186_m_)
-                                    l64203_p = ((t43244_g))(t64202_ar)
-                                    l64204_th1 = INST(PCons((l64183_m, l64087_m_tm), PCons((l64203_p, l64088_n_tm), NIL)), l64112_pth5)
-                                    t64205_ar = concl(l64204_th1)
-                                    t64206_ar = ((t5817_g))(t64205_ar)
-                                    t64207_ar = rand(t64206_ar)
-                                    t64208_ar = rand(t64207_ar)
-                                    t64209_ar = rand(t64208_ar)
-                                    l64210_th2 = ((t50252_g))(t64209_ar)
-                                    t64211_ar = t5870_g(l64210_th2)
-                                    t64212_ar = (((t5853_g))(l64083_amp_tm))(t64211_ar)
-                                    l64213_th3 = (((t5853_g))(l64082_neg_tm))(t64212_ar)
-                                    t64214_ar = rator(t64117_a)
-                                    l64215_th4 = (((t5853_g))(t64214_ar))(l64213_th3)
-                                    t64188_ifr = TRANS(l64215_th4, l64204_th1)
-                                end
-                                t64182_ifr = t64188_ifr
-                            else
-                                t64216_tp = rand(l64122_r)
-                                t64217_c = (t64216_tp, l64088_n_tm)
-                                t64218_c = PCons(t64217_c, NIL)
-                                t64219_tp = rand(l64121_l)
-                                t64220_c = (t64219_tp, l64087_m_tm)
-                                t64221_ar = PCons(t64220_c, t64218_c)
-                                l64222_th1 = INST(t64221_ar, l64111_pth6)
-                                t64223_ar = concl(l64222_th1)
-                                t64224_ar = rand(t64223_ar)
-                                l64225_tm1 = rand(t64224_ar)
-                                t64226_ar = ((t50252_g))(l64225_tm1)
-                                l64227_th2 = (((t5853_g))(l64083_amp_tm))(t64226_ar)
-                                t64182_ifr = TRANS(l64222_th1, l64227_th2)
-                            end
-                            t64129_ifr = t64182_ifr
-                        end
-                        t64127_ifr = t64129_ifr
-                    end
-                    t64118_tryr = t64127_ifr
-                catch t64228_exn
-                    if !(t64228_exn isa MLException); rethrow(); end
-                    t64119_tryd = false
-                    if !t64119_tryd
-                        if ((t64228_exn) isa HolError)
-                            t64118_tryr = ml_failwith("REAL_INT_ADD_CONV")
-                            t64119_tryd = true
-                        end
-                    end
-                    if !t64119_tryd; rethrow(); end
+            t64118_tryr = nothing
+            try
+                t64120_lv = ((l64086_dest))(t64117_a)
+                l64121_l = getfield((t64120_lv), 1)
+                l64122_r = getfield((t64120_lv), 2)
+                t64123_ar = t63661_g(l64121_l)
+                t64124_bl = ml_not(t64123_ar)
+                t64125_br = true
+                if !(t64124_bl)
+                    t64126_ar = t63661_g(l64122_r)
+                    t64125_br = ml_not(t64126_ar)
                 end
+                t64127_ifr = nothing
+                if (t64125_br)
+                    t64127_ifr = ml_failwith("")
+                else
+                    t64128_ar = rator(l64121_l)
+                    t64129_ifr = nothing
+                    if (ml_eq(t64128_ar, l64082_neg_tm))
+                        t64130_ar = rator(l64122_r)
+                        t64131_ifr = nothing
+                        if (ml_eq(t64130_ar, l64082_neg_tm))
+                            t64132_ar = rand(l64122_r)
+                            t64133_tp = rand(t64132_ar)
+                            t64134_c = (t64133_tp, l64088_n_tm)
+                            t64135_c = PCons(t64134_c, NIL)
+                            t64136_ar = rand(l64121_l)
+                            t64137_tp = rand(t64136_ar)
+                            t64138_c = (t64137_tp, l64087_m_tm)
+                            t64139_ar = PCons(t64138_c, t64135_c)
+                            l64140_th1 = INST(t64139_ar, l64116_pth1)
+                            t64141_ar = concl(l64140_th1)
+                            t64142_ar = rand(t64141_ar)
+                            t64143_ar = rand(t64142_ar)
+                            l64144_tm1 = rand(t64143_ar)
+                            t64145_ar = ((t50252_g))(l64144_tm1)
+                            t64146_ar = (((t5853_g))(l64083_amp_tm))(t64145_ar)
+                            l64147_th2 = (((t5853_g))(l64082_neg_tm))(t64146_ar)
+                            t64131_ifr = TRANS(l64140_th1, l64147_th2)
+                        else
+                            t64148_ar = rand(l64121_l)
+                            l64149_m = rand(t64148_ar)
+                            l64150_n = rand(l64122_r)
+                            l64151_m_ = ((t2188_g))(l64149_m)
+                            l64152_n_ = ((t2188_g))(l64150_n)
+                            t64153_ifr = nothing
+                            if (bn_le_slash(l64151_m_, l64152_n_))
+                                t64154_ar = bn_sub_slash(l64152_n_, l64151_m_)
+                                l64155_p = ((t43244_g))(t64154_ar)
+                                l64156_th1 = INST(PCons((l64149_m, l64087_m_tm), PCons((l64155_p, l64088_n_tm), NIL)), l64115_pth2)
+                                t64157_ar = concl(l64156_th1)
+                                t64158_ar = ((t5817_g))(t64157_ar)
+                                t64159_ar = rand(t64158_ar)
+                                t64160_ar = rand(t64159_ar)
+                                l64161_th2 = ((t50252_g))(t64160_ar)
+                                t64162_ar = t5870_g(l64161_th2)
+                                t64163_ar = (((t5853_g))(l64083_amp_tm))(t64162_ar)
+                                t64164_ar = rator(t64117_a)
+                                l64165_th3 = (((t5853_g))(t64164_ar))(t64163_ar)
+                                t64153_ifr = TRANS(l64165_th3, l64156_th1)
+                            else
+                                t64166_ar = bn_sub_slash(l64151_m_, l64152_n_)
+                                l64167_p = ((t43244_g))(t64166_ar)
+                                l64168_th1 = INST(PCons((l64150_n, l64087_m_tm), PCons((l64167_p, l64088_n_tm), NIL)), l64114_pth3)
+                                t64169_ar = concl(l64168_th1)
+                                t64170_ar = ((t5817_g))(t64169_ar)
+                                t64171_ar = ((t5817_g))(t64170_ar)
+                                t64172_ar = rand(t64171_ar)
+                                t64173_ar = rand(t64172_ar)
+                                l64174_th2 = ((t50252_g))(t64173_ar)
+                                t64175_ar = t5870_g(l64174_th2)
+                                t64176_ar = (((t5853_g))(l64083_amp_tm))(t64175_ar)
+                                l64177_th3 = (((t5853_g))(l64082_neg_tm))(t64176_ar)
+                                t64178_ar = rand(t64117_a)
+                                t64179_ar = (((t5853_g))(l64084_add_tm))(l64177_th3)
+                                l64180_th4 = t5860_g(t64179_ar, t64178_ar)
+                                t64153_ifr = TRANS(l64180_th4, l64168_th1)
+                            end
+                            t64131_ifr = t64153_ifr
+                        end
+                        t64129_ifr = t64131_ifr
+                    else
+                        t64181_ar = rator(l64122_r)
+                        t64182_ifr = nothing
+                        if (ml_eq(t64181_ar, l64082_neg_tm))
+                            l64183_m = rand(l64121_l)
+                            t64184_ar = rand(l64122_r)
+                            l64185_n = rand(t64184_ar)
+                            l64186_m_ = ((t2188_g))(l64183_m)
+                            l64187_n_ = ((t2188_g))(l64185_n)
+                            t64188_ifr = nothing
+                            if (bn_le_slash(l64187_n_, l64186_m_))
+                                t64189_ar = bn_sub_slash(l64186_m_, l64187_n_)
+                                l64190_p = ((t43244_g))(t64189_ar)
+                                l64191_th1 = INST(PCons((l64185_n, l64087_m_tm), PCons((l64190_p, l64088_n_tm), NIL)), l64113_pth4)
+                                t64192_ar = concl(l64191_th1)
+                                t64193_ar = ((t5817_g))(t64192_ar)
+                                t64194_ar = ((t5817_g))(t64193_ar)
+                                t64195_ar = rand(t64194_ar)
+                                l64196_th2 = ((t50252_g))(t64195_ar)
+                                t64197_ar = t5870_g(l64196_th2)
+                                t64198_ar = (((t5853_g))(l64083_amp_tm))(t64197_ar)
+                                l64199_th3 = (((t5853_g))(l64084_add_tm))(t64198_ar)
+                                t64200_ar = rand(t64117_a)
+                                l64201_th4 = t5860_g(l64199_th3, t64200_ar)
+                                t64188_ifr = TRANS(l64201_th4, l64191_th1)
+                            else
+                                t64202_ar = bn_sub_slash(l64187_n_, l64186_m_)
+                                l64203_p = ((t43244_g))(t64202_ar)
+                                l64204_th1 = INST(PCons((l64183_m, l64087_m_tm), PCons((l64203_p, l64088_n_tm), NIL)), l64112_pth5)
+                                t64205_ar = concl(l64204_th1)
+                                t64206_ar = ((t5817_g))(t64205_ar)
+                                t64207_ar = rand(t64206_ar)
+                                t64208_ar = rand(t64207_ar)
+                                t64209_ar = rand(t64208_ar)
+                                l64210_th2 = ((t50252_g))(t64209_ar)
+                                t64211_ar = t5870_g(l64210_th2)
+                                t64212_ar = (((t5853_g))(l64083_amp_tm))(t64211_ar)
+                                l64213_th3 = (((t5853_g))(l64082_neg_tm))(t64212_ar)
+                                t64214_ar = rator(t64117_a)
+                                l64215_th4 = (((t5853_g))(t64214_ar))(l64213_th3)
+                                t64188_ifr = TRANS(l64215_th4, l64204_th1)
+                            end
+                            t64182_ifr = t64188_ifr
+                        else
+                            t64216_tp = rand(l64122_r)
+                            t64217_c = (t64216_tp, l64088_n_tm)
+                            t64218_c = PCons(t64217_c, NIL)
+                            t64219_tp = rand(l64121_l)
+                            t64220_c = (t64219_tp, l64087_m_tm)
+                            t64221_ar = PCons(t64220_c, t64218_c)
+                            l64222_th1 = INST(t64221_ar, l64111_pth6)
+                            t64223_ar = concl(l64222_th1)
+                            t64224_ar = rand(t64223_ar)
+                            l64225_tm1 = rand(t64224_ar)
+                            t64226_ar = ((t50252_g))(l64225_tm1)
+                            l64227_th2 = (((t5853_g))(l64083_amp_tm))(t64226_ar)
+                            t64182_ifr = TRANS(l64222_th1, l64227_th2)
+                        end
+                        t64129_ifr = t64182_ifr
+                    end
+                    t64127_ifr = t64129_ifr
+                end
+                t64118_tryr = t64127_ifr
+            catch t64228_exn
+                if !(t64228_exn isa MLException); rethrow(); end
+                t64119_tryd = false
+                if !t64119_tryd
+                    if ((t64228_exn) isa HolError)
+                        t64118_tryr = ml_failwith("REAL_INT_ADD_CONV")
+                        t64119_tryd = true
+                    end
+                end
+                if !t64119_tryd; rethrow(); end
+            end
     return t64118_tryr
 end)
-            t64110_md = true
-        end
-    end
-    if !t64110_md
+    else
         throw(Match_failure("calc_int.ml", 284, 2))
     end
     t64109_m
@@ -923,7 +813,7 @@ const t64235_g = let
     t64255_ar = t11246_g(t282_g, PCons(l64241_pth2, NIL))
     t64256_ar = (((t5919_g))(t64255_ar))(t64254_ar)
     t64257_ar = (((t5919_g))(t64256_ar))(t64251_ar)
-    t64258_ar = (((t5919_g))(t64257_ar))((t64247_a) -> begin
+    t64258_ar = (((t5919_g))(t64257_ar))((t64247_a::Term) -> begin
     @nospecialize t64247_a
         t64248_ar = rator(t64247_a)
         t64249_ifr = nothing
@@ -998,7 +888,7 @@ const t64305_g = let
 end
 # source calc_int.ml:396:0
 const t64306_g = let
-    l64314_convlist = (((t339_g))((t64307_a) -> begin
+    l64314_convlist = (((t339_g))((t64307_a::Tuple{Term, Any}) -> begin
     @nospecialize t64307_a
         l64308_pat = getfield((t64307_a), 1)
         l64309_the_conv = getfield((t64307_a), 2)
@@ -1010,10 +900,9 @@ const t64306_g = let
 end))(t64267_g)
     (t64315_a) -> begin
     @nospecialize t64315_a
-    return t450_g((t64316_a) -> begin
+    return t450_g((t64316_a::Tuple{Term, Int, Any}) -> begin
     @nospecialize t64316_a
-            return (t64317_a) -> begin
-    @nospecialize t64317_a
+            return (t64317_a::Nothing) -> begin
     return t42807_g(t64316_a, t64315_a)
 end
 end, l64314_convlist, nothing)

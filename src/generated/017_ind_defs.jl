@@ -3,7 +3,7 @@
 # source ind_defs.ml:16:0
 const t12114_g = let
     t12115_cell = MLRef(nothing)
-    t12115_cell[] = (t12116_a) -> begin
+    t12115_cell[] = (t12116_a::Tuple{Int, Term, PList}) -> begin
     @nospecialize t12116_a
         l12117_n = getfield((t12116_a), 1)
         l12118_tm = getfield((t12116_a), 2)
@@ -21,9 +21,8 @@ const t12114_g = let
         end
     return t12120_ifr
 end
-    (t12126_a) -> begin
-    @nospecialize t12126_a
-        return (t12127_a) -> begin
+    (t12126_a::Int) -> begin
+        return (t12127_a::Term) -> begin
     @nospecialize t12127_a
     return ((t12115_cell[]))((t12126_a, t12127_a, NIL))
 end
@@ -31,7 +30,7 @@ end
 end
 # source ind_defs.ml:27:0
 const t12128_g = let
-    ((t463_g))((t12129_a) -> begin
+    ((t463_g))((t12129_a::Term) -> begin
     @nospecialize t12129_a
         t12130_ar = (((t289_g))(t5860_g))(t12129_a)
         t12131_ar = ((t5977_g))(t5839_g)
@@ -56,10 +55,9 @@ const t12133_g = let
     t12146_tp = t5809_g("!P t. (!x:A. (x = t) ==> P x) ==> (?) P")
     t12147_ar = (t12146_tp, t12145_tp)
     l12148_pth = t9927_g(t12147_ar)
-    (t12149_a) -> begin
+    (t12149_a::Term) -> begin
     @nospecialize t12149_a
-        return (t12150_a) -> begin
-    @nospecialize t12150_a
+        return (t12150_a::Theorem) -> begin
             t12151_lv = dest_eq(t12149_a)
             l12152_l = getfield((t12151_lv), 1)
             l12153_r = getfield((t12151_lv), 2)
@@ -79,7 +77,7 @@ end
 end
 # source ind_defs.ml:58:0
 const t12164_initres = let
-    l12172_getconcl = (t12165_a) -> begin
+    l12172_getconcl = (t12165_a::Term) -> begin
     @nospecialize t12165_a
         t12166_ar = (((t301_g))(ml_snd))(t2145_g)
         l12167_bod = t441_g(t12166_ar, t12165_a)
@@ -101,8 +99,7 @@ const t12164_initres = let
     return t12168_tryr
 end
     l12173_CONJ_ACI_RULE = t11484_g(t11505_g)
-    l12186_SIMPLE_DISJ_PAIR = (t12174_a) -> begin
-    @nospecialize t12174_a
+    l12186_SIMPLE_DISJ_PAIR = (t12174_a::Theorem) -> begin
         t12175_ar = hyp(t12174_a)
         t12176_ar = t325_g(t12175_ar)
         t12177_lv = ((t2151_g))(t12176_ar)
@@ -116,15 +113,14 @@ end
         t12185_tp = t6468_g(t12184_ar, t12174_a)
     return (t12185_tp, t12182_tp)
 end
-    l12190_HALF_BETA_EXPAND = (t12187_a) -> begin
+    l12190_HALF_BETA_EXPAND = (t12187_a::PList) -> begin
     @nospecialize t12187_a
-        return (t12188_a) -> begin
-    @nospecialize t12188_a
+        return (t12188_a::Theorem) -> begin
             t12189_ar = (((t12128_g))(t12187_a))(t12188_a)
     return (((t6920_g))(t12187_a))(t12189_ar)
 end
 end
-    l12228_AND_IMPS_CONV = (t12191_a) -> begin
+    l12228_AND_IMPS_CONV = (t12191_a::Term) -> begin
     @nospecialize t12191_a
         t12192_ar = ASSUME(t12191_a)
         l12193_ths = ((t6609_g))(t12192_ar)
@@ -151,8 +147,7 @@ end
         t12214_lv = t561_g(l12186_SIMPLE_DISJ_PAIR, t12213_ar, l12212_th3)
         l12215_thts = getfield((t12214_lv), 1)
         l12216_tht = getfield((t12214_lv), 2)
-        l12222_proc_fn = (t12217_a) -> begin
-    @nospecialize t12217_a
+        l12222_proc_fn = (t12217_a::Theorem) -> begin
             t12218_ar = hyp(t12217_a)
             l12219_t = t325_g(t12218_ar)
             t12220_ar = t6678_g(t12217_a)
@@ -168,56 +163,48 @@ end
 end
     l12229_t_tm = t5809_g("T")
     t12230_cell = MLRef(nothing)
-    t12230_cell[] = (t12231_a) -> begin
+    t12230_cell[] = (t12231_a::Tuple{PList, PList}) -> begin
     @nospecialize t12231_a
         l12232_avs = getfield((t12231_a), 1)
         l12233_plis = getfield((t12231_a), 2)
         t12234_ifr = nothing
-        if (ml_eq(l12233_plis, NIL))
+        if ((l12233_plis === NIL))
             t12234_ifr = NIL
         else
             t12235_scrut = l12233_plis
-            t12236_m = nothing
-            t12237_md = false
-            if !t12237_md
-                l12239_h = nothing
-                l12238_t = nothing
-                if ((t12235_scrut) isa PCons)
-                    l12239_h = getfield((t12235_scrut), :head)
-                    l12238_t = getfield((t12235_scrut), :tail)
-                    l12240_r = ml_snd(l12239_h)
-                    t12241_ifr = nothing
-                    if (t764_g(l12240_r, l12232_avs))
-                        t12242_ar = ((ml_curried(ml_neq, 2)))(l12240_r)
-                        t12243_ar = (((t301_g))(t12242_ar))(ml_snd)
-                        t12244_tp = t640_g(t12243_ar, l12238_t)
-                        t12245_ar = (l12232_avs, t12244_tp)
-                        t12246_c = ((t12230_cell[]))(t12245_ar)
-                        t12241_ifr = PCons(l12239_h, t12246_c)
-                    else
-                        t12241_ifr = ((t12230_cell[]))((l12232_avs, l12238_t))
-                    end
-                    t12236_m = t12241_ifr
-                    t12237_md = true
+            if ((t12235_scrut) isa PCons)
+                l12239_h = getfield((t12235_scrut), :head)
+                l12238_t = getfield((t12235_scrut), :tail)
+                l12240_r = ml_snd(l12239_h)
+                t12241_ifr = nothing
+                if (t764_g(l12240_r, l12232_avs))
+                    t12242_ar = ((ml_curried(ml_neq, 2)))(l12240_r)
+                    t12243_ar = (((t301_g))(t12242_ar))(ml_snd)
+                    t12244_tp = t640_g(t12243_ar, l12238_t)
+                    t12245_ar = (l12232_avs, t12244_tp)
+                    t12246_c = ((t12230_cell[]))(t12245_ar)
+                    t12241_ifr = PCons(l12239_h, t12246_c)
+                else
+                    t12241_ifr = ((t12230_cell[]))((l12232_avs, l12238_t))
                 end
-            end
-            if !t12237_md
+                t12236_m = t12241_ifr
+            else
                 throw(Match_failure("ind_defs.ml", 86, 6))
             end
             t12234_ifr = t12236_m
         end
     return t12234_ifr
 end
-    l12251_calculate_simp_sequence = (t12247_a) -> begin
+    l12251_calculate_simp_sequence = (t12247_a::PList) -> begin
     @nospecialize t12247_a
-        return (t12248_a) -> begin
+        return (t12248_a::PList) -> begin
     @nospecialize t12248_a
             l12249_oks = ((t12230_cell[]))((t12247_a, t12248_a))
             t12250_tp = t796_g(t12248_a, l12249_oks)
     return (l12249_oks, t12250_tp)
 end
 end
-    l12275_FORALL_IMPS_CONV = (t12252_a) -> begin
+    l12275_FORALL_IMPS_CONV = (t12252_a::Term) -> begin
     @nospecialize t12252_a
         t12253_lv = ((t2146_g))(t12252_a)
         l12254_avs = getfield((t12253_lv), 1)
@@ -243,9 +230,9 @@ end
         t12274_ar = t6670_g(l12264_th3)
     return (((t6692_g))(t12274_ar))(t12273_ar)
 end
-    l12414_canonicalize_clause = (t12276_a) -> begin
+    l12414_canonicalize_clause = (t12276_a::Term) -> begin
     @nospecialize t12276_a
-        return (t12277_a) -> begin
+        return (t12277_a::PList) -> begin
     @nospecialize t12277_a
             t12278_lv = ((t2146_g))(t12276_a)
             l12279_avs = getfield((t12278_lv), 1)
@@ -278,8 +265,7 @@ end
             t12295_ar = (((t289_g))(t764_g))(t12294_ar)
             t12296_ar = (((t301_g))(ml_not))(t12295_ar)
             l12297_nvs = t640_g(t12296_ar, l12279_avs)
-            l12318_SPEC_CLAUSE = (t12298_a) -> begin
-    @nospecialize t12298_a
+            l12318_SPEC_CLAUSE = (t12298_a::Theorem) -> begin
                 l12299_c5 = concl(t12298_a)
                 t12300_ar = ((t1872_g))(l12299_c5)
                 l12301_nvs_ = t1862_g(t12300_ar, l12297_nvs)
@@ -311,10 +297,9 @@ end
                 t12325_lv = t561_g(t6602_g, l12290_plis, t12324_ar)
                 l12326_ths = getfield((t12325_lv), 1)
                 l12327_tth = getfield((t12325_lv), 2)
-                l12332_thl = (((t339_g))((t12328_a) -> begin
+                l12332_thl = (((t339_g))((t12328_a::Term) -> begin
     @nospecialize t12328_a
-    return t684_g((t12329_a) -> begin
-    @nospecialize t12329_a
+    return t684_g((t12329_a::Theorem) -> begin
                         t12330_ar = concl(t12329_a)
                         t12331_ar = ((t5818_g))(t12330_ar)
     return ml_eq(t12331_ar, t12328_a)
@@ -360,10 +345,9 @@ end))(t12277_a)
                 l12368_atm = ((t6506_g))(t12367_ar)
                 t12369_ar = ASSUME(l12368_atm)
                 l12370_ths = ((t6609_g))(t12369_ar)
-                l12375_thl = (((t339_g))((t12371_a) -> begin
+                l12375_thl = (((t339_g))((t12371_a::Term) -> begin
     @nospecialize t12371_a
-    return t684_g((t12372_a) -> begin
-    @nospecialize t12372_a
+    return t684_g((t12372_a::Theorem) -> begin
                         t12373_ar = concl(t12372_a)
                         t12374_ar = ((t5818_g))(t12373_ar)
     return ml_eq(t12374_ar, t12371_a)
@@ -412,7 +396,7 @@ end))(t12277_a)
     return TRANS(l12406_eth, t12413_ar)
 end
 end
-    l12485_canonicalize_clauses = (t12415_a) -> begin
+    l12485_canonicalize_clauses = (t12415_a::PList) -> begin
     @nospecialize t12415_a
         l12416_concls = (((t339_g))(l12172_getconcl))(t12415_a)
         l12417_uncs = (((t339_g))(t1829_g))(l12416_concls)
@@ -427,7 +411,7 @@ end
         l12426_flargs = ((((t2373_g))("a"))(l12423_avoids))(t12425_ar)
         t12427_ar = t865_g(l12421_xargs, l12426_flargs)
         l12428_zargs = t842_g(l12419_rels, t12427_ar)
-        l12432_cargs = (((t339_g))((t12429_a) -> begin
+        l12432_cargs = (((t339_g))((t12429_a::Tuple{Term, PList}) -> begin
     @nospecialize t12429_a
             l12430_r = getfield((t12429_a), 1)
             l12431_a = getfield((t12429_a), 2)
@@ -436,11 +420,11 @@ end))(l12417_uncs)
         l12433_cthms = t384_g(l12414_canonicalize_clause, t12415_a, l12432_cargs)
         t12434_ar = (((t301_g))(rand))(concl)
         l12435_pclauses = (((t339_g))(t12434_ar))(l12433_cthms)
-        l12442_collectclauses = (t12436_a) -> begin
+        l12442_collectclauses = (t12436_a::Term) -> begin
     @nospecialize t12436_a
             t12437_ar = (((t339_g))(ml_fst))(l12417_uncs)
             t12438_ar = t842_g(t12437_ar, l12435_pclauses)
-    return t669_g((t12439_a) -> begin
+    return t669_g((t12439_a::Tuple{Term, Term}) -> begin
     @nospecialize t12439_a
                 t12440_ar = ml_fst(t12439_a)
                 t12441_ifr = nothing
@@ -457,30 +441,28 @@ end
         l12445_cclauses = ((t6506_g))(l12444_cclausel)
         l12446_oclauses = ((t6506_g))(l12435_pclauses)
         t12447_cell = MLRef(nothing)
-        t12447_cell[] = (t12448_a) -> begin
-    @nospecialize t12448_a
-            return (t12449_a) -> begin
-    @nospecialize t12449_a
-                t12450_ifr = nothing
-                if (((t2139_g))(t12449_a))
-                    t12451_lv = ((t2140_g))(t12449_a)
-                    l12452_l = getfield((t12451_lv), 1)
-                    l12453_r = getfield((t12451_lv), 2)
-                    t12454_lv = (((t12447_cell[]))(t12448_a))(l12452_l)
-                    l12455_lth = getfield((t12454_lv), 1)
-                    l12456_ths_ = getfield((t12454_lv), 2)
-                    t12457_lv = (((t12447_cell[]))(l12456_ths_))(l12453_r)
-                    l12458_rth = getfield((t12457_lv), 1)
-                    l12459_ths__ = getfield((t12457_lv), 2)
-                    t12460_tp = (((t6508_g))(l12455_lth))(l12458_rth)
-                    t12450_ifr = (t12460_tp, l12459_ths__)
-                else
-                    t12461_tp = t332_g(t12448_a)
-                    t12462_tp = t325_g(t12448_a)
-                    t12450_ifr = (t12462_tp, t12461_tp)
-                end
+        t12447_cell[] = (t12448_a::PList, t12449_a::Term) -> begin
+        @nospecialize t12448_a
+        @nospecialize t12449_a
+            t12450_ifr = nothing
+            if (((t2139_g))(t12449_a))
+                t12451_lv = ((t2140_g))(t12449_a)
+                l12452_l = getfield((t12451_lv), 1)
+                l12453_r = getfield((t12451_lv), 2)
+                t12454_lv = t12447_cell[](t12448_a, l12452_l)
+                l12455_lth = getfield((t12454_lv), 1)
+                l12456_ths_ = getfield((t12454_lv), 2)
+                t12457_lv = t12447_cell[](l12456_ths_, l12453_r)
+                l12458_rth = getfield((t12457_lv), 1)
+                l12459_ths__ = getfield((t12457_lv), 2)
+                t12460_tp = (((t6508_g))(l12455_lth))(l12458_rth)
+                t12450_ifr = (t12460_tp, l12459_ths__)
+            else
+                t12461_tp = t332_g(t12448_a)
+                t12462_tp = t325_g(t12448_a)
+                t12450_ifr = (t12462_tp, t12461_tp)
+            end
     return t12450_ifr
-end
 end
         t12463_ar = ASSUME(l12446_oclauses)
         l12464_oths = ((t6609_g))(t12463_ar)
@@ -501,9 +483,9 @@ end
         end
         t12474_ifr = nothing
         if (t12469_br)
-            t12475_ar = (((t12447_cell[]))(l12464_oths))(l12445_cclauses)
+            t12475_ar = t12447_cell[](l12464_oths, l12445_cclauses)
             t12476_ar = ml_fst(t12475_ar)
-            t12477_ar = (((t12447_cell[]))(l12466_cths))(l12446_oclauses)
+            t12477_ar = t12447_cell[](l12466_cths, l12446_oclauses)
             t12478_ar = ml_fst(t12477_ar)
             t12474_ifr = DEDUCT_ANTISYM_RULE(t12478_ar, t12476_ar)
         else
@@ -517,7 +499,7 @@ end
         t12484_ar = t476_g(t7316_g, t12483_ar)
     return TRANS(l12482_pth, t12484_ar)
 end
-    l12644_derive_canon_inductive_relations = (t12486_a) -> begin
+    l12644_derive_canon_inductive_relations = (t12486_a::PList) -> begin
     @nospecialize t12486_a
         l12487_closed = ((t6506_g))(t12486_a)
         l12488_clauses = ((t2141_g))(l12487_closed)
@@ -536,9 +518,9 @@ end
         l12501_crels = t842_g(l12500_rels_, l12498_rels)
         l12502_prime_fn = ((t1894_g))(l12501_crels)
         l12503_closed_ = ((l12502_prime_fn))(l12487_closed)
-        l12515_mk_def = (t12504_a) -> begin
+        l12515_mk_def = (t12504_a::PList) -> begin
     @nospecialize t12504_a
-            return (t12505_a) -> begin
+            return (t12505_a::Term) -> begin
     @nospecialize t12505_a
                 t12506_tp = ((l12502_prime_fn))(t12505_a)
                 t12507_ar = (l12503_closed_, t12506_tp)
@@ -555,10 +537,9 @@ end
         l12516_deftms = t384_g(l12515_mk_def, l12491_vargs, l12496_concs)
         t12517_ar = (((t339_g))(ASSUME))(l12516_deftms)
         l12518_defthms = t384_g(l12190_HALF_BETA_EXPAND, l12491_vargs, t12517_ar)
-        l12530_mk_ind = (t12519_a) -> begin
+        l12530_mk_ind = (t12519_a::PList) -> begin
     @nospecialize t12519_a
-            return (t12520_a) -> begin
-    @nospecialize t12520_a
+            return (t12520_a::Theorem) -> begin
                 t12521_ar = ((t6839_g))(t12520_a)
                 t12522_ar = ((t6735_g))(t12521_ar)
                 l12523_th1 = ml_fst(t12522_ar)
@@ -575,9 +556,9 @@ end
         l12532_indthmr = t476_g(t6508_g, l12531_indthms)
         t12533_ar = (((t6650_g))(l12503_closed_))(l12532_indthmr)
         l12534_indthm = (((t6920_g))(l12500_rels_))(t12533_ar)
-        l12541_mconcs = t384_g((t12535_a) -> begin
+        l12541_mconcs = t384_g((t12535_a::PList) -> begin
     @nospecialize t12535_a
-            return (t12536_a) -> begin
+            return (t12536_a::Term) -> begin
     @nospecialize t12536_a
                 t12537_tp = ((l12502_prime_fn))(t12536_a)
                 t12538_ar = (t12536_a, t12537_tp)
@@ -601,9 +582,8 @@ end, l12491_vargs, l12495_ants)
         t12554_ar = (((t6613_g))(t12553_ar))(t12552_ar)
         l12555_monothms = ((t6609_g))(t12554_ar)
         l12556_closthms = ((t6609_g))(l12550_closthm)
-        l12576_prove_rule = (t12557_a) -> begin
-    @nospecialize t12557_a
-            return (t12558_a) -> begin
+        l12576_prove_rule = (t12557_a::Theorem) -> begin
+            return (t12558_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t12558_a
                 l12559_cth = getfield((t12558_a), 1)
                 l12560_dth = getfield((t12558_a), 2)
@@ -632,9 +612,9 @@ end
         l12581_dtms = t384_g(t12580_ar, l12491_vargs, l12495_ants)
         t12582_ar = t842_g(l12581_dtms, l12498_rels)
         l12583_double_fn = ((t1894_g))(t12582_ar)
-        l12610_mk_unbetas = (t12584_a) -> begin
+        l12610_mk_unbetas = (t12584_a::Term) -> begin
     @nospecialize t12584_a
-            return (t12585_a) -> begin
+            return (t12585_a::Term) -> begin
     @nospecialize t12585_a
                 t12586_lv = ((t2146_g))(t12584_a)
                 l12587_avs = getfield((t12586_lv), 1)
@@ -682,10 +662,8 @@ end
         t12627_ar = (((t339_g))(t12626_ar))(l12611_unths)
         t12628_ar = t476_g(t7316_g, t12627_ar)
         l12629_fthm = EQ_MP(t12628_ar, l12625_ifthm)
-        l12638_mk_case = (t12630_a) -> begin
-    @nospecialize t12630_a
-            return (t12631_a) -> begin
-    @nospecialize t12631_a
+        l12638_mk_case = (t12630_a::Theorem) -> begin
+            return (t12631_a::Theorem) -> begin
                 t12632_ar = concl(t12630_a)
                 t12633_ar = ((t2146_g))(t12632_ar)
                 l12634_avs = ml_fst(t12633_ar)
@@ -702,7 +680,7 @@ end
         t12643_ar = (((t6508_g))(l12534_indthm))(l12642_casethm)
     return (((t6508_g))(l12579_rulethm))(t12643_ar)
 end
-    l12855_derive_canon_coinductive_relations = (t12645_a) -> begin
+    l12855_derive_canon_coinductive_relations = (t12645_a::PList) -> begin
     @nospecialize t12645_a
         l12646_closed = ((t6506_g))(t12645_a)
         l12647_clauses = ((t2141_g))(l12646_closed)
@@ -721,9 +699,9 @@ end
         l12660_crels = t842_g(l12659_rels_, l12657_rels)
         l12661_prime_fn = ((t1894_g))(l12660_crels)
         t12662_ar = t842_g(l12654_ants, l12655_concs)
-        t12672_ar = t384_g((t12663_a) -> begin
+        t12672_ar = t384_g((t12663_a::PList) -> begin
     @nospecialize t12663_a
-            return (t12664_a) -> begin
+            return (t12664_a::Tuple{Term, Term}) -> begin
     @nospecialize t12664_a
                 l12665_t = getfield((t12664_a), 1)
                 l12666_c = getfield((t12664_a), 2)
@@ -736,9 +714,9 @@ end
 end
 end, l12650_vargs, t12662_ar)
         l12673_closed_ = ((t6506_g))(t12672_ar)
-        l12685_mk_def = (t12674_a) -> begin
+        l12685_mk_def = (t12674_a::PList) -> begin
     @nospecialize t12674_a
-            return (t12675_a) -> begin
+            return (t12675_a::Term) -> begin
     @nospecialize t12675_a
                 t12676_tp = ((l12661_prime_fn))(t12675_a)
                 t12677_ar = (l12673_closed_, t12676_tp)
@@ -756,9 +734,9 @@ end
         t12687_ar = (((t339_g))(ASSUME))(l12686_deftms)
         l12688_defthms = t384_g(l12190_HALF_BETA_EXPAND, l12650_vargs, t12687_ar)
         l12689_closthm = ASSUME(l12673_closed_)
-        l12702_mk_coind = (t12690_a) -> begin
+        l12702_mk_coind = (t12690_a::PList) -> begin
     @nospecialize t12690_a
-            return (t12691_a) -> begin
+            return (t12691_a::Tuple{Term, Theorem}) -> begin
     @nospecialize t12691_a
                 l12692_con = getfield((t12691_a), 1)
                 l12693_dth = getfield((t12691_a), 2)
@@ -778,9 +756,9 @@ end
         l12705_coindthmr = t476_g(t6508_g, t12704_ar)
         t12706_ar = (((t6650_g))(l12673_closed_))(l12705_coindthmr)
         l12707_coindthm = (((t6920_g))(l12659_rels_))(t12706_ar)
-        l12714_mconcs = t384_g((t12708_a) -> begin
+        l12714_mconcs = t384_g((t12708_a::PList) -> begin
     @nospecialize t12708_a
-            return (t12709_a) -> begin
+            return (t12709_a::Term) -> begin
     @nospecialize t12709_a
                 t12710_tp = ((l12661_prime_fn))(t12709_a)
                 t12711_ar = (t12709_a, t12710_tp)
@@ -789,9 +767,9 @@ end
     return t6789_g(t12713_ar)
 end
 end, l12650_vargs, l12654_ants)
-        l12721_sconcs = t384_g((t12715_a) -> begin
+        l12721_sconcs = t384_g((t12715_a::PList) -> begin
     @nospecialize t12715_a
-            return (t12716_a) -> begin
+            return (t12716_a::Term) -> begin
     @nospecialize t12716_a
                 t12717_tp = ((l12661_prime_fn))(t12716_a)
                 t12718_ar = (t12716_a, t12717_tp)
@@ -811,92 +789,67 @@ end, l12650_vargs, l12655_concs)
         t12730_ar = t6823_g(l12659_rels_, l12729_monothm)
         l12731_monothm_ = t6823_g(l12657_rels, t12730_ar)
         t12732_cell = MLRef(nothing)
-        t12732_cell[] = (t12733_a) -> begin
-    @nospecialize t12733_a
-            return (t12734_a) -> begin
-    @nospecialize t12734_a
-                return (t12735_a) -> begin
-    @nospecialize t12735_a
-                    t12736_scrut = t12733_a
-                    t12737_m = nothing
-                    t12738_md = false
-                    if !t12738_md
-                        if ((t12736_scrut) isa PNil)
-                            t12737_m = t6468_g(t12734_a, t12735_a)
-                            t12738_md = true
-                        end
-                    end
-                    if !t12738_md
-                        l12740_v = nothing
-                        l12739_ovs = nothing
-                        if ((t12736_scrut) isa PCons)
-                            l12740_v = getfield((t12736_scrut), :head)
-                            l12739_ovs = getfield((t12736_scrut), :tail)
-                            t12741_ar = concl(t12734_a)
-                            t12742_lv = ((t2148_g))(t12741_ar)
-                            l12743_v_ = getfield((t12742_lv), 1)
-                            l12744_bod = getfield((t12742_lv), 2)
-                            t12745_ar = ASSUME(l12744_bod)
-                            t12746_ar = ((((t12732_cell[]))(l12739_ovs))(t12745_ar))(t12735_a)
-                            t12737_m = (((t6983_g))((l12743_v_, t12734_a)))(t12746_ar)
-                            t12738_md = true
-                        end
-                    end
-                    if !t12738_md
-                        throw(Match_failure("ind_defs.ml", 296, 6))
-                    end
+        t12732_cell[] = (t12733_a::PList, t12734_a::Theorem, t12735_a::Theorem) -> begin
+        @nospecialize t12733_a
+            t12736_scrut = t12733_a
+            if ((t12736_scrut) isa PNil)
+                t12737_m = t6468_g(t12734_a, t12735_a)
+            elseif ((t12736_scrut) isa PCons)
+                l12740_v = getfield((t12736_scrut), :head)
+                l12739_ovs = getfield((t12736_scrut), :tail)
+                t12741_ar = concl(t12734_a)
+                t12742_lv = ((t2148_g))(t12741_ar)
+                l12743_v_ = getfield((t12742_lv), 1)
+                l12744_bod = getfield((t12742_lv), 2)
+                t12745_ar = ASSUME(l12744_bod)
+                t12746_ar = t12732_cell[](l12739_ovs, t12745_ar, t12735_a)
+                t12737_m = (((t6983_g))((l12743_v_, t12734_a)))(t12746_ar)
+            else
+                throw(Match_failure("ind_defs.ml", 296, 6))
+            end
     return t12737_m
 end
-end
-end
-        l12777_prove_unfold = (t12747_a) -> begin
-    @nospecialize t12747_a
-            return (t12748_a) -> begin
-    @nospecialize t12748_a
-                return (t12749_a) -> begin
-    @nospecialize t12749_a
-                    t12750_ar = t6823_g(t12748_a, t12749_a)
-                    t12751_ar = concl(t12750_ar)
-                    l12752_rtm = ((t5818_g))(t12751_ar)
-                    t12753_ar = t6823_g(t12748_a, t12749_a)
-                    t12754_ar = ((t6735_g))(t12753_ar)
-                    t12755_ar = ml_fst(t12754_ar)
-                    l12756_th0 = t6678_g(t12755_ar)
-                    t12757_ar = concl(l12756_th0)
-                    t12758_ar = ((t2149_g))(t12757_ar)
-                    l12759_bod = ml_snd(t12758_ar)
-                    t12760_ar = ASSUME(l12759_bod)
-                    t12761_lv = t6602_g(t12760_ar)
-                    l12762_cth = getfield((t12761_lv), 1)
-                    l12763_rth = getfield((t12761_lv), 2)
-                    t12764_ar = ((t6609_g))(l12762_cth)
-                    t12765_ar = t366_g(t12747_a, t12764_ar)
-                    t12766_ar = t6823_g(t12748_a, t12765_ar)
-                    l12767_th1 = (((t6613_g))(t12766_ar))(l12763_rth)
-                    t12768_ar = t6823_g(l12659_rels_, l12707_coindthm)
-                    t12769_ar = (((t6613_g))(t12768_ar))(l12762_cth)
-                    l12770_th2 = (((t6613_g))(l12731_monothm_))(t12769_ar)
-                    t12771_ar = ((t6609_g))(l12770_th2)
-                    t12772_ar = t366_g(t12747_a, t12771_ar)
-                    t12773_ar = t6823_g(t12748_a, t12772_ar)
-                    l12774_th3 = (((t6613_g))(t12773_ar))(l12767_th1)
-                    t12775_ar = ((((t12732_cell[]))(l12659_rels_))(l12756_th0))(l12774_th3)
-                    t12776_ar = (((t6650_g))(l12752_rtm))(t12775_ar)
+        l12777_prove_unfold = (t12747_a::Int, t12748_a::PList, t12749_a::Theorem) -> begin
+        @nospecialize t12748_a
+            t12750_ar = t6823_g(t12748_a, t12749_a)
+            t12751_ar = concl(t12750_ar)
+            l12752_rtm = ((t5818_g))(t12751_ar)
+            t12753_ar = t6823_g(t12748_a, t12749_a)
+            t12754_ar = ((t6735_g))(t12753_ar)
+            t12755_ar = ml_fst(t12754_ar)
+            l12756_th0 = t6678_g(t12755_ar)
+            t12757_ar = concl(l12756_th0)
+            t12758_ar = ((t2149_g))(t12757_ar)
+            l12759_bod = ml_snd(t12758_ar)
+            t12760_ar = ASSUME(l12759_bod)
+            t12761_lv = t6602_g(t12760_ar)
+            l12762_cth = getfield((t12761_lv), 1)
+            l12763_rth = getfield((t12761_lv), 2)
+            t12764_ar = ((t6609_g))(l12762_cth)
+            t12765_ar = t366_g(t12747_a, t12764_ar)
+            t12766_ar = t6823_g(t12748_a, t12765_ar)
+            l12767_th1 = (((t6613_g))(t12766_ar))(l12763_rth)
+            t12768_ar = t6823_g(l12659_rels_, l12707_coindthm)
+            t12769_ar = (((t6613_g))(t12768_ar))(l12762_cth)
+            l12770_th2 = (((t6613_g))(l12731_monothm_))(t12769_ar)
+            t12771_ar = ((t6609_g))(l12770_th2)
+            t12772_ar = t366_g(t12747_a, t12771_ar)
+            t12773_ar = t6823_g(t12748_a, t12772_ar)
+            l12774_th3 = (((t6613_g))(t12773_ar))(l12767_th1)
+            t12775_ar = t12732_cell[](l12659_rels_, l12756_th0, l12774_th3)
+            t12776_ar = (((t6650_g))(l12752_rtm))(t12775_ar)
     return (((t6920_g))(t12748_a))(t12776_ar)
-end
-end
 end
         t12778_ar = ((t632_g))(l12647_clauses)
         t12779_ar = ml_isub(t12778_ar, 1)
         t12780_ar = t584_g(0, t12779_ar)
         t12781_ar = t842_g(t12780_ar, l12650_vargs)
-        l12786_unfoldthms = t384_g((t12782_a) -> begin
+        l12786_unfoldthms = t384_g((t12782_a::Tuple{Int, PList}) -> begin
     @nospecialize t12782_a
             l12783_n = getfield((t12782_a), 1)
             l12784_a = getfield((t12782_a), 2)
-            return (t12785_a) -> begin
-    @nospecialize t12785_a
-    return ((((l12777_prove_unfold))(l12783_n))(l12784_a))(t12785_a)
+            return (t12785_a::Theorem) -> begin
+    return l12777_prove_unfold(l12783_n, l12784_a, t12785_a)
 end
 end, t12781_ar, l12688_defthms)
         t12787_ar = ((t268_g))(t1824_g)
@@ -904,43 +857,37 @@ end, t12781_ar, l12688_defthms)
         t12789_ar = t842_g(l12788_dtms, l12657_rels)
         l12790_double_fn = ((t1894_g))(t12789_ar)
         l12791_imp_tm = t5809_g("(==>)")
-        l12809_mk_unbetas = (t12792_a) -> begin
-    @nospecialize t12792_a
-            return (t12793_a) -> begin
-    @nospecialize t12793_a
-                return (t12794_a) -> begin
-    @nospecialize t12794_a
-                    return (t12795_a) -> begin
-    @nospecialize t12795_a
-                        t12796_ar = REFL(t12795_a)
-                        l12797_bth = (((t12128_g))(t12792_a))(t12796_ar)
-                        l12798_quantify = (((t450_g))(t7328_g))(t12792_a)
-                        t12799_ar = (((t5853_g))(l12791_imp_tm))(l12797_bth)
-                        t12800_ar = t5860_g(t12799_ar, t12794_a)
-                        t12801_tp = ((l12798_quantify))(t12800_ar)
-                        t12802_ar = ((l12790_double_fn))(t12793_a)
-                        t12803_ar = (((t5853_g))(l12791_imp_tm))(l12797_bth)
-                        t12804_ar = t5860_g(t12803_ar, t12802_ar)
-                        t12805_tp = ((l12798_quantify))(t12804_ar)
-                        t12806_ar = mk_comb((l12791_imp_tm, t12794_a))
-                        t12807_ar = (((t5853_g))(t12806_ar))(l12797_bth)
-                        t12808_tp = ((l12798_quantify))(t12807_ar)
+        l12809_mk_unbetas = (t12792_a::PList, t12793_a::Term, t12794_a::Term, t12795_a::Term) -> begin
+        @nospecialize t12792_a
+        @nospecialize t12793_a
+        @nospecialize t12794_a
+        @nospecialize t12795_a
+            t12796_ar = REFL(t12795_a)
+            l12797_bth = (((t12128_g))(t12792_a))(t12796_ar)
+            l12798_quantify = (((t450_g))(t7328_g))(t12792_a)
+            t12799_ar = (((t5853_g))(l12791_imp_tm))(l12797_bth)
+            t12800_ar = t5860_g(t12799_ar, t12794_a)
+            t12801_tp = ((l12798_quantify))(t12800_ar)
+            t12802_ar = ((l12790_double_fn))(t12793_a)
+            t12803_ar = (((t5853_g))(l12791_imp_tm))(l12797_bth)
+            t12804_ar = t5860_g(t12803_ar, t12802_ar)
+            t12805_tp = ((l12798_quantify))(t12804_ar)
+            t12806_ar = mk_comb((l12791_imp_tm, t12794_a))
+            t12807_ar = (((t5853_g))(t12806_ar))(l12797_bth)
+            t12808_tp = ((l12798_quantify))(t12807_ar)
     return (t12808_tp, t12805_tp, t12801_tp)
-end
-end
-end
 end
         t12810_ar = t842_g(l12655_concs, l12788_dtms)
         t12811_ar = t842_g(l12650_vargs, l12654_ants)
-        l12818_unths = t384_g((t12812_a) -> begin
+        l12818_unths = t384_g((t12812_a::Tuple{PList, Term}) -> begin
     @nospecialize t12812_a
             l12813_a = getfield((t12812_a), 1)
             l12814_t = getfield((t12812_a), 2)
-            return (t12815_a) -> begin
+            return (t12815_a::Tuple{Term, Term}) -> begin
     @nospecialize t12815_a
                 l12816_c = getfield((t12815_a), 1)
                 l12817_d = getfield((t12815_a), 2)
-    return (((((l12809_mk_unbetas))(l12813_a))(l12814_t))(l12816_c))(l12817_d)
+    return l12809_mk_unbetas(l12813_a, l12814_t, l12816_c, l12817_d)
 end
 end, t12811_ar, t12810_ar)
         l12821_unconj = (t12819_a) -> begin
@@ -949,7 +896,7 @@ end, t12811_ar, t12810_ar)
     return t476_g(t7316_g, t12820_ar)
 end
         t12822_ar = t476_g(t6508_g, l12786_unfoldthms)
-        t12825_ar = ((l12821_unconj))((t12823_a) -> begin
+        t12825_ar = ((l12821_unconj))((t12823_a::Tuple{Theorem, Theorem, Theorem}) -> begin
     @nospecialize t12823_a
             l12824_x = getfield((t12823_a), 1)
     return l12824_x
@@ -959,7 +906,7 @@ end)
         t12828_ar = t6823_g(l12657_rels, l12729_monothm)
         t12829_ar = t6823_g(l12788_dtms, t12828_ar)
         l12830_th2 = (((t6613_g))(t12829_ar))(l12827_th1)
-        t12833_ar = ((l12821_unconj))((t12831_a) -> begin
+        t12833_ar = ((l12821_unconj))((t12831_a::Tuple{Theorem, Theorem, Theorem}) -> begin
     @nospecialize t12831_a
             l12832_x = getfield((t12831_a), 2)
     return l12832_x
@@ -968,16 +915,14 @@ end)
         l12835_th3 = EQ_MP(t12834_ar, l12830_th2)
         t12836_ar = t6823_g(l12788_dtms, l12707_coindthm)
         l12837_th4 = (((t6613_g))(t12836_ar))(l12835_th3)
-        t12840_ar = ((l12821_unconj))((t12838_a) -> begin
+        t12840_ar = ((l12821_unconj))((t12838_a::Tuple{Theorem, Theorem, Theorem}) -> begin
     @nospecialize t12838_a
             l12839_x = getfield((t12838_a), 3)
     return l12839_x
 end)
         l12841_rulethm = EQ_MP(t12840_ar, l12837_th4)
-        l12850_mk_case = (t12842_a) -> begin
-    @nospecialize t12842_a
-            return (t12843_a) -> begin
-    @nospecialize t12843_a
+        l12850_mk_case = (t12842_a::Theorem) -> begin
+            return (t12843_a::Theorem) -> begin
                 t12844_ar = concl(t12842_a)
                 t12845_ar = ((t2146_g))(t12844_ar)
                 l12846_avs = ml_fst(t12845_ar)
@@ -997,7 +942,7 @@ end
     @nospecialize t12856_a
         return (t12857_a) -> begin
     @nospecialize t12857_a
-            return (t12858_a) -> begin
+            return (t12858_a::Term) -> begin
     @nospecialize t12858_a
                 l12859_clauses = ((t2141_g))(t12858_a)
                 l12860_canonthm = ((l12485_canonicalize_clauses))(l12859_clauses)
@@ -1021,8 +966,7 @@ end
 end
     t12876_ar = ((t284_g))(t282_g)
     t12877_tp = (((l12875_derive_nonschematic_relations))(l12855_derive_canon_coinductive_relations))(t12876_ar)
-    t12881_tp = (((l12875_derive_nonschematic_relations))(l12644_derive_canon_inductive_relations))((t12878_a) -> begin
-    @nospecialize t12878_a
+    t12881_tp = (((l12875_derive_nonschematic_relations))(l12644_derive_canon_inductive_relations))((t12878_a::Theorem) -> begin
         t12879_ar = ((t10225_g))(t12878_a)
         t12880_ar = ((t6261_g))(t12879_ar)
     return ((t6333_g))(t12880_ar)
@@ -1043,11 +987,10 @@ const t12888_g = let
     l12889_imp = t5809_g("(==>)")
     t12890_ar = t5809_g("!p. p ==> p")
     l12891_IMP_REFL = t10223_g(t12890_ar)
-    l12907_BACKCHAIN_TAC = (t12892_a) -> begin
-    @nospecialize t12892_a
+    l12907_BACKCHAIN_TAC = (t12892_a::Theorem) -> begin
         t12893_ar = (((t301_g))(ml_snd))(t2143_g)
         l12894_match_fn = (((t8158_g))(t12893_ar))(t12892_a)
-    return (t12895_a) -> begin
+    return (t12895_a::Tuple{Any, Term}) -> begin
     @nospecialize t12895_a
             l12896_asl = getfield((t12895_a), 1)
             l12897_w = getfield((t12895_a), 2)
@@ -1058,7 +1001,7 @@ const t12888_g = let
             l12902_con = getfield((t12900_lv), 2)
     return (t8330_g, PCons((l12896_asl, l12901_ant), NIL), (t12903_a) -> begin
     @nospecialize t12903_a
-                return (t12904_a) -> begin
+                return (t12904_a::PList) -> begin
     @nospecialize t12904_a
                     l12905_t = nothing
                     if (((t12904_a) isa PCons) && ((getfield((t12904_a), :tail)) isa PNil))
@@ -1072,7 +1015,7 @@ end
 end)
 end
 end
-    l12934_MONO_ABS_TAC = (t12908_a) -> begin
+    l12934_MONO_ABS_TAC = (t12908_a::Tuple{PList, Term}) -> begin
     @nospecialize t12908_a
         l12909_asl = getfield((t12908_a), 1)
         l12910_w = getfield((t12908_a), 2)
@@ -1101,9 +1044,9 @@ end
         t12933_ar = ((t10225_g))(l12932_th3)
     return (((t8871_g))(t12933_ar))((l12909_asl, l12910_w))
 end
-    l12954_APPLY_MONOTAC = (t12935_a) -> begin
+    l12954_APPLY_MONOTAC = (t12935_a::PList) -> begin
     @nospecialize t12935_a
-        return (t12936_a) -> begin
+        return (t12936_a::Tuple{PList, Term}) -> begin
     @nospecialize t12936_a
             l12937_asl = getfield((t12936_a), 1)
             l12938_w = getfield((t12936_a), 2)
@@ -1132,7 +1075,7 @@ end
                     if !t12945_tryd; rethrow(); end
                 end
                 l12949_cn = t12944_tryr
-                t12942_ifr = t695_g((t12950_a) -> begin
+                t12942_ifr = t695_g((t12950_a::Tuple{String, Any}) -> begin
     @nospecialize t12950_a
                     l12951_k = getfield((t12950_a), 1)
                     l12952_t = getfield((t12950_a), 2)
@@ -1151,9 +1094,8 @@ end
     (t12955_a) -> begin
     @nospecialize t12955_a
         t12956_ar = ml_deref(t12887_g)
-        l12971_tacs = t450_g((t12957_a) -> begin
-    @nospecialize t12957_a
-            return (t12958_a) -> begin
+        l12971_tacs = t450_g((t12957_a::Theorem) -> begin
+            return (t12958_a::PList) -> begin
     @nospecialize t12958_a
                 t12959_ar = concl(t12957_a)
                 t12960_ar = t431_g(2, rand, t12959_ar)
@@ -1198,12 +1140,11 @@ const t12977_g = let
     t12982_ar = (((t8548_g))(t12981_ar))(t12980_ar)
     t12983_ar = (((t8548_g))(t12982_ar))(t12978_ar)
     l12984_tac = (((t8548_g))(t12983_ar))(t12888_g)
-    l12986_prove_mth = (t12985_a) -> begin
+    l12986_prove_mth = (t12985_a::Term) -> begin
     @nospecialize t12985_a
     return t9927_g((t12985_a, l12984_tac))
 end
-    (t12987_a) -> begin
-    @nospecialize t12987_a
+    (t12987_a::Theorem) -> begin
         t12988_ar = hyp(t12987_a)
         t12989_ar = (((t301_g))(ml_not))(is_eq)
         t12990_ar = t640_g(t12989_ar, t12988_ar)
@@ -1222,37 +1163,33 @@ end
 # source ind_defs.ml:415:0
 const t12994_initres = let
     t12995_cell = MLRef(nothing)
-    t12995_cell[] = (t12996_a) -> begin
+    t12995_cell[] = (t12996_a::PList, t12997_a::Term) -> begin
     @nospecialize t12996_a
-        return (t12997_a) -> begin
     @nospecialize t12997_a
-            t12998_ar = frees(t12997_a)
-            t12999_ar = t790_g(t12998_ar, t12996_a)
-            t13000_bl = ml_eq(t12999_ar, NIL)
-            t13001_br = false
-            if t13000_bl
-                t13002_ar = ((t1829_g))(t12997_a)
-                t13003_ar = ml_snd(t13002_ar)
-                t13001_br = t592_g(is_var, t13003_ar)
-            end
-            t13004_ifr = nothing
-            if (t13001_br)
-                t13004_ifr = t12997_a
-            else
-                t13005_ar = rator(t12997_a)
-                t13004_ifr = (((t12995_cell[]))(t12996_a))(t13005_ar)
-            end
+        t12998_ar = frees(t12997_a)
+        t12999_ar = t790_g(t12998_ar, t12996_a)
+        t13000_bl = (t12999_ar === NIL)
+        t13001_br = false
+        if t13000_bl
+            t13002_ar = ((t1829_g))(t12997_a)
+            t13003_ar = ml_snd(t13002_ar)
+            t13001_br = t592_g(is_var, t13003_ar)
+        end
+        t13004_ifr = nothing
+        if (t13001_br)
+            t13004_ifr = t12997_a
+        else
+            t13005_ar = rator(t12997_a)
+            t13004_ifr = t12995_cell[](t12996_a, t13005_ar)
+        end
     return t13004_ifr
 end
-end
-    l13044_generalize_schematic_variables = (t13006_a) -> begin
-    @nospecialize t13006_a
-        return (t13007_a) -> begin
+    l13044_generalize_schematic_variables = (t13006_a::Bool) -> begin
+        return (t13007_a::PList) -> begin
     @nospecialize t13007_a
-            l13030_generalize_def = (t13008_a) -> begin
+            l13030_generalize_def = (t13008_a::Term) -> begin
     @nospecialize t13008_a
-                return (t13009_a) -> begin
-    @nospecialize t13009_a
+                return (t13009_a::Theorem) -> begin
                     t13010_lv = dest_eq(t13008_a)
                     l13011_l = getfield((t13010_lv), 1)
                     l13012_r = getfield((t13010_lv), 2)
@@ -1276,8 +1213,7 @@ end
     return (((t6613_g))(l13029_th1))(l13023_th0)
 end
 end
-    return (t13031_a) -> begin
-    @nospecialize t13031_a
+    return (t13031_a::Theorem) -> begin
                 t13032_ar = hyp(t13031_a)
                 t13033_lv = t653_g(is_eq, t13032_ar)
                 l13034_defs = getfield((t13033_lv), 1)
@@ -1285,7 +1221,7 @@ end
                 l13036_th1 = t450_g(l13030_generalize_def, l13034_defs, t13031_a)
                 t13037_ifr = nothing
                 if (t13006_a)
-                    l13042_others_ = (((t339_g))((t13038_a) -> begin
+                    l13042_others_ = (((t339_g))((t13038_a::Term) -> begin
     @nospecialize t13038_a
                         l13039_fvs = frees(t13038_a)
                         t13040_ar = t6789_g((l13039_fvs, t13038_a))
@@ -1301,14 +1237,12 @@ end))(l13035_others)
 end
 end
 end
-    l13048_derive_existence = (t13045_a) -> begin
-    @nospecialize t13045_a
+    l13048_derive_existence = (t13045_a::Theorem) -> begin
         t13046_ar = hyp(t13045_a)
         l13047_defs = t640_g(is_eq, t13046_ar)
     return t450_g(t12133_g, l13047_defs, t13045_a)
 end
-    l13060_make_definitions = (t13049_a) -> begin
-    @nospecialize t13049_a
+    l13060_make_definitions = (t13049_a::Theorem) -> begin
         t13050_ar = hyp(t13049_a)
         l13051_defs = t640_g(is_eq, t13050_ar)
         l13052_dths = (((t339_g))(t8298_g))(l13051_defs)
@@ -1321,9 +1255,9 @@ end
         t13059_ar = ((t289_g))(t6613_g)
     return t463_g(t13059_ar, l13052_dths, t13058_ar)
 end
-    l13098_unschematize_clauses = (t13061_a) -> begin
+    l13098_unschematize_clauses = (t13061_a::PList) -> begin
     @nospecialize t13061_a
-        l13071_schem = (((t339_g))((t13062_a) -> begin
+        l13071_schem = (((t339_g))((t13062_a::Term) -> begin
     @nospecialize t13062_a
             t13063_lv = ((t2146_g))(t13062_a)
             l13064_avs = getfield((t13063_lv), 1)
@@ -1344,7 +1278,7 @@ end
                 if !t13067_tryd; rethrow(); end
             end
             t13070_ar = t13066_tryr
-    return (((t12995_cell[]))(l13064_avs))(t13070_ar)
+    return t12995_cell[](l13064_avs, t13070_ar)
 end))(t13061_a)
         l13072_schems = t918_g(l13071_schem)
         t13073_ar = t325_g(l13071_schem)
@@ -1356,14 +1290,14 @@ end))(t13061_a)
             t13076_ar = (((t339_g))(t13075_ar))(l13072_schems)
             t13077_ar = t918_g(t13076_ar)
             t13078_ar = ((t632_g))(t13077_ar)
-            t13079_ar = ml_eq(t13078_ar, 1)
+            t13079_ar = (t13078_ar === 1)
             t13080_ifr = nothing
             if (ml_not(t13079_ar))
                 t13080_ifr = ml_failwith("Schematic variables not used consistently")
             else
                 t13081_ar = ((t6506_g))(t13061_a)
                 l13082_avoids = ((t1872_g))(t13081_ar)
-                l13089_hack_fn = (t13083_a) -> begin
+                l13089_hack_fn = (t13083_a::Term) -> begin
     @nospecialize t13083_a
                     t13084_tp = type_of(t13083_a)
                     t13085_ar = t441_g(rator, t13083_a)
@@ -1386,9 +1320,9 @@ end
         end
     return t13074_ifr
 end
-    l13106_find_redefinition = (t13099_a) -> begin
+    l13106_find_redefinition = (t13099_a::Term) -> begin
     @nospecialize t13099_a
-        return (t13100_a) -> begin
+        return (t13100_a::Tuple{Theorem, Theorem, Theorem}) -> begin
     @nospecialize t13100_a
             l13104_trip = t13100_a
             l13101_rth = getfield((t13100_a), 1)
@@ -1398,25 +1332,23 @@ end
     return (l13104_trip, t13105_tp)
 end
 end
-    l13116_prove_properties = (t13107_a) -> begin
+    l13116_prove_properties = (t13107_a, t13108_a::Term) -> begin
     @nospecialize t13107_a
-        return (t13108_a) -> begin
     @nospecialize t13108_a
-            l13109_clauses = ((t2141_g))(t13108_a)
-            t13110_lv = ((l13098_unschematize_clauses))(l13109_clauses)
-            l13111_clauses_ = getfield((t13110_lv), 1)
-            l13112_fvs = getfield((t13110_lv), 2)
-            t13113_ar = ((t6506_g))(l13111_clauses_)
-            l13114_th = ((t13107_a))(t13113_ar)
-            t13115_tp = ((t12977_g))(l13114_th)
+        l13109_clauses = ((t2141_g))(t13108_a)
+        t13110_lv = ((l13098_unschematize_clauses))(l13109_clauses)
+        l13111_clauses_ = getfield((t13110_lv), 1)
+        l13112_fvs = getfield((t13110_lv), 2)
+        t13113_ar = ((t6506_g))(l13111_clauses_)
+        l13114_th = ((t13107_a))(t13113_ar)
+        t13115_tp = ((t12977_g))(l13114_th)
     return (l13112_fvs, t13115_tp)
-end
 end
     l13123_prove_relations_exist = (t13117_a) -> begin
     @nospecialize t13117_a
-        return (t13118_a) -> begin
+        return (t13118_a::Term) -> begin
     @nospecialize t13118_a
-            t13119_lv = (((l13116_prove_properties))(t13117_a))(t13118_a)
+            t13119_lv = l13116_prove_properties(t13117_a, t13118_a)
             l13120_fvs = getfield((t13119_lv), 1)
             l13121_th1 = getfield((t13119_lv), 2)
             l13122_th2 = ((((l13044_generalize_schematic_variables))(true))(l13120_fvs))(l13121_th1)
@@ -1427,9 +1359,8 @@ end
     @nospecialize t13124_a
         return (t13125_a) -> begin
     @nospecialize t13125_a
-            return (t13126_a) -> begin
-    @nospecialize t13126_a
-                return (t13127_a) -> begin
+            return (t13126_a::String) -> begin
+                return (t13127_a::Term) -> begin
     @nospecialize t13127_a
                     t13128_tryr = nothing
                     try
@@ -1448,7 +1379,7 @@ end
                         t13129_tryd = false
                         if !t13129_tryd
                             if ((t13139_exn) isa HolError)
-                                t13140_lv = (((l13116_prove_properties))(t13124_a))(t13127_a)
+                                t13140_lv = l13116_prove_properties(t13124_a, t13127_a)
                                 l13141_fvs = getfield((t13140_lv), 1)
                                 l13142_th1 = getfield((t13140_lv), 2)
                                 l13143_th2 = ((((l13044_generalize_schematic_variables))(true))(l13141_fvs))(l13142_th1)
@@ -1498,7 +1429,7 @@ const t13174_g = getfield(t12994_initres, 3)
 const t13175_g = getfield(t12994_initres, 4)
 # source ind_defs.ml:498:0
 const t13176_g = let
-    l13189_dest_ibod = (t13177_a) -> begin
+    l13189_dest_ibod = (t13177_a::Term) -> begin
     @nospecialize t13177_a
         t13178_lv = ((t2146_g))(t13177_a)
         l13179_avs = getfield((t13178_lv), 1)
@@ -1514,7 +1445,7 @@ const t13176_g = let
     return (l13181_n, t13188_tp)
 end
     t13190_cell = MLRef(nothing)
-    t13190_cell[] = (t13191_a) -> begin
+    t13190_cell[] = (t13191_a::Term) -> begin
     @nospecialize t13191_a
         t13192_ifr = nothing
         if (((t2139_g))(t13191_a))
@@ -1541,8 +1472,7 @@ end
     return t13192_ifr
 end
     t13209_cell = MLRef(nothing)
-    t13209_cell[] = (t13210_a) -> begin
-    @nospecialize t13210_a
+    t13209_cell[] = (t13210_a::Theorem) -> begin
         t13211_ar = concl(t13210_a)
         t13212_ifr = nothing
         if (((t2139_g))(t13211_ar))
@@ -1568,7 +1498,7 @@ end
     return t13212_ifr
 end
     l13228_MATCH_IMPS = t8160_g(t11735_g)
-    (t13229_a) -> begin
+    (t13229_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t13229_a
         l13230_rth = getfield((t13229_a), 1)
         l13231_ith = getfield((t13229_a), 2)
@@ -1599,9 +1529,8 @@ end
         l13256_jth = t6823_g(l13253_svs, l13231_ith)
         t13257_ar = t842_g(l13248_gs, l13245_rs)
         l13258_gimps = (((t1894_g))(t13257_ar))(l13238_icon)
-        l13274_prs = t384_g((t13259_a) -> begin
-    @nospecialize t13259_a
-            return (t13260_a) -> begin
+        l13274_prs = t384_g((t13259_a::Int) -> begin
+            return (t13260_a::Tuple{Term, Term}) -> begin
     @nospecialize t13260_a
                 l13261_r = getfield((t13260_a), 1)
                 l13262_p = getfield((t13260_a), 2)
@@ -1619,9 +1548,8 @@ end
     return t1824_g(t13273_ar)
 end
 end, l13242_ns, l13243_prrs)
-        l13322_modify_rule = (t13275_a) -> begin
-    @nospecialize t13275_a
-            return (t13276_a) -> begin
+        l13322_modify_rule = (t13275_a::Theorem) -> begin
+            return (t13276_a::Term) -> begin
     @nospecialize t13276_a
                 t13277_lv = ((t2146_g))(t13276_a)
                 l13278_avs = getfield((t13277_lv), 1)
@@ -1679,10 +1607,8 @@ end
         t13323_ar = ((t2141_g))(l13237_iant)
         t13324_ar = ((t6609_g))(l13255_sth)
         l13325_mimps = t384_g(l13322_modify_rule, t13324_ar, t13323_ar)
-        l13329_th1 = t476_g((t13326_a) -> begin
-    @nospecialize t13326_a
-            return (t13327_a) -> begin
-    @nospecialize t13327_a
+        l13329_th1 = t476_g((t13326_a::Theorem) -> begin
+            return (t13327_a::Theorem) -> begin
                 t13328_ar = (((t6508_g))(t13326_a))(t13327_a)
     return ((l13228_MATCH_IMPS))(t13328_ar)
 end
@@ -1703,7 +1629,7 @@ end
 # source ind_defs.ml:565:0
 const t13340_g = let
     t13341_cell = MLRef(nothing)
-    t13341_cell[] = (t13342_a) -> begin
+    t13341_cell[] = (t13342_a::Term) -> begin
     @nospecialize t13342_a
         t13343_ar = rator(t13342_a)
         t13344_ifr = nothing
@@ -1715,7 +1641,7 @@ const t13340_g = let
         end
     return t13344_ifr
 end
-    (t13346_a) -> begin
+    (t13346_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t13346_a
         l13347_cth = getfield((t13346_a), 1)
         l13348_coth = getfield((t13346_a), 2)
@@ -1733,7 +1659,7 @@ end
         t13360_lv = t724_g(t13359_ar, l13351_ovs)
         l13361_svs = getfield((t13360_lv), 1)
         l13362_rvs = getfield((t13360_lv), 2)
-        l13373_trips = (((t339_g))((t13363_a) -> begin
+        l13373_trips = (((t339_g))((t13363_a::Term) -> begin
     @nospecialize t13363_a
             t13364_lv = ((t2146_g))(t13363_a)
             l13365_avs = getfield((t13364_lv), 1)
@@ -1746,7 +1672,7 @@ end
             t13372_tp = t431_g(l13370_n, rator, l13368_l)
     return (l13365_avs, t13372_tp, t13371_tp)
 end))(l13356_cconcs)
-        l13383_lams = (((t339_g))((t13374_a) -> begin
+        l13383_lams = (((t339_g))((t13374_a::Tuple{PList, Term, Term}) -> begin
     @nospecialize t13374_a
             l13375_avs = getfield((t13374_a), 1)
             l13376_p = getfield((t13374_a), 2)
@@ -1758,7 +1684,7 @@ end))(l13356_cconcs)
             t13382_ar = (l13375_avs, t13381_tp)
     return t1824_g(t13382_ar)
 end))(l13373_trips)
-        l13387_LAMS_CONV = (t13384_a) -> begin
+        l13387_LAMS_CONV = (t13384_a::Term) -> begin
     @nospecialize t13384_a
             t13385_ar = t441_g(rator, t13384_a)
             t13386_ifr = nothing
@@ -1770,7 +1696,7 @@ end))(l13373_trips)
     return t13386_ifr
 end
         l13388_BCONV = ((t6264_g))(l13387_LAMS_CONV)
-        l13403_strengthen = (t13389_a) -> begin
+        l13403_strengthen = (t13389_a::Term) -> begin
     @nospecialize t13389_a
             t13390_lv = ((t2146_g))(t13389_a)
             l13391_avs = getfield((t13390_lv), 1)
@@ -1792,7 +1718,7 @@ end
         l13406_shyp = ((t6506_g))(t13405_ar)
         t13407_ar = ASSUME(l13406_shyp)
         l13408_sths = ((t6609_g))(t13407_ar)
-        l13418_leafths = (((t339_g))((t13409_a) -> begin
+        l13418_leafths = (((t339_g))((t13409_a::Tuple{PList, Term, Term}) -> begin
     @nospecialize t13409_a
             l13410_avs = getfield((t13409_a), 1)
             l13411_p = getfield((t13409_a), 2)
@@ -1806,65 +1732,59 @@ end
 end))(l13373_trips)
         t13419_ar = t6823_g(l13361_svs, l13347_cth)
         l13420_cths = ((t6609_g))(t13419_ar)
-        l13454_mk_step = (t13421_a) -> begin
-    @nospecialize t13421_a
-            l13422_avs = getfield((t13421_a), 1)
-            l13423_p = getfield((t13421_a), 2)
-            l13424_r = getfield((t13421_a), 3)
-            return (t13425_a) -> begin
-    @nospecialize t13425_a
-                return (t13426_a) -> begin
-    @nospecialize t13426_a
-                    l13427_sth_ = t6823_g(l13422_avs, t13425_a)
-                    t13428_ar = concl(l13427_sth_)
-                    l13429_ant_ = rand(t13428_ar)
-                    t13430_ar = t6823_g(l13422_avs, t13426_a)
-                    t13431_ar = ((t6735_g))(t13430_ar)
-                    l13432_cth_ = ml_fst(t13431_ar)
-                    t13433_ar = concl(l13432_cth_)
-                    l13434_ant = rand(t13433_ar)
-                    t13435_tryr = nothing
-                    try
-                        t13437_ar = t8592_g(t8694_g, l13418_leafths)
-                        t13438_tp = (((t8548_g))(t13437_ar))(t12888_g)
-                        t13439_tp = ((t6612_g))((l13434_ant, l13429_ant_))
-                        t13440_ar = (t13439_tp, t13438_tp)
-                        t13435_tryr = t9927_g(t13440_ar)
-                    catch t13441_exn
-                        if !(t13441_exn isa MLException); rethrow(); end
-                        t13436_tryd = false
-                        if !t13436_tryd
-                            if ((t13441_exn) isa HolError)
-                                t13435_tryr = ml_failwith("derive_strong_coinduction: can't prove monotonicity")
-                                t13436_tryd = true
-                            end
-                        end
-                        if !t13436_tryd; rethrow(); end
+        l13454_mk_step = (t13421_a::Tuple{PList, Term, Term}, t13422_a::Theorem, t13423_a::Theorem) -> begin
+        @nospecialize t13421_a
+            l13424_avs = getfield((t13421_a), 1)
+            l13425_p = getfield((t13421_a), 2)
+            l13426_r = getfield((t13421_a), 3)
+            l13427_sth_ = t6823_g(l13424_avs, t13422_a)
+            t13428_ar = concl(l13427_sth_)
+            l13429_ant_ = rand(t13428_ar)
+            t13430_ar = t6823_g(l13424_avs, t13423_a)
+            t13431_ar = ((t6735_g))(t13430_ar)
+            l13432_cth_ = ml_fst(t13431_ar)
+            t13433_ar = concl(l13432_cth_)
+            l13434_ant = rand(t13433_ar)
+            t13435_tryr = nothing
+            try
+                t13437_ar = t8592_g(t8694_g, l13418_leafths)
+                t13438_tp = (((t8548_g))(t13437_ar))(t12888_g)
+                t13439_tp = ((t6612_g))((l13434_ant, l13429_ant_))
+                t13440_ar = (t13439_tp, t13438_tp)
+                t13435_tryr = t9927_g(t13440_ar)
+            catch t13441_exn
+                if !(t13441_exn isa MLException); rethrow(); end
+                t13436_tryd = false
+                if !t13436_tryd
+                    if ((t13441_exn) isa HolError)
+                        t13435_tryr = ml_failwith("derive_strong_coinduction: can't prove monotonicity")
+                        t13436_tryd = true
                     end
-                    l13442_mth = t13435_tryr
-                    l13443_rth = (((t6760_g))(l13432_cth_))(l13442_mth)
-                    l13444_ptm = t1818_g((l13423_p, l13422_avs))
-                    l13445_rtm = t1818_g((l13424_r, l13422_avs))
-                    l13446_dtm = ((t7041_g))((l13444_ptm, l13445_rtm))
-                    t13447_ar = ASSUME(l13445_rtm)
-                    t13448_ar = (((t6613_g))(l13443_rth))(t13447_ar)
-                    t13449_ar = ASSUME(l13444_ptm)
-                    t13450_ar = (((t6613_g))(l13427_sth_))(t13449_ar)
-                    t13451_ar = ASSUME(l13446_dtm)
-                    t13452_ar = ((((t7113_g))(t13451_ar))(t13450_ar))(t13448_ar)
-                    t13453_ar = (((t6650_g))(l13446_dtm))(t13452_ar)
-    return (((t6920_g))(l13422_avs))(t13453_ar)
-end
-end
+                end
+                if !t13436_tryd; rethrow(); end
+            end
+            l13442_mth = t13435_tryr
+            l13443_rth = (((t6760_g))(l13432_cth_))(l13442_mth)
+            l13444_ptm = t1818_g((l13425_p, l13424_avs))
+            l13445_rtm = t1818_g((l13426_r, l13424_avs))
+            l13446_dtm = ((t7041_g))((l13444_ptm, l13445_rtm))
+            t13447_ar = ASSUME(l13445_rtm)
+            t13448_ar = (((t6613_g))(l13443_rth))(t13447_ar)
+            t13449_ar = ASSUME(l13444_ptm)
+            t13450_ar = (((t6613_g))(l13427_sth_))(t13449_ar)
+            t13451_ar = ASSUME(l13446_dtm)
+            t13452_ar = ((((t7113_g))(t13451_ar))(t13450_ar))(t13448_ar)
+            t13453_ar = (((t6650_g))(l13446_dtm))(t13452_ar)
+    return (((t6920_g))(l13424_avs))(t13453_ar)
 end
         t13455_ar = t842_g(l13408_sths, l13420_cths)
-        l13460_steps = t384_g((t13456_a) -> begin
+        l13460_steps = t384_g((t13456_a::Tuple{PList, Term, Term}) -> begin
     @nospecialize t13456_a
-            return (t13457_a) -> begin
+            return (t13457_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t13457_a
                 l13458_s = getfield((t13457_a), 1)
                 l13459_c = getfield((t13457_a), 2)
-    return ((((l13454_mk_step))(t13456_a))(l13458_s))(l13459_c)
+    return l13454_mk_step(t13456_a, l13458_s, l13459_c)
 end
 end, l13373_trips, t13455_ar)
         t13461_ar = ml_append_list(l13361_svs, l13383_lams)
@@ -1872,13 +1792,12 @@ end, l13373_trips, t13455_ar)
         l13463_th1 = t6333_g(l13388_BCONV, t13462_ar)
         t13464_ar = t476_g(t6508_g, l13460_steps)
         l13465_th2 = (((t6613_g))(l13463_th1))(t13464_ar)
-        l13478_mk_fin = (t13466_a) -> begin
+        l13478_mk_fin = (t13466_a::Tuple{PList, Term, Term}) -> begin
     @nospecialize t13466_a
             l13467_avs = getfield((t13466_a), 1)
             l13468_p = getfield((t13466_a), 2)
             l13469_r = getfield((t13466_a), 3)
-            return (t13470_a) -> begin
-    @nospecialize t13470_a
+            return (t13470_a::Theorem) -> begin
                 l13471_ptm = t1818_g((l13468_p, l13467_avs))
                 l13472_rtm = t1818_g((l13469_r, l13467_avs))
                 t13473_ar = ASSUME(l13471_ptm)

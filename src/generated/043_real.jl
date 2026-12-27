@@ -850,8 +850,7 @@ end
 # source real.ml:593:0
 const t65785_g = let
     l65786_pth = (((t11273_g))(PCons(t11517_g, NIL)))(t63050_g)
-    (t65787_a) -> begin
-    @nospecialize t65787_a
+    (t65787_a::Theorem) -> begin
         t65788_ar = ((t6839_g))(t65787_a)
         t65789_ar = (((t8160_g))(l65786_pth))(t65788_ar)
     return t6921_g(t65789_ar)
@@ -860,8 +859,7 @@ end
 # source real.ml:597:0
 const t65790_g = let
     l65791_pth = (((t11273_g))(PCons(t11517_g, NIL)))(t64343_g)
-    (t65792_a) -> begin
-    @nospecialize t65792_a
+    (t65792_a::Theorem) -> begin
         t65793_ar = ((t6839_g))(t65792_a)
         t65794_ar = (((t8160_g))(l65791_pth))(t65793_ar)
     return t6921_g(t65794_ar)
@@ -1452,8 +1450,7 @@ const t66242_g = let
     t66256_ar = (((t301_g))(t66255_ar))(t66253_ar)
     t66257_ar = (((t301_g))(t66256_ar))(t6602_g)
     t66258_ar = t9477_g(t66257_ar)
-    t66263_ar = t9477_g((t66259_a) -> begin
-    @nospecialize t66259_a
+    t66263_ar = t9477_g((t66259_a::Theorem) -> begin
         t66260_ar = ((t9046_g))(t66259_a)
         t66261_ar = ((t6550_g))(t66259_a)
         t66262_ar = ((t8694_g))(t66261_ar)
@@ -1604,8 +1601,7 @@ const t66368_g = let
     t66370_c = PCons(t66369_c, PCons(t63055_g, PCons(t64474_g, PCons(t65635_g, NIL))))
     t66371_ar = PCons(t63128_g, t66370_c)
     t66372_ar = ((t11397_g))(t66371_ar)
-    t66377_ar = ((t8739_g))((t66373_a) -> begin
-    @nospecialize t66373_a
+    t66377_ar = ((t8739_g))((t66373_a::Theorem) -> begin
         t66374_ar = (((t8160_g))(t66306_g))(t66373_a)
         t66375_c = ((t6377_g))(t66374_ar)
         t66376_ar = PCons(t66375_c, NIL)
@@ -1624,8 +1620,7 @@ const t66383_g = let
     t66385_c = PCons(t66384_c, PCons(t63055_g, PCons(t64474_g, PCons(t65635_g, NIL))))
     t66386_ar = PCons(t63128_g, t66385_c)
     t66387_ar = ((t11397_g))(t66386_ar)
-    t66392_ar = ((t8739_g))((t66388_a) -> begin
-    @nospecialize t66388_a
+    t66392_ar = ((t8739_g))((t66388_a::Theorem) -> begin
         t66389_ar = (((t8160_g))(t66306_g))(t66388_a)
         t66390_c = ((t6377_g))(t66389_ar)
         t66391_ar = PCons(t66390_c, NIL)

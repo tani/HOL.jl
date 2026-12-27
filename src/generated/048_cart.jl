@@ -676,112 +676,68 @@ const t90557_g = let
     t90566_tp = t5809_g("(dimindex(:A) = n <=> dimindex(s:A->bool) = NUMERAL n) /\\\n     (dimindex(:A) = n <=> dimindex(:A tybit0) = BIT0 n) /\\\n     (dimindex(:A) = n <=> dimindex(:A tybit1) = BIT1 n) /\\\n     dimindex(:1) = BIT1 _0")
     t90567_ar = (t90566_tp, t90565_tp)
     t90568_scrut = t301_g(t6609_g, t9927_g, t90567_ar)
-    t90569_m = nothing
-    t90570_md = false
-    if !t90570_md
-        l90574_pth_num = nothing
-        l90573_pth0 = nothing
-        l90572_pth1 = nothing
-        l90571_pth_one = nothing
-        if (((t90568_scrut) isa PCons) && (((getfield((t90568_scrut), :tail)) isa PCons) && (((getfield((getfield((t90568_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
-            l90574_pth_num = getfield((t90568_scrut), :head)
-            l90573_pth0 = getfield((getfield((t90568_scrut), :tail)), :head)
-            l90572_pth1 = getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :head)
-            l90571_pth_one = getfield((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)), :head)
-            l90575_nvar = t5809_g("n:num")
-            t90576_cell = MLRef(nothing)
-            t90576_cell[] = (t90577_a) -> begin
+    if (((t90568_scrut) isa PCons) && (((getfield((t90568_scrut), :tail)) isa PCons) && (((getfield((getfield((t90568_scrut), :tail)), :tail)) isa PCons) && (((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)), :tail)) isa PNil)))))
+        l90574_pth_num = getfield((t90568_scrut), :head)
+        l90573_pth0 = getfield((getfield((t90568_scrut), :tail)), :head)
+        l90572_pth1 = getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :head)
+        l90571_pth_one = getfield((getfield((getfield((getfield((t90568_scrut), :tail)), :tail)), :tail)), :head)
+        l90575_nvar = t5809_g("n:num")
+        t90576_cell = MLRef(nothing)
+        t90576_cell[] = (t90577_a::HolType) -> begin
     @nospecialize t90577_a
-                t90578_scrut = t90577_a
-                t90579_m = nothing
-                t90580_md = false
-                if !t90580_md
-                    if (((t90578_scrut) isa TypeApplication) && (ml_equal((getfield((t90578_scrut), :name)), "1")))
-                        t90579_m = l90571_pth_one
-                        t90580_md = true
-                    end
-                end
-                if !t90580_md
-                    l90581_ty_ = nothing
-                    if (((t90578_scrut) isa TypeApplication) && ((ml_equal((getfield((t90578_scrut), :name)), "tybit0")) && ((ml_tyarg_list((t90578_scrut))) isa PCons)))
-                        l90581_ty_ = getfield((ml_tyarg_list((t90578_scrut))), :head)
-                        l90582_th = ((t90576_cell[]))(l90581_ty_)
-                        t90583_ar = concl(l90582_th)
-                        l90584_n = rand(t90583_ar)
-                        t90585_ar = INST_TYPE(PCons((l90581_ty_, aty), NIL), l90573_pth0)
-                        t90586_ar = INST(PCons((l90584_n, l90575_nvar), NIL), t90585_ar)
-                        t90579_m = EQ_MP(t90586_ar, l90582_th)
-                        t90580_md = true
-                    end
-                end
-                if !t90580_md
-                    l90587_ty_ = nothing
-                    if (((t90578_scrut) isa TypeApplication) && ((ml_equal((getfield((t90578_scrut), :name)), "tybit1")) && ((ml_tyarg_list((t90578_scrut))) isa PCons)))
-                        l90587_ty_ = getfield((ml_tyarg_list((t90578_scrut))), :head)
-                        l90588_th = ((t90576_cell[]))(l90587_ty_)
-                        t90589_ar = concl(l90588_th)
-                        l90590_n = rand(t90589_ar)
-                        t90591_ar = INST_TYPE(PCons((l90587_ty_, aty), NIL), l90572_pth1)
-                        t90592_ar = INST(PCons((l90590_n, l90575_nvar), NIL), t90591_ar)
-                        t90579_m = EQ_MP(t90592_ar, l90588_th)
-                        t90580_md = true
-                    end
-                end
-                if !t90580_md
-                    t90579_m = t266_g(nothing)
-                    t90580_md = true
-                end
-                if !t90580_md
-                    throw(Match_failure("cart.ml", 399, 4))
-                end
+            t90578_scrut = t90577_a
+            if (((t90578_scrut) isa TypeApplication) && (ml_equal((getfield((t90578_scrut), :name)), "1")))
+                t90579_m = l90571_pth_one
+            elseif (((t90578_scrut) isa TypeApplication) && ((ml_equal((getfield((t90578_scrut), :name)), "tybit0")) && ((ml_tyarg_list((t90578_scrut))) isa PCons)))
+                l90581_ty_ = getfield((ml_tyarg_list((t90578_scrut))), :head)
+                l90582_th = ((t90576_cell[]))(l90581_ty_)
+                t90583_ar = concl(l90582_th)
+                l90584_n = rand(t90583_ar)
+                t90585_ar = INST_TYPE(PCons((l90581_ty_, aty), NIL), l90573_pth0)
+                t90586_ar = INST(PCons((l90584_n, l90575_nvar), NIL), t90585_ar)
+                t90579_m = EQ_MP(t90586_ar, l90582_th)
+            elseif (((t90578_scrut) isa TypeApplication) && ((ml_equal((getfield((t90578_scrut), :name)), "tybit1")) && ((ml_tyarg_list((t90578_scrut))) isa PCons)))
+                l90587_ty_ = getfield((ml_tyarg_list((t90578_scrut))), :head)
+                l90588_th = ((t90576_cell[]))(l90587_ty_)
+                t90589_ar = concl(l90588_th)
+                l90590_n = rand(t90589_ar)
+                t90591_ar = INST_TYPE(PCons((l90587_ty_, aty), NIL), l90572_pth1)
+                t90592_ar = INST(PCons((l90590_n, l90575_nvar), NIL), t90591_ar)
+                t90579_m = EQ_MP(t90592_ar, l90588_th)
+            elseif (true)
+                t90579_m = t266_g(nothing)
+            else
+                throw(Match_failure("cart.ml", 399, 4))
+            end
     return t90579_m
 end
-            t90569_m = (t90593_a) -> begin
+        t90569_m = (t90593_a::Term) -> begin
     @nospecialize t90593_a
-                t90594_m = nothing
-                t90595_md = false
-                if !t90595_md
-                    l90596_tm = nothing
-                    if (((t90593_a) isa Application) && (((getfield((t90593_a), :fn)) isa Constant) && (ml_equal((getfield((getfield((t90593_a), :fn)), :name)), "dimindex"))))
-                        l90596_tm = getfield((t90593_a), :arg)
-                        l90597_uty = type_of(l90596_tm)
-                        t90598_scrut = dest_type(l90597_uty)
-                        t90599_m = nothing
-                        t90600_md = false
-                        if !t90600_md
-                            l90601_sty = nothing
-                            if ((getfield((t90598_scrut), 2)) isa PCons)
-                                l90601_sty = getfield((getfield((t90598_scrut), 2)), :head)
-                                l90602_th = ((t90576_cell[]))(l90601_sty)
-                                l90603_svar = mk_var(("s", l90597_uty))
-                                t90604_ar = concl(l90602_th)
-                                l90605_ntm = rand(t90604_ar)
-                                t90606_ar = INST_TYPE(PCons((l90601_sty, aty), NIL), l90574_pth_num)
-                                l90607_pth = INST(PCons((l90596_tm, l90603_svar), PCons((l90605_ntm, l90575_nvar), NIL)), t90606_ar)
-                                t90599_m = EQ_MP(l90607_pth, l90602_th)
-                                t90600_md = true
-                            end
-                        end
-                        if !t90600_md
-                            throw(Match_failure("cart.ml", 413, 6))
-                        end
-                        t90594_m = t90599_m
-                        t90595_md = true
-                    end
+            if (((t90593_a) isa Application) && (((getfield((t90593_a), :fn)) isa Constant) && (ml_equal((getfield((getfield((t90593_a), :fn)), :name)), "dimindex"))))
+                l90596_tm = getfield((t90593_a), :arg)
+                l90597_uty = type_of(l90596_tm)
+                t90598_scrut = dest_type(l90597_uty)
+                if ((getfield((t90598_scrut), 2)) isa PCons)
+                    l90601_sty = getfield((getfield((t90598_scrut), 2)), :head)
+                    l90602_th = ((t90576_cell[]))(l90601_sty)
+                    l90603_svar = mk_var(("s", l90597_uty))
+                    t90604_ar = concl(l90602_th)
+                    l90605_ntm = rand(t90604_ar)
+                    t90606_ar = INST_TYPE(PCons((l90601_sty, aty), NIL), l90574_pth_num)
+                    l90607_pth = INST(PCons((l90596_tm, l90603_svar), PCons((l90605_ntm, l90575_nvar), NIL)), t90606_ar)
+                    t90599_m = EQ_MP(l90607_pth, l90602_th)
+                else
+                    throw(Match_failure("cart.ml", 413, 6))
                 end
-                if !t90595_md
-                    t90594_m = ml_failwith("DIMINDEX_CONV")
-                    t90595_md = true
-                end
-                if !t90595_md
-                    throw(Match_failure("_none_", 1, -1))
-                end
+                t90594_m = t90599_m
+            elseif (true)
+                t90594_m = ml_failwith("DIMINDEX_CONV")
+            else
+                throw(Match_failure("_none_", 1, -1))
+            end
     return t90594_m
 end
-            t90570_md = true
-        end
-    end
-    if !t90570_md
+    else
         throw(Match_failure("cart.ml", 389, 2))
     end
     t90569_m
@@ -796,7 +752,7 @@ const t90608_g = let
     l90614_conv = t11246_g(t282_g, PCons(l90612_pth, NIL))
     t90615_ar = t11246_g(t282_g, PCons(t90553_g, NIL))
     l90616_rule = (((t301_g))(t6484_g))(t90615_ar)
-    (t90617_a) -> begin
+    (t90617_a::HolType) -> begin
     @nospecialize t90617_a
         t90618_ar = t2364_g(t90617_a)
         t90619_tp = ((t43244_g))(t90618_ar)
@@ -899,8 +855,7 @@ const t90655_g = let
     t90691_ar = t9360_g(t77452_g)
     t90692_ar = t11388_g(PCons(t75995_g, PCons(t76112_g, PCons(t76003_g, PCons(t90205_g, PCons(t90224_g, NIL))))))
     t90694_ar = t5809_g("{v | !i. 1 <= i /\\ i <= dimindex (:N) ==> v\$i = (@x. F)} =\n      {(lambda i. @x. F):A^N}")
-    t90695_ar = (((t9575_g))(t90694_ar))((t90693_a) -> begin
-    @nospecialize t90693_a
+    t90695_ar = (((t9575_g))(t90694_ar))((t90693_a::Theorem) -> begin
     return t11388_g(PCons(t76053_g, PCons(t90693_a, NIL)))
 end)
     t90696_ar = t5809_g("1 <= i /\\ i <= n /\\ 0 < i <=> 1 <= i /\\ i <= n")

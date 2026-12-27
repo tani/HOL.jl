@@ -24,47 +24,44 @@ end
 # source equal.ml:32:0
 const t5820_g = let
     t5821_cell = MLRef(nothing)
-    t5821_cell[] = (t5822_a) -> begin
+    t5821_cell[] = (t5822_a::PList, t5823_a::String) -> begin
     @nospecialize t5822_a
-        return (t5823_a) -> begin
-    @nospecialize t5823_a
-            t5824_bl = t764_g(t5823_a, t5822_a)
-            t5825_br = true
-            if !(t5824_bl)
-                t5826_bl = t416_g(get_const_type, t5823_a)
-                t5827_br = false
-                if t5826_bl
-                    t5828_ar = ((t4198_g))(t5823_a)
-                    t5827_br = ml_not(t5828_ar)
-                end
-                t5825_br = t5827_br
+        t5824_bl = t764_g(t5823_a, t5822_a)
+        t5825_br = true
+        if !(t5824_bl)
+            t5826_bl = t416_g(get_const_type, t5823_a)
+            t5827_br = false
+            if t5826_bl
+                t5828_ar = ((t4198_g))(t5823_a)
+                t5827_br = ml_not(t5828_ar)
             end
-            t5829_ifr = nothing
-            if (t5825_br)
-                t5830_ar = ml_string_concat(t5823_a, "'")
-                t5829_ifr = (((t5821_cell[]))(t5822_a))(t5830_ar)
-            else
-                t5829_ifr = t5823_a
-            end
+            t5825_br = t5827_br
+        end
+        t5829_ifr = nothing
+        if (t5825_br)
+            t5830_ar = ml_string_concat(t5823_a, "'")
+            t5829_ifr = t5821_cell[](t5822_a, t5830_ar)
+        else
+            t5829_ifr = t5823_a
+        end
     return t5829_ifr
 end
-end
-    (t5831_a) -> begin
+    (t5831_a::PList) -> begin
     @nospecialize t5831_a
-        return (t5832_a) -> begin
+        return (t5832_a::Term) -> begin
     @nospecialize t5832_a
             t5833_lv = dest_var(t5832_a)
             l5834_s = getfield((t5833_lv), 1)
             l5835_ty = getfield((t5833_lv), 2)
             t5836_ar = (((t301_g))(ml_fst))(dest_var)
             t5837_ar = t669_g(t5836_ar, t5831_a)
-            l5838_s_ = (((t5821_cell[]))(t5837_ar))(l5834_s)
+            l5838_s_ = t5821_cell[](t5837_ar, l5834_s)
     return mk_var((l5838_s_, l5835_ty))
 end
 end
 end
 # source equal.ml:46:0
-function t5839_g(t5840_a)
+function t5839_g(t5840_a::Term)
     @nospecialize t5840_a
     t5841_tryr = nothing
     try
@@ -103,11 +100,10 @@ function t5839_g(t5840_a)
     return t5841_tryr
 end
 # source equal.ml:57:0
-function t5853_g(t5854_a)
+function t5853_g(t5854_a::Term)
     @nospecialize t5854_a
     l5855_rth = REFL(t5854_a)
-    return (t5856_a) -> begin
-    @nospecialize t5856_a
+    return (t5856_a::Theorem) -> begin
         t5857_tryr = nothing
         try
             t5857_tryr = MK_COMB((l5855_rth, t5856_a))
@@ -126,8 +122,7 @@ function t5853_g(t5854_a)
 end
 end
 # source equal.ml:62:0
-function t5860_g(t5861_a, t5862_a)
-    @nospecialize t5861_a
+function t5860_g(t5861_a::Theorem, t5862_a::Term)
     @nospecialize t5862_a
     t5863_tryr = nothing
     try
@@ -147,16 +142,11 @@ function t5860_g(t5861_a, t5862_a)
     end
     return t5863_tryr
 end
-function t5860_g(t5868_a)
-    @nospecialize t5868_a
-    return (t5869_a) -> begin
-    @nospecialize t5869_a
-        return t5860_g(t5868_a, t5869_a)
-end
+function t5860_g(t5868_a::Theorem)
+    return Port._Bound2(t5860_g, t5868_a)
 end
 # source equal.ml:66:0
-function t5870_g(t5871_a)
-    @nospecialize t5871_a
+function t5870_g(t5871_a::Theorem)
     l5872_tm = concl(t5871_a)
     t5873_lv = dest_eq(l5872_tm)
     l5874_l = getfield((t5873_lv), 1)
@@ -170,7 +160,7 @@ function t5870_g(t5871_a)
     return EQ_MP(t5881_ar, l5876_lth)
 end
 # source equal.ml:72:0
-function t5882_g(t5883_a, t5884_a)
+function t5882_g(t5883_a::Term, t5884_a::Term)
     @nospecialize t5883_a
     @nospecialize t5884_a
     t5885_tryr = nothing
@@ -191,29 +181,23 @@ function t5882_g(t5883_a, t5884_a)
     end
     return t5885_tryr
 end
-function t5882_g(t5890_a)
+function t5882_g(t5890_a::Term)
     @nospecialize t5890_a
-    return (t5891_a) -> begin
-    @nospecialize t5891_a
-        return t5882_g(t5890_a, t5891_a)
-end
+    return Port._Bound2(t5882_g, t5890_a)
 end
 # source equal.ml:76:0
-function t5892_g(t5893_a, t5894_a)
+function t5892_g(t5893_a::Term, t5894_a::Term)
     @nospecialize t5893_a
     @nospecialize t5894_a
     l5895_res = t1941_g(t5893_a, t5894_a)
     return t5882_g(t5894_a, l5895_res)
 end
-function t5892_g(t5896_a)
+function t5892_g(t5896_a::Term)
     @nospecialize t5896_a
-    return (t5897_a) -> begin
-    @nospecialize t5897_a
-        return t5892_g(t5896_a, t5897_a)
-end
+    return Port._Bound2(t5892_g, t5896_a)
 end
 # source equal.ml:80:0
-function t5898_g(t5899_a, t5900_a)
+function t5898_g(t5899_a::Term, t5900_a::Term)
     @nospecialize t5899_a
     @nospecialize t5900_a
     t5901_ifr = nothing
@@ -228,18 +212,15 @@ function t5898_g(t5899_a, t5900_a)
     end
     return t5901_ifr
 end
-function t5898_g(t5906_a)
+function t5898_g(t5906_a::Term)
     @nospecialize t5906_a
-    return (t5907_a) -> begin
-    @nospecialize t5907_a
-        return t5898_g(t5906_a, t5907_a)
-end
+    return Port._Bound2(t5898_g, t5906_a)
 end
 # source equal.ml:85:0
-function t5908_g(t5909_a)
+function t5908_g(t5909_a::Term)
     @nospecialize t5909_a
     l5910_afn = t5853_g(t5909_a)
-    return (t5911_a) -> begin
+    return (t5911_a::Tuple{Theorem, Theorem}) -> begin
     @nospecialize t5911_a
         l5912_lth = getfield((t5911_a), 1)
         l5913_rth = getfield((t5911_a), 2)
@@ -249,7 +230,7 @@ function t5908_g(t5909_a)
 end
 end
 # source equal.ml:93:0
-function t5916_g(t5917_a)
+function t5916_g(t5917_a::Term)
     @nospecialize t5917_a
     return ml_failwith("NO_CONV")
 end
@@ -258,7 +239,7 @@ const t5918_g = let
     REFL
 end
 # source equal.ml:101:0
-function t5919_g(t5920_a, t5921_a, t5922_a)
+function t5919_g(t5920_a, t5921_a, t5922_a::Term)
     @nospecialize t5920_a
     @nospecialize t5921_a
     @nospecialize t5922_a
@@ -270,16 +251,10 @@ function t5919_g(t5920_a, t5921_a, t5922_a)
 end
 function t5919_g(t5927_a)
     @nospecialize t5927_a
-    return (t5928_a) -> begin
-    @nospecialize t5928_a
-        return (t5929_a) -> begin
-    @nospecialize t5929_a
-        return t5919_g(t5927_a, t5928_a, t5929_a)
-end
-end
+    return Port._Bound3(t5919_g, t5927_a)
 end
 # source equal.ml:107:0
-function t5930_g(t5931_a, t5932_a, t5933_a)
+function t5930_g(t5931_a, t5932_a, t5933_a::Term)
     @nospecialize t5931_a
     @nospecialize t5932_a
     @nospecialize t5933_a
@@ -301,13 +276,7 @@ function t5930_g(t5931_a, t5932_a, t5933_a)
 end
 function t5930_g(t5937_a)
     @nospecialize t5937_a
-    return (t5938_a) -> begin
-    @nospecialize t5938_a
-        return (t5939_a) -> begin
-    @nospecialize t5939_a
-        return t5930_g(t5937_a, t5938_a, t5939_a)
-end
-end
+    return Port._Bound3(t5930_g, t5937_a)
 end
 # source equal.ml:111:0
 const t5940_g = let
@@ -320,7 +289,7 @@ end
 end)
 end
 # source equal.ml:113:0
-function t5943_g(t5944_a)
+function t5943_g(t5944_a::PList)
     @nospecialize t5944_a
     return t450_g((t5945_a) -> begin
     @nospecialize t5945_a
@@ -335,7 +304,7 @@ const t5947_g = let
     t5948_cell = MLRef(nothing)
     t5948_cell[] = (t5949_a) -> begin
     @nospecialize t5949_a
-        return (t5950_a) -> begin
+        return (t5950_a::Term) -> begin
     @nospecialize t5950_a
             t5951_ar = ((t5948_cell[]))(t5949_a)
             t5952_ar = (((t5919_g))(t5949_a))(t5951_ar)
@@ -345,7 +314,7 @@ end
     t5948_cell[]
 end
 # source equal.ml:121:0
-function t5953_g(t5954_a, t5955_a)
+function t5953_g(t5954_a, t5955_a::Term)
     @nospecialize t5954_a
     @nospecialize t5955_a
     l5956_th = ((t5954_a))(t5955_a)
@@ -363,10 +332,7 @@ function t5953_g(t5954_a, t5955_a)
 end
 function t5953_g(t5962_a)
     @nospecialize t5962_a
-    return (t5963_a) -> begin
-    @nospecialize t5963_a
-        return t5953_g(t5962_a, t5963_a)
-end
+    return Port._Bound2(t5953_g, t5962_a)
 end
 # source equal.ml:127:0
 function t5964_g(t5965_a)
@@ -374,118 +340,76 @@ function t5964_g(t5965_a)
     return (((t5930_g))(t5965_a))(t5918_g)
 end
 # source equal.ml:133:0
-function t5966_g(t5967_a, t5968_a)
+function t5966_g(t5967_a, t5968_a::Term)
     @nospecialize t5967_a
     @nospecialize t5968_a
     t5969_scrut = t5968_a
-    t5970_m = nothing
-    t5971_md = false
-    if !t5971_md
-        l5972_l = nothing
-        l5973_r = nothing
-        if ((t5969_scrut) isa Application)
-            l5972_l = getfield((t5969_scrut), :fn)
-            l5973_r = getfield((t5969_scrut), :arg)
-            t5974_ar = ((t5967_a))(l5972_l)
-            t5970_m = t5860_g(t5974_ar, l5973_r)
-            t5971_md = true
-        end
-    end
-    if !t5971_md
+    if ((t5969_scrut) isa Application)
+        l5972_l = getfield((t5969_scrut), :fn)
+        l5973_r = getfield((t5969_scrut), :arg)
+        t5974_ar = ((t5967_a))(l5972_l)
+        t5970_m = t5860_g(t5974_ar, l5973_r)
+    elseif (true)
         t5970_m = ml_failwith("RATOR_CONV: Not a combination")
-        t5971_md = true
-    end
-    if !t5971_md
+    else
         throw(Match_failure("equal.ml", 135, 4))
     end
     return t5970_m
 end
 function t5966_g(t5975_a)
     @nospecialize t5975_a
-    return (t5976_a) -> begin
-    @nospecialize t5976_a
-        return t5966_g(t5975_a, t5976_a)
-end
+    return Port._Bound2(t5966_g, t5975_a)
 end
 # source equal.ml:139:0
-function t5977_g(t5978_a, t5979_a)
+function t5977_g(t5978_a, t5979_a::Term)
     @nospecialize t5978_a
     @nospecialize t5979_a
     t5980_scrut = t5979_a
-    t5981_m = nothing
-    t5982_md = false
-    if !t5982_md
-        l5983_l = nothing
-        l5984_r = nothing
-        if ((t5980_scrut) isa Application)
-            l5983_l = getfield((t5980_scrut), :fn)
-            l5984_r = getfield((t5980_scrut), :arg)
-            t5985_tp = ((t5978_a))(l5984_r)
-            t5986_tp = REFL(l5983_l)
-            t5987_ar = (t5986_tp, t5985_tp)
-            t5981_m = MK_COMB(t5987_ar)
-            t5982_md = true
-        end
-    end
-    if !t5982_md
+    if ((t5980_scrut) isa Application)
+        l5983_l = getfield((t5980_scrut), :fn)
+        l5984_r = getfield((t5980_scrut), :arg)
+        t5985_tp = ((t5978_a))(l5984_r)
+        t5986_tp = REFL(l5983_l)
+        t5987_ar = (t5986_tp, t5985_tp)
+        t5981_m = MK_COMB(t5987_ar)
+    elseif (true)
         t5981_m = ml_failwith("RAND_CONV: Not a combination")
-        t5982_md = true
-    end
-    if !t5982_md
+    else
         throw(Match_failure("equal.ml", 141, 3))
     end
     return t5981_m
 end
 function t5977_g(t5988_a)
     @nospecialize t5988_a
-    return (t5989_a) -> begin
-    @nospecialize t5989_a
-        return t5977_g(t5988_a, t5989_a)
-end
+    return Port._Bound2(t5977_g, t5988_a)
 end
 # source equal.ml:145:0
 const t5990_g = let
     (((t301_g))(t5966_g))(t5977_g)
 end
 # source equal.ml:147:0
-function t5991_g(t5992_a, t5993_a, t5994_a)
+function t5991_g(t5992_a, t5993_a, t5994_a::Term)
     @nospecialize t5992_a
     @nospecialize t5993_a
     @nospecialize t5994_a
     t5995_scrut = t5994_a
-    t5996_m = nothing
-    t5997_md = false
-    if !t5997_md
-        l5998_l = nothing
-        l5999_r = nothing
-        if ((t5995_scrut) isa Application)
-            l5998_l = getfield((t5995_scrut), :fn)
-            l5999_r = getfield((t5995_scrut), :arg)
-            t6000_tp = ((t5993_a))(l5999_r)
-            t6001_tp = ((t5992_a))(l5998_l)
-            t6002_ar = (t6001_tp, t6000_tp)
-            t5996_m = MK_COMB(t6002_ar)
-            t5997_md = true
-        end
-    end
-    if !t5997_md
+    if ((t5995_scrut) isa Application)
+        l5998_l = getfield((t5995_scrut), :fn)
+        l5999_r = getfield((t5995_scrut), :arg)
+        t6000_tp = ((t5993_a))(l5999_r)
+        t6001_tp = ((t5992_a))(l5998_l)
+        t6002_ar = (t6001_tp, t6000_tp)
+        t5996_m = MK_COMB(t6002_ar)
+    elseif (true)
         t5996_m = ml_failwith("COMB2_CONV: Not a combination")
-        t5997_md = true
-    end
-    if !t5997_md
+    else
         throw(Match_failure("equal.ml", 149, 3))
     end
     return t5996_m
 end
 function t5991_g(t6003_a)
     @nospecialize t6003_a
-    return (t6004_a) -> begin
-    @nospecialize t6004_a
-        return (t6005_a) -> begin
-    @nospecialize t6005_a
-        return t5991_g(t6003_a, t6004_a, t6005_a)
-end
-end
+    return Port._Bound3(t5991_g, t6003_a)
 end
 # source equal.ml:153:0
 const t6006_g = let
@@ -493,28 +417,22 @@ const t6006_g = let
 end
 # source equal.ml:165:0
 const t6007_g = let
-    l6018_renamed_conv = (t6008_a) -> begin
+    l6018_renamed_conv = (t6008_a, t6009_a::Term, t6010_a::Term, t6011_a::PList) -> begin
     @nospecialize t6008_a
-        return (t6009_a) -> begin
     @nospecialize t6009_a
-            return (t6010_a) -> begin
     @nospecialize t6010_a
-                return (t6011_a) -> begin
     @nospecialize t6011_a
-                    t6012_tp = type_of(t6009_a)
-                    t6013_tp = ((t1690_g))(t6011_a)
-                    t6014_ar = (t6013_tp, t6012_tp)
-                    l6015_gv = t1683_g(t6014_ar)
-                    t6016_ar = vsubst(PCons((l6015_gv, t6009_a), NIL), t6010_a)
-                    t6017_tp = ((t6008_a))(t6016_ar)
+        t6012_tp = type_of(t6009_a)
+        t6013_tp = ((t1690_g))(t6011_a)
+        t6014_ar = (t6013_tp, t6012_tp)
+        l6015_gv = t1683_g(t6014_ar)
+        t6016_ar = vsubst(PCons((l6015_gv, t6009_a), NIL), t6010_a)
+        t6017_tp = ((t6008_a))(t6016_ar)
     return (l6015_gv, t6017_tp)
-end
-end
-end
 end
     (t6019_a) -> begin
     @nospecialize t6019_a
-        return (t6020_a) -> begin
+        return (t6020_a::Term) -> begin
     @nospecialize t6020_a
             t6021_lv = dest_abs(t6020_a)
             l6022_v = getfield((t6021_lv), 1)
@@ -530,7 +448,7 @@ end
                     if ((t6027_exn) isa HolError)
                         t6028_c = hyp(l6024_th)
                         l6029_avoid = PCons(l6023_bod, t6028_c)
-                        t6030_lv = (((((l6018_renamed_conv))(t6019_a))(l6022_v))(l6023_bod))(l6029_avoid)
+                        t6030_lv = l6018_renamed_conv(t6019_a, l6022_v, l6023_bod, l6029_avoid)
                         l6031_gv = getfield((t6030_lv), 1)
                         l6032_gth = getfield((t6030_lv), 2)
                         t6033_tryr = nothing
@@ -543,7 +461,7 @@ end
                                 if ((t6035_exn) isa HolError)
                                     t6036_ar = hyp(l6032_gth)
                                     t6037_ar = ml_append_list(l6029_avoid, t6036_ar)
-                                    t6038_lv = (((((l6018_renamed_conv))(t6019_a))(l6022_v))(l6023_bod))(t6037_ar)
+                                    t6038_lv = l6018_renamed_conv(t6019_a, l6022_v, l6023_bod, t6037_ar)
                                     l6039_gv_ = getfield((t6038_lv), 1)
                                     l6040_gth_ = getfield((t6038_lv), 2)
                                     t6033_tryr = ABS(l6039_gv_, l6040_gth_)
@@ -574,7 +492,7 @@ end
 end
 end
 # source equal.ml:185:0
-function t6052_g(t6053_a, t6054_a)
+function t6052_g(t6053_a, t6054_a::Term)
     @nospecialize t6053_a
     @nospecialize t6054_a
     t6055_ifr = nothing
@@ -588,48 +506,30 @@ function t6052_g(t6053_a, t6054_a)
 end
 function t6052_g(t6057_a)
     @nospecialize t6057_a
-    return (t6058_a) -> begin
-    @nospecialize t6058_a
-        return t6052_g(t6057_a, t6058_a)
-end
+    return Port._Bound2(t6052_g, t6057_a)
 end
 # source equal.ml:189:0
-function t6059_g(t6060_a, t6061_a)
+function t6059_g(t6060_a, t6061_a::Term)
     @nospecialize t6060_a
     @nospecialize t6061_a
     t6062_scrut = t6061_a
-    t6063_m = nothing
-    t6064_md = false
-    if !t6064_md
-        if ((t6062_scrut) isa Application)
-            t6063_m = (((t6006_g))(t6060_a))(t6061_a)
-            t6064_md = true
-        end
-    end
-    if !t6064_md
-        if ((t6062_scrut) isa Abstraction)
-            t6063_m = (((t6007_g))(t6060_a))(t6061_a)
-            t6064_md = true
-        end
-    end
-    if !t6064_md
+    if ((t6062_scrut) isa Application)
+        t6063_m = (((t6006_g))(t6060_a))(t6061_a)
+    elseif ((t6062_scrut) isa Abstraction)
+        t6063_m = (((t6007_g))(t6060_a))(t6061_a)
+    elseif (true)
         t6063_m = REFL(t6061_a)
-        t6064_md = true
-    end
-    if !t6064_md
+    else
         throw(Match_failure("equal.ml", 190, 2))
     end
     return t6063_m
 end
 function t6059_g(t6065_a)
     @nospecialize t6065_a
-    return (t6066_a) -> begin
-    @nospecialize t6066_a
-        return t6059_g(t6065_a, t6066_a)
-end
+    return Port._Bound2(t6059_g, t6065_a)
 end
 # source equal.ml:195:0
-function t6067_g(t6068_a, t6069_a)
+function t6067_g(t6068_a, t6069_a::Term)
     @nospecialize t6068_a
     @nospecialize t6069_a
     t6070_lv = dest_comb(t6069_a)
@@ -646,13 +546,10 @@ function t6067_g(t6068_a, t6069_a)
 end
 function t6067_g(t6080_a)
     @nospecialize t6080_a
-    return (t6081_a) -> begin
-    @nospecialize t6081_a
-        return t6067_g(t6080_a, t6081_a)
-end
+    return Port._Bound2(t6067_g, t6080_a)
 end
 # source equal.ml:201:0
-function t6082_g(t6083_a, t6084_a, t6085_a)
+function t6082_g(t6083_a, t6084_a, t6085_a::Term)
     @nospecialize t6083_a
     @nospecialize t6084_a
     @nospecialize t6085_a
@@ -670,58 +567,48 @@ function t6082_g(t6083_a, t6084_a, t6085_a)
 end
 function t6082_g(t6096_a)
     @nospecialize t6096_a
-    return (t6097_a) -> begin
-    @nospecialize t6097_a
-        return (t6098_a) -> begin
-    @nospecialize t6098_a
-        return t6082_g(t6096_a, t6097_a, t6098_a)
-end
-end
+    return Port._Bound3(t6082_g, t6096_a)
 end
 # source equal.ml:212:10
 # source equal.ml:214:0
 const t6099_initres = let
-    l6113_THENQC = (t6100_a) -> begin
+    l6113_THENQC = (t6100_a, t6101_a, t6102_a::Term) -> begin
     @nospecialize t6100_a
-        return (t6101_a) -> begin
     @nospecialize t6101_a
-            return (t6102_a) -> begin
     @nospecialize t6102_a
-                t6103_tryr = nothing
-                try
-                    l6105_th1 = ((t6100_a))(t6102_a)
-                    t6106_tryr = nothing
-                    try
-                        t6108_ar = concl(l6105_th1)
-                        t6109_ar = rand(t6108_ar)
-                        l6110_th2 = ((t6101_a))(t6109_ar)
-                        t6106_tryr = TRANS(l6105_th1, l6110_th2)
-                    catch t6111_exn
-                        if !(t6111_exn isa MLException); rethrow(); end
-                        t6107_tryd = false
-                        if !t6107_tryd
-                            if ((t6111_exn) isa HolError)
-                                t6106_tryr = l6105_th1
-                                t6107_tryd = true
-                            end
-                        end
-                        if !t6107_tryd; rethrow(); end
+        t6103_tryr = nothing
+        try
+            l6105_th1 = ((t6100_a))(t6102_a)
+            t6106_tryr = nothing
+            try
+                t6108_ar = concl(l6105_th1)
+                t6109_ar = rand(t6108_ar)
+                l6110_th2 = ((t6101_a))(t6109_ar)
+                t6106_tryr = TRANS(l6105_th1, l6110_th2)
+            catch t6111_exn
+                if !(t6111_exn isa MLException); rethrow(); end
+                t6107_tryd = false
+                if !t6107_tryd
+                    if ((t6111_exn) isa HolError)
+                        t6106_tryr = l6105_th1
+                        t6107_tryd = true
                     end
-                    t6103_tryr = t6106_tryr
-                catch t6112_exn
-                    if !(t6112_exn isa MLException); rethrow(); end
-                    t6104_tryd = false
-                    if !t6104_tryd
-                        if ((t6112_exn) isa HolError)
-                            t6103_tryr = ((t6101_a))(t6102_a)
-                            t6104_tryd = true
-                        end
-                    end
-                    if !t6104_tryd; rethrow(); end
                 end
+                if !t6107_tryd; rethrow(); end
+            end
+            t6103_tryr = t6106_tryr
+        catch t6112_exn
+            if !(t6112_exn isa MLException); rethrow(); end
+            t6104_tryd = false
+            if !t6104_tryd
+                if ((t6112_exn) isa HolError)
+                    t6103_tryr = ((t6101_a))(t6102_a)
+                    t6104_tryd = true
+                end
+            end
+            if !t6104_tryd; rethrow(); end
+        end
     return t6103_tryr
-end
-end
 end
     l6124_THENCQC = (t6114_a) -> begin
     @nospecialize t6114_a
@@ -751,68 +638,56 @@ end
 end
 end
 end
-    l6141_COMB_QCONV = (t6125_a) -> begin
+    l6141_COMB_QCONV = (t6125_a, t6126_a::Term) -> begin
     @nospecialize t6125_a
-        return (t6126_a) -> begin
     @nospecialize t6126_a
-            t6127_scrut = t6126_a
-            t6128_m = nothing
-            t6129_md = false
-            if !t6129_md
-                l6130_l = nothing
-                l6131_r = nothing
-                if ((t6127_scrut) isa Application)
-                    l6130_l = getfield((t6127_scrut), :fn)
-                    l6131_r = getfield((t6127_scrut), :arg)
-                    t6132_tryr = nothing
-                    try
-                        l6134_th1 = ((t6125_a))(l6130_l)
-                        t6135_tryr = nothing
-                        try
-                            l6137_th2 = ((t6125_a))(l6131_r)
-                            t6135_tryr = MK_COMB((l6134_th1, l6137_th2))
-                        catch t6138_exn
-                            if !(t6138_exn isa MLException); rethrow(); end
-                            t6136_tryd = false
-                            if !t6136_tryd
-                                if ((t6138_exn) isa HolError)
-                                    t6135_tryr = t5860_g(l6134_th1, l6131_r)
-                                    t6136_tryd = true
-                                end
-                            end
-                            if !t6136_tryd; rethrow(); end
+        t6127_scrut = t6126_a
+        if ((t6127_scrut) isa Application)
+            l6130_l = getfield((t6127_scrut), :fn)
+            l6131_r = getfield((t6127_scrut), :arg)
+            t6132_tryr = nothing
+            try
+                l6134_th1 = ((t6125_a))(l6130_l)
+                t6135_tryr = nothing
+                try
+                    l6137_th2 = ((t6125_a))(l6131_r)
+                    t6135_tryr = MK_COMB((l6134_th1, l6137_th2))
+                catch t6138_exn
+                    if !(t6138_exn isa MLException); rethrow(); end
+                    t6136_tryd = false
+                    if !t6136_tryd
+                        if ((t6138_exn) isa HolError)
+                            t6135_tryr = t5860_g(l6134_th1, l6131_r)
+                            t6136_tryd = true
                         end
-                        t6132_tryr = t6135_tryr
-                    catch t6139_exn
-                        if !(t6139_exn isa MLException); rethrow(); end
-                        t6133_tryd = false
-                        if !t6133_tryd
-                            if ((t6139_exn) isa HolError)
-                                t6140_ar = ((t6125_a))(l6131_r)
-                                t6132_tryr = (((t5853_g))(l6130_l))(t6140_ar)
-                                t6133_tryd = true
-                            end
-                        end
-                        if !t6133_tryd; rethrow(); end
                     end
-                    t6128_m = t6132_tryr
-                    t6129_md = true
+                    if !t6136_tryd; rethrow(); end
                 end
+                t6132_tryr = t6135_tryr
+            catch t6139_exn
+                if !(t6139_exn isa MLException); rethrow(); end
+                t6133_tryd = false
+                if !t6133_tryd
+                    if ((t6139_exn) isa HolError)
+                        t6140_ar = ((t6125_a))(l6131_r)
+                        t6132_tryr = (((t5853_g))(l6130_l))(t6140_ar)
+                        t6133_tryd = true
+                    end
+                end
+                if !t6133_tryd; rethrow(); end
             end
-            if !t6129_md
-                t6128_m = ml_failwith("COMB_QCONV: Not a combination")
-                t6129_md = true
-            end
-            if !t6129_md
-                throw(Match_failure("equal.ml", 229, 4))
-            end
+            t6128_m = t6132_tryr
+        elseif (true)
+            t6128_m = ml_failwith("COMB_QCONV: Not a combination")
+        else
+            throw(Match_failure("equal.ml", 229, 4))
+        end
     return t6128_m
-end
 end
     t6142_cell = MLRef(nothing)
     t6142_cell[] = (t6143_a) -> begin
     @nospecialize t6143_a
-        return (t6144_a) -> begin
+        return (t6144_a::Term) -> begin
     @nospecialize t6144_a
             t6145_ar = ((t6142_cell[]))(t6143_a)
     return ((((l6124_THENCQC))(t6143_a))(t6145_ar))(t6144_a)
@@ -827,35 +702,24 @@ end
                 l6149_th = ((t6147_a))(t6148_a)
                 t6150_ar = hyp(l6149_th)
                 t6151_ifr = nothing
-                if (ml_eq(t6150_ar, NIL))
+                if ((t6150_ar === NIL))
                     t6151_ifr = l6149_th
                 else
                     t6152_ar = ml_deref(t6146_a)
-                    t6156_scrut = t640_g((t6153_a) -> begin
+                    t6156_scrut = t640_g((t6153_a::Term) -> begin
     @nospecialize t6153_a
                         t6154_ar = hyp(l6149_th)
                         t6155_ar = ((ml_curried(vfree_in, 2)))(t6153_a)
     return t620_g(t6155_ar, t6154_ar)
 end, t6152_ar)
-                    t6157_m = nothing
-                    t6158_md = false
-                    if !t6158_md
-                        if ((t6156_scrut) isa PNil)
-                            t6157_m = l6149_th
-                            t6158_md = true
-                        end
-                    end
-                    if !t6158_md
-                        l6159_v = nothing
-                        if ((t6156_scrut) isa PCons)
-                            l6159_v = getfield((t6156_scrut), :head)
-                            t6160_c = hyp(l6149_th)
-                            t6161_ar = _E26(l6159_v, t6160_c)
-                            t6157_m = ml_raise(t6161_ar)
-                            t6158_md = true
-                        end
-                    end
-                    if !t6158_md
+                    if ((t6156_scrut) isa PNil)
+                        t6157_m = l6149_th
+                    elseif ((t6156_scrut) isa PCons)
+                        l6159_v = getfield((t6156_scrut), :head)
+                        t6160_c = hyp(l6149_th)
+                        t6161_ar = _E26(l6159_v, t6160_c)
+                        t6157_m = ml_raise(t6161_ar)
+                    else
                         throw(Match_failure("equal.ml", 246, 4))
                     end
                     t6151_ifr = t6157_m
@@ -868,83 +732,73 @@ end
     @nospecialize t6163_a
         return (t6164_a) -> begin
     @nospecialize t6164_a
-            return (t6165_a) -> begin
+            return (t6165_a::Term) -> begin
     @nospecialize t6165_a
                 t6166_scrut = t6165_a
-                t6167_m = nothing
-                t6168_md = false
-                if !t6168_md
-                    l6169_v = nothing
-                    l6170_bod = nothing
-                    if ((t6166_scrut) isa Abstraction)
-                        l6169_v = getfield((t6166_scrut), :binder)
-                        l6170_bod = getfield((t6166_scrut), :body)
-                        l6171_outer = ml_deref(t6163_a)
-                        t6172_tryr = nothing
-                        try
-                            t6174_disc = ml_assign!(t6163_a, PCons(l6169_v, l6171_outer))
-                            l6175_th = (((t6007_g))(t6164_a))(t6165_a)
-                            t6176_disc = ml_assign!(t6163_a, l6171_outer)
-                            t6172_tryr = l6175_th
-                        catch t6177_exn
-                            if !(t6177_exn isa MLException); rethrow(); end
-                            t6173_tryd = false
-                            if !t6173_tryd
-                                l6178_e = t6177_exn
-                                t6179_disc = ml_assign!(t6163_a, l6171_outer)
-                                t6180_scrut = l6178_e
-                                t6181_m = nothing
-                                t6182_md = false
-                                if !t6182_md
-                                    l6183_v_ = nothing
-                                    l6184_hyps = nothing
-                                    if ((t6180_scrut) isa _E26)
-                                        l6183_v_ = getfield((t6180_scrut), :f1)
-                                        l6184_hyps = getfield((t6180_scrut), :f2)
-                                        if (ml_eq(l6183_v_, l6169_v))
-                                            t6185_tp = type_of(l6169_v)
-                                            t6186_tp = ((t1690_g))(PCons(l6170_bod, l6184_hyps))
-                                            t6187_ar = (t6186_tp, t6185_tp)
-                                            l6188_gv = t1683_g(t6187_ar)
-                                            t6189_tp = vsubst(PCons((l6188_gv, l6169_v), NIL), l6170_bod)
-                                            t6190_ar = (l6188_gv, t6189_tp)
-                                            t6191_ar = mk_abs(t6190_ar)
-                                            l6192_gth = (((t6007_g))(t6164_a))(t6191_ar)
-                                            l6193_gtm = concl(l6192_gth)
-                                            t6194_ar = frees(l6193_gtm)
-                                            l6195_v_ = variant(t6194_ar, l6169_v)
-                                            t6196_ar = ((t5817_g))(l6193_gtm)
-                                            l6197_l_ = t1941_g(l6195_v_, t6196_ar)
-                                            t6198_ar = rand(l6193_gtm)
-                                            l6199_r_ = t1941_g(l6195_v_, t6198_ar)
-                                            t6200_ar = mk_eq((l6197_l_, l6199_r_))
-                                            t6201_ar = t5882_g(l6193_gtm, t6200_ar)
-                                            t6181_m = EQ_MP(t6201_ar, l6192_gth)
-                                            t6182_md = true
-                                        end
+                if ((t6166_scrut) isa Abstraction)
+                    l6169_v = getfield((t6166_scrut), :binder)
+                    l6170_bod = getfield((t6166_scrut), :body)
+                    l6171_outer = ml_deref(t6163_a)
+                    t6172_tryr = nothing
+                    try
+                        t6174_disc = ml_assign!(t6163_a, PCons(l6169_v, l6171_outer))
+                        l6175_th = (((t6007_g))(t6164_a))(t6165_a)
+                        t6176_disc = ml_assign!(t6163_a, l6171_outer)
+                        t6172_tryr = l6175_th
+                    catch t6177_exn
+                        if !(t6177_exn isa MLException); rethrow(); end
+                        t6173_tryd = false
+                        if !t6173_tryd
+                            l6178_e = t6177_exn
+                            t6179_disc = ml_assign!(t6163_a, l6171_outer)
+                            t6180_scrut = l6178_e
+                            t6181_m = nothing
+                            t6182_md = false
+                            if !t6182_md
+                                l6183_v_ = nothing
+                                l6184_hyps = nothing
+                                if ((t6180_scrut) isa _E26)
+                                    l6183_v_ = getfield((t6180_scrut), :f1)
+                                    l6184_hyps = getfield((t6180_scrut), :f2)
+                                    if (ml_eq(l6183_v_, l6169_v))
+                                        t6185_tp = type_of(l6169_v)
+                                        t6186_tp = ((t1690_g))(PCons(l6170_bod, l6184_hyps))
+                                        t6187_ar = (t6186_tp, t6185_tp)
+                                        l6188_gv = t1683_g(t6187_ar)
+                                        t6189_tp = vsubst(PCons((l6188_gv, l6169_v), NIL), l6170_bod)
+                                        t6190_ar = (l6188_gv, t6189_tp)
+                                        t6191_ar = mk_abs(t6190_ar)
+                                        l6192_gth = (((t6007_g))(t6164_a))(t6191_ar)
+                                        l6193_gtm = concl(l6192_gth)
+                                        t6194_ar = frees(l6193_gtm)
+                                        l6195_v_ = variant(t6194_ar, l6169_v)
+                                        t6196_ar = ((t5817_g))(l6193_gtm)
+                                        l6197_l_ = t1941_g(l6195_v_, t6196_ar)
+                                        t6198_ar = rand(l6193_gtm)
+                                        l6199_r_ = t1941_g(l6195_v_, t6198_ar)
+                                        t6200_ar = mk_eq((l6197_l_, l6199_r_))
+                                        t6201_ar = t5882_g(l6193_gtm, t6200_ar)
+                                        t6181_m = EQ_MP(t6201_ar, l6192_gth)
+                                        t6182_md = true
                                     end
                                 end
-                                if !t6182_md
-                                    t6181_m = ml_raise(l6178_e)
-                                    t6182_md = true
-                                end
-                                if !t6182_md
-                                    throw(Match_failure("equal.ml", 258, 11))
-                                end
-                                t6172_tryr = t6181_m
-                                t6173_tryd = true
                             end
-                            if !t6173_tryd; rethrow(); end
+                            if !t6182_md
+                                t6181_m = ml_raise(l6178_e)
+                                t6182_md = true
+                            end
+                            if !t6182_md
+                                throw(Match_failure("equal.ml", 258, 11))
+                            end
+                            t6172_tryr = t6181_m
+                            t6173_tryd = true
                         end
-                        t6167_m = t6172_tryr
-                        t6168_md = true
+                        if !t6173_tryd; rethrow(); end
                     end
-                end
-                if !t6168_md
-                    t6167_m = (((l6141_COMB_QCONV))(t6164_a))(t6165_a)
-                    t6168_md = true
-                end
-                if !t6168_md
+                    t6167_m = t6172_tryr
+                elseif (true)
+                    t6167_m = l6141_COMB_QCONV(t6164_a, t6165_a)
+                else
                     throw(Match_failure("equal.ml", 250, 4))
                 end
     return t6167_m
@@ -960,7 +814,7 @@ end
     @nospecialize t6208_a
         return (t6209_a) -> begin
     @nospecialize t6209_a
-            return (t6210_a) -> begin
+            return (t6210_a::Term) -> begin
     @nospecialize t6210_a
                 t6211_ar = (((t6203_cell[]))(t6208_a))(t6209_a)
                 t6212_ar = (((l6202_SUB_QCONV))(t6208_a))(t6211_ar)
@@ -972,12 +826,12 @@ end
     @nospecialize t6213_a
         return (t6214_a) -> begin
     @nospecialize t6214_a
-            return (t6215_a) -> begin
+            return (t6215_a::Term) -> begin
     @nospecialize t6215_a
                 t6216_ar = ((t6142_cell[]))(t6214_a)
                 t6217_ar = (((t6204_cell[]))(t6213_a))(t6214_a)
                 t6218_ar = (((l6202_SUB_QCONV))(t6213_a))(t6217_ar)
-    return ((((l6113_THENQC))(t6218_ar))(t6216_ar))(t6215_a)
+    return l6113_THENQC(t6218_ar, t6216_ar, t6215_a)
 end
 end
 end
@@ -985,13 +839,13 @@ end
     @nospecialize t6219_a
         return (t6220_a) -> begin
     @nospecialize t6220_a
-            return (t6221_a) -> begin
+            return (t6221_a::Term) -> begin
     @nospecialize t6221_a
                 t6222_ar = (((t6205_cell[]))(t6219_a))(t6220_a)
                 t6223_ar = (((l6124_THENCQC))(t6220_a))(t6222_ar)
                 t6224_ar = (((t6205_cell[]))(t6219_a))(t6220_a)
                 t6225_ar = (((l6202_SUB_QCONV))(t6219_a))(t6224_ar)
-    return ((((l6113_THENQC))(t6225_ar))(t6223_ar))(t6221_a)
+    return l6113_THENQC(t6225_ar, t6223_ar, t6221_a)
 end
 end
 end
@@ -999,7 +853,7 @@ end
     @nospecialize t6226_a
         return (t6227_a) -> begin
     @nospecialize t6227_a
-            return (t6228_a) -> begin
+            return (t6228_a::Term) -> begin
     @nospecialize t6228_a
                 t6229_ar = (((t6206_cell[]))(t6226_a))(t6227_a)
                 t6230_ar = (((l6124_THENCQC))(t6227_a))(t6229_ar)
@@ -1007,7 +861,7 @@ end
                 t6232_ar = (((l6202_SUB_QCONV))(t6226_a))(t6231_ar)
                 t6233_ar = (((l6124_THENCQC))(t6232_ar))(t6230_ar)
                 t6234_ar = ((t6142_cell[]))(t6227_a)
-    return ((((l6113_THENQC))(t6234_ar))(t6233_ar))(t6228_a)
+    return l6113_THENQC(t6234_ar, t6233_ar, t6228_a)
 end
 end
 end
@@ -1015,12 +869,12 @@ end
     @nospecialize t6235_a
         return (t6236_a) -> begin
     @nospecialize t6236_a
-            return (t6237_a) -> begin
+            return (t6237_a::Term) -> begin
     @nospecialize t6237_a
                 t6238_ar = (((t6207_cell[]))(t6235_a))(t6236_a)
                 t6239_ar = (((l6202_SUB_QCONV))(t6235_a))(t6238_ar)
                 t6240_ar = ((t6142_cell[]))(t6236_a)
-    return ((((l6113_THENQC))(t6240_ar))(t6239_ar))(t6237_a)
+    return l6113_THENQC(t6240_ar, t6239_ar, t6237_a)
 end
 end
 end
@@ -1028,7 +882,7 @@ end
     @nospecialize t6241_a
         return (t6242_a) -> begin
     @nospecialize t6242_a
-            return (t6243_a) -> begin
+            return (t6243_a::Term) -> begin
     @nospecialize t6243_a
                 l6244_bvs = ml_ref(NIL)
                 t6245_tryr = nothing
@@ -1069,7 +923,7 @@ const t6263_g = getfield(t6099_initres, 3)
 const t6264_g = getfield(t6099_initres, 4)
 const t6265_g = getfield(t6099_initres, 5)
 # source equal.ml:293:0
-function t6266_g(t6267_a, t6268_a, t6269_a)
+function t6266_g(t6267_a::Term, t6268_a, t6269_a::Term)
     @nospecialize t6267_a
     @nospecialize t6268_a
     @nospecialize t6269_a
@@ -1085,7 +939,7 @@ function t6266_g(t6267_a, t6268_a, t6269_a)
             l6274_l = getfield((getfield((t6270_scrut), :fn)), :arg)
             l6275_r = getfield((t6270_scrut), :arg)
             t6276_ar = ml_compare(l6273_op_, t6267_a)
-            if (ml_eq(t6276_ar, 0))
+            if ((t6276_ar === 0))
                 t6277_lv = t2115_g(t6267_a, t6269_a)
                 l6278_l = getfield((t6277_lv), 1)
                 l6279_r = getfield((t6277_lv), 2)
@@ -1107,80 +961,50 @@ function t6266_g(t6267_a, t6268_a, t6269_a)
     end
     return t6271_m
 end
-function t6266_g(t6284_a)
+function t6266_g(t6284_a::Term)
     @nospecialize t6284_a
-    return (t6285_a) -> begin
-    @nospecialize t6285_a
-        return (t6286_a) -> begin
-    @nospecialize t6286_a
-        return t6266_g(t6284_a, t6285_a, t6286_a)
-end
-end
+    return Port._Bound3(t6266_g, t6284_a)
 end
 # source equal.ml:306:0
 const t6287_g = let
     t6288_cell = MLRef(nothing)
-    t6288_cell[] = (t6289_a) -> begin
+    t6288_cell[] = (t6289_a::PList, t6290_a) -> begin
     @nospecialize t6289_a
-        return (t6290_a) -> begin
     @nospecialize t6290_a
-            t6291_scrut = t6289_a
-            t6292_m = nothing
-            t6293_md = false
-            if !t6293_md
-                if ((t6291_scrut) isa PNil)
-                    t6292_m = t6290_a
-                    t6293_md = true
-                end
-            end
-            if !t6293_md
-                l6294_t = nothing
-                if (((t6291_scrut) isa PCons) && (ml_equal((getfield((t6291_scrut), :head)), "l")))
-                    l6294_t = getfield((t6291_scrut), :tail)
-                    t6295_ar = (((t6288_cell[]))(l6294_t))(t6290_a)
-                    t6292_m = ((t5966_g))(t6295_ar)
-                    t6293_md = true
-                end
-            end
-            if !t6293_md
-                l6296_t = nothing
-                if (((t6291_scrut) isa PCons) && (ml_equal((getfield((t6291_scrut), :head)), "r")))
-                    l6296_t = getfield((t6291_scrut), :tail)
-                    t6297_ar = (((t6288_cell[]))(l6296_t))(t6290_a)
-                    t6292_m = ((t5977_g))(t6297_ar)
-                    t6293_md = true
-                end
-            end
-            if !t6293_md
-                l6298_t = nothing
-                if ((t6291_scrut) isa PCons)
-                    l6298_t = getfield((t6291_scrut), :tail)
-                    t6299_ar = (((t6288_cell[]))(l6298_t))(t6290_a)
-                    t6292_m = ((t6007_g))(t6299_ar)
-                    t6293_md = true
-                end
-            end
-            if !t6293_md
-                throw(Match_failure("equal.ml", 308, 4))
-            end
+        t6291_scrut = t6289_a
+        if ((t6291_scrut) isa PNil)
+            t6292_m = t6290_a
+        elseif (((t6291_scrut) isa PCons) && (ml_equal((getfield((t6291_scrut), :head)), "l")))
+            l6294_t = getfield((t6291_scrut), :tail)
+            t6295_ar = t6288_cell[](l6294_t, t6290_a)
+            t6292_m = ((t5966_g))(t6295_ar)
+        elseif (((t6291_scrut) isa PCons) && (ml_equal((getfield((t6291_scrut), :head)), "r")))
+            l6296_t = getfield((t6291_scrut), :tail)
+            t6297_ar = t6288_cell[](l6296_t, t6290_a)
+            t6292_m = ((t5977_g))(t6297_ar)
+        elseif ((t6291_scrut) isa PCons)
+            l6298_t = getfield((t6291_scrut), :tail)
+            t6299_ar = t6288_cell[](l6298_t, t6290_a)
+            t6292_m = ((t6007_g))(t6299_ar)
+        else
+            throw(Match_failure("equal.ml", 308, 4))
+        end
     return t6292_m
 end
-end
-    (t6300_a) -> begin
-    @nospecialize t6300_a
+    (t6300_a::String) -> begin
         return (t6301_a) -> begin
     @nospecialize t6301_a
             t6302_ar = t926_g(t6300_a)
-    return (((t6288_cell[]))(t6302_ar))(t6301_a)
+    return t6288_cell[](t6302_ar, t6301_a)
 end
 end
 end
 # source equal.ml:319:0
 const t6303_g = let
     t6304_cell = MLRef(nothing)
-    t6304_cell[] = (t6305_a) -> begin
+    t6304_cell[] = (t6305_a::PList) -> begin
     @nospecialize t6305_a
-        return (t6306_a) -> begin
+        return (t6306_a::Term) -> begin
     @nospecialize t6306_a
             return (t6307_a) -> begin
     @nospecialize t6307_a
@@ -1188,7 +1012,7 @@ const t6303_g = let
                 if (t764_g(t6306_a, t6305_a))
                     t6308_ifr = t6307_a
                 else
-                    t6310_ar = t620_g((t6309_a) -> begin
+                    t6310_ar = t620_g((t6309_a::Term) -> begin
     @nospecialize t6309_a
     return t2027_g(t6309_a, t6306_a)
 end, t6305_a)
@@ -1216,7 +1040,7 @@ end, t6305_a)
 end
 end
 end
-    (t6319_a) -> begin
+    (t6319_a::Term) -> begin
     @nospecialize t6319_a
         t6320_lv = ((t1830_g))(t6319_a)
         l6321_xs = getfield((t6320_lv), 1)
@@ -1225,7 +1049,7 @@ end
 end
 end
 # source equal.ml:333:0
-function t6323_g(t6324_a)
+function t6323_g(t6324_a::Term)
     @nospecialize t6324_a
     t6325_tryr = nothing
     try
@@ -1249,28 +1073,24 @@ function t6323_g(t6324_a)
     return t6325_tryr
 end
 # source equal.ml:344:0
-function t6333_g(t6334_a, t6335_a)
+function t6333_g(t6334_a, t6335_a::Theorem)
     @nospecialize t6334_a
-    @nospecialize t6335_a
     t6336_ar = concl(t6335_a)
     t6337_ar = ((t6334_a))(t6336_ar)
     return EQ_MP(t6337_ar, t6335_a)
 end
 function t6333_g(t6338_a)
     @nospecialize t6338_a
-    return (t6339_a) -> begin
-    @nospecialize t6339_a
-        return t6333_g(t6338_a, t6339_a)
-end
+    return Port._Bound2(t6333_g, t6338_a)
 end
 # source equal.ml:353:0
-function t6340_g(t6341_a, t6342_a)
+function t6340_g(t6341_a::PList, t6342_a::Term)
     @nospecialize t6341_a
     @nospecialize t6342_a
     t6343_tryr = nothing
     try
         t6345_ifr = nothing
-        if (ml_eq(t6341_a, NIL))
+        if ((t6341_a === NIL))
             t6345_ifr = REFL(t6342_a)
         else
             t6346_ar = (((t301_g))(t5817_g))(concl)
@@ -1279,7 +1099,7 @@ function t6340_g(t6341_a, t6342_a)
             t6349_bl = t592_g(t6348_ar, t6341_a)
             t6350_br = false
             if t6349_bl
-                t6352_ar = t620_g((t6351_a) -> begin
+                t6352_ar = t620_g((t6351_a::Term) -> begin
     @nospecialize t6351_a
     return t2027_g(t6351_a, t6342_a)
 end, l6347_lefts)
@@ -1297,10 +1117,8 @@ end, l6347_lefts)
                 l6359_pat = (((t1894_g))(t6358_ar))(t6342_a)
                 l6360_abs = t1824_g((l6357_gvs, l6359_pat))
                 t6361_ar = REFL(l6360_abs)
-                l6368_th = t463_g((t6362_a) -> begin
-    @nospecialize t6362_a
-                    return (t6363_a) -> begin
-    @nospecialize t6363_a
+                l6368_th = t463_g((t6362_a::Theorem) -> begin
+                    return (t6363_a::Theorem) -> begin
                         t6364_ar = MK_COMB((t6363_a, t6362_a))
                         t6365_ar = ((t5990_g))(t5839_g)
                         t6366_ar = ((t5977_g))(t5839_g)
@@ -1334,12 +1152,9 @@ end, t6341_a, t6361_ar)
     end
     return t6343_tryr
 end
-function t6340_g(t6373_a)
+function t6340_g(t6373_a::PList)
     @nospecialize t6373_a
-    return (t6374_a) -> begin
-    @nospecialize t6374_a
-        return t6340_g(t6373_a, t6374_a)
-end
+    return Port._Bound2(t6340_g, t6373_a)
 end
 # source equal.ml:371:0
 const t6375_g = let
@@ -1352,18 +1167,17 @@ const t6377_g = let
     ((t6333_g))(t6378_ar)
 end
 # source equal.ml:375:0
-function t6379_g(t6380_a)
+function t6379_g(t6380_a::PList)
     @nospecialize t6380_a
     t6381_ar = ((t6340_g))(t6380_a)
     return ((t6333_g))(t6381_ar)
 end
 # source equal.ml:381:0
 const t6382_g = let
-    l6389_ALPHA_HACK = (t6383_a) -> begin
-    @nospecialize t6383_a
+    l6389_ALPHA_HACK = (t6383_a::Theorem) -> begin
         t6384_ar = concl(t6383_a)
         l6385_tm_ = ((t5817_g))(t6384_ar)
-    return (t6386_a) -> begin
+    return (t6386_a::Term) -> begin
     @nospecialize t6386_a
             t6387_ifr = nothing
             if (ml_eq(l6385_tm_, t6386_a))
@@ -1378,7 +1192,7 @@ end
     (t6390_a) -> begin
     @nospecialize t6390_a
         l6391_net = ml_ref(t2471_g)
-    return (t6392_a) -> begin
+    return (t6392_a::Term) -> begin
     @nospecialize t6392_a
             t6393_tryr = nothing
             try
@@ -1410,7 +1224,7 @@ end
 end
 end
 # source equal.ml:396:0
-function t6405_g(t6406_a)
+function t6405_g(t6406_a::Term)
     @nospecialize t6406_a
     t6407_disc = ml_format_printf_tokens(((:alpha,), (:char, UInt8(10))), (t3974_g, t6406_a))
     return ((t5918_g))(t6406_a)

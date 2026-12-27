@@ -50,8 +50,7 @@ const t47308_g = let
     t47316_ar = ((t17434_g))(NIL)
     t47317_ar = ((t11330_g))(NIL)
     t47319_ar = t5809_g("!n. P(s n) /\\ s(SUC n):A << s(n)")
-    t47320_ar = (((t9575_g))(t47319_ar))((t47318_a) -> begin
-    @nospecialize t47318_a
+    t47320_ar = (((t9575_g))(t47319_ar))((t47318_a::Theorem) -> begin
     return ((t17434_g))(PCons(t47318_a, NIL))
 end)
     t47321_ar = ((t11330_g))(NIL)
@@ -160,8 +159,7 @@ const t47402_g = let
     t47415_c = t17435_g(NIL)
     t47416_ar = PCons(t47415_c, t47414_c)
     t47417_ar = (((t431_g))(2))(t5817_g)
-    t47419_ar = (((t289_g))(t9575_g))((t47418_a) -> begin
-    @nospecialize t47418_a
+    t47419_ar = (((t289_g))(t9575_g))((t47418_a::Theorem) -> begin
     return t11320_g(PCons(t47418_a, NIL))
 end)
     t47420_ar = (((t301_g))(t47419_ar))(t47417_ar)
@@ -191,15 +189,13 @@ const t47438_g = let
     t47441_ar = ((t17434_g))(NIL)
     t47442_ar = t5809_g("!x:A y:B. R x y ==> S x y")
     t47443_ar = (((t9575_g))(t47442_ar))(t9046_g)
-    t47445_ar = t9571_g((t47444_a) -> begin
-    @nospecialize t47444_a
+    t47445_ar = t9571_g((t47444_a::Theorem) -> begin
     return t11311_g(t6052_g, PCons(t47444_a, NIL))
 end)
     t47446_ar = ((t8574_g))(t9550_g)
     t47447_ar = t9571_g(t9360_g)
     t47449_ar = t5809_g("!x:A. ?!y:B. R x y")
-    t47450_ar = (((t9575_g))(t47449_ar))((t47448_a) -> begin
-    @nospecialize t47448_a
+    t47450_ar = (((t9575_g))(t47449_ar))((t47448_a::Theorem) -> begin
     return ((t17434_g))(PCons(t47448_a, NIL))
 end)
     t47451_ar = t5809_g("R:A->B->bool")
@@ -245,8 +241,7 @@ const t47478_g = let
     t47485_c = (((t8548_g))(t47484_ar))(t47479_ar)
     t47486_c = PCons(t47485_c, NIL)
     t47487_ar = t11320_g(PCons(t43984_g, NIL))
-    t47489_ar = ((t8739_g))((t47488_a) -> begin
-    @nospecialize t47488_a
+    t47489_ar = ((t8739_g))((t47488_a::Theorem) -> begin
     return t11311_g(t5977_g, PCons(t47488_a, NIL))
 end)
     t47490_ar = t5809_g("@m:num. x(m):A << x(n)")
@@ -260,8 +255,7 @@ end)
     t47498_c = t17435_g(NIL)
     t47499_ar = PCons(t47498_c, PCons(t9020_g, NIL))
     t47501_ar = t5809_g("!n. ?p. (x:num->A) n = x p")
-    t47502_ar = (((t9575_g))(t47501_ar))((t47500_a) -> begin
-    @nospecialize t47500_a
+    t47502_ar = (((t9575_g))(t47501_ar))((t47500_a::Theorem) -> begin
     return t11320_g(PCons(t47500_a, NIL))
 end)
     t47503_ar = t5809_g("(x:num->A) n")
@@ -337,8 +331,7 @@ const t47563_g = let
     t47567_ar = ((t8739_g))(t47566_ar)
     t47568_ar = ((t6052_g))(t13592_g)
     t47569_ar = ((t8871_g))(t47568_ar)
-    t47574_ar = t9477_g((t47570_a) -> begin
-    @nospecialize t47570_a
+    t47574_ar = t9477_g((t47570_a::Theorem) -> begin
         t47571_ar = ((t6377_g))(t47570_a)
         t47572_ar = ((t8694_g))(t47571_ar)
         t47573_ar = t11326_g(PCons(t47570_a, NIL))
@@ -778,8 +771,7 @@ const t47948_g = let
     t47952_ar = t5809_g("x:A")
     t47953_ar = ((t9222_g))(t47952_ar)
     t47954_ar = t9360_g(t11743_g)
-    t47959_ar = t9477_g((t47955_a) -> begin
-    @nospecialize t47955_a
+    t47959_ar = t9477_g((t47955_a::Theorem) -> begin
         t47956_ar = ((t9046_g))(t47955_a)
         t47957_ar = ((t6377_g))(t47955_a)
         t47958_ar = ((t8694_g))(t47957_ar)
@@ -796,8 +788,7 @@ end)
     t47968_ar = ((t40975_g))(NIL)
     t47969_ar = t9571_g(t9360_g)
     t47971_ar = t5809_g("!f:A->B. (!x:A y:A. P f x /\\ y << G f x ==> y << x)\n         ==> !x. terminates f x ==> !y. y << while f x ==> y << x")
-    t47972_ar = (((t9575_g))(t47971_ar))((t47970_a) -> begin
-    @nospecialize t47970_a
+    t47972_ar = (((t9575_g))(t47971_ar))((t47970_a::Theorem) -> begin
     return ((t17434_g))(PCons(t47970_a, NIL))
 end)
     t47973_ar = t9571_g(t9360_g)
@@ -811,8 +802,7 @@ end)
     t47981_ar = t9571_g(t9360_g)
     t47982_ar = t11320_g(PCons(t11517_g, NIL))
     t47986_ar = t5809_g("!x:A. terminates (f:A->B) x /\\\n              (!y:A. (!z:A. z << y ==> z << x)\n                     ==> (P f y <=> P g y) /\\ (G f y :A = G g y))\n              ==> (while f x :A = while g x)")
-    t47987_ar = (((t9575_g))(t47986_ar))((t47983_a) -> begin
-    @nospecialize t47983_a
+    t47987_ar = (((t9575_g))(t47986_ar))((t47983_a::Theorem) -> begin
         t47984_ar = ((t17434_g))(NIL)
         t47985_ar = t9360_g(t47983_a)
     return (((t8548_g))(t47985_ar))(t47984_ar)
@@ -829,8 +819,7 @@ end)
     t47997_ar = t11326_g(t47996_ar)
     t47998_ar = t11320_g(PCons(t11720_g, PCons(t11517_g, NIL)))
     t48003_ar = t5809_g("!f g x.\n           (!x y. P f x /\\ y << G (f:A->B) x ==> y << x) /\\\n           (!y:A. (!z:A. z << y ==> z << x)\n                  ==> (P f y = P g y) /\\ (G f y = G g y))\n               ==> terminates f x ==> terminates g x")
-    t48004_ar = (((t9575_g))(t48003_ar))((t47999_a) -> begin
-    @nospecialize t47999_a
+    t48004_ar = (((t9575_g))(t48003_ar))((t47999_a::Theorem) -> begin
         t48000_ar = ((t17434_g))(NIL)
         t48001_ar = t9360_g(t47999_a)
         t48002_ar = (((t8548_g))(t9062_g))(t48001_ar)
@@ -897,7 +886,7 @@ const t48051_g = let
     l48060_pth = t9927_g(t48059_ar)
     l48061_eqconv = ((t10225_g))(l48060_pth)
     t48062_cell = MLRef(nothing)
-    t48062_cell[] = (t48063_a) -> begin
+    t48062_cell[] = (t48063_a::Term) -> begin
     @nospecialize t48063_a
         t48064_tryr = nothing
         try
@@ -916,9 +905,9 @@ const t48051_g = let
         end
     return t48064_tryr
 end
-    (t48068_a) -> begin
+    (t48068_a::Term) -> begin
     @nospecialize t48068_a
-        return (t48069_a) -> begin
+        return (t48069_a::Tuple{PList, Term}) -> begin
     @nospecialize t48069_a
             l48072_gl = t48069_a
             l48070_asl = getfield((t48069_a), 1)

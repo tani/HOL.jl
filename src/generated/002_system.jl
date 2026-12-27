@@ -13,10 +13,7 @@ function t257_g(t258_a, t259_a)
 end
 function t257_g(t263_a)
     @nospecialize t263_a
-    return (t264_a) -> begin
-    @nospecialize t264_a
-        return t257_g(t263_a, t264_a)
-end
+    return Port._Bound2(t257_g, t263_a)
 end
 # source system.ml:24:0
 const t265_g = let

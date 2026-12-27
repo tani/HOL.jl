@@ -464,20 +464,19 @@ const t76218_g = let
     t76221_ar = t11253_g(PCons(t76184_g, PCons(t76204_g, PCons(t76174_g, PCons(t76194_g, NIL)))))
     t76222_ar = (((t5919_g))(t76221_ar))(t76220_ar)
     l76223_PRESET_CONV = (((t5919_g))(t76222_ar))(t76219_ar)
-    l76228_SMT_QUICK_TAC = (t76224_a) -> begin
+    l76228_SMT_QUICK_TAC = (t76224_a::Tuple{PList, Term}) -> begin
     @nospecialize t76224_a
         l76225_asl = getfield((t76224_a), 1)
         l76226_w = getfield((t76224_a), 2)
         t76227_ar = ((((t40835_g))(300))(NIL))(l76226_w)
     return (((t8859_g))(t76227_ar))((l76225_asl, l76226_w))
 end
-    (t76229_a) -> begin
+    (t76229_a::PList) -> begin
     @nospecialize t76229_a
         t76230_ar = t17435_g(NIL)
         t76231_ar = (((t8551_g))(l76228_SMT_QUICK_TAC))(t76230_ar)
         t76232_ar = t11320_g(PCons(t75993_g, NIL))
-        t76235_ar = t640_g((t76233_a) -> begin
-    @nospecialize t76233_a
+        t76235_ar = t640_g((t76233_a::Theorem) -> begin
             t76234_ar = t6333_g(l76223_PRESET_CONV, t76233_a)
     return ml_eq(t76234_ar, t6480_g)
 end, t76229_a)
@@ -498,7 +497,7 @@ end, t76229_a)
 end
 end
 # source sets.ml:350:0
-function t76249_g(t76250_a)
+function t76249_g(t76250_a::Term)
     @nospecialize t76250_a
     t76251_tp = ((t76218_g))(NIL)
     t76252_ar = (t76250_a, t76251_tp)
@@ -2016,8 +2015,7 @@ const t77233_g = let
     t77239_ar = t5809_g("x:A IN s")
     t77240_ar = ((t9082_g))(t77239_ar)
     t77242_ar = t5809_g("x:A INSERT s = s")
-    t77243_ar = (((t9575_g))(t77242_ar))((t77241_a) -> begin
-    @nospecialize t77241_a
+    t77243_ar = (((t9575_g))(t77242_ar))((t77241_a::Theorem) -> begin
     return ((t11330_g))(PCons(t77241_a, NIL))
 end)
     t77244_ar = (((t8548_g))(t77243_ar))(t77240_ar)
@@ -2206,8 +2204,7 @@ end
 # source sets.ml:1382:0
 const t77386_g = let
     t77387_ar = t17435_g(NIL)
-    t77391_ar = t9477_g((t77388_a) -> begin
-    @nospecialize t77388_a
+    t77391_ar = t9477_g((t77388_a::Theorem) -> begin
         t77389_c = ((t6377_g))(t77388_a)
         t77390_ar = PCons(t77389_c, NIL)
     return t11326_g(t77390_ar)
@@ -2367,8 +2364,7 @@ const t77520_g = let
     t77523_c = ((t76218_g))(NIL)
     t77524_ar = PCons(t77523_c, t77522_c)
     t77526_ar = t5809_g("!x s t. (x:A INSERT s) UNION t = x INSERT (s UNION t)")
-    t77527_ar = (((t9575_g))(t77526_ar))((t77525_a) -> begin
-    @nospecialize t77525_a
+    t77527_ar = (((t9575_g))(t77526_ar))((t77525_a::Theorem) -> begin
     return t11320_g(PCons(t77525_a, NIL))
 end)
     t77528_ar = t11320_g(PCons(t76378_g, NIL))
@@ -2462,8 +2458,7 @@ const t77597_g = let
     t77598_ar = ((t76218_g))(NIL)
     t77599_ar = ((t8710_g))(t9046_g)
     t77601_ar = t5809_g("s DELETE x:A = s")
-    t77602_ar = (((t9575_g))(t77601_ar))((t77600_a) -> begin
-    @nospecialize t77600_a
+    t77602_ar = (((t9575_g))(t77601_ar))((t77600_a::Theorem) -> begin
     return t11320_g(PCons(t77600_a, NIL))
 end)
     t77603_ar = (((t8548_g))(t77602_ar))(t77599_ar)
@@ -2473,8 +2468,7 @@ end)
     t77607_ar = ((t8710_g))(t9046_g)
     t77608_ar = t11320_g(PCons(t77562_g, NIL))
     t77611_ar = t5809_g("s = x INSERT (s DELETE x:A)")
-    t77612_ar = (((t9575_g))(t77611_ar))((t77609_a) -> begin
-    @nospecialize t77609_a
+    t77612_ar = (((t9575_g))(t77611_ar))((t77609_a::Theorem) -> begin
         t77610_ar = (((t301_g))(t5977_g))(t5977_g)
     return t11311_g(t77610_ar, PCons(t77609_a, NIL))
 end)
@@ -2516,8 +2510,7 @@ const t77637_g = let
     t77642_c = (((t8548_g))(t77641_ar))(t77640_ar)
     t77643_ar = PCons(t77642_c, t77639_c)
     t77645_ar = t5809_g("{y | ?z. z IN (x INSERT s) /\\ (y = (f:A->B) z)} =\n                {y | ?z. z IN s /\\ (y = f z)} UNION {(f x)}")
-    t77646_ar = (((t9575_g))(t77645_ar))((t77644_a) -> begin
-    @nospecialize t77644_a
+    t77646_ar = (((t9575_g))(t77645_ar))((t77644_a::Theorem) -> begin
     return t11320_g(PCons(t77644_a, NIL))
 end)
     t77647_ar = ((t8574_g))(t9225_g)
@@ -3066,8 +3059,7 @@ const t78094_g = let
     t78097_ar = t17440_g(NIL, t78096_ar)
     t78098_ar = t9360_g(t78097_ar)
     t78099_ar = ((t11330_g))(NIL)
-    t78102_ar = t9477_g((t78100_a) -> begin
-    @nospecialize t78100_a
+    t78102_ar = t9477_g((t78100_a::Theorem) -> begin
         t78101_ar = ((t9046_g))(t78100_a)
     return (((t8548_g))(t9550_g))(t78101_ar)
 end)
@@ -3108,8 +3100,7 @@ const t78131_g = let
     t78134_ar = t17440_g(NIL, t78133_ar)
     t78135_ar = t9360_g(t78134_ar)
     t78136_ar = ((t11330_g))(NIL)
-    t78139_ar = t9477_g((t78137_a) -> begin
-    @nospecialize t78137_a
+    t78139_ar = t9477_g((t78137_a::Theorem) -> begin
         t78138_ar = ((t9046_g))(t78137_a)
     return (((t8548_g))(t9550_g))(t78138_ar)
 end)
@@ -3298,8 +3289,7 @@ const t78298_g = let
     t78301_ar = ((t9497_g))(t8694_g)
     t78302_ar = ((t9463_g))(t78301_ar)
     t78303_ar = t9477_g(t78302_ar)
-    t78308_ar = t9477_g((t78304_a) -> begin
-    @nospecialize t78304_a
+    t78308_ar = t9477_g((t78304_a::Theorem) -> begin
         t78305_ar = ((t9046_g))(t78304_a)
         t78306_ar = ((t6550_g))(t78304_a)
         t78307_ar = ((t9046_g))(t78306_ar)
@@ -3341,8 +3331,7 @@ const t78337_g = let
     t78339_tp = t5809_g("~(x IN s ) ==> ((x:A INSERT s) DELETE x = s)")
     t78340_ar = (t78339_tp, t78338_tp)
     l78341_lem = t9927_g(t78340_ar)
-    t78345_ar = ((t8739_g))((t78342_a) -> begin
-    @nospecialize t78342_a
+    t78345_ar = ((t8739_g))((t78342_a::Theorem) -> begin
         t78343_c = (((t8160_g))(l78341_lem))(t78342_a)
         t78344_ar = PCons(t78343_c, PCons(t76098_g, NIL))
     return ((t11330_g))(t78344_ar)
@@ -3394,8 +3383,7 @@ const t78381_g = let
     t78384_ar = ((t11330_g))(NIL)
     t78385_ar = t5809_g("n:num")
     t78386_ar = ((t9224_g))(t78385_ar)
-    t78388_ar = t9477_g((t78387_a) -> begin
-    @nospecialize t78387_a
+    t78388_ar = t9477_g((t78387_a::Theorem) -> begin
     return t11320_g(PCons(t78387_a, NIL))
 end)
     t78389_ar = (((t301_g))(t9046_g))(t6377_g)
@@ -3474,8 +3462,7 @@ end)
     t78462_c = PCons(t78461_c, NIL)
     t78463_c = t11320_g(PCons(t76053_g, NIL))
     t78464_ar = PCons(t78463_c, t78462_c)
-    t78468_ar = ((t9497_g))((t78465_a) -> begin
-    @nospecialize t78465_a
+    t78468_ar = ((t9497_g))((t78465_a::Theorem) -> begin
         t78466_c = ((t6377_g))(t78465_a)
         t78467_ar = PCons(t78466_c, NIL)
     return t11311_g(t282_g, t78467_ar)
@@ -3797,8 +3784,7 @@ const t78745_g = let
     t78756_c = (((t8548_g))(t78755_ar))(t78753_ar)
     t78757_ar = PCons(t78756_c, PCons(t8567_g, NIL))
     t78760_ar = t5809_g("s = x:A INSERT (s DELETE x)")
-    t78761_ar = (((t9575_g))(t78760_ar))((t78758_a) -> begin
-    @nospecialize t78758_a
+    t78761_ar = (((t9575_g))(t78760_ar))((t78758_a::Theorem) -> begin
         t78759_ar = (((t301_g))(t5977_g))(t6261_g)
     return t11311_g(t78759_ar, PCons(t78758_a, NIL))
 end)
@@ -3933,8 +3919,7 @@ end
 # source sets.ml:2125:0
 const t78858_g = let
     t78859_ar = ((t11330_g))(PCons(t43185_g, NIL))
-    t78864_ar = ((t8739_g))((t78860_a) -> begin
-    @nospecialize t78860_a
+    t78864_ar = ((t8739_g))((t78860_a::Theorem) -> begin
         t78861_ar = ((t6576_g))(t78651_g)
         t78862_c = (((t8160_g))(t78861_ar))(t78860_a)
         t78863_ar = PCons(t78862_c, NIL)
@@ -4197,7 +4182,7 @@ const t79077_g = let
     t79098_ar = PCons(t79097_c, NIL)
     l79099_rconv_1 = t11246_g(t282_g, t79098_ar)
     t79100_cell = MLRef(nothing)
-    t79100_cell[] = (t79101_a) -> begin
+    t79100_cell[] = (t79101_a::Term) -> begin
     @nospecialize t79101_a
         t79102_ar = ((t6052_g))(t79100_cell[])
         t79103_ar = ((t5977_g))(t50572_g)
@@ -4208,7 +4193,7 @@ const t79077_g = let
     return t5930_g(l79090_qconv_0, t79107_ar, t79101_a)
 end
     t79108_cell = MLRef(nothing)
-    t79108_cell[] = (t79109_a) -> begin
+    t79108_cell[] = (t79109_a::Term) -> begin
     @nospecialize t79109_a
         t79110_ar = ((t5977_g))(t79108_cell[])
         t79111_ar = (((t5919_g))(l79099_rconv_1))(t79110_ar)
@@ -4227,7 +4212,7 @@ end
     t79122_ar = PCons(t79121_c, NIL)
     t79123_ar = t11246_g(t282_g, t79122_ar)
     l79124_HAS_SIZE_CONV = (((t5930_g))(t79123_ar))(t79120_ar)
-    (t79125_a) -> begin
+    (t79125_a::Term) -> begin
     @nospecialize t79125_a
         l79126_th = ((l79124_HAS_SIZE_CONV))(t79125_a)
         t79127_ar = concl(l79126_th)
@@ -4236,7 +4221,7 @@ end
         l79130_evs = getfield((t79129_lv), 1)
         l79131_bod = getfield((t79129_lv), 2)
         t79132_ifr = nothing
-        if (ml_eq(l79130_evs, NIL))
+        if ((l79130_evs === NIL))
             t79132_ifr = l79126_th
         else
             t79133_ar = ((t632_g))(l79130_evs)
@@ -5114,7 +5099,7 @@ const t79850_g = let
     t79897_c = PCons(t79896_c, NIL)
     t79898_c = t5809_g("s:A->bool")
     t79899_ar = PCons(t79898_c, t79897_c)
-    t79901_ar = t8592_g((t79900_a) -> begin
+    t79901_ar = t8592_g((t79900_a::Term) -> begin
     @nospecialize t79900_a
     return ((t9106_g))((t79900_a, t79900_a))
 end, t79899_ar)
@@ -5280,8 +5265,7 @@ const t80051_g = let
     t80052_ar = t17435_g(NIL)
     t80053_ar = t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t76003_g, PCons(t76098_g, PCons(t76078_g, NIL))))))
     t80055_ar = t5809_g("{(x:A,y:B) | x IN (a INSERT s) /\\ y IN (t x)} =\n    IMAGE (\\y. a,y) (t a) UNION {(x,y) | x IN s /\\ y IN (t x)}")
-    t80056_ar = (((t9575_g))(t80055_ar))((t80054_a) -> begin
-    @nospecialize t80054_a
+    t80056_ar = (((t9575_g))(t80055_ar))((t80054_a::Theorem) -> begin
     return ((t11397_g))(PCons(t76098_g, PCons(t77660_g, PCons(t77539_g, PCons(t80054_a, NIL)))))
 end)
     t80057_ar = t5809_g("t:A->B->bool")
@@ -5293,8 +5277,7 @@ end)
     t80063_ar = t8592_g(t9222_g, t80062_ar)
     t80064_ar = t11320_g(PCons(t75995_g, PCons(t76003_g, PCons(t76070_g, NIL))))
     t80066_ar = t5809_g("{(x:A,y:B) | x IN {} /\\ y IN (t x)} = {}")
-    t80067_ar = (((t9575_g))(t80066_ar))((t80065_a) -> begin
-    @nospecialize t80065_a
+    t80067_ar = (((t9575_g))(t80066_ar))((t80065_a::Theorem) -> begin
     return t11320_g(PCons(t80065_a, PCons(t76053_g, NIL)))
 end)
     t80068_ar = (((t8548_g))(t9225_g))(t80067_ar)
@@ -5306,7 +5289,7 @@ end)
     t80074_c = PCons(t80073_c, NIL)
     t80075_c = t5809_g("t:A->B->bool")
     t80076_ar = PCons(t80075_c, t80074_c)
-    t80078_ar = t8592_g((t80077_a) -> begin
+    t80078_ar = t8592_g((t80077_a::Term) -> begin
     @nospecialize t80077_a
     return ((t9106_g))((t80077_a, t80077_a))
 end, t80076_ar)
@@ -7584,8 +7567,7 @@ const t81944_g = let
     t81960_c = PCons(t81959_c, NIL)
     t81961_ar = PCons(t74758_g, t81960_c)
     t81963_ar = t5809_g("i:num <= k")
-    t81964_ar = (((t9575_g))(t81963_ar))((t81962_a) -> begin
-    @nospecialize t81962_a
+    t81964_ar = (((t9575_g))(t81963_ar))((t81962_a::Theorem) -> begin
     return t11320_g(PCons(t81962_a, NIL))
 end)
     t81965_c = (((t8549_g))(t81964_ar))(t81961_ar)
@@ -7865,8 +7847,7 @@ end
 # source sets.ml:3947:0
 const t82225_g = let
     t82226_ar = ((t11330_g))(NIL)
-    t82231_ar = ((t8739_g))((t82227_a) -> begin
-    @nospecialize t82227_a
+    t82231_ar = ((t8739_g))((t82227_a::Theorem) -> begin
         t82228_ar = ((t6576_g))(t78651_g)
         t82229_c = (((t8160_g))(t82228_ar))(t82227_a)
         t82230_ar = PCons(t82229_c, NIL)
@@ -7922,8 +7903,7 @@ const t82266_g = let
     t82270_tp = t5809_g("list_of_set(s:A->bool)")
     t82271_ar = (t82270_tp, t82269_tp)
     t82272_ar = ((t9106_g))(t82271_ar)
-    t82278_ar = t9477_g((t82273_a) -> begin
-    @nospecialize t82273_a
+    t82278_ar = t9477_g((t82273_a::Theorem) -> begin
         t82274_c = ((t6377_g))(t82273_a)
         t82275_ar = PCons(t82274_c, NIL)
         t82276_ar = (((t431_g))(2))(t5977_g)
@@ -8061,7 +8041,7 @@ end
 const t82380_g = let
     t82381_ar = ((t1840_g))("INSERT")
     l82382_fn = ((t522_g))(t82381_ar)
-    (t82383_a) -> begin
+    (t82383_a::Term) -> begin
     @nospecialize t82383_a
         t82384_lv = ((l82382_fn))(t82383_a)
         l82385_l = getfield((t82384_lv), 1)
@@ -8090,7 +8070,7 @@ end
 const t82393_g = let
     l82394_insert_atm = t5809_g("(INSERT):A->(A->bool)->(A->bool)")
     l82395_nil_atm = t5809_g("(EMPTY):A->bool")
-    (t82396_a) -> begin
+    (t82396_a::Tuple{PList, HolType}) -> begin
     @nospecialize t82396_a
         l82397_l = getfield((t82396_a), 1)
         l82398_ty = getfield((t82396_a), 2)
@@ -8101,7 +8081,7 @@ const t82393_g = let
 end
 end
 # source sets.ml:4053:0
-function t82402_g(t82403_a)
+function t82402_g(t82403_a::PList)
     @nospecialize t82403_a
     t82404_ar = t325_g(t82403_a)
     t82405_tp = type_of(t82404_ar)
@@ -10721,7 +10701,7 @@ const t84522_g = let
 end
 # source sets.ml:5334:0
 const t84526_initres = let
-    l84531_const_of_var = (t84527_a) -> begin
+    l84531_const_of_var = (t84527_a::Term) -> begin
     @nospecialize t84527_a
         t84528_tp = type_of(t84527_a)
         t84529_tp = t2919_g(t84527_a)
@@ -10729,46 +10709,33 @@ const t84526_initres = let
     return t1981_g(t84530_ar)
 end
     t84532_cell = MLRef(nothing)
-    t84532_cell[] = (t84533_a) -> begin
-    @nospecialize t84533_a
-        return (t84534_a) -> begin
+    t84532_cell[] = (t84533_a::Int) -> begin
+        return (t84534_a::Term) -> begin
     @nospecialize t84534_a
-    return (t84535_a) -> begin
+    return (t84535_a::PList) -> begin
     @nospecialize t84535_a
-                t84536_m = nothing
-                t84537_md = false
-                if !t84537_md
-                    if ((t84535_a) isa PNil)
-                        t84536_m = t84534_a
-                        t84537_md = true
-                    end
-                end
-                if !t84537_md
-                    l84539_ty = nothing
-                    l84538_tys = nothing
-                    if ((t84535_a) isa PCons)
-                        l84539_ty = getfield((t84535_a), :head)
-                        l84538_tys = getfield((t84535_a), :tail)
-                        t84540_ar = ml_string_of_int(t84533_a)
-                        t84541_tp = ml_string_concat("x", t84540_ar)
-                        t84542_ar = (t84541_tp, l84539_ty)
-                        t84543_ar = mk_var(t84542_ar)
-                        t84544_ar = ((t1872_g))(t84534_a)
-                        l84545_v = variant(t84544_ar, t84543_ar)
-                        t84546_ar = mk_comb((t84534_a, l84545_v))
-                        t84547_ar = ml_iadd(t84533_a, 1)
-                        t84536_m = ((((t84532_cell[]))(t84547_ar))(t84546_ar))(l84538_tys)
-                        t84537_md = true
-                    end
-                end
-                if !t84537_md
+                if ((t84535_a) isa PNil)
+                    t84536_m = t84534_a
+                elseif ((t84535_a) isa PCons)
+                    l84539_ty = getfield((t84535_a), :head)
+                    l84538_tys = getfield((t84535_a), :tail)
+                    t84540_ar = ml_string_of_int(t84533_a)
+                    t84541_tp = ml_string_concat("x", t84540_ar)
+                    t84542_ar = (t84541_tp, l84539_ty)
+                    t84543_ar = mk_var(t84542_ar)
+                    t84544_ar = ((t1872_g))(t84534_a)
+                    l84545_v = variant(t84544_ar, t84543_ar)
+                    t84546_ar = mk_comb((t84534_a, l84545_v))
+                    t84547_ar = ml_iadd(t84533_a, 1)
+                    t84536_m = ((((t84532_cell[]))(t84547_ar))(t84546_ar))(l84538_tys)
+                else
                     throw(Match_failure("_none_", 1, -1))
                 end
     return t84536_m
 end
 end
 end
-    l84552_comb_all = (t84548_a) -> begin
+    l84552_comb_all = (t84548_a::Term) -> begin
     @nospecialize t84548_a
         t84549_ar = type_of(t84548_a)
         t84550_ar = t522_g(t1772_g, t84549_ar)
@@ -10783,12 +10750,12 @@ end
         t84557_ar = (((t301_g))(t5819_g))(concl)
     return (((t301_g))(t84557_ar))(t84556_a)
 end
-    l84569_remove_in_conv = (t84559_a) -> begin
+    l84569_remove_in_conv = (t84559_a::Term) -> begin
     @nospecialize t84559_a
         t84560_ar = ((l84555_mk_eqin))(t84559_a)
         t84561_ar = t5870_g(t84560_ar)
         l84562_rconv = ((t10225_g))(t84561_ar)
-    return (t84563_a) -> begin
+    return (t84563_a::Term) -> begin
     @nospecialize t84563_a
             t84564_ar = t1840_g("IN", t84563_a)
             t84565_ar = ml_snd(t84564_ar)
@@ -10807,7 +10774,7 @@ end
     t84571_ar = (((t301_g))(l84558_transf))(t6261_g)
     t84572_ar = (((t301_g))(t84571_ar))(t5940_g)
     l84573_remove_in_transf = (((t301_g))(t84572_ar))(t84570_ar)
-    l84584_rule_head = (t84574_a) -> begin
+    l84584_rule_head = (t84574_a::Term) -> begin
     @nospecialize t84574_a
         t84575_ar = ((t2146_g))(t84574_a)
         l84576_tm = ml_snd(t84575_ar)
@@ -10827,7 +10794,7 @@ end
     l84589_find_pvars = (((t301_g))(t84588_ar))(t84586_ar)
     l84604_new_set_definition = (t84590_a) -> begin
     @nospecialize t84590_a
-        return (t84591_a) -> begin
+        return (t84591_a::Term) -> begin
     @nospecialize t84591_a
             l84592_pvars = ((l84589_find_pvars))(t84591_a)
             l84593_dtm = (((l84573_remove_in_transf))(l84592_pvars))(t84591_a)

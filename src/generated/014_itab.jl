@@ -1,10 +1,9 @@
 # Generated from HOL Light source `itab.ml` (pinned upstream 2363e2280b480f751c65f1f1975070b42eec37a2).
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # source itab.ml:16:0
-function t10049_g(t10050_a, t10051_a)
+function t10049_g(t10050_a::PList, t10051_a::Theorem)
     @nospecialize t10050_a
-    @nospecialize t10051_a
-    return (t10052_a) -> begin
+    return (t10052_a::Tuple{PList, Term}) -> begin
     @nospecialize t10052_a
         l10053_asl = getfield((t10052_a), 1)
         l10054_w = getfield((t10052_a), 2)
@@ -13,7 +12,7 @@ function t10049_g(t10050_a, t10051_a)
         l10057_th_ = (((t7437_g))(l10056_insts))(t10051_a)
         t10060_tp = (t10058_a) -> begin
     @nospecialize t10058_a
-            return (t10059_a) -> begin
+            return (t10059_a::PList) -> begin
     @nospecialize t10059_a
                 if ((t10059_a) isa PNil)
                 else
@@ -25,12 +24,9 @@ end
     return ((NIL, l10056_insts), NIL, t10060_tp)
 end
 end
-function t10049_g(t10061_a)
+function t10049_g(t10061_a::PList)
     @nospecialize t10061_a
-    return (t10062_a) -> begin
-    @nospecialize t10062_a
-        return t10049_g(t10061_a, t10062_a)
-end
+    return Port._Bound2(t10049_g, t10061_a)
 end
 # source itab.ml:27:0
 function t10063_g(t10064_a)
@@ -71,9 +67,9 @@ function t10063_g(t10064_a)
             else
                 t10085_ar = (((t339_g))(type_of))(l10078_rargs)
                 t10086_ar = t1742_g(PCons(l10066_w, NIL), t10085_ar)
-                l10092_rargs_vars = t384_g((t10087_a) -> begin
+                l10092_rargs_vars = t384_g((t10087_a::Term) -> begin
     @nospecialize t10087_a
-                    return (t10088_a) -> begin
+                    return (t10088_a::Term) -> begin
     @nospecialize t10088_a
                         t10089_ifr = nothing
                         if (is_var(t10087_a))
@@ -108,8 +104,7 @@ end
 const t10103_g = let
     l10110_CONJUNCTS_THEN_ = (t10104_a) -> begin
     @nospecialize t10104_a
-        return (t10105_a) -> begin
-    @nospecialize t10105_a
+        return (t10105_a::Theorem) -> begin
             t10106_ar = ((t6576_g))(t10105_a)
             t10107_ar = ((t10104_a))(t10106_ar)
             t10108_ar = ((t6550_g))(t10105_a)
@@ -117,7 +112,7 @@ const t10103_g = let
     return (((t8548_g))(t10109_ar))(t10107_ar)
 end
 end
-    l10115_IMPLICATE = (t10111_a) -> begin
+    l10115_IMPLICATE = (t10111_a::Term) -> begin
     @nospecialize t10111_a
         t10112_ar = t2161_g(t10111_a)
         l10113_th1 = t5860_g(t7166_g, t10112_ar)
@@ -125,8 +120,7 @@ end
     return t6333_g(t10114_ar, l10113_th1)
 end
     l10116_RIGHT_REVERSIBLE_TAC = ((t8585_g))(PCons(t9267_g, PCons(t9225_g, PCons(t9020_g, PCons(t9062_g, NIL)))))
-    l10134_LEFT_REVERSIBLE_TAC = (t10117_a) -> begin
-    @nospecialize t10117_a
+    l10134_LEFT_REVERSIBLE_TAC = (t10117_a::Theorem) -> begin
         return (t10118_a) -> begin
     @nospecialize t10118_a
             t10119_ar = ((t275_g))(t6508_g)
@@ -134,8 +128,7 @@ end
             t10121_ar = (((t301_g))(t10120_ar))(t10119_ar)
             t10122_c = (((t301_g))(t10121_ar))(t6735_g)
             t10123_c = PCons(t10122_c, NIL)
-            t10128_c = PCons((t10124_a) -> begin
-    @nospecialize t10124_a
+            t10128_c = PCons((t10124_a::Theorem) -> begin
                 t10125_ar = concl(t10124_a)
                 t10126_ar = ((l10115_IMPLICATE))(t10125_ar)
                 t10127_ar = EQ_MP(t10126_ar, t10124_a)
@@ -154,25 +147,22 @@ end
     t10135_cell = MLRef(nothing)
     t10135_cell[] = (t10136_a) -> begin
     @nospecialize t10136_a
-        return (t10137_a) -> begin
+        return (t10137_a::PList) -> begin
     @nospecialize t10137_a
-            return (t10138_a) -> begin
-    @nospecialize t10138_a
+            return (t10138_a::Int) -> begin
                 return (t10139_a) -> begin
     @nospecialize t10139_a
                     t10140_ifr = nothing
                     if (ml_le(t10138_a, 0))
                         t10140_ifr = ml_failwith("ITAUT_TAC: Too deep")
                     else
-                        t10151_ar = ((t8739_g))((t10141_a) -> begin
-    @nospecialize t10141_a
+                        t10151_ar = ((t8739_g))((t10141_a::Theorem) -> begin
                             t10142_ar = ml_isub(t10138_a, 1)
                             t10143_ar = ((((t10135_cell[]))(t10136_a))(t10137_a))(t10142_ar)
                             t10146_ar = concl(t10141_a)
                             t10147_ar = ((t2143_g))(t10146_ar)
                             t10148_ar = ml_fst(t10147_ar)
-                            t10149_ar = (((t9575_g))(t10148_ar))((t10144_a) -> begin
-    @nospecialize t10144_a
+                            t10149_ar = (((t9575_g))(t10148_ar))((t10144_a::Theorem) -> begin
                                 t10145_ar = (((t6613_g))(t10141_a))(t10144_a)
     return ((t8694_g))(t10145_ar)
 end)
@@ -185,8 +175,7 @@ end)
                         t10165_ar = ((((t10135_cell[]))(t10136_a))(t10137_a))(t10138_a)
                         t10166_ar = (((t8548_g))(t9281_g))(t10165_ar)
                         t10167_ar = (((t8548_g))(t10166_ar))(t8566_g)
-                        t10180_ar = t9571_g((t10168_a) -> begin
-    @nospecialize t10168_a
+                        t10180_ar = t9571_g((t10168_a::Theorem) -> begin
                             t10169_ar = concl(t10168_a)
                             t10170_ar = ((t2145_g))(t10169_ar)
                             t10171_ar = ml_fst(t10170_ar)
@@ -241,8 +230,7 @@ end
     t10200_cell = MLRef(nothing)
     t10200_cell[] = (t10201_a) -> begin
     @nospecialize t10201_a
-        return (t10202_a) -> begin
-    @nospecialize t10202_a
+        return (t10202_a::Int) -> begin
             return (t10203_a) -> begin
     @nospecialize t10203_a
                 t10204_ar = ml_string_of_int(t10202_a)
@@ -259,7 +247,7 @@ end
     (t10211_a) -> begin
     @nospecialize t10211_a
         l10212_next = ml_ref(-1)
-        l10219_gv = (t10213_a) -> begin
+        l10219_gv = (t10213_a::HolType) -> begin
     @nospecialize t10213_a
             t10214_ar = ml_deref(l10212_next)
             t10215_ifr = nothing
@@ -280,7 +268,7 @@ end
 end
 end
 # source itab.ml:119:0
-function t10223_g(t10224_a)
+function t10223_g(t10224_a::Term)
     @nospecialize t10224_a
     return t9927_g((t10224_a, t10103_g))
 end

@@ -12,7 +12,7 @@ const t13485_g = let
     t13488_tp = t5809_g("(\\x. (t:A->B) x) = t")
     t13489_ar = (t13488_tp, t13487_tp)
     l13490_pth = t9927_g(t13489_ar)
-    (t13491_a) -> begin
+    (t13491_a::Term) -> begin
     @nospecialize t13491_a
         t13492_tryr = nothing
         try
@@ -154,8 +154,7 @@ const t13576_g = let
     t13579_tp = t5809_g("(?) (P:A->bool) ==> P((@) P)")
     t13580_ar = (t13579_tp, t13578_tp)
     l13581_pth = t9927_g(t13580_ar)
-    (t13582_a) -> begin
-    @nospecialize t13582_a
+    (t13582_a::Theorem) -> begin
         t13583_tryr = nothing
         try
             t13585_ar = concl(t13582_a)
@@ -188,11 +187,11 @@ const t13592_g = let
     t13597_tp = t5809_g("(P:A->bool)((@) P) = (?) P")
     t13598_ar = (t13597_tp, t13596_tp)
     l13599_pth = t9927_g(t13598_ar)
-    (t13600_a) -> begin
+    (t13600_a::Term) -> begin
     @nospecialize t13600_a
         t13601_tryr = nothing
         try
-            l13610_is_epsok = (t13603_a) -> begin
+            l13610_is_epsok = (t13603_a::Term) -> begin
     @nospecialize t13603_a
                 t13604_bl = ((t13545_g))(t13603_a)
                 t13605_br = false
@@ -262,10 +261,8 @@ const t13640_g = let
     ml_ref(NIL)
 end
 # source class.ml:121:0
-function t13641_g(t13642_a, t13643_a, t13644_a)
-    @nospecialize t13642_a
+function t13641_g(t13642_a::String, t13643_a::Tuple{String, String}, t13644_a::Theorem)
     @nospecialize t13643_a
-    @nospecialize t13644_a
     l13645_absname = getfield((t13643_a), 1)
     l13646_repname = getfield((t13643_a), 2)
     t13647_tryr = nothing
@@ -313,15 +310,8 @@ function t13641_g(t13642_a, t13643_a, t13644_a)
     end
     return t13647_tryr
 end
-function t13641_g(t13674_a)
-    @nospecialize t13674_a
-    return (t13675_a) -> begin
-    @nospecialize t13675_a
-        return (t13676_a) -> begin
-    @nospecialize t13676_a
-        return t13641_g(t13674_a, t13675_a, t13676_a)
-end
-end
+function t13641_g(t13674_a::String)
+    return Port._Bound3(t13641_g, t13674_a)
 end
 # source class.ml:140:0
 const t13677_g = let
@@ -378,13 +368,13 @@ const t13716_g = let
     t9927_g(t13724_ar)
 end
 # source class.ml:163:0
-function t13725_g(t13726_a)
+function t13725_g(t13726_a::Term)
     @nospecialize t13726_a
     t13727_ar = (((t6794_g))(t13726_a))(t13716_g)
     return ((t9540_g))(t13727_ar)
 end
 # source class.ml:165:0
-function t13728_g(t13729_a)
+function t13728_g(t13729_a::Term)
     @nospecialize t13729_a
     t13730_ar = (((t6794_g))(t13729_a))(t13677_g)
     return t9309_g(t13730_ar)
@@ -392,11 +382,11 @@ end
 # source class.ml:171:0
 const t13731_g = let
     l13732_PROP_REWRITE_TAC = t11320_g(NIL)
-    l13756_RTAUT_TAC = (t13733_a) -> begin
+    l13756_RTAUT_TAC = (t13733_a::Tuple{PList, Term}) -> begin
     @nospecialize t13733_a
         l13734_asl = getfield((t13733_a), 1)
         l13735_w = getfield((t13733_a), 2)
-        l13743_ok = (t13736_a) -> begin
+        l13743_ok = (t13736_a::Term) -> begin
     @nospecialize t13736_a
             t13737_ar = type_of(t13736_a)
             t13738_bl = ml_eq(t13737_ar, bool_ty)
@@ -434,7 +424,7 @@ end
     t13758_ar = (((t8551_g))(t9225_g))(t9267_g)
     t13759_ar = ((t8574_g))(t13758_ar)
     l13760_TAUT_TAC = (((t8548_g))(t13759_ar))(t13757_ar)
-    (t13761_a) -> begin
+    (t13761_a::Term) -> begin
     @nospecialize t13761_a
     return t9927_g((t13761_a, l13760_TAUT_TAC))
 end
@@ -471,10 +461,9 @@ const t13774_g = let
     l13775_P = t5809_g("P:bool")
     t13776_ar = t5809_g("(~P ==> F) ==> P")
     l13777_pth = ((t13731_g))(t13776_ar)
-    (t13778_a) -> begin
+    (t13778_a::Term) -> begin
     @nospecialize t13778_a
-        return (t13779_a) -> begin
-    @nospecialize t13779_a
+        return (t13779_a::Theorem) -> begin
             t13780_tryr = nothing
             try
                 l13782_tm_ = ((t7168_g))(t13778_a)
@@ -502,7 +491,7 @@ const t13786_g = let
     l13788_b = t5809_g("b:bool")
     t13789_ar = t5809_g("(a ==> b) <=> (~b ==> ~a)")
     l13790_pth = ((t13731_g))(t13789_ar)
-    (t13791_a) -> begin
+    (t13791_a::Term) -> begin
     @nospecialize t13791_a
         t13792_tryr = nothing
         try
@@ -532,7 +521,7 @@ const t13798_g = let
     l13802_conv = ((t10225_g))(t13801_ar)
     (t13803_a) -> begin
     @nospecialize t13803_a
-        return (t13804_a) -> begin
+        return (t13804_a::Tuple{PList, Term}) -> begin
     @nospecialize t13804_a
             l13807_gl = t13804_a
             l13805_asl = getfield((t13804_a), 1)
@@ -736,7 +725,7 @@ const t13940_g = let
     t9927_g(t13943_ar)
 end
 # source class.ml:324:0
-function t13944_g(t13945_a)
+function t13944_g(t13945_a::Term)
     @nospecialize t13945_a
     t13946_tryr = nothing
     try
@@ -760,7 +749,7 @@ function t13944_g(t13945_a)
     return t13946_tryr
 end
 # source class.ml:328:0
-function t13954_g(t13955_a)
+function t13954_g(t13955_a::Tuple{Term, Term, Term})
     @nospecialize t13955_a
     l13956_b = getfield((t13955_a), 1)
     l13957_x = getfield((t13955_a), 2)
@@ -791,7 +780,7 @@ function t13954_g(t13955_a)
     return t13959_tryr
 end
 # source class.ml:333:0
-function t13971_g(t13972_a)
+function t13971_g(t13972_a::Term)
     @nospecialize t13972_a
     t13973_tryr = nothing
     try
@@ -906,11 +895,11 @@ end
 # source class.ml:371:0
 const t14044_g = let
     l14045_PROP_REWRITE_TAC = t11320_g(NIL)
-    l14069_RTAUT_TAC = (t14046_a) -> begin
+    l14069_RTAUT_TAC = (t14046_a::Tuple{PList, Term}) -> begin
     @nospecialize t14046_a
         l14047_asl = getfield((t14046_a), 1)
         l14048_w = getfield((t14046_a), 2)
-        l14056_ok = (t14049_a) -> begin
+        l14056_ok = (t14049_a::Term) -> begin
     @nospecialize t14049_a
             t14050_ar = type_of(t14049_a)
             t14051_bl = ml_eq(t14050_ar, bool_ty)
@@ -948,7 +937,7 @@ end
     t14071_ar = (((t8551_g))(t9225_g))(t9267_g)
     t14072_ar = ((t8574_g))(t14071_ar)
     l14073_TAUT_TAC = (((t8548_g))(t14072_ar))(t14070_ar)
-    (t14074_a) -> begin
+    (t14074_a::Term) -> begin
     @nospecialize t14074_a
         t14075_tryr = nothing
         try
@@ -1008,8 +997,7 @@ const t14101_g = let
     t14103_c = ((t14044_g))(t14102_ar)
     t14104_ar = PCons(t14103_c, NIL)
     l14105_DENEG_RULE = t11261_g(t282_g, t14104_ar)
-    t14117_c = t9477_g((t14106_a) -> begin
-    @nospecialize t14106_a
+    t14117_c = t9477_g((t14106_a::Theorem) -> begin
         t14107_tryr = nothing
         try
             l14109_th_ = ((l14105_DENEG_RULE))(t14106_a)
@@ -1034,8 +1022,7 @@ const t14101_g = let
     return t14107_tryr
 end)
     t14118_c = PCons(t14117_c, NIL)
-    t14123_c = t9477_g((t14119_a) -> begin
-    @nospecialize t14119_a
+    t14123_c = t9477_g((t14119_a::Theorem) -> begin
         t14120_ar = ((t6490_g))(t14119_a)
         t14121_ar = t8981_g(t14120_ar)
         t14122_ar = ((t8694_g))(t14119_a)

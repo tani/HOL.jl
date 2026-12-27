@@ -293,8 +293,7 @@ end
 const t91205_g = let
     t91206_ar = ((t40975_g))(NIL)
     t91207_ar = ((t11330_g))(NIL)
-    t91210_ar = t9477_g((t91208_a) -> begin
-    @nospecialize t91208_a
+    t91210_ar = t9477_g((t91208_a::Theorem) -> begin
         t91209_ar = ((t9046_g))(t91208_a)
     return (((t8548_g))(t9020_g))(t91209_ar)
 end)
@@ -312,8 +311,7 @@ end)
     t91222_ar = (((t8548_g))(t91221_ar))(t9267_g)
     t91223_ar = ((t8574_g))(t91222_ar)
     t91224_ar = t11320_g(NIL)
-    t91234_ar = t9477_g((t91225_a) -> begin
-    @nospecialize t91225_a
+    t91234_ar = t9477_g((t91225_a::Theorem) -> begin
         t91226_ar = ((t9046_g))(t91225_a)
         t91227_c = t5809_g("\\f:A->B a:P. if p f a then if P f a then H2 f a else H1 f a else w:B")
         t91228_c = PCons(t91227_c, NIL)
@@ -343,8 +341,7 @@ end)
     t91251_ar = t8592_g(t9222_g, t91250_ar)
     t91252_ar = t11320_g(PCons(t11723_g, PCons(t11717_g, NIL)))
     t91253_ar = t11320_g(PCons(t91021_g, NIL))
-    t91259_ar = t9477_g((t91254_a) -> begin
-    @nospecialize t91254_a
+    t91259_ar = t9477_g((t91254_a::Theorem) -> begin
         t91255_c = ((t9046_g))(t91254_a)
         t91256_c = PCons(t91255_c, NIL)
         t91257_c = ((t40975_g))(NIL)
@@ -353,8 +350,7 @@ end)
 end)
     t91260_c = ((t40975_g))(NIL)
     t91261_ar = PCons(t91260_c, PCons(t8567_g, NIL))
-    t91264_ar = t9477_g((t91262_a) -> begin
-    @nospecialize t91262_a
+    t91264_ar = t9477_g((t91262_a::Theorem) -> begin
         t91263_ar = (((t9463_g))(t9046_g))(t91262_a)
     return (((t8548_g))(t9020_g))(t91263_ar)
 end)
@@ -408,8 +404,7 @@ const t91294_g = let
     t91306_c = ((t17434_g))(NIL)
     t91307_ar = PCons(t91306_c, PCons(t8567_g, NIL))
     t91309_ar = t5809_g("!f:A->B x:P.\n     p f x ==> ((?!v. ?t:Q. pat t:D = e x /\\ f(arg x t) = v) <=>\n                ?t. pat t = e x)")
-    t91310_ar = (((t9575_g))(t91309_ar))((t91308_a) -> begin
-    @nospecialize t91308_a
+    t91310_ar = (((t9575_g))(t91309_ar))((t91308_a::Theorem) -> begin
     return t11388_g(PCons(t91308_a, NIL))
 end)
     t91311_ar = t11320_g(PCons(t91021_g, NIL))
@@ -447,8 +442,7 @@ const t91328_g = let
     t91340_c = ((t40975_g))(NIL)
     t91341_ar = PCons(t91340_c, PCons(t8567_g, NIL))
     t91343_ar = t5809_g("!f:A->B x:P.\n     p f x ==> ((?!v. ?t:Q. pat t:D = e x /\\ q x t /\\ f(arg x t) = v) <=>\n                ?t. pat t = e x /\\ q x t)")
-    t91344_ar = (((t9575_g))(t91343_ar))((t91342_a) -> begin
-    @nospecialize t91342_a
+    t91344_ar = (((t9575_g))(t91343_ar))((t91342_a::Theorem) -> begin
     return t11388_g(PCons(t91342_a, NIL))
 end)
     t91345_ar = t11320_g(PCons(t91021_g, NIL))
@@ -512,8 +506,7 @@ const t91372_g = let
     t91397_ar = ((t284_g))(t8567_g)
     t91398_ar = ((t8728_g))(t91397_ar)
     t91399_ar = ((t11330_g))(NIL)
-    t91404_ar = t9477_g((t91400_a) -> begin
-    @nospecialize t91400_a
+    t91404_ar = t9477_g((t91400_a::Theorem) -> begin
         t91401_ar = ((t9046_g))(t91400_a)
         t91402_ar = (((t9434_g))(t9046_g))(t8694_g)
         t91403_ar = t9477_g(t91402_ar)
@@ -735,7 +728,7 @@ const t91536_initres = let
     l91593_and_tm = t5809_g("(/\\)")
     t91594_ar = ((t6839_g))(t11452_g)
     l91595_eq_refl = ((t6490_g))(t91594_ar)
-    l91631_SIMPLIFY_WELLDEFINEDNESS_CONV = (t91596_a) -> begin
+    l91631_SIMPLIFY_WELLDEFINEDNESS_CONV = (t91596_a::Term) -> begin
     @nospecialize t91596_a
         t91597_ar = ml_deref(t55778_g)
         t91598_ar = ((t10286_g))(false)
@@ -744,7 +737,7 @@ const t91536_initres = let
         t91601_ar = ((t10454_g))(l91599_net)
         t91602_ar = ((t6265_g))(t91601_ar)
         l91603_RECTYPE_ARITH_EQ_CONV = (((t5919_g))(t91602_ar))(t91600_ar)
-        l91628_SIMPLIFY_CASE_DISTINCTNESS_CLAUSE = (t91604_a) -> begin
+        l91628_SIMPLIFY_CASE_DISTINCTNESS_CLAUSE = (t91604_a::Term) -> begin
     @nospecialize t91604_a
             t91605_lv = ((t2146_g))(t91604_a)
             l91606_avs = getfield((t91605_lv), 1)
@@ -811,13 +804,13 @@ end
     l91638_basecnv = t11246_g(t282_g, PCons(l91637_pth, NIL))
     l91639_pushcnv = t11246_g(t282_g, PCons(t11666_g, NIL))
     t91640_cell = MLRef(nothing)
-    t91640_cell[] = (t91641_a) -> begin
+    t91640_cell[] = (t91641_a::Term) -> begin
     @nospecialize t91641_a
         t91642_ar = ((t6052_g))(t91640_cell[])
         t91643_ar = (((t5919_g))(l91639_pushcnv))(t91642_ar)
     return t5930_g(t91643_ar, l91638_basecnv, t91641_a)
 end
-    l91646_EXISTS_PAT_CONV = (t91644_a) -> begin
+    l91646_EXISTS_PAT_CONV = (t91644_a::Term) -> begin
     @nospecialize t91644_a
         t91645_ifr = nothing
         if (((t2147_g))(t91644_a))
@@ -861,31 +854,27 @@ end
     t91678_tp = t5809_g("(!P. (!t:A->B->C#D->E. P t) <=> (!t. P (\\a b (c,d). t a b d c))) /\\\n       (!P. (!t:B->C#D->E. P t) <=> (!t. P (\\b (c,d). t b d c))) /\\\n       (!P. (!t:C#D->E. P t) <=> (!t. P (\\(c,d). t d c)))")
     t91679_ar = (t91678_tp, t91677_tp)
     l91680_elemma1 = t9927_g(t91679_ar)
-    l91718_HACK_PROFORMA = (t91681_a) -> begin
-    @nospecialize t91681_a
-        return (t91682_a) -> begin
-    @nospecialize t91682_a
+    l91718_HACK_PROFORMA = (t91681_a::Int) -> begin
+        return (t91682_a::Theorem) -> begin
             t91683_ifr = nothing
             if (ml_le(t91681_a, 1))
                 t91683_ifr = t91682_a
             else
-                l91686_mkname = (t91684_a) -> begin
-    @nospecialize t91684_a
+                l91686_mkname = (t91684_a::Int) -> begin
                     t91685_ar = ml_string_of_int(t91684_a)
     return ml_string_concat("_P", t91685_ar)
 end
                 t91687_ar = t584_g(1, t91681_a)
                 t91688_ar = (((t301_g))(mk_vartype))(l91686_mkname)
                 t91689_ar = (((t339_g))(t91688_ar))(t91687_ar)
-                l91692_ty = t476_g((t91690_a) -> begin
+                l91692_ty = t476_g((t91690_a::HolType) -> begin
     @nospecialize t91690_a
-                    return (t91691_a) -> begin
+                    return (t91691_a::HolType) -> begin
     @nospecialize t91691_a
     return mk_type(("prod", PCons(t91690_a, PCons(t91691_a, NIL))))
 end
 end, t91689_ar)
-                l91707_conv = (t91693_a) -> begin
-    @nospecialize t91693_a
+                l91707_conv = (t91693_a::Int) -> begin
                     t91694_ar = ml_string_of_int(t91693_a)
                     l91695_name = ml_string_concat("x", t91694_ar)
                     t91696_ar = ((l91686_mkname))(t91693_a)
@@ -893,7 +882,7 @@ end, t91689_ar)
                     t91698_ar = (l91695_name, t91697_tp)
                     t91699_ar = mk_var(t91698_ar)
                     l91700_cnv = ((t5892_g))(t91699_ar)
-    return (t91701_a) -> begin
+    return (t91701_a::Term) -> begin
     @nospecialize t91701_a
                         t91702_bl = is_abs(t91701_a)
                         t91703_br = false
@@ -926,31 +915,27 @@ end
     return t91683_ifr
 end
 end
-    l91757_EACK_PROFORMA = (t91719_a) -> begin
-    @nospecialize t91719_a
-        return (t91720_a) -> begin
-    @nospecialize t91720_a
+    l91757_EACK_PROFORMA = (t91719_a::Int) -> begin
+        return (t91720_a::Theorem) -> begin
             t91721_ifr = nothing
             if (ml_le(t91719_a, 1))
                 t91721_ifr = t91720_a
             else
-                l91724_mkname = (t91722_a) -> begin
-    @nospecialize t91722_a
+                l91724_mkname = (t91722_a::Int) -> begin
                     t91723_ar = ml_string_of_int(t91722_a)
     return ml_string_concat("_Q", t91723_ar)
 end
                 t91725_ar = t584_g(1, t91719_a)
                 t91726_ar = (((t301_g))(mk_vartype))(l91724_mkname)
                 t91727_ar = (((t339_g))(t91726_ar))(t91725_ar)
-                l91730_ty = t476_g((t91728_a) -> begin
+                l91730_ty = t476_g((t91728_a::HolType) -> begin
     @nospecialize t91728_a
-                    return (t91729_a) -> begin
+                    return (t91729_a::HolType) -> begin
     @nospecialize t91729_a
     return mk_type(("prod", PCons(t91728_a, PCons(t91729_a, NIL))))
 end
 end, t91727_ar)
-                l91745_conv = (t91731_a) -> begin
-    @nospecialize t91731_a
+                l91745_conv = (t91731_a::Int) -> begin
                     t91732_ar = ml_string_of_int(t91731_a)
                     l91733_name = ml_string_concat("t", t91732_ar)
                     t91734_ar = ((l91724_mkname))(t91731_a)
@@ -958,7 +943,7 @@ end, t91727_ar)
                     t91736_ar = (l91733_name, t91735_tp)
                     t91737_ar = mk_var(t91736_ar)
                     l91738_cnv = ((t5892_g))(t91737_ar)
-    return (t91739_a) -> begin
+    return (t91739_a::Term) -> begin
     @nospecialize t91739_a
                         t91740_bl = is_abs(t91739_a)
                         t91741_br = false
@@ -995,9 +980,8 @@ end
     t91758_lv = (l91718_HACK_PROFORMA, l91757_EACK_PROFORMA)
     l91759_HACK_PROFORMA = getfield((t91758_lv), 1)
     l91760_EACK_PROFORMA = getfield((t91758_lv), 2)
-    l91776_APPLY_PROFORMA_TAC = (t91761_a) -> begin
-    @nospecialize t91761_a
-        return (t91762_a) -> begin
+    l91776_APPLY_PROFORMA_TAC = (t91761_a::Theorem) -> begin
+        return (t91762_a::Tuple{PList, Term}) -> begin
     @nospecialize t91762_a
             l91765_gl = t91762_a
             l91763_asl = getfield((t91762_a), 1)
@@ -1015,48 +999,42 @@ end
     return ((((t8548_g))(t91775_ar))(t8989_g))(l91765_gl)
 end
 end
-    l91796_is_pattern = (t91777_a) -> begin
-    @nospecialize t91777_a
-        return (t91778_a) -> begin
-    @nospecialize t91778_a
-            return (t91779_a) -> begin
+    l91796_is_pattern = (t91777_a::String, t91778_a::Int, t91779_a::Term) -> begin
     @nospecialize t91779_a
-                t91780_tryr = nothing
-                try
-                    t91782_ar = t1812_g(t91779_a)
-                    t91783_ar = t1812_g(t91782_ar)
-                    t91784_ar = ((t2149_g))(t91783_ar)
-                    t91785_ar = ml_snd(t91784_ar)
-                    t91786_lv = ((t1829_g))(t91785_ar)
-                    l91787_f = getfield((t91786_lv), 1)
-                    l91788_args = getfield((t91786_lv), 2)
-                    t91789_bl = is_const(l91787_f)
-                    t91790_br = false
-                    if t91789_bl
-                        t91791_ar = t2919_g(l91787_f)
-                        t91792_bl = ml_eq(t91791_ar, t91777_a)
-                        t91793_br = false
-                        if t91792_bl
-                            t91794_ar = ((t632_g))(l91788_args)
-                            t91793_br = ml_eq(t91794_ar, t91778_a)
-                        end
-                        t91790_br = t91793_br
-                    end
-                    t91780_tryr = t91790_br
-                catch t91795_exn
-                    if !(t91795_exn isa MLException); rethrow(); end
-                    t91781_tryd = false
-                    if !t91781_tryd
-                        if ((t91795_exn) isa HolError)
-                            t91780_tryr = false
-                            t91781_tryd = true
-                        end
-                    end
-                    if !t91781_tryd; rethrow(); end
+        t91780_tryr = nothing
+        try
+            t91782_ar = t1812_g(t91779_a)
+            t91783_ar = t1812_g(t91782_ar)
+            t91784_ar = ((t2149_g))(t91783_ar)
+            t91785_ar = ml_snd(t91784_ar)
+            t91786_lv = ((t1829_g))(t91785_ar)
+            l91787_f = getfield((t91786_lv), 1)
+            l91788_args = getfield((t91786_lv), 2)
+            t91789_bl = is_const(l91787_f)
+            t91790_br = false
+            if t91789_bl
+                t91791_ar = t2919_g(l91787_f)
+                t91792_bl = ml_eq(t91791_ar, t91777_a)
+                t91793_br = false
+                if t91792_bl
+                    t91794_ar = ((t632_g))(l91788_args)
+                    t91793_br = (t91794_ar === t91778_a)
                 end
+                t91790_br = t91793_br
+            end
+            t91780_tryr = t91790_br
+        catch t91795_exn
+            if !(t91795_exn isa MLException); rethrow(); end
+            t91781_tryd = false
+            if !t91781_tryd
+                if ((t91795_exn) isa HolError)
+                    t91780_tryr = false
+                    t91781_tryd = true
+                end
+            end
+            if !t91781_tryd; rethrow(); end
+        end
     return t91780_tryr
-end
-end
 end
     t91797_ar = t5809_g("(a /\\ x = k ==> x = y ==> d) ==> (a /\\ x = k /\\ y = k ==> d)")
     l91798_pth0 = t17440_g(NIL, t91797_ar)
@@ -1073,55 +1051,37 @@ end
     t91809_ar = (((t8548_g))(t91808_ar))(t91803_ar)
     l91810_SIMPLIFY_MATCH_WELLDEFINED_TAC = (((t8548_g))(t91809_ar))(t91801_ar)
     t91811_cell = MLRef(nothing)
-    t91811_cell[] = (t91812_a) -> begin
+    t91811_cell[] = (t91812_a::Term, t91813_a::Term) -> begin
     @nospecialize t91812_a
-        return (t91813_a) -> begin
     @nospecialize t91813_a
-            t91814_scrut = t91813_a
-            t91815_m = nothing
-            t91816_md = false
-            if !t91816_md
-                l91817_s = nothing
-                l91818_t = nothing
-                if ((t91814_scrut) isa Application)
-                    l91817_s = getfield((t91814_scrut), :fn)
-                    l91818_t = getfield((t91814_scrut), :arg)
-                    t91819_bl = (((t91811_cell[]))(t91812_a))(l91817_s)
-                    t91820_br = false
-                    if t91819_bl
-                        t91821_bl = (((t91811_cell[]))(t91812_a))(l91818_t)
-                        t91822_br = false
-                        if t91821_bl
-                            t91823_ar = ml_eq(l91818_t, t91812_a)
-                            t91822_br = ml_not(t91823_ar)
-                        end
-                        t91820_br = t91822_br
-                    end
-                    t91815_m = t91820_br
-                    t91816_md = true
+        t91814_scrut = t91813_a
+        if ((t91814_scrut) isa Application)
+            l91817_s = getfield((t91814_scrut), :fn)
+            l91818_t = getfield((t91814_scrut), :arg)
+            t91819_bl = t91811_cell[](t91812_a, l91817_s)
+            t91820_br = false
+            if t91819_bl
+                t91821_bl = t91811_cell[](t91812_a, l91818_t)
+                t91822_br = false
+                if t91821_bl
+                    t91823_ar = ml_eq(l91818_t, t91812_a)
+                    t91822_br = ml_not(t91823_ar)
                 end
+                t91820_br = t91822_br
             end
-            if !t91816_md
-                l91824_x = nothing
-                l91825_t = nothing
-                if ((t91814_scrut) isa Abstraction)
-                    l91824_x = getfield((t91814_scrut), :binder)
-                    l91825_t = getfield((t91814_scrut), :body)
-                    t91815_m = (((t91811_cell[]))(t91812_a))(l91825_t)
-                    t91816_md = true
-                end
-            end
-            if !t91816_md
-                t91815_m = true
-                t91816_md = true
-            end
-            if !t91816_md
-                throw(Match_failure("define.ml", 616, 4))
-            end
+            t91815_m = t91820_br
+        elseif ((t91814_scrut) isa Abstraction)
+            l91824_x = getfield((t91814_scrut), :binder)
+            l91825_t = getfield((t91814_scrut), :body)
+            t91815_m = t91811_cell[](t91812_a, l91825_t)
+        elseif (true)
+            t91815_m = true
+        else
+            throw(Match_failure("define.ml", 616, 4))
+        end
     return t91815_m
 end
-end
-    l91892_MAIN_ADMISS_TAC = (t91826_a) -> begin
+    l91892_MAIN_ADMISS_TAC = (t91826_a::Tuple{PList, Term}) -> begin
     @nospecialize t91826_a
         l91829_gl = t91826_a
         l91827_asl = getfield((t91826_a), 1)
@@ -1172,7 +1132,7 @@ end
             if !t91849_md
                 if ((ml_equal((getfield((t91847_scrut), 1)), "superadmissible")) && (ml_equal((getfield((t91847_scrut), 2)), "_MATCH")))
                     t91856_ar = t350_g(l91844_args)
-                    if (((((l91796_is_pattern))("_UNGUARDED_PATTERN"))(2))(t91856_ar))
+                    if (l91796_is_pattern("_UNGUARDED_PATTERN", 2, t91856_ar))
                         t91857_ar = t350_g(l91844_args)
                         t91858_ar = t1812_g(t91857_ar)
                         t91859_ar = t1812_g(t91858_ar)
@@ -1190,7 +1150,7 @@ end
             if !t91849_md
                 if ((ml_equal((getfield((t91847_scrut), 1)), "superadmissible")) && (ml_equal((getfield((t91847_scrut), 2)), "_MATCH")))
                     t91866_ar = t350_g(l91844_args)
-                    if (((((l91796_is_pattern))("_GUARDED_PATTERN"))(3))(t91866_ar))
+                    if (l91796_is_pattern("_GUARDED_PATTERN", 3, t91866_ar))
                         t91867_ar = t350_g(l91844_args)
                         t91868_ar = t1812_g(t91867_ar)
                         t91869_ar = t1812_g(t91868_ar)
@@ -1303,7 +1263,7 @@ end
                     t91890_bl = is_comb(l91841_bod)
                     t91891_br = false
                     if t91890_bl
-                        t91891_br = (((t91811_cell[]))(l91837_f))(l91841_bod)
+                        t91891_br = t91811_cell[](l91837_f, l91841_bod)
                     end
                     if (t91891_br)
                         t91848_m = (((l91776_APPLY_PROFORMA_TAC))(t91041_g))(l91829_gl)
@@ -1338,7 +1298,7 @@ end
     l91906_conv0 = ((t10225_g))(l91904_pth0)
     l91907_conv1 = ((t10225_g))(l91905_pth1)
     t91908_cell = MLRef(nothing)
-    t91908_cell[] = (t91909_a) -> begin
+    t91908_cell[] = (t91909_a::Term) -> begin
     @nospecialize t91909_a
         t91910_tryr = nothing
         try
@@ -1363,9 +1323,9 @@ end
     t91917_ar = PCons(t91916_c, NIL)
     l91918_rewr1 = t11261_g(t282_g, t91917_ar)
     l91919_rewr2 = t11246_g(t282_g, PCons(t13527_g, NIL))
-    l91946_LAMBDA_PAIR_CONV = (t91920_a) -> begin
+    l91946_LAMBDA_PAIR_CONV = (t91920_a::PList) -> begin
     @nospecialize t91920_a
-        return (t91921_a) -> begin
+        return (t91921_a::Term) -> begin
     @nospecialize t91921_a
             t91922_ar = ((t268_g))(t41104_g)
             l91923_parm = t476_g(t91922_ar, t91920_a)
@@ -1384,10 +1344,9 @@ end
             t91936_ar = t350_g(t91920_a)
             t91937_ar = (((t6899_g))(t91936_ar))(l91935_th3)
             t91938_ar = t358_g(t91920_a)
-            l91942_th4 = t450_g((t91939_a) -> begin
+            l91942_th4 = t450_g((t91939_a::Term) -> begin
     @nospecialize t91939_a
-                return (t91940_a) -> begin
-    @nospecialize t91940_a
+                return (t91940_a::Theorem) -> begin
                     t91941_ar = (((t6899_g))(t91939_a))(t91940_a)
     return ((l91918_rewr1))(t91941_ar)
 end
@@ -1402,42 +1361,29 @@ end
     t91948_ar = PCons(t91947_c, NIL)
     l91949_rule = t11261_g(t5977_g, t91948_ar)
     t91950_cell = MLRef(nothing)
-    t91950_cell[] = (t91951_a) -> begin
+    t91950_cell[] = (t91951_a::PList) -> begin
     @nospecialize t91951_a
-        return (t91952_a) -> begin
+        return (t91952_a::Term) -> begin
     @nospecialize t91952_a
             t91953_scrut = t91951_a
-            t91954_m = nothing
-            t91955_md = false
-            if !t91955_md
-                l91956_v = nothing
-                if (((t91953_scrut) isa PCons) && ((getfield((t91953_scrut), :tail)) isa PNil))
-                    l91956_v = getfield((t91953_scrut), :head)
-                    t91954_m = REFL(t91952_a)
-                    t91955_md = true
-                end
-            end
-            if !t91955_md
-                l91958_v = nothing
-                l91957_vs = nothing
-                if ((t91953_scrut) isa PCons)
-                    l91958_v = getfield((t91953_scrut), :head)
-                    l91957_vs = getfield((t91953_scrut), :tail)
-                    t91959_ar = ((t91950_cell[]))(l91957_vs)
-                    t91960_ar = t6052_g(t91959_ar, t91952_a)
-                    t91954_m = ((l91949_rule))(t91960_ar)
-                    t91955_md = true
-                end
-            end
-            if !t91955_md
+            if (((t91953_scrut) isa PCons) && ((getfield((t91953_scrut), :tail)) isa PNil))
+                l91956_v = getfield((t91953_scrut), :head)
+                t91954_m = REFL(t91952_a)
+            elseif ((t91953_scrut) isa PCons)
+                l91958_v = getfield((t91953_scrut), :head)
+                l91957_vs = getfield((t91953_scrut), :tail)
+                t91959_ar = ((t91950_cell[]))(l91957_vs)
+                t91960_ar = t6052_g(t91959_ar, t91952_a)
+                t91954_m = ((l91949_rule))(t91960_ar)
+            else
                 throw(Match_failure("define.ml", 717, 8))
             end
     return t91954_m
 end
 end
-    l91972_FORALL_PAIR_CONV = (t91961_a) -> begin
+    l91972_FORALL_PAIR_CONV = (t91961_a::Term) -> begin
     @nospecialize t91961_a
-        return (t91962_a) -> begin
+        return (t91962_a::PList) -> begin
     @nospecialize t91962_a
             t91963_ar = type_of(t91961_a)
             t91964_tp = mk_fun_ty(t91963_ar, bool_ty)
@@ -1458,7 +1404,7 @@ end
     t91977_ar = PCons(t57382_g, t91976_c)
     t91978_ar = t11251_g(t91977_ar)
     l91979_ELIM_LISTOPS_CONV = (((t5919_g))(t91978_ar))(t91973_ar)
-    l92033_tuple_function_existence = (t91980_a) -> begin
+    l92033_tuple_function_existence = (t91980_a::Term) -> begin
     @nospecialize t91980_a
         t91981_lv = ((t2148_g))(t91980_a)
         l91982_f = getfield((t91981_lv), 1)
@@ -1486,9 +1432,9 @@ end
         if (ml_le(t92002_ar, 1))
             t92003_ifr = ASSUME(t91980_a)
         else
-            l92006_dty = t476_g((t92004_a) -> begin
+            l92006_dty = t476_g((t92004_a::HolType) -> begin
     @nospecialize t92004_a
-                return (t92005_a) -> begin
+                return (t92005_a::HolType) -> begin
     @nospecialize t92005_a
     return mk_type(("prod", PCons(t92004_a, PCons(t92005_a, NIL))))
 end
@@ -1523,7 +1469,7 @@ end, l91999_domtys)
         end
     return t92003_ifr
 end
-    l92159_pinstantiate_casewise_recursion = (t92034_a) -> begin
+    l92159_pinstantiate_casewise_recursion = (t92034_a::Term) -> begin
     @nospecialize t92034_a
         t92035_tryr = nothing
         try
@@ -1548,7 +1494,7 @@ end
                     t92050_ar = t788_g(l92049_arglists)
                     l92051_parms0 = freesl(t92050_ar)
                     t92052_ifr = nothing
-                    if (ml_neq(l92051_parms0, NIL))
+                    if ((l92051_parms0 !== NIL))
                         t92052_ifr = l92051_parms0
                     else
                         t92053_tp = ((t1690_g))(PCons(t92034_a, NIL))
@@ -1559,14 +1505,14 @@ end
                     l92056_parms = t92052_ifr
                     t92057_ar = ((t268_g))(t41104_g)
                     l92058_parm = t476_g(t92057_ar, l92056_parms)
-                    l92063_ss = (((t339_g))((t92059_a) -> begin
+                    l92063_ss = (((t339_g))((t92059_a::PList) -> begin
     @nospecialize t92059_a
                         t92060_ar = ((t268_g))(t41104_g)
                         t92061_tp = t476_g(t92060_ar, t92059_a)
                         t92062_ar = (l92058_parm, t92061_tp)
     return ((t2238_g))(t92062_ar)
 end))(l92049_arglists)
-                    l92067_ts = (((t339_g))((t92064_a) -> begin
+                    l92067_ts = (((t339_g))((t92064_a::Term) -> begin
     @nospecialize t92064_a
                         t92065_tp = ((t2238_g))((l92058_parm, t92064_a))
                         t92066_ar = (l92039_f, t92065_tp)
@@ -1611,9 +1557,8 @@ end))(l92047_rights)
                     t92104_ar = ((t6333_g))(t92103_ar)
                     t92105_ar = (((t301_g))(t92104_ar))(t6839_g)
                     l92106_ths3 = (((t339_g))(t92105_ar))(t92099_ar)
-                    l92113_ths4 = t384_g((t92107_a) -> begin
-    @nospecialize t92107_a
-                        return (t92108_a) -> begin
+                    l92113_ths4 = t384_g((t92107_a::Theorem) -> begin
+                        return (t92108_a::Term) -> begin
     @nospecialize t92108_a
                             t92109_lv = ((t2146_g))(t92108_a)
                             l92110_avs = getfield((t92109_lv), 1)
@@ -1626,7 +1571,7 @@ end, l92106_ths3, l92041_cjs)
                     l92115_th5 = t6974_g(l92039_f, t92114_ar)
                     t92116_ar = t7028_g(l92039_f, l92115_th5)
                     l92117_th6 = t6468_g(l92093_th2, t92116_ar)
-                    l92126_rewr_forall_apart = (t92118_a) -> begin
+                    l92126_rewr_forall_apart = (t92118_a::Term) -> begin
     @nospecialize t92118_a
                         t92119_ar = frees(t92118_a)
                         t92120_ar = ml_append_list(l92056_parms, t92119_ar)
@@ -1677,7 +1622,7 @@ end
         end
     return t92035_tryr
 end
-    l92165_instantiate_casewise_recursion = (t92160_a) -> begin
+    l92165_instantiate_casewise_recursion = (t92160_a::Term) -> begin
     @nospecialize t92160_a
         l92161_eth = ((l92033_tuple_function_existence))(t92160_a)
         t92162_ar = hyp(l92161_eth)
@@ -1685,11 +1630,10 @@ end
         l92164_dth = ((l92159_pinstantiate_casewise_recursion))(l92163_dtm)
     return t6468_g(l92164_dth, l92161_eth)
 end
-    l92249_break_down_admissibility = (t92166_a) -> begin
-    @nospecialize t92166_a
+    l92249_break_down_admissibility = (t92166_a::Theorem) -> begin
         t92167_ar = hyp(t92166_a)
         t92168_ifr = nothing
-        if (ml_eq(t92167_ar, NIL))
+        if ((t92167_ar === NIL))
             t92168_ifr = t92166_a
         else
             l92169_def = concl(t92166_a)
@@ -1708,7 +1652,7 @@ end
             t92182_ar = t788_g(l92181_arglists)
             l92183_parms0 = freesl(t92182_ar)
             t92184_ifr = nothing
-            if (ml_neq(l92183_parms0, NIL))
+            if ((l92183_parms0 !== NIL))
                 t92184_ifr = l92183_parms0
             else
                 t92185_c = hyp(t92166_a)
@@ -1724,26 +1668,26 @@ end
             t92193_lv = ((t2148_g))(l92192_wfasm)
             l92194_ord = getfield((t92193_lv), 1)
             l92195_bod = getfield((t92193_lv), 2)
-            t92200_ar = ((t296_g))((t92196_a) -> begin
+            t92200_ar = ((t296_g))((t92196_a::Tuple{PList, Term}) -> begin
     @nospecialize t92196_a
                 l92197_asl = getfield((t92196_a), 1)
                 l92198_w = getfield((t92196_a), 2)
                 t92199_ar = ASSUME(l92198_w)
     return ((t8859_g))(t92199_ar)
 end)
-            t92207_ar = ((t296_g))((t92201_a) -> begin
+            t92207_ar = ((t296_g))((t92201_a::Tuple{PList, Term}) -> begin
     @nospecialize t92201_a
                 l92202_asl = getfield((t92201_a), 1)
                 l92203_w = getfield((t92201_a), 2)
                 t92204_ar = frees(l92203_w)
                 t92205_ar = t796_g(t92204_ar, PCons(l92194_ord, NIL))
-    return t8592_g((t92206_a) -> begin
+    return t8592_g((t92206_a::Term) -> begin
     @nospecialize t92206_a
     return ((t9106_g))((t92206_a, t92206_a))
 end, t92205_ar)
 end)
             t92208_ar = t11317_g(PCons(t11530_g, NIL))
-            t92228_ar = ((t296_g))((t92209_a) -> begin
+            t92228_ar = ((t296_g))((t92209_a::Tuple{PList, Term}) -> begin
     @nospecialize t92209_a
                 l92210_asl = getfield((t92209_a), 1)
                 l92211_w = getfield((t92209_a), 2)
@@ -1751,13 +1695,13 @@ end)
                 l92213_v = ml_fst(t92212_ar)
                 t92214_ar = ((t374_g))(l92190_parms)
                 t92215_ar = ml_append_list(t92214_ar, PCons(l92213_v, NIL))
-                t92217_ar = t8592_g((t92216_a) -> begin
+                t92217_ar = t8592_g((t92216_a::Term) -> begin
     @nospecialize t92216_a
     return ((t9106_g))((t92216_a, t92216_a))
 end, t92215_ar)
                 t92218_ar = ((t6264_g))(t41256_g)
                 t92219_ar = ((t8871_g))(t92218_ar)
-                t92224_ar = t8592_g((t92220_a) -> begin
+                t92224_ar = t8592_g((t92220_a::Term) -> begin
     @nospecialize t92220_a
                     t92221_ar = ((t9222_g))(t92220_a)
                     t92222_ar = t11311_g(t282_g, PCons(t41529_g, NIL))
@@ -1793,7 +1737,7 @@ end)
         end
     return t92168_ifr
 end
-    l92255_pure_prove_recursive_function_exists = (t92250_a) -> begin
+    l92255_pure_prove_recursive_function_exists = (t92250_a::Term) -> begin
     @nospecialize t92250_a
         t92251_ar = ((l92165_instantiate_casewise_recursion))(t92250_a)
         l92252_th = ((l92249_break_down_admissibility))(t92251_ar)
@@ -1807,8 +1751,7 @@ end
     return t92254_ifr
 end
     l92256_num_ty = t5802_g("num")
-    l92309_prove_depth_measure_exists = (t92257_a) -> begin
-    @nospecialize t92257_a
+    l92309_prove_depth_measure_exists = (t92257_a::String) -> begin
         t92258_ar = ml_deref(t14241_g)
         t92259_lv = t816_g(t92257_a, t92258_ar)
         l92260_sth = getfield((t92259_lv), 3)
@@ -1829,9 +1772,8 @@ end
         t92275_lv = ((t2148_g))(l92274_bod)
         l92276_ev = getfield((t92275_lv), 1)
         l92277_cbod = getfield((t92275_lv), 2)
-        l92303_process_clause = (t92278_a) -> begin
-    @nospecialize t92278_a
-            return (t92279_a) -> begin
+        l92303_process_clause = (t92278_a::Int) -> begin
+            return (t92279_a::Term) -> begin
     @nospecialize t92279_a
                 t92280_lv = ((t2146_g))(t92279_a)
                 l92281_avs = getfield((t92280_lv), 1)
@@ -1845,7 +1787,7 @@ end
                 t92289_lv = ((t1829_g))(l92288_cargs)
                 l92290_con = getfield((t92289_lv), 1)
                 l92291_args = getfield((t92289_lv), 2)
-                l92294_bargs = t640_g((t92292_a) -> begin
+                l92294_bargs = t640_g((t92292_a::Term) -> begin
     @nospecialize t92292_a
                     t92293_ar = type_of(t92292_a)
     return ml_eq(t92293_ar, l92268_ty)
@@ -1870,7 +1812,7 @@ end
 end
     l92338_INDUCTIVE_MEASURE_THEN = (t92310_a) -> begin
     @nospecialize t92310_a
-        return (t92311_a) -> begin
+        return (t92311_a::Tuple{PList, Term}) -> begin
     @nospecialize t92311_a
             l92312_asl = getfield((t92311_a), 1)
             l92313_w = getfield((t92311_a), 2)
@@ -1891,8 +1833,7 @@ end
             t92328_ar = type_of(l92325_ev_)
             t92329_ar = t1961_g(t92328_ar, t92327_ar, NIL)
             l92330_th_ = INST_TYPE(t92329_ar, l92322_th)
-            t92332_ar = t9477_g((t92331_a) -> begin
-    @nospecialize t92331_a
+            t92332_ar = t9477_g((t92331_a::Theorem) -> begin
     return t11320_g(PCons(t92331_a, NIL))
 end)
             t92333_ar = t9360_g(t11751_g)
@@ -1906,7 +1847,7 @@ end
     l92339_one_tm = t5809_g("1")
     l92356_CONSTANT_MEASURE_THEN = (t92340_a) -> begin
     @nospecialize t92340_a
-        return (t92341_a) -> begin
+        return (t92341_a::Tuple{PList, Term}) -> begin
     @nospecialize t92341_a
             l92342_asl = getfield((t92341_a), 1)
             l92343_w = getfield((t92341_a), 2)
@@ -1945,8 +1886,7 @@ end
     t92372_ar = (t92371_tp, t92370_tp)
     l92373_pth_lexleft = t9927_g(t92372_ar)
     t92374_ar = t11320_g(PCons(t13527_g, PCons(t41529_g, NIL)))
-    t92379_ar = t9571_g((t92375_a) -> begin
-    @nospecialize t92375_a
+    t92379_ar = t9571_g((t92375_a::Theorem) -> begin
         t92376_ar = t9360_g(t11536_g)
         t92377_ar = ((t9046_g))(t92375_a)
         t92378_ar = (((t8548_g))(t92377_ar))(t92376_ar)
@@ -1978,7 +1918,7 @@ end)
     t92403_cell = MLRef(nothing)
     t92403_cell[] = (t92404_a) -> begin
     @nospecialize t92404_a
-        return (t92405_a) -> begin
+        return (t92405_a::Tuple{PList, Term}) -> begin
     @nospecialize t92405_a
             l92406_asl = getfield((t92405_a), 1)
             l92407_w = getfield((t92405_a), 2)
@@ -2012,7 +1952,7 @@ end
     t92432_ar = t11320_g(PCons(t41529_g, NIL))
     t92433_ar = (((t8548_g))(t92432_ar))(t74756_g)
     t92434_ar = ((t92403_cell[]))(t92433_ar)
-    t92447_ar = ((t296_g))((t92435_a) -> begin
+    t92447_ar = ((t296_g))((t92435_a::Tuple{PList, Term}) -> begin
     @nospecialize t92435_a
         l92436_asl = getfield((t92435_a), 1)
         l92437_w = getfield((t92435_a), 2)
@@ -2028,7 +1968,7 @@ end
     return (((t8548_g))(t92446_ar))(t8566_g)
 end)
     l92448_GUESS_ORDERING_TAC = (((t8551_g))(t92447_ar))(t92434_ar)
-    l92459_prove_general_recursive_function_exists = (t92449_a) -> begin
+    l92459_prove_general_recursive_function_exists = (t92449_a::Term) -> begin
     @nospecialize t92449_a
         l92450_th = ((l92255_pure_prove_recursive_function_exists))(t92449_a)
         t92451_tryr = nothing
@@ -2063,7 +2003,7 @@ const t92465_g = getfield(t91536_initres, 2)
 const t92466_g = getfield(t91536_initres, 3)
 # source define.ml:960:0
 const t92467_g = let
-    l92505_close_definition_clauses = (t92468_a) -> begin
+    l92505_close_definition_clauses = (t92468_a::Term) -> begin
     @nospecialize t92468_a
         t92469_lv = ((t2146_g))(t92468_a)
         l92470_avs = getfield((t92469_lv), 1)
@@ -2091,7 +2031,7 @@ const t92467_g = let
         t92481_ar = t918_g(l92480_fs)
         t92482_ar = ((t632_g))(t92481_ar)
         t92483_ifr = nothing
-        if (ml_neq(t92482_ar, 1))
+        if ((t92482_ar !== 1))
             t92483_ifr = ml_failwith("close_definition_clauses: defining multiple functions")
         else
             l92484_f = t325_g(l92480_fs)
@@ -2099,7 +2039,7 @@ const t92467_g = let
             if (t764_g(l92484_f, l92470_avs))
                 t92485_ifr = ml_failwith("close_definition_clauses: fn quantified")
             else
-                l92495_do_clause = (t92486_a) -> begin
+                l92495_do_clause = (t92486_a::Term) -> begin
     @nospecialize t92486_a
                     t92487_lv = ((t2146_g))(t92486_a)
                     l92488_lvs = getfield((t92487_lv), 1)
@@ -2126,7 +2066,7 @@ end
         end
     return t92483_ifr
 end
-    l92527_type_instantiate_defining_const = (t92506_a) -> begin
+    l92527_type_instantiate_defining_const = (t92506_a::Term) -> begin
     @nospecialize t92506_a
         l92507_cjs = ((t2141_g))(t92506_a)
         t92508_ar = ((t441_g))(rator)
@@ -2141,7 +2081,7 @@ end
             t92515_ifr = ml_failwith("not a constant")
         else
             l92516_fname = t2919_g(l92513_f)
-            l92523_f_occurs = (((t2061_g))((t92517_a) -> begin
+            l92523_f_occurs = (((t2061_g))((t92517_a::Term) -> begin
     @nospecialize t92517_a
                 t92518_bl = is_const(t92517_a)
                 t92519_br = false
@@ -2156,9 +2096,9 @@ end
                 end
     return t92519_br
 end))(t92506_a)
-            t92515_ifr = t450_g((t92524_a) -> begin
+            t92515_ifr = t450_g((t92524_a::Term) -> begin
     @nospecialize t92524_a
-                return (t92525_a) -> begin
+                return (t92525_a::Term) -> begin
     @nospecialize t92525_a
                     t92526_ar = ((((t7544_g))(NIL))(t92524_a))(l92513_f)
     return (((t7366_g))(t92526_ar))(t92525_a)
@@ -2167,7 +2107,7 @@ end, l92523_f_occurs, t92506_a)
         end
     return t92515_ifr
 end
-    (t92528_a) -> begin
+    (t92528_a::Term) -> begin
     @nospecialize t92528_a
         t92529_ar = ((t2146_g))(t92528_a)
         l92530_tm_ = ml_snd(t92529_ar)
@@ -2175,8 +2115,7 @@ end
         try
             l92533_tm_ = ((l92527_type_instantiate_defining_const))(l92530_tm_)
             t92534_ar = ml_deref(t41121_g)
-            t92537_lv = t695_g((t92535_a) -> begin
-    @nospecialize t92535_a
+            t92537_lv = t695_g((t92535_a::Theorem) -> begin
                 t92536_tp = ((((t8158_g))(t282_g))(t92535_a))(l92533_tm_)
     return (t92535_a, t92536_tp)
 end, t92534_ar)

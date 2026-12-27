@@ -14,13 +14,7 @@ function t17463_g(t17464_a, t17465_a, t17466_a)
 end
 function t17463_g(t17468_a)
     @nospecialize t17468_a
-    return (t17469_a) -> begin
-    @nospecialize t17469_a
-        return (t17470_a) -> begin
-    @nospecialize t17470_a
-        return t17463_g(t17468_a, t17469_a, t17470_a)
-end
-end
+    return Port._Bound3(t17463_g, t17468_a)
 end
 function t17471_g(t17472_a, t17473_a, t17474_a)
     @nospecialize t17472_a
@@ -31,13 +25,7 @@ function t17471_g(t17472_a, t17473_a, t17474_a)
 end
 function t17471_g(t17476_a)
     @nospecialize t17476_a
-    return (t17477_a) -> begin
-    @nospecialize t17477_a
-        return (t17478_a) -> begin
-    @nospecialize t17478_a
-        return t17471_g(t17476_a, t17477_a, t17478_a)
-end
-end
+    return Port._Bound3(t17471_g, t17476_a)
 end
 function t17479_g(t17480_a, t17481_a)
     @nospecialize t17480_a
@@ -46,44 +34,27 @@ function t17479_g(t17480_a, t17481_a)
 end
 function t17479_g(t17482_a)
     @nospecialize t17482_a
-    return (t17483_a) -> begin
-    @nospecialize t17483_a
-        return t17479_g(t17482_a, t17483_a)
-end
+    return Port._Bound2(t17479_g, t17482_a)
 end
 function t17484_g(t17485_a, t17486_a)
     @nospecialize t17485_a
     @nospecialize t17486_a
     t17487_scrut = t17485_a
-    t17488_m = nothing
-    t17489_md = false
-    if !t17489_md
-        if ((t17487_scrut) === nothing)
-            t17488_m = nothing
-            t17489_md = true
-        end
-    end
-    if !t17489_md
-        l17490_y = nothing
-        if ((t17487_scrut) isa Some)
-            l17490_y = getfield((t17487_scrut), :value)
-            t17488_m = ((t17486_a))(l17490_y)
-            t17489_md = true
-        end
-    end
-    if !t17489_md
+    if ((t17487_scrut) === nothing)
+        t17488_m = nothing
+    elseif ((t17487_scrut) isa Some)
+        l17490_y = getfield((t17487_scrut), :value)
+        t17488_m = ((t17486_a))(l17490_y)
+    else
         throw(Match_failure("firstorder.ml", 27, 18))
     end
     return t17488_m
 end
 function t17484_g(t17491_a)
     @nospecialize t17491_a
-    return (t17492_a) -> begin
-    @nospecialize t17492_a
-        return t17484_g(t17491_a, t17492_a)
+    return Port._Bound2(t17484_g, t17491_a)
 end
-end
-function t17493_g(t17494_a, t17495_a)
+function t17493_g(t17494_a, t17495_a::Tuple{Any, Any})
     @nospecialize t17494_a
     @nospecialize t17495_a
     l17496_x = getfield((t17495_a), 1)
@@ -94,64 +65,42 @@ function t17493_g(t17494_a, t17495_a)
 end
 function t17493_g(t17500_a)
     @nospecialize t17500_a
-    return (t17501_a) -> begin
-    @nospecialize t17501_a
-        return t17493_g(t17500_a, t17501_a)
+    return Port._Bound2(t17493_g, t17500_a)
 end
-end
-function t17502_g(t17503_a, t17504_a)
+function t17502_g(t17503_a, t17504_a::PList)
     @nospecialize t17503_a
     @nospecialize t17504_a
     return PCons(t17503_a, t17504_a)
 end
 function t17502_g(t17505_a)
     @nospecialize t17505_a
-    return (t17506_a) -> begin
-    @nospecialize t17506_a
-        return t17502_g(t17505_a, t17506_a)
-end
+    return Port._Bound2(t17502_g, t17505_a)
 end
 function t17507_g(t17508_a)
     @nospecialize t17508_a
     t17509_cell = MLRef(nothing)
-    t17509_cell[] = (t17510_a) -> begin
+    t17509_cell[] = (t17510_a, t17511_a) -> begin
     @nospecialize t17510_a
-        return (t17511_a) -> begin
     @nospecialize t17511_a
-            t17512_m = nothing
-            t17513_md = false
-            if !t17513_md
-                l17515_x = nothing
-                l17514_xs = nothing
-                if ((t17511_a) isa PCons)
-                    l17515_x = getfield((t17511_a), :head)
-                    l17514_xs = getfield((t17511_a), :tail)
-                    t17516_c = (((t17509_cell[]))(PCons(l17515_x, t17510_a)))(l17514_xs)
-                    t17512_m = PCons((l17515_x, (t17510_a, l17514_xs)), t17516_c)
-                    t17513_md = true
-                end
-            end
-            if !t17513_md
-                if ((t17511_a) isa PNil)
-                    t17512_m = NIL
-                    t17513_md = true
-                end
-            end
-            if !t17513_md
-                throw(Match_failure("_none_", 1, -1))
-            end
+        if ((t17511_a) isa PCons)
+            l17515_x = getfield((t17511_a), :head)
+            l17514_xs = getfield((t17511_a), :tail)
+            t17516_c = t17509_cell[](PCons(l17515_x, t17510_a), l17514_xs)
+            t17512_m = PCons((l17515_x, (t17510_a, l17514_xs)), t17516_c)
+        elseif ((t17511_a) isa PNil)
+            t17512_m = NIL
+        else
+            throw(Match_failure("_none_", 1, -1))
+        end
     return t17512_m
 end
+    return t17509_cell[](NIL, t17508_a)
 end
-    return (((t17509_cell[]))(NIL))(t17508_a)
-end
-function t17517_g(t17518_a)
-    @nospecialize t17518_a
+function t17517_g(t17518_a::Int)
     t17519_cell = MLRef(nothing)
     t17519_cell[] = (t17520_a) -> begin
     @nospecialize t17520_a
-        return (t17521_a) -> begin
-    @nospecialize t17521_a
+        return (t17521_a::Int) -> begin
             return (t17522_a) -> begin
     @nospecialize t17522_a
                 t17523_m = nothing
@@ -175,7 +124,7 @@ function t17517_g(t17518_a)
                     if ((t17522_a) isa PCons)
                         l17529_x = getfield((t17522_a), :head)
                         l17528_xs = getfield((t17522_a), :tail)
-                        if (ml_eq(t17521_a, 0))
+                        if ((t17521_a === 0))
                             t17530_tp = ml_list_rev(t17520_a)
                             t17531_tp = (t17530_tp, l17528_xs)
                             t17523_m = (l17529_x, t17531_tp)
@@ -196,72 +145,41 @@ end
 end
     return (((t17519_cell[]))(NIL))(t17518_a)
 end
-function t17532_g(t17533_a, t17534_a, t17535_a)
-    @nospecialize t17533_a
+function t17532_g(t17533_a::Int, t17534_a, t17535_a)
     @nospecialize t17534_a
     @nospecialize t17535_a
     t17536_cell = MLRef(nothing)
-    t17536_cell[] = (t17537_a) -> begin
+    t17536_cell[] = (t17537_a, t17538_a::Tuple{Int, Any}) -> begin
     @nospecialize t17537_a
-        return (t17538_a) -> begin
     @nospecialize t17538_a
-            t17539_m = nothing
-            t17540_md = false
-            if !t17540_md
-                l17541_xs = nothing
-                if (ml_equal((getfield((t17538_a), 1)), 0))
-                    l17541_xs = getfield((t17538_a), 2)
-                    t17539_m = ml_list_rev_append(t17537_a, PCons(t17534_a, l17541_xs))
-                    t17540_md = true
-                end
-            end
-            if !t17540_md
-                l17542_n = nothing
-                if ((getfield((t17538_a), 2)) isa PNil)
-                    l17542_n = getfield((t17538_a), 1)
-                    t17539_m = ml_failwith("insert_at")
-                    t17540_md = true
-                end
-            end
-            if !t17540_md
-                l17543_n = nothing
-                l17545_x = nothing
-                l17544_xs = nothing
-                if ((getfield((t17538_a), 2)) isa PCons)
-                    l17543_n = getfield((t17538_a), 1)
-                    l17545_x = getfield((getfield((t17538_a), 2)), :head)
-                    l17544_xs = getfield((getfield((t17538_a), 2)), :tail)
-                    t17546_tp = ml_isub(l17543_n, 1)
-                    t17547_ar = (t17546_tp, l17544_xs)
-                    t17539_m = (((t17536_cell[]))(PCons(l17545_x, t17537_a)))(t17547_ar)
-                    t17540_md = true
-                end
-            end
-            if !t17540_md
-                throw(Match_failure("_none_", 1, -1))
-            end
+        if (ml_equal((getfield((t17538_a), 1)), 0))
+            l17541_xs = getfield((t17538_a), 2)
+            t17539_m = ml_list_rev_append(t17537_a, PCons(t17534_a, l17541_xs))
+        elseif ((getfield((t17538_a), 2)) isa PNil)
+            l17542_n = getfield((t17538_a), 1)
+            t17539_m = ml_failwith("insert_at")
+        elseif ((getfield((t17538_a), 2)) isa PCons)
+            l17543_n = getfield((t17538_a), 1)
+            l17545_x = getfield((getfield((t17538_a), 2)), :head)
+            l17544_xs = getfield((getfield((t17538_a), 2)), :tail)
+            t17546_tp = ml_isub(l17543_n, 1)
+            t17547_ar = (t17546_tp, l17544_xs)
+            t17539_m = t17536_cell[](PCons(l17545_x, t17537_a), t17547_ar)
+        else
+            throw(Match_failure("_none_", 1, -1))
+        end
     return t17539_m
 end
+    return t17536_cell[](NIL, (t17533_a, t17535_a))
 end
-    return (((t17536_cell[]))(NIL))((t17533_a, t17535_a))
+function t17532_g(t17548_a::Int)
+    return Port._Bound3(t17532_g, t17548_a)
 end
-function t17532_g(t17548_a)
-    @nospecialize t17548_a
-    return (t17549_a) -> begin
-    @nospecialize t17549_a
-        return (t17550_a) -> begin
-    @nospecialize t17550_a
-        return t17532_g(t17548_a, t17549_a, t17550_a)
-end
-end
-end
-function t17551_g(t17552_a)
-    @nospecialize t17552_a
+function t17551_g(t17552_a::Int)
     t17553_cell = MLRef(nothing)
     t17553_cell[] = (t17554_a) -> begin
     @nospecialize t17554_a
-        return (t17555_a) -> begin
-    @nospecialize t17555_a
+        return (t17555_a::Int) -> begin
             return (t17556_a) -> begin
     @nospecialize t17556_a
                 t17557_m = nothing
@@ -302,68 +220,45 @@ end
 end
     return (((t17553_cell[]))(NIL))(t17552_a)
 end
-function t17564_g(t17565_a, t17566_a)
-    @nospecialize t17565_a
+function t17564_g(t17565_a::Int, t17566_a)
     @nospecialize t17566_a
     t17567_ar = (((t17551_g))(t17565_a))(t17566_a)
     return ml_fst(t17567_ar)
 end
-function t17564_g(t17568_a)
-    @nospecialize t17568_a
-    return (t17569_a) -> begin
-    @nospecialize t17569_a
-        return t17564_g(t17568_a, t17569_a)
-end
+function t17564_g(t17568_a::Int)
+    return Port._Bound2(t17564_g, t17568_a)
 end
 function t17570_g(t17571_a, t17572_a)
     @nospecialize t17571_a
     @nospecialize t17572_a
     t17573_cell = MLRef(nothing)
-    t17573_cell[] = (t17574_a) -> begin
-    @nospecialize t17574_a
-        return (t17575_a) -> begin
+    t17573_cell[] = (t17574_a::Int, t17575_a) -> begin
     @nospecialize t17575_a
-            t17576_m = nothing
-            t17577_md = false
-            if !t17577_md
-                if ((t17575_a) isa PNil)
-                    t17576_m = ml_raise(Not_found())
-                    t17577_md = true
-                end
+        if ((t17575_a) isa PNil)
+            t17576_m = ml_raise(Not_found())
+        elseif ((t17575_a) isa PCons)
+            l17579_h = getfield((t17575_a), :head)
+            l17578_t = getfield((t17575_a), :tail)
+            t17580_ifr = nothing
+            if ((((t17571_a))(t17574_a))(l17579_h))
+                t17580_ifr = (t17574_a, l17579_h)
+            else
+                t17581_ar = ml_iadd(t17574_a, 1)
+                t17580_ifr = t17573_cell[](t17581_ar, l17578_t)
             end
-            if !t17577_md
-                l17579_h = nothing
-                l17578_t = nothing
-                if ((t17575_a) isa PCons)
-                    l17579_h = getfield((t17575_a), :head)
-                    l17578_t = getfield((t17575_a), :tail)
-                    t17580_ifr = nothing
-                    if ((((t17571_a))(t17574_a))(l17579_h))
-                        t17580_ifr = (t17574_a, l17579_h)
-                    else
-                        t17581_ar = ml_iadd(t17574_a, 1)
-                        t17580_ifr = (((t17573_cell[]))(t17581_ar))(l17578_t)
-                    end
-                    t17576_m = t17580_ifr
-                    t17577_md = true
-                end
-            end
-            if !t17577_md
-                throw(Match_failure("_none_", 1, -1))
-            end
+            t17576_m = t17580_ifr
+        else
+            throw(Match_failure("_none_", 1, -1))
+        end
     return t17576_m
 end
-end
-    return (((t17573_cell[]))(0))(t17572_a)
+    return t17573_cell[](0, t17572_a)
 end
 function t17570_g(t17582_a)
     @nospecialize t17582_a
-    return (t17583_a) -> begin
-    @nospecialize t17583_a
-        return t17570_g(t17582_a, t17583_a)
+    return Port._Bound2(t17570_g, t17582_a)
 end
-end
-function t17584_g(t17585_a, t17586_a)
+function t17584_g(t17585_a, t17586_a::PList)
     @nospecialize t17585_a
     @nospecialize t17586_a
     t17587_ar = ml_list_map(t17585_a, t17586_a)
@@ -371,43 +266,23 @@ function t17584_g(t17585_a, t17586_a)
 end
 function t17584_g(t17588_a)
     @nospecialize t17588_a
-    return (t17589_a) -> begin
-    @nospecialize t17589_a
-        return t17584_g(t17588_a, t17589_a)
-end
+    return Port._Bound2(t17584_g, t17588_a)
 end
 const t17590_g = let
     (((ml_curried(ml_list_fold_left, 3)))(ml_curried(ml_fadd, 2)))(0.0)
 end
 function t17591_g(t17592_a)
     @nospecialize t17592_a
-    t17593_m = nothing
-    t17594_md = false
-    if !t17594_md
-        if ((t17592_a) isa PNil)
-            t17593_m = ml_failwith("last")
-            t17594_md = true
-        end
-    end
-    if !t17594_md
-        l17595_h = nothing
-        if (((t17592_a) isa PCons) && ((getfield((t17592_a), :tail)) isa PNil))
-            l17595_h = getfield((t17592_a), :head)
-            t17593_m = l17595_h
-            t17594_md = true
-        end
-    end
-    if !t17594_md
-        l17597_h = nothing
-        l17596_t = nothing
-        if ((t17592_a) isa PCons)
-            l17597_h = getfield((t17592_a), :head)
-            l17596_t = getfield((t17592_a), :tail)
-            t17593_m = t17591_g(l17596_t)
-            t17594_md = true
-        end
-    end
-    if !t17594_md
+    if ((t17592_a) isa PNil)
+        t17593_m = ml_failwith("last")
+    elseif (((t17592_a) isa PCons) && ((getfield((t17592_a), :tail)) isa PNil))
+        l17595_h = getfield((t17592_a), :head)
+        t17593_m = l17595_h
+    elseif ((t17592_a) isa PCons)
+        l17597_h = getfield((t17592_a), :head)
+        l17596_t = getfield((t17592_a), :tail)
+        t17593_m = t17591_g(l17596_t)
+    else
         throw(Match_failure("_none_", 1, -1))
     end
     return t17593_m
@@ -416,129 +291,79 @@ function t17598_g(t17599_a, t17600_a)
     @nospecialize t17599_a
     @nospecialize t17600_a
     t17601_scrut = t17599_a
-    t17602_m = nothing
-    t17603_md = false
-    if !t17603_md
-        if ((t17601_scrut) isa PNil)
-            t17602_m = t17600_a
-            t17603_md = true
+    if ((t17601_scrut) isa PNil)
+        t17602_m = t17600_a
+    elseif ((t17601_scrut) isa PCons)
+        l17605_h = getfield((t17601_scrut), :head)
+        l17604_t = getfield((t17601_scrut), :tail)
+        t17606_ifr = nothing
+        if (ml_list_mem(l17605_h, t17600_a))
+            t17606_ifr = t17598_g(l17604_t, t17600_a)
+        else
+            t17607_c = t17598_g(l17604_t, t17600_a)
+            t17606_ifr = PCons(l17605_h, t17607_c)
         end
-    end
-    if !t17603_md
-        l17605_h = nothing
-        l17604_t = nothing
-        if ((t17601_scrut) isa PCons)
-            l17605_h = getfield((t17601_scrut), :head)
-            l17604_t = getfield((t17601_scrut), :tail)
-            t17606_ifr = nothing
-            if (ml_list_mem(l17605_h, t17600_a))
-                t17606_ifr = t17598_g(l17604_t, t17600_a)
-            else
-                t17607_c = t17598_g(l17604_t, t17600_a)
-                t17606_ifr = PCons(l17605_h, t17607_c)
-            end
-            t17602_m = t17606_ifr
-            t17603_md = true
-        end
-    end
-    if !t17603_md
+        t17602_m = t17606_ifr
+    else
         throw(Match_failure("firstorder.ml", 93, 21))
     end
     return t17602_m
 end
 function t17598_g(t17608_a)
     @nospecialize t17608_a
-    return (t17609_a) -> begin
-    @nospecialize t17609_a
-        return t17598_g(t17608_a, t17609_a)
-end
+    return Port._Bound2(t17598_g, t17608_a)
 end
 function t17610_g(t17611_a, t17612_a)
     @nospecialize t17611_a
     @nospecialize t17612_a
     t17613_scrut = t17611_a
-    t17614_m = nothing
-    t17615_md = false
-    if !t17615_md
-        if ((t17613_scrut) isa PNil)
-            t17614_m = t17612_a
-            t17615_md = true
+    if ((t17613_scrut) isa PNil)
+        t17614_m = t17612_a
+    elseif ((t17613_scrut) isa PCons)
+        l17617_h = getfield((t17613_scrut), :head)
+        l17616_t = getfield((t17613_scrut), :tail)
+        t17618_ifr = nothing
+        if (ml_list_mem(l17617_h, t17612_a))
+            t17618_ifr = t17598_g(l17616_t, t17612_a)
+        else
+            t17618_ifr = t17610_g(l17616_t, PCons(l17617_h, t17612_a))
         end
-    end
-    if !t17615_md
-        l17617_h = nothing
-        l17616_t = nothing
-        if ((t17613_scrut) isa PCons)
-            l17617_h = getfield((t17613_scrut), :head)
-            l17616_t = getfield((t17613_scrut), :tail)
-            t17618_ifr = nothing
-            if (ml_list_mem(l17617_h, t17612_a))
-                t17618_ifr = t17598_g(l17616_t, t17612_a)
-            else
-                t17618_ifr = t17610_g(l17616_t, PCons(l17617_h, t17612_a))
-            end
-            t17614_m = t17618_ifr
-            t17615_md = true
-        end
-    end
-    if !t17615_md
+        t17614_m = t17618_ifr
+    else
         throw(Match_failure("firstorder.ml", 98, 21))
     end
     return t17614_m
 end
 function t17610_g(t17619_a)
     @nospecialize t17619_a
-    return (t17620_a) -> begin
-    @nospecialize t17620_a
-        return t17610_g(t17619_a, t17620_a)
-end
+    return Port._Bound2(t17610_g, t17619_a)
 end
 function t17621_g(t17622_a, t17623_a)
     @nospecialize t17622_a
     @nospecialize t17623_a
-    t17624_m = nothing
-    t17625_md = false
-    if !t17625_md
-        l17626_x = nothing
-        if (((t17623_a) isa PCons) && ((getfield((t17623_a), :tail)) isa PNil))
-            l17626_x = getfield((t17623_a), :head)
-            t17624_m = l17626_x
-            t17625_md = true
-        end
-    end
-    if !t17625_md
-        l17628_x = nothing
-        l17627_xs = nothing
-        if ((t17623_a) isa PCons)
-            l17628_x = getfield((t17623_a), :head)
-            l17627_xs = getfield((t17623_a), :tail)
-            t17629_ar = t17621_g(t17622_a, l17627_xs)
-            t17624_m = (((t17622_a))(l17628_x))(t17629_ar)
-            t17625_md = true
-        end
-    end
-    if !t17625_md
-        if ((t17623_a) isa PNil)
-            t17624_m = ml_failwith("fold_right1")
-            t17625_md = true
-        end
-    end
-    if !t17625_md
+    if (((t17623_a) isa PCons) && ((getfield((t17623_a), :tail)) isa PNil))
+        l17626_x = getfield((t17623_a), :head)
+        t17624_m = l17626_x
+    elseif ((t17623_a) isa PCons)
+        l17628_x = getfield((t17623_a), :head)
+        l17627_xs = getfield((t17623_a), :tail)
+        t17629_ar = t17621_g(t17622_a, l17627_xs)
+        t17624_m = (((t17622_a))(l17628_x))(t17629_ar)
+    elseif ((t17623_a) isa PNil)
+        t17624_m = ml_failwith("fold_right1")
+    else
         throw(Match_failure("_none_", 1, -1))
     end
     return t17624_m
 end
 function t17621_g(t17630_a)
     @nospecialize t17630_a
-    return (t17631_a) -> begin
-    @nospecialize t17631_a
-        return t17621_g(t17630_a, t17631_a)
-end
+    return Port._Bound2(t17621_g, t17630_a)
 end
 function t17632_g(t17633_a, t17634_a)
     @nospecialize t17633_a
     @nospecialize t17634_a
-    return (((ml_curried(ml_list_fold_left, 3)))((t17635_a) -> begin
+    return (((ml_curried(ml_list_fold_left, 3)))((t17635_a::Tuple{Any, Any}) -> begin
     @nospecialize t17635_a
         l17636_acc = getfield((t17635_a), 1)
         l17637_ys = getfield((t17635_a), 2)
@@ -553,18 +378,15 @@ end))((t17634_a, NIL))
 end
 function t17632_g(t17642_a)
     @nospecialize t17642_a
-    return (t17643_a) -> begin
-    @nospecialize t17643_a
-        return t17632_g(t17642_a, t17643_a)
+    return Port._Bound2(t17632_g, t17642_a)
 end
-end
-function t17644_g(t17645_a, t17646_a, t17647_a)
+function t17644_g(t17645_a, t17646_a, t17647_a::PList)
     @nospecialize t17645_a
     @nospecialize t17646_a
     @nospecialize t17647_a
     return ml_list_fold_right((t17648_a) -> begin
     @nospecialize t17648_a
-        return (t17649_a) -> begin
+        return (t17649_a::Tuple{Any, Any}) -> begin
     @nospecialize t17649_a
             l17650_acc = getfield((t17649_a), 1)
             l17651_ys = getfield((t17649_a), 2)
@@ -577,15 +399,9 @@ end, t17647_a, (t17646_a, NIL))
 end
 function t17644_g(t17655_a)
     @nospecialize t17655_a
-    return (t17656_a) -> begin
-    @nospecialize t17656_a
-        return (t17657_a) -> begin
-    @nospecialize t17657_a
-        return t17644_g(t17655_a, t17656_a, t17657_a)
+    return Port._Bound3(t17644_g, t17655_a)
 end
-end
-end
-function t17658_g(t17659_a, t17660_a, t17661_a)
+function t17658_g(t17659_a, t17660_a, t17661_a::PList)
     @nospecialize t17659_a
     @nospecialize t17660_a
     @nospecialize t17661_a
@@ -597,138 +413,86 @@ function t17658_g(t17659_a, t17660_a, t17661_a)
 end
 function t17658_g(t17666_a)
     @nospecialize t17666_a
-    return (t17667_a) -> begin
-    @nospecialize t17667_a
-        return (t17668_a) -> begin
-    @nospecialize t17668_a
-        return t17658_g(t17666_a, t17667_a, t17668_a)
-end
-end
+    return Port._Bound3(t17658_g, t17666_a)
 end
 function t17669_g(t17670_a, t17671_a)
     @nospecialize t17670_a
     @nospecialize t17671_a
-    t17672_m = nothing
-    t17673_md = false
-    if !t17673_md
-        if ((t17671_a) isa PNil)
-            t17672_m = NIL
-            t17673_md = true
+    if ((t17671_a) isa PNil)
+        t17672_m = NIL
+    elseif ((t17671_a) isa PCons)
+        l17675_x = getfield((t17671_a), :head)
+        l17674_xs = getfield((t17671_a), :tail)
+        t17676_scrut = ((t17670_a))(l17675_x)
+        if ((t17676_scrut) === nothing)
+            t17677_m = t17669_g(t17670_a, l17674_xs)
+        elseif ((t17676_scrut) isa Some)
+            l17679_y = getfield((t17676_scrut), :value)
+            t17680_c = t17669_g(t17670_a, l17674_xs)
+            t17677_m = PCons(l17679_y, t17680_c)
+        else
+            throw(Match_failure("firstorder.ml", 117, 15))
         end
-    end
-    if !t17673_md
-        l17675_x = nothing
-        l17674_xs = nothing
-        if ((t17671_a) isa PCons)
-            l17675_x = getfield((t17671_a), :head)
-            l17674_xs = getfield((t17671_a), :tail)
-            t17676_scrut = ((t17670_a))(l17675_x)
-            t17677_m = nothing
-            t17678_md = false
-            if !t17678_md
-                if ((t17676_scrut) === nothing)
-                    t17677_m = t17669_g(t17670_a, l17674_xs)
-                    t17678_md = true
-                end
-            end
-            if !t17678_md
-                l17679_y = nothing
-                if ((t17676_scrut) isa Some)
-                    l17679_y = getfield((t17676_scrut), :value)
-                    t17680_c = t17669_g(t17670_a, l17674_xs)
-                    t17677_m = PCons(l17679_y, t17680_c)
-                    t17678_md = true
-                end
-            end
-            if !t17678_md
-                throw(Match_failure("firstorder.ml", 117, 15))
-            end
-            t17672_m = t17677_m
-            t17673_md = true
-        end
-    end
-    if !t17673_md
+        t17672_m = t17677_m
+    else
         throw(Match_failure("_none_", 1, -1))
     end
     return t17672_m
 end
 function t17669_g(t17681_a)
     @nospecialize t17681_a
-    return (t17682_a) -> begin
-    @nospecialize t17682_a
-        return t17669_g(t17681_a, t17682_a)
-end
+    return Port._Bound2(t17669_g, t17681_a)
 end
 function t17683_g(t17684_a, t17685_a)
     @nospecialize t17684_a
     @nospecialize t17685_a
     t17686_cell = MLRef(nothing)
-    t17686_cell[] = (t17687_a) -> begin
-    @nospecialize t17687_a
-        return (t17688_a) -> begin
+    t17686_cell[] = (t17687_a::Bool, t17688_a) -> begin
     @nospecialize t17688_a
-            t17689_m = nothing
-            t17690_md = false
-            if !t17690_md
-                if ((t17688_a) isa PNil)
-                    t17689_m = t17687_a
-                    t17690_md = true
+        if ((t17688_a) isa PNil)
+            t17689_m = t17687_a
+        elseif ((t17688_a) isa PCons)
+            l17692_x = getfield((t17688_a), :head)
+            l17691_xs = getfield((t17688_a), :tail)
+            t17693_ifr = nothing
+            if (((t17684_a))(l17692_x))
+                t17694_ifr = nothing
+                if (t17687_a)
+                    t17694_ifr = false
+                else
+                    t17694_ifr = t17686_cell[](true, l17691_xs)
                 end
+                t17693_ifr = t17694_ifr
+            else
+                t17693_ifr = t17686_cell[](t17687_a, l17691_xs)
             end
-            if !t17690_md
-                l17692_x = nothing
-                l17691_xs = nothing
-                if ((t17688_a) isa PCons)
-                    l17692_x = getfield((t17688_a), :head)
-                    l17691_xs = getfield((t17688_a), :tail)
-                    t17693_ifr = nothing
-                    if (((t17684_a))(l17692_x))
-                        t17694_ifr = nothing
-                        if (t17687_a)
-                            t17694_ifr = false
-                        else
-                            t17694_ifr = (((t17686_cell[]))(true))(l17691_xs)
-                        end
-                        t17693_ifr = t17694_ifr
-                    else
-                        t17693_ifr = (((t17686_cell[]))(t17687_a))(l17691_xs)
-                    end
-                    t17689_m = t17693_ifr
-                    t17690_md = true
-                end
-            end
-            if !t17690_md
-                throw(Match_failure("_none_", 1, -1))
-            end
+            t17689_m = t17693_ifr
+        else
+            throw(Match_failure("_none_", 1, -1))
+        end
     return t17689_m
 end
-end
-    return (((t17686_cell[]))(false))(t17685_a)
+    return t17686_cell[](false, t17685_a)
 end
 function t17683_g(t17695_a)
     @nospecialize t17695_a
-    return (t17696_a) -> begin
-    @nospecialize t17696_a
-        return t17683_g(t17695_a, t17696_a)
-end
+    return Port._Bound2(t17683_g, t17695_a)
 end
 # source firstorder.ml:136:0
 const t17697_initres = let
     l17698_vstore = ml_ref(NIL)
     l17699_vcounter = ml_ref(0)
-    l17704_inc_vcounter = (t17700_a) -> begin
-    @nospecialize t17700_a
+    l17704_inc_vcounter = (t17700_a::Nothing) -> begin
         l17701_n = ml_deref(l17699_vcounter)
         l17702_m = ml_iadd(l17701_n, 1)
         t17703_disc = ml_assign!(l17699_vcounter, l17702_m)
     return l17701_n
 end
-    l17707_reset_vars = (t17705_a) -> begin
-    @nospecialize t17705_a
+    l17707_reset_vars = (t17705_a::Nothing) -> begin
         t17706_disc = ml_assign!(l17698_vstore, NIL)
     return ml_assign!(l17699_vcounter, 0)
 end
-    l17722_fol_of_var = (t17708_a) -> begin
+    l17722_fol_of_var = (t17708_a::Term) -> begin
     @nospecialize t17708_a
         t17709_tryr = nothing
         try
@@ -766,13 +530,13 @@ end
 end
 const t17726_g = getfield(t17697_initres, 1)
 const t17727_g = getfield(t17697_initres, 2)
-function t17728_g(t17729_a)
+function t17728_g(t17729_a::PList)
     @nospecialize t17729_a
     l17730_next = ml_ref(-1)
     l17731_store = ml_ref(NIL)
     return (t17732_a) -> begin
     @nospecialize t17732_a
-        return (t17733_a) -> begin
+        return (t17733_a::HolType) -> begin
     @nospecialize t17733_a
             t17734_tryr = nothing
             try
@@ -788,10 +552,8 @@ function t17728_g(t17729_a)
                         if (ml_ge(t17738_ar, 0))
                             t17739_ifr = ml_deref(l17730_next)
                         else
-                            t17739_ifr = t450_g((t17740_a) -> begin
-    @nospecialize t17740_a
-                                return (t17741_a) -> begin
-    @nospecialize t17741_a
+                            t17739_ifr = t450_g((t17740_a::Theorem) -> begin
+                                return (t17741_a::Int) -> begin
                                     t17742_c = hyp(t17740_a)
                                     t17743_c = concl(t17740_a)
                                     t17744_ar = PCons(t17743_c, t17742_c)
@@ -827,7 +589,7 @@ end
 const t17758_g = getfield(t17753_initres, 1)
 const t17759_g = getfield(t17753_initres, 2)
 const t17760_g = getfield(t17753_initres, 3)
-function t17761_g(t17762_a, t17763_a, t17764_a)
+function t17761_g(t17762_a::PList, t17763_a::PList, t17764_a::Term)
     @nospecialize t17762_a
     @nospecialize t17763_a
     @nospecialize t17764_a
@@ -858,17 +620,11 @@ function t17761_g(t17762_a, t17763_a, t17764_a)
     end
     return t17768_ifr
 end
-function t17761_g(t17777_a)
+function t17761_g(t17777_a::PList)
     @nospecialize t17777_a
-    return (t17778_a) -> begin
-    @nospecialize t17778_a
-        return (t17779_a) -> begin
-    @nospecialize t17779_a
-        return t17761_g(t17777_a, t17778_a, t17779_a)
+    return Port._Bound3(t17761_g, t17777_a)
 end
-end
-end
-function t17780_g(t17781_a, t17782_a, t17783_a)
+function t17780_g(t17781_a::PList, t17782_a::PList, t17783_a::Term)
     @nospecialize t17781_a
     @nospecialize t17782_a
     @nospecialize t17783_a
@@ -886,17 +642,11 @@ function t17780_g(t17781_a, t17782_a, t17783_a)
     end
     return t17787_ifr
 end
-function t17780_g(t17791_a)
+function t17780_g(t17791_a::PList)
     @nospecialize t17791_a
-    return (t17792_a) -> begin
-    @nospecialize t17792_a
-        return (t17793_a) -> begin
-    @nospecialize t17793_a
-        return t17780_g(t17791_a, t17792_a, t17793_a)
+    return Port._Bound3(t17780_g, t17791_a)
 end
-end
-end
-function t17794_g(t17795_a, t17796_a, t17797_a)
+function t17794_g(t17795_a::PList, t17796_a::PList, t17797_a::Term)
     @nospecialize t17795_a
     @nospecialize t17796_a
     @nospecialize t17797_a
@@ -921,17 +671,11 @@ function t17794_g(t17795_a, t17796_a, t17797_a)
     end
     return t17798_tryr
 end
-function t17794_g(t17806_a)
+function t17794_g(t17806_a::PList)
     @nospecialize t17806_a
-    return (t17807_a) -> begin
-    @nospecialize t17807_a
-        return (t17808_a) -> begin
-    @nospecialize t17808_a
-        return t17794_g(t17806_a, t17807_a, t17808_a)
+    return Port._Bound3(t17794_g, t17806_a)
 end
-end
-end
-function t17809_g(t17810_a, t17811_a, t17812_a)
+function t17809_g(t17810_a::PList, t17811_a::PList, t17812_a::Term)
     @nospecialize t17810_a
     @nospecialize t17811_a
     @nospecialize t17812_a
@@ -996,57 +740,32 @@ function t17809_g(t17810_a, t17811_a, t17812_a)
     end
     return t17813_tryr
 end
-function t17809_g(t17839_a)
+function t17809_g(t17839_a::PList)
     @nospecialize t17839_a
-    return (t17840_a) -> begin
-    @nospecialize t17840_a
-        return (t17841_a) -> begin
-    @nospecialize t17841_a
-        return t17809_g(t17839_a, t17840_a, t17841_a)
+    return Port._Bound3(t17809_g, t17839_a)
 end
-end
-end
-function t17842_g(t17844_a, t17845_a, t17846_a)
+function t17842_g(t17844_a, t17845_a::HolType, t17846_a)
     @nospecialize t17844_a
     @nospecialize t17845_a
     @nospecialize t17846_a
     t17847_scrut = t17846_a
-    t17848_m = nothing
-    t17849_md = false
-    if !t17849_md
-        l17850_v = nothing
-        if ((t17847_scrut) isa _C32)
-            l17850_v = getfield((t17847_scrut), :f1)
-            t17848_m = (((t17844_a))(l17850_v))(t17845_a)
-            t17849_md = true
-        end
-    end
-    if !t17849_md
-        l17851_f = nothing
-        l17852_args = nothing
-        if ((t17847_scrut) isa _C33)
-            l17851_f = getfield((t17847_scrut), :f1)
-            l17852_args = getfield((t17847_scrut), :f2)
-            t17848_m = t17843_g(t17844_a, (l17851_f, l17852_args))
-            t17849_md = true
-        end
-    end
-    if !t17849_md
+    if ((t17847_scrut) isa _C32)
+        l17850_v = getfield((t17847_scrut), :f1)
+        t17848_m = (((t17844_a))(l17850_v))(t17845_a)
+    elseif ((t17847_scrut) isa _C33)
+        l17851_f = getfield((t17847_scrut), :f1)
+        l17852_args = getfield((t17847_scrut), :f2)
+        t17848_m = t17843_g(t17844_a, (l17851_f, l17852_args))
+    else
         throw(Match_failure("firstorder.ml", 222, 4))
     end
     return t17848_m
 end
 function t17842_g(t17853_a)
     @nospecialize t17853_a
-    return (t17854_a) -> begin
-    @nospecialize t17854_a
-        return (t17855_a) -> begin
-    @nospecialize t17855_a
-        return t17842_g(t17853_a, t17854_a, t17855_a)
+    return Port._Bound3(t17842_g, t17853_a)
 end
-end
-end
-function t17843_g(t17856_a, t17857_a)
+function t17843_g(t17856_a, t17857_a::Tuple{Int, PList})
     @nospecialize t17856_a
     @nospecialize t17857_a
     l17858_f = getfield((t17857_a), 1)
@@ -1068,12 +787,9 @@ function t17843_g(t17856_a, t17857_a)
 end
 function t17843_g(t17872_a)
     @nospecialize t17872_a
-    return (t17873_a) -> begin
-    @nospecialize t17873_a
-        return t17843_g(t17872_a, t17873_a)
+    return Port._Bound2(t17843_g, t17872_a)
 end
-end
-function t17874_g(t17875_a, t17876_a)
+function t17874_g(t17875_a, t17876_a::Tuple{Int, PList})
     @nospecialize t17875_a
     @nospecialize t17876_a
     l17877_p = getfield((t17876_a), 1)
@@ -1091,18 +807,15 @@ function t17874_g(t17875_a, t17876_a)
 end
 function t17874_g(t17883_a)
     @nospecialize t17883_a
-    return (t17884_a) -> begin
-    @nospecialize t17884_a
-        return t17874_g(t17883_a, t17884_a)
-end
+    return Port._Bound2(t17874_g, t17883_a)
 end
 const t17885_g = let
-    l17898_eqt = (t17886_a) -> begin
+    l17898_eqt = (t17886_a::Tuple{Any, Tuple{Any, Theorem}}) -> begin
     @nospecialize t17886_a
         l17887_a1 = getfield((t17886_a), 1)
         l17888_b1 = getfield((getfield((t17886_a), 2)), 1)
         l17889_c1 = getfield((getfield((t17886_a), 2)), 2)
-        return (t17890_a) -> begin
+        return (t17890_a::Tuple{Any, Tuple{Any, Theorem}}) -> begin
     @nospecialize t17890_a
             l17891_a2 = getfield((t17890_a), 1)
             l17892_b2 = getfield((getfield((t17890_a), 2)), 1)
@@ -1121,61 +834,39 @@ const t17885_g = let
 end
 end
     t17899_cell = MLRef(nothing)
-    t17899_cell[] = (t17900_a) -> begin
-    @nospecialize t17900_a
-        return (t17901_a) -> begin
+    t17899_cell[] = (t17900_a::Int, t17901_a, t17902_a::PList, t17903_a::PList, t17904_a::PList) -> begin
     @nospecialize t17901_a
-            return (t17902_a) -> begin
     @nospecialize t17902_a
-                return (t17903_a) -> begin
     @nospecialize t17903_a
-                    return (t17904_a) -> begin
     @nospecialize t17904_a
-                        t17905_scrut = t17903_a
-                        t17906_m = nothing
-                        t17907_md = false
-                        if !t17907_md
-                            if ((t17905_scrut) isa PNil)
-                                t17906_m = t17904_a
-                                t17907_md = true
-                            end
-                        end
-                        if !t17907_md
-                            l17909_h = nothing
-                            l17908_t = nothing
-                            if ((t17905_scrut) isa PCons)
-                                l17909_h = getfield((t17905_scrut), :head)
-                                l17908_t = getfield((t17905_scrut), :tail)
-                                t17910_ar = ml_append_list(t17902_a, l17908_t)
-                                t17911_tp = (((t339_g))(t15713_g))(t17910_ar)
-                                t17912_tp = (t17911_tp, l17909_h)
-                                l17913_nw = (t17912_tp, (t17900_a, t17901_a))
-                                t17914_ar = ml_append_list(t17902_a, PCons(l17909_h, NIL))
-                                t17915_ar = ml_iadd(t17900_a, 1)
-                                t17906_m = ((((((t17899_cell[]))(t17915_ar))(t17901_a))(t17914_ar))(l17908_t))(PCons(l17913_nw, t17904_a))
-                                t17907_md = true
-                            end
-                        end
-                        if !t17907_md
-                            throw(Match_failure("firstorder.ml", 251, 6))
-                        end
+        t17905_scrut = t17903_a
+        if ((t17905_scrut) isa PNil)
+            t17906_m = t17904_a
+        elseif ((t17905_scrut) isa PCons)
+            l17909_h = getfield((t17905_scrut), :head)
+            l17908_t = getfield((t17905_scrut), :tail)
+            t17910_ar = ml_append_list(t17902_a, l17908_t)
+            t17911_tp = (((t339_g))(t15713_g))(t17910_ar)
+            t17912_tp = (t17911_tp, l17909_h)
+            l17913_nw = (t17912_tp, (t17900_a, t17901_a))
+            t17914_ar = ml_append_list(t17902_a, PCons(l17909_h, NIL))
+            t17915_ar = ml_iadd(t17900_a, 1)
+            t17906_m = t17899_cell[](t17915_ar, t17901_a, t17914_ar, l17908_t, PCons(l17913_nw, t17904_a))
+        else
+            throw(Match_failure("firstorder.ml", 251, 6))
+        end
     return t17906_m
 end
-end
-end
-end
-end
-    l17930_fol_of_hol_clause = (t17916_a) -> begin
-    @nospecialize t17916_a
+    l17930_fol_of_hol_clause = (t17916_a::Theorem) -> begin
         t17917_ar = hyp(t17916_a)
         l17918_lconsts = freesl(t17917_ar)
         l17919_tm = concl(t17916_a)
         l17920_hlits = ((t2152_g))(l17919_tm)
         t17921_ar = (((t17794_g))(NIL))(l17918_lconsts)
         l17922_flits = (((t339_g))(t17921_ar))(l17920_hlits)
-        l17923_basics = ((((((t17899_cell[]))(0))(t17916_a))(NIL))(l17922_flits))(NIL)
+        l17923_basics = t17899_cell[](0, t17916_a, NIL, l17922_flits, NIL)
         t17926_ifr = nothing
-        if (t592_g((t17924_a) -> begin
+        if (t592_g((t17924_a::Tuple{Int, PList}) -> begin
     @nospecialize t17924_a
             l17925_p = getfield((t17924_a), 1)
     return ml_lt(l17925_p, 0)
@@ -1189,7 +880,7 @@ end, l17922_flits))
         end
     return t17926_ifr
 end
-    (t17931_a) -> begin
+    (t17931_a::PList) -> begin
     @nospecialize t17931_a
         t17932_ar = ((t1586_g))(l17898_eqt)
         t17933_ar = (((t301_g))(t17932_ar))(l17930_fol_of_hol_clause)
@@ -1198,8 +889,7 @@ end
         t17936_ar = (((t301_g))(t17935_ar))(ml_fst)
         t17937_ar = (((t339_g))(t17936_ar))(l17934_rawrules)
         l17938_prs = t918_g(t17937_ar)
-        l17945_prules = (((t339_g))((t17939_a) -> begin
-    @nospecialize t17939_a
+        l17945_prules = (((t339_g))((t17939_a::Int) -> begin
             t17940_ar = ((ml_curried(ml_eq, 2)))(t17939_a)
             t17941_ar = (((t301_g))(t17940_ar))(ml_fst)
             t17942_ar = (((t301_g))(t17941_ar))(ml_snd)
@@ -1207,10 +897,10 @@ end
             t17944_tp = t640_g(t17943_ar, l17934_rawrules)
     return (t17939_a, t17944_tp)
 end))(l17938_prs)
-        l17952_srules = t889_g((t17946_a) -> begin
+        l17952_srules = t889_g((t17946_a::Tuple{Int, PList}) -> begin
     @nospecialize t17946_a
             l17947_p = getfield((t17946_a), 1)
-            return (t17948_a) -> begin
+            return (t17948_a::Tuple{Int, PList}) -> begin
     @nospecialize t17948_a
                 l17949_q = getfield((t17948_a), 1)
                 t17950_ar = ml_iabs(l17949_q)

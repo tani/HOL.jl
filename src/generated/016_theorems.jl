@@ -48,8 +48,7 @@ const t11477_g = let
     t9927_g(t11483_ar)
 end
 # source theorems.ml:41:0
-function t11484_g(t11485_a)
-    @nospecialize t11485_a
+function t11484_g(t11485_a::Theorem)
     t11486_ar = t11251_g(PCons(t11485_a, PCons(t11456_g, NIL)))
     return (((t301_g))(t6484_g))(t11486_ar)
 end
@@ -604,7 +603,7 @@ const t11823_g = let
 end
 # source theorems.ml:418:0
 const t11847_initres = let
-    l11861_PURE_GEN_TAC = (t11848_a) -> begin
+    l11861_PURE_GEN_TAC = (t11848_a::Tuple{PList, Term}) -> begin
     @nospecialize t11848_a
         l11849_asl = getfield((t11848_a), 1)
         l11850_w = getfield((t11848_a), 2)
@@ -636,8 +635,7 @@ const t11847_initres = let
         end
     return t11851_tryr
 end
-    l11869_NAME_GEN_TAC = (t11862_a) -> begin
-    @nospecialize t11862_a
+    l11869_NAME_GEN_TAC = (t11862_a::String) -> begin
         return (t11863_a) -> begin
     @nospecialize t11863_a
             t11864_ar = (((t301_g))(ml_snd))(dest_var)
@@ -648,12 +646,10 @@ end
     return (((t9222_g))(t11868_ar))(t11863_a)
 end
 end
-    l11878_OBTAIN_THEN = (t11870_a) -> begin
-    @nospecialize t11870_a
+    l11878_OBTAIN_THEN = (t11870_a::String) -> begin
         return (t11871_a) -> begin
     @nospecialize t11871_a
-            return (t11872_a) -> begin
-    @nospecialize t11872_a
+            return (t11872_a::Theorem) -> begin
                 t11873_ar = (((t301_g))(ml_snd))(dest_var)
                 t11874_ar = (((t301_g))(t11873_ar))(ml_fst)
                 t11875_ar = (((t301_g))(t11874_ar))(t2148_g)
@@ -670,8 +666,7 @@ end
     return (((t8549_g))(t9267_g))(PCons(t11879_a, PCons(t11880_a, NIL)))
 end
 end)
-    l11887_NUM_DISJ_TAC = (t11882_a) -> begin
-    @nospecialize t11882_a
+    l11887_NUM_DISJ_TAC = (t11882_a::Int) -> begin
         t11883_ifr = nothing
         if (ml_le(t11882_a, 0))
             t11883_ifr = ml_failwith("NUM_DISJ_TAC")
@@ -686,10 +681,9 @@ end
     l11888_SWAP_FORALL_CONV = ((t10225_g))(t11663_g)
     l11889_AND_FORALL_CONV = t11246_g(t282_g, PCons(t11672_g, NIL))
     l11890_RIGHT_IMP_FORALL_CONV = t11246_g(t282_g, PCons(t11717_g, NIL))
-    l11904_NAME_PULL_FORALL_CONV = (t11891_a) -> begin
-    @nospecialize t11891_a
+    l11904_NAME_PULL_FORALL_CONV = (t11891_a::String) -> begin
         t11892_cell = MLRef(nothing)
-        t11892_cell[] = (t11893_a) -> begin
+        t11892_cell[] = (t11893_a::Term) -> begin
     @nospecialize t11893_a
             t11894_ifr = nothing
             if (((t2144_g))(t11893_a))
@@ -727,7 +721,7 @@ end
 end
     l11911_pa_ident = (t11905_a) -> begin
     @nospecialize t11905_a
-        return (t11906_a) -> begin
+        return (t11906_a::PList) -> begin
     @nospecialize t11906_a
             t11907_m = nothing
             t11908_md = false
@@ -755,35 +749,24 @@ end
 end
     l11912_pa_label = ((l11911_pa_ident))(t2800_g)
     l11913_pa_var = ((l11911_pa_ident))(t2798_g)
-    l11917_fix_var = (t11914_a) -> begin
-    @nospecialize t11914_a
+    l11917_fix_var = (t11914_a::String) -> begin
         t11915_ar = ((l11904_NAME_PULL_FORALL_CONV))(t11914_a)
         t11916_ar = ((t8871_g))(t11915_ar)
     return (((t8548_g))(t11916_ar))(l11861_PURE_GEN_TAC)
 end
-    l11927_fix_rename = (t11918_a) -> begin
+    l11927_fix_rename = (t11918_a::Tuple{String, PList}) -> begin
     @nospecialize t11918_a
-        t11919_m = nothing
-        t11920_md = false
-        if !t11920_md
-            l11921_u = nothing
-            l11922_v = nothing
-            if (((getfield((t11918_a), 2)) isa PCons) && ((getfield((getfield((t11918_a), 2)), :tail)) isa PNil))
-                l11921_u = getfield((t11918_a), 1)
-                l11922_v = getfield((getfield((t11918_a), 2)), :head)
-                t11923_ar = ((l11869_NAME_GEN_TAC))(l11921_u)
-                t11924_ar = ((l11904_NAME_PULL_FORALL_CONV))(l11922_v)
-                t11925_ar = ((t8871_g))(t11924_ar)
-                t11919_m = (((t8548_g))(t11925_ar))(t11923_ar)
-                t11920_md = true
-            end
-        end
-        if !t11920_md
+        if (((getfield((t11918_a), 2)) isa PCons) && ((getfield((getfield((t11918_a), 2)), :tail)) isa PNil))
+            l11921_u = getfield((t11918_a), 1)
+            l11922_v = getfield((getfield((t11918_a), 2)), :head)
+            t11923_ar = ((l11869_NAME_GEN_TAC))(l11921_u)
+            t11924_ar = ((l11904_NAME_PULL_FORALL_CONV))(l11922_v)
+            t11925_ar = ((t8871_g))(t11924_ar)
+            t11919_m = (((t8548_g))(t11925_ar))(t11923_ar)
+        elseif (true)
             l11926_u = getfield((t11918_a), 1)
             t11919_m = ((l11869_NAME_GEN_TAC))(l11926_u)
-            t11920_md = true
-        end
-        if !t11920_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t11919_m
@@ -809,25 +792,16 @@ end
     t11946_ar = (((t4777_g))(t11945_ar))(t11944_ar)
     l11947_star = ((t4871_g))(t11946_ar)
     t11954_ar = (((t4750_g))(l11943_vars))(l11947_star)
-    l11955_fix_tac = (((t4777_g))(t11954_ar))((t11948_a) -> begin
+    l11955_fix_tac = (((t4777_g))(t11954_ar))((t11948_a::Tuple{Any, PList}) -> begin
     @nospecialize t11948_a
-        t11949_m = nothing
-        t11950_md = false
-        if !t11950_md
-            l11951_tac = nothing
-            if ((getfield((t11948_a), 2)) isa PNil)
-                l11951_tac = getfield((t11948_a), 1)
-                t11949_m = l11951_tac
-                t11950_md = true
-            end
-        end
-        if !t11950_md
+        if ((getfield((t11948_a), 2)) isa PNil)
+            l11951_tac = getfield((t11948_a), 1)
+            t11949_m = l11951_tac
+        elseif (true)
             l11952_tac = getfield((t11948_a), 1)
             t11953_ar = ((t8574_g))(t9225_g)
             t11949_m = (((t8548_g))(l11952_tac))(t11953_ar)
-            t11950_md = true
-        end
-        if !t11950_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t11949_m
@@ -839,24 +813,24 @@ end)
     t11960_cell = MLRef(nothing)
     t11961_cell = MLRef(nothing)
     t11962_cell = MLRef(nothing)
-    t11958_cell[] = (t11963_a) -> begin
+    t11958_cell[] = (t11963_a::PList) -> begin
     @nospecialize t11963_a
     return ((t11959_cell[]))(t11963_a)
 end
-    t11959_cell[] = (t11964_a) -> begin
+    t11959_cell[] = (t11964_a::PList) -> begin
     @nospecialize t11964_a
         l11965_DISJ_CASES_LIST = ((t476_g))(t9464_g)
         t11966_ar = t4892_g(_C25("|"))
         t11967_ar = t4799_g(t11960_cell[], t11966_ar, "Disjunction")
     return t4777_g(t11967_ar, l11965_DISJ_CASES_LIST, t11964_a)
 end
-    t11960_cell[] = (t11968_a) -> begin
+    t11960_cell[] = (t11968_a::PList) -> begin
     @nospecialize t11968_a
         t11969_ar = ((t476_g))(t9434_g)
         t11970_ar = (((t4895_g))(1))(t11962_cell[])
     return t4777_g(t11970_ar, t11969_ar, t11968_a)
 end
-    t11961_cell[] = (t11971_a) -> begin
+    t11961_cell[] = (t11971_a::PList) -> begin
     @nospecialize t11971_a
         l11972_var_list = (((t4895_g))(1))(l11913_pa_var)
         t11973_ar = t4892_g(_C25("."))
@@ -869,9 +843,9 @@ end
         t11980_ar = (((t4750_g))(l11978_obtain_prfx))(t11958_cell[])
     return t4777_g(t11980_ar, t11979_ar, t11971_a)
 end
-    t11962_cell[] = (t11981_a) -> begin
+    t11962_cell[] = (t11981_a::PList) -> begin
     @nospecialize t11981_a
-        l11991_label = (t11982_a) -> begin
+        l11991_label = (t11982_a::PList) -> begin
     @nospecialize t11982_a
             t11983_m = nothing
             t11984_md = false
@@ -924,42 +898,32 @@ end
     return t4740_g(t11998_ar, l11997_paren, t11981_a)
 end
     l11999_destruct_tac = t11958_cell[]
-    l12011_number = (t12000_a) -> begin
+    l12011_number = (t12000_a::PList) -> begin
     @nospecialize t12000_a
-        t12001_m = nothing
-        t12002_md = false
-        if !t12002_md
-            l12004_s = nothing
-            l12003_rest = nothing
-            if (((t12000_a) isa PCons) && ((getfield((t12000_a), :head)) isa _C24))
-                l12004_s = getfield((getfield((t12000_a), :head)), :f1)
-                l12003_rest = getfield((t12000_a), :tail)
-                t12005_tryr = nothing
-                try
-                    t12007_ar = ml_int_of_string(l12004_s)
-                    t12008_ar = ((ml_curried(ml_le, 2)))(1)
-                    t12009_tp = t425_g(t12008_ar, t12007_ar)
-                    t12005_tryr = (t12009_tp, l12003_rest)
-                catch t12010_exn
-                    if !(t12010_exn isa MLException); rethrow(); end
-                    t12006_tryd = false
-                    if !t12006_tryd
-                        if ((t12010_exn) isa HolError)
-                            t12005_tryr = ml_raise(_Es23)
-                            t12006_tryd = true
-                        end
+        if (((t12000_a) isa PCons) && ((getfield((t12000_a), :head)) isa _C24))
+            l12004_s = getfield((getfield((t12000_a), :head)), :f1)
+            l12003_rest = getfield((t12000_a), :tail)
+            t12005_tryr = nothing
+            try
+                t12007_ar = ml_int_of_string(l12004_s)
+                t12008_ar = ((ml_curried(ml_le, 2)))(1)
+                t12009_tp = t425_g(t12008_ar, t12007_ar)
+                t12005_tryr = (t12009_tp, l12003_rest)
+            catch t12010_exn
+                if !(t12010_exn isa MLException); rethrow(); end
+                t12006_tryd = false
+                if !t12006_tryd
+                    if ((t12010_exn) isa HolError)
+                        t12005_tryr = ml_raise(_Es23)
+                        t12006_tryd = true
                     end
-                    if !t12006_tryd; rethrow(); end
                 end
-                t12001_m = t12005_tryr
-                t12002_md = true
+                if !t12006_tryd; rethrow(); end
             end
-        end
-        if !t12002_md
+            t12001_m = t12005_tryr
+        elseif (true)
             t12001_m = ml_raise(_Es23)
-            t12002_md = true
-        end
-        if !t12002_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t12001_m
@@ -975,7 +939,7 @@ end
     t12020_cell = MLRef(nothing)
     t12021_cell = MLRef(nothing)
     t12022_cell = MLRef(nothing)
-    t12019_cell[] = (t12023_a) -> begin
+    t12019_cell[] = (t12023_a::PList) -> begin
     @nospecialize t12023_a
         t12024_ar = ((t275_g))(ml_curried(ml_append_list, 2))
         t12025_ar = ((t4871_g))(t12020_cell[])
@@ -983,11 +947,11 @@ end
         t12027_ar = (((t4777_g))(t12026_ar))(t12024_ar)
     return t4777_g(t12027_ar, t8581_g, t12023_a)
 end
-    t12020_cell[] = (t12028_a) -> begin
+    t12020_cell[] = (t12028_a::PList) -> begin
     @nospecialize t12028_a
     return t4740_g(t12021_cell[], t12022_cell[], t12028_a)
 end
-    t12021_cell[] = (t12029_a) -> begin
+    t12021_cell[] = (t12029_a::PList) -> begin
     @nospecialize t12029_a
         t12030_ar = t4892_g(_C24("&"))
         t12031_ar = t4799_g(t12019_cell[], t12030_ar, "Intro pattern")
@@ -999,7 +963,7 @@ end
         t12037_ar = (((t4750_g))(t12036_ar))(t12033_ar)
     return t4777_g(t12037_ar, ml_fst, t12029_a)
 end
-    t12022_cell[] = (t12038_a) -> begin
+    t12022_cell[] = (t12038_a::PList) -> begin
     @nospecialize t12038_a
         l12039_disj = (((t4777_g))(l12011_number))(l11887_NUM_DISJ_TAC)
         t12040_ar = ((t275_g))(t8548_g)
@@ -1012,31 +976,17 @@ end
     l12045_intro_tac = t12019_cell[]
     l12066_hyp_tac = (t12046_a) -> begin
     @nospecialize t12046_a
-        l12052_pa_action = (t12047_a) -> begin
+        l12052_pa_action = (t12047_a::PList) -> begin
     @nospecialize t12047_a
-            t12048_m = nothing
-            t12049_md = false
-            if !t12049_md
-                l12050_rest = nothing
-                if (((t12047_a) isa PCons) && (((getfield((t12047_a), :head)) isa _C25) && (ml_equal((getfield((getfield((t12047_a), :head)), :f1)), ":"))))
-                    l12050_rest = getfield((t12047_a), :tail)
-                    t12048_m = (t8779_g, l12050_rest)
-                    t12049_md = true
-                end
-            end
-            if !t12049_md
-                l12051_rest = nothing
-                if (((t12047_a) isa PCons) && (((getfield((t12047_a), :head)) isa _C25) && (ml_equal((getfield((getfield((t12047_a), :head)), :f1)), "->"))))
-                    l12051_rest = getfield((t12047_a), :tail)
-                    t12048_m = (t8764_g, l12051_rest)
-                    t12049_md = true
-                end
-            end
-            if !t12049_md
+            if (((t12047_a) isa PCons) && (((getfield((t12047_a), :head)) isa _C25) && (ml_equal((getfield((getfield((t12047_a), :head)), :f1)), ":"))))
+                l12050_rest = getfield((t12047_a), :tail)
+                t12048_m = (t8779_g, l12050_rest)
+            elseif (((t12047_a) isa PCons) && (((getfield((t12047_a), :head)) isa _C25) && (ml_equal((getfield((getfield((t12047_a), :head)), :f1)), "->"))))
+                l12051_rest = getfield((t12047_a), :tail)
+                t12048_m = (t8764_g, l12051_rest)
+            elseif (true)
                 t12048_m = ml_raise(_Es23)
-                t12049_md = true
-            end
-            if !t12049_md
+            else
                 throw(Match_failure("_none_", 1, -1))
             end
     return t12048_m
@@ -1044,82 +994,67 @@ end
         t12063_ar = (((t4750_g))(l12052_pa_action))(l11999_destruct_tac)
         t12064_ar = ((t4871_g))(t12063_ar)
         t12065_ar = (((t4750_g))(l11912_pa_label))(t12064_ar)
-    return (((t4777_g))(t12065_ar))((t12053_a) -> begin
+    return (((t4777_g))(t12065_ar))((t12053_a::Tuple{String, PList}) -> begin
     @nospecialize t12053_a
-            t12054_m = nothing
-            t12055_md = false
-            if !t12055_md
-                l12056_lbl = nothing
-                l12057_action = nothing
-                l12058_tac = nothing
-                if (((getfield((t12053_a), 2)) isa PCons) && ((getfield((getfield((t12053_a), 2)), :tail)) isa PNil))
-                    l12056_lbl = getfield((t12053_a), 1)
-                    l12057_action = getfield((getfield((getfield((t12053_a), 2)), :head)), 1)
-                    l12058_tac = getfield((getfield((getfield((t12053_a), 2)), :head)), 2)
-                    t12059_ar = (((t301_g))(l12058_tac))(t12046_a)
-                    t12054_m = (((l12057_action))(l12056_lbl))(t12059_ar)
-                    t12055_md = true
-                end
-            end
-            if !t12055_md
+            if (((getfield((t12053_a), 2)) isa PCons) && ((getfield((getfield((t12053_a), 2)), :tail)) isa PNil))
+                l12056_lbl = getfield((t12053_a), 1)
+                l12057_action = getfield((getfield((getfield((t12053_a), 2)), :head)), 1)
+                l12058_tac = getfield((getfield((getfield((t12053_a), 2)), :head)), 2)
+                t12059_ar = (((t301_g))(l12058_tac))(t12046_a)
+                t12054_m = (((l12057_action))(l12056_lbl))(t12059_ar)
+            elseif (true)
                 l12060_lbl = getfield((t12053_a), 1)
                 t12061_ar = ((t8681_g))(l12060_lbl)
                 t12062_ar = (((t301_g))(t12061_ar))(t12046_a)
                 t12054_m = (((t8779_g))(l12060_lbl))(t12062_ar)
-                t12055_md = true
-            end
-            if !t12055_md
+            else
                 throw(Match_failure("_none_", 1, -1))
             end
     return t12054_m
 end)
 end
-    l12074_DESTRUCT_TAC = (t12067_a) -> begin
-    @nospecialize t12067_a
+    l12074_DESTRUCT_TAC = (t12067_a::String) -> begin
         t12068_ar = (((t4788_g))("Destruct pattern"))(l11999_destruct_tac)
         t12069_ar = (((t301_g))(t12068_ar))(t4916_g)
         t12070_lv = t301_g(t12069_ar, t926_g, t12067_a)
         l12071_tac = getfield((t12070_lv), 1)
         l12072_rest = getfield((t12070_lv), 2)
         t12073_ifr = nothing
-        if (ml_eq(l12072_rest, NIL))
+        if ((l12072_rest === NIL))
             t12073_ifr = l12071_tac
         else
             t12073_ifr = ml_failwith("Garbage after destruct pattern")
         end
     return t12073_ifr
 end
-    l12082_INTRO_TAC = (t12075_a) -> begin
-    @nospecialize t12075_a
+    l12082_INTRO_TAC = (t12075_a::String) -> begin
         t12076_ar = (((t4788_g))("Introduction pattern"))(l12045_intro_tac)
         t12077_ar = (((t301_g))(t12076_ar))(t4916_g)
         t12078_lv = t301_g(t12077_ar, t926_g, t12075_a)
         l12079_tac = getfield((t12078_lv), 1)
         l12080_rest = getfield((t12078_lv), 2)
         t12081_ifr = nothing
-        if (ml_eq(l12080_rest, NIL))
+        if ((l12080_rest === NIL))
             t12081_ifr = l12079_tac
         else
             t12081_ifr = ml_failwith("Garbage after intro pattern")
         end
     return t12081_ifr
 end
-    l12089_FIX_TAC = (t12083_a) -> begin
-    @nospecialize t12083_a
+    l12089_FIX_TAC = (t12083_a::String) -> begin
         t12084_ar = (((t301_g))(l11955_fix_tac))(t4916_g)
         t12085_lv = t301_g(t12084_ar, t926_g, t12083_a)
         l12086_tac = getfield((t12085_lv), 1)
         l12087_rest = getfield((t12085_lv), 2)
         t12088_ifr = nothing
-        if (ml_eq(l12087_rest, NIL))
+        if ((l12087_rest === NIL))
             t12088_ifr = l12086_tac
         else
             t12088_ifr = ml_failwith("FIX_TAC: invalid pattern")
         end
     return t12088_ifr
 end
-    l12098_HYP_TAC = (t12090_a) -> begin
-    @nospecialize t12090_a
+    l12098_HYP_TAC = (t12090_a::String) -> begin
         return (t12091_a) -> begin
     @nospecialize t12091_a
             t12092_ar = ((l12066_hyp_tac))(t12091_a)
@@ -1128,7 +1063,7 @@ end
             l12095_tac = getfield((t12094_lv), 1)
             l12096_rest = getfield((t12094_lv), 2)
             t12097_ifr = nothing
-            if (ml_eq(l12096_rest, NIL))
+            if ((l12096_rest === NIL))
                 t12097_ifr = l12095_tac
             else
                 t12097_ifr = ml_failwith("HYP_TAC: invalid pattern")
@@ -1148,17 +1083,12 @@ const t12105_g = getfield(t11847_initres, 2)
 const t12106_g = getfield(t11847_initres, 3)
 const t12107_g = getfield(t11847_initres, 4)
 # source theorems.ml:545:0
-function t12108_g(t12109_a, t12110_a)
-    @nospecialize t12109_a
+function t12108_g(t12109_a::String, t12110_a::Term)
     @nospecialize t12110_a
     t12111_ar = ((t12104_g))(t12109_a)
     return (((t9575_g))(t12110_a))(t12111_ar)
 end
-function t12108_g(t12112_a)
-    @nospecialize t12112_a
-    return (t12113_a) -> begin
-    @nospecialize t12113_a
-        return t12108_g(t12112_a, t12113_a)
-end
+function t12108_g(t12112_a::String)
+    return Port._Bound2(t12108_g, t12112_a)
 end
 # source theorems.ml:547:0

@@ -2,82 +2,79 @@
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # source recursion.ml:18:0
 const t43467_g = let
-    l43532_prove_raw_recursive_functions_exist = (t43468_a) -> begin
-    @nospecialize t43468_a
-        return (t43469_a) -> begin
+    l43532_prove_raw_recursive_functions_exist = (t43468_a::Theorem, t43469_a::Term) -> begin
     @nospecialize t43469_a
-            l43470_rawcls = ((t2141_g))(t43469_a)
-            t43471_ar = (((t301_g))(ml_snd))(t2146_g)
-            l43472_spcls = (((t339_g))(t43471_ar))(l43470_rawcls)
-            t43473_ar = (((t301_g))(t1829_g))(t5817_g)
-            l43474_lpats = (((t339_g))(t43473_ar))(l43472_spcls)
-            t43475_ar = (((t301_g))(t777_g))(ml_fst)
-            l43476_ufns = t450_g(t43475_ar, l43474_lpats, NIL)
-            l43477_axth = ((t6839_g))(t43468_a)
-            t43478_ar = concl(l43477_axth)
-            t43479_lv = ((t2149_g))(t43478_ar)
-            l43480_exvs = getfield((t43479_lv), 1)
-            l43481_axbody = getfield((t43479_lv), 2)
-            l43482_axcls = ((t2141_g))(l43481_axbody)
-            t43483_ar = ((t441_g))(rator)
-            t43484_ar = (((t301_g))(ml_fst))(dest_const)
-            t43485_ar = (((t301_g))(t43484_ar))(t43483_ar)
-            t43486_ar = (((t301_g))(t43485_ar))(rand)
-            t43487_ar = (((t301_g))(t43486_ar))(t5817_g)
-            t43488_ar = (((t301_g))(t43487_ar))(ml_snd)
-            l43489_f = (((t301_g))(t43488_ar))(t2146_g)
-            t43492_ar = (((t339_g))((t43490_a) -> begin
+        l43470_rawcls = ((t2141_g))(t43469_a)
+        t43471_ar = (((t301_g))(ml_snd))(t2146_g)
+        l43472_spcls = (((t339_g))(t43471_ar))(l43470_rawcls)
+        t43473_ar = (((t301_g))(t1829_g))(t5817_g)
+        l43474_lpats = (((t339_g))(t43473_ar))(l43472_spcls)
+        t43475_ar = (((t301_g))(t777_g))(ml_fst)
+        l43476_ufns = t450_g(t43475_ar, l43474_lpats, NIL)
+        l43477_axth = ((t6839_g))(t43468_a)
+        t43478_ar = concl(l43477_axth)
+        t43479_lv = ((t2149_g))(t43478_ar)
+        l43480_exvs = getfield((t43479_lv), 1)
+        l43481_axbody = getfield((t43479_lv), 2)
+        l43482_axcls = ((t2141_g))(l43481_axbody)
+        t43483_ar = ((t441_g))(rator)
+        t43484_ar = (((t301_g))(ml_fst))(dest_const)
+        t43485_ar = (((t301_g))(t43484_ar))(t43483_ar)
+        t43486_ar = (((t301_g))(t43485_ar))(rand)
+        t43487_ar = (((t301_g))(t43486_ar))(t5817_g)
+        t43488_ar = (((t301_g))(t43487_ar))(ml_snd)
+        l43489_f = (((t301_g))(t43488_ar))(t2146_g)
+        t43492_ar = (((t339_g))((t43490_a::Term) -> begin
     @nospecialize t43490_a
-                t43491_tp = ((l43489_f))(t43490_a)
+            t43491_tp = ((l43489_f))(t43490_a)
     return (t43491_tp, t43490_a)
 end))(l43482_axcls)
-            l43493_findax = (((t289_g))(t816_g))(t43492_ar)
-            t43494_ar = ((t441_g))(rator)
-            t43495_ar = (((t301_g))(l43493_findax))(ml_fst)
-            t43496_ar = (((t301_g))(t43495_ar))(dest_const)
-            t43497_ar = (((t301_g))(t43496_ar))(t43494_ar)
-            t43498_ar = (((t301_g))(t43497_ar))(t325_g)
-            t43499_ar = (((t301_g))(t43498_ar))(ml_snd)
-            l43500_raxs = (((t339_g))(t43499_ar))(l43474_lpats)
-            t43501_ar = ((t441_g))(rator)
-            t43502_ar = (((t301_g))(t43501_ar))(t5817_g)
-            t43503_ar = (((t301_g))(t43502_ar))(ml_snd)
-            t43504_ar = (((t301_g))(t43503_ar))(t2146_g)
-            l43505_axfns = (((t339_g))(t43504_ar))(l43500_raxs)
-            l43510_urfns = (((t339_g))((t43506_a) -> begin
+        l43493_findax = (((t289_g))(t816_g))(t43492_ar)
+        t43494_ar = ((t441_g))(rator)
+        t43495_ar = (((t301_g))(l43493_findax))(ml_fst)
+        t43496_ar = (((t301_g))(t43495_ar))(dest_const)
+        t43497_ar = (((t301_g))(t43496_ar))(t43494_ar)
+        t43498_ar = (((t301_g))(t43497_ar))(t325_g)
+        t43499_ar = (((t301_g))(t43498_ar))(ml_snd)
+        l43500_raxs = (((t339_g))(t43499_ar))(l43474_lpats)
+        t43501_ar = ((t441_g))(rator)
+        t43502_ar = (((t301_g))(t43501_ar))(t5817_g)
+        t43503_ar = (((t301_g))(t43502_ar))(ml_snd)
+        t43504_ar = (((t301_g))(t43503_ar))(t2146_g)
+        l43505_axfns = (((t339_g))(t43504_ar))(l43500_raxs)
+        l43510_urfns = (((t339_g))((t43506_a::Term) -> begin
     @nospecialize t43506_a
-                t43507_ar = (((t339_g))(ml_fst))(l43474_lpats)
-                t43508_ar = t842_g(l43505_axfns, t43507_ar)
-                t43509_ar = t918_g(t43508_ar)
+            t43507_ar = (((t339_g))(ml_fst))(l43474_lpats)
+            t43508_ar = t842_g(l43505_axfns, t43507_ar)
+            t43509_ar = t918_g(t43508_ar)
     return t1045_g(t43506_a, t43509_ar, t43506_a)
 end))(l43480_exvs)
-            t43511_tp = ((t6506_g))(l43500_raxs)
-            t43512_ar = (l43480_exvs, t43511_tp)
-            l43513_axtm = t6932_g(t43512_ar)
-            l43514_urtm = t6932_g((l43510_urfns, t43469_a))
-            l43515_insts = ((((t7544_g))(NIL))(l43513_axtm))(l43514_urtm)
-            l43516_ixth = (((t7437_g))(l43515_insts))(l43477_axth)
-            t43517_ar = concl(l43516_ixth)
-            t43518_lv = ((t2149_g))(t43517_ar)
-            l43519_ixvs = getfield((t43518_lv), 1)
-            l43520_ixbody = getfield((t43518_lv), 2)
-            t43521_ar = t842_g(l43510_urfns, l43519_ixvs)
-            l43522_ixtm = (((t1894_g))(t43521_ar))(l43520_ixbody)
-            t43523_ar = ASSUME(l43522_ixtm)
-            l43524_ixths = ((t6609_g))(t43523_ar)
-            l43528_rixths = (((t339_g))((t43525_a) -> begin
+        t43511_tp = ((t6506_g))(l43500_raxs)
+        t43512_ar = (l43480_exvs, t43511_tp)
+        l43513_axtm = t6932_g(t43512_ar)
+        l43514_urtm = t6932_g((l43510_urfns, t43469_a))
+        l43515_insts = ((((t7544_g))(NIL))(l43513_axtm))(l43514_urtm)
+        l43516_ixth = (((t7437_g))(l43515_insts))(l43477_axth)
+        t43517_ar = concl(l43516_ixth)
+        t43518_lv = ((t2149_g))(t43517_ar)
+        l43519_ixvs = getfield((t43518_lv), 1)
+        l43520_ixbody = getfield((t43518_lv), 2)
+        t43521_ar = t842_g(l43510_urfns, l43519_ixvs)
+        l43522_ixtm = (((t1894_g))(t43521_ar))(l43520_ixbody)
+        t43523_ar = ASSUME(l43522_ixtm)
+        l43524_ixths = ((t6609_g))(t43523_ar)
+        l43528_rixths = (((t339_g))((t43525_a::Term) -> begin
     @nospecialize t43525_a
-                t43526_ar = ((ml_curried(aconv, 2)))(t43525_a)
-                t43527_ar = (((t301_g))(t43526_ar))(concl)
+            t43526_ar = ((ml_curried(aconv, 2)))(t43525_a)
+            t43527_ar = (((t301_g))(t43526_ar))(concl)
     return t684_g(t43527_ar, l43524_ixths)
 end))(l43470_rawcls)
-            t43529_ar = t476_g(t6508_g, l43528_rixths)
-            l43530_rixth = t450_g(t6974_g, l43476_ufns, t43529_ar)
-            t43531_ar = t450_g(t7028_g, l43510_urfns, l43530_rixth)
+        t43529_ar = t476_g(t6508_g, l43528_rixths)
+        l43530_rixth = t450_g(t6974_g, l43476_ufns, t43529_ar)
+        t43531_ar = t450_g(t7028_g, l43510_urfns, l43530_rixth)
     return t6468_g(l43516_ixth, t43531_ar)
 end
-end
-    l43554_canonize = (t43533_a) -> begin
+    l43554_canonize = (t43533_a::Term) -> begin
     @nospecialize t43533_a
         t43534_lv = ((t2146_g))(t43533_a)
         l43535_avs = getfield((t43534_lv), 1)
@@ -101,35 +98,32 @@ end
         t43553_ar = (((t12128_g))(l43544_vargs))(t43552_ar)
     return (((t6920_g))(l43535_avs))(t43553_ar)
 end
-    l43572_prove_canon_recursive_functions_exist = (t43555_a) -> begin
-    @nospecialize t43555_a
-        return (t43556_a) -> begin
+    l43572_prove_canon_recursive_functions_exist = (t43555_a::Theorem, t43556_a::Term) -> begin
     @nospecialize t43556_a
-            t43557_ar = ((t2141_g))(t43556_a)
-            l43558_ths = (((t339_g))(l43554_canonize))(t43557_ar)
-            t43559_ar = (((t301_g))(t325_g))(hyp)
-            t43560_ar = (((t339_g))(t43559_ar))(l43558_ths)
-            l43561_atm = ((t6506_g))(t43560_ar)
-            t43562_ar = ASSUME(l43561_atm)
-            l43563_aths = ((t6609_g))(t43562_ar)
-            t43564_ar = t384_g(t6468_g, l43563_aths, l43558_ths)
-            l43565_rth = t476_g(t6508_g, t43564_ar)
-            l43566_eth = (((l43532_prove_raw_recursive_functions_exist))(t43555_a))(l43561_atm)
-            t43567_ar = concl(l43566_eth)
-            t43568_ar = ((t2149_g))(t43567_ar)
-            l43569_evs = ml_fst(t43568_ar)
-            t43570_ar = t450_g(t6974_g, l43569_evs, l43565_rth)
-            t43571_ar = t450_g(t7028_g, l43569_evs, t43570_ar)
+        t43557_ar = ((t2141_g))(t43556_a)
+        l43558_ths = (((t339_g))(l43554_canonize))(t43557_ar)
+        t43559_ar = (((t301_g))(t325_g))(hyp)
+        t43560_ar = (((t339_g))(t43559_ar))(l43558_ths)
+        l43561_atm = ((t6506_g))(t43560_ar)
+        t43562_ar = ASSUME(l43561_atm)
+        l43563_aths = ((t6609_g))(t43562_ar)
+        t43564_ar = t384_g(t6468_g, l43563_aths, l43558_ths)
+        l43565_rth = t476_g(t6508_g, t43564_ar)
+        l43566_eth = l43532_prove_raw_recursive_functions_exist(t43555_a, l43561_atm)
+        t43567_ar = concl(l43566_eth)
+        t43568_ar = ((t2149_g))(t43567_ar)
+        l43569_evs = ml_fst(t43568_ar)
+        t43570_ar = t450_g(t6974_g, l43569_evs, l43565_rth)
+        t43571_ar = t450_g(t7028_g, l43569_evs, t43570_ar)
     return t6468_g(l43566_eth, t43571_ar)
 end
-end
-    l43610_reshuffle = (t43573_a) -> begin
+    l43610_reshuffle = (t43573_a::Term) -> begin
     @nospecialize t43573_a
-        return (t43574_a) -> begin
+        return (t43574_a::Term) -> begin
     @nospecialize t43574_a
-            return (t43575_a) -> begin
+            return (t43575_a::PList) -> begin
     @nospecialize t43575_a
-                return (t43576_a) -> begin
+                return (t43576_a::PList) -> begin
     @nospecialize t43576_a
                     t43577_ar = t653_g(is_var, t43575_a)
                     t43578_ar = ((t289_g))(ml_curried(ml_append_list, 2))
@@ -151,25 +145,13 @@ end
                         t43591_c = (((t339_g))(concl))(t43576_a)
                         t43592_ar = PCons(t43573_a, t43591_c)
                         t43593_scrut = t1742_g(t43592_ar, t43590_ar)
-                        t43594_m = nothing
-                        t43595_md = false
-                        if !t43595_md
-                            l43597_fn_ = nothing
-                            l43596_gvs = nothing
-                            if ((t43593_scrut) isa PCons)
-                                l43597_fn_ = getfield((t43593_scrut), :head)
-                                l43596_gvs = getfield((t43593_scrut), :tail)
-                                t43594_m = (l43597_fn_, l43596_gvs)
-                                t43595_md = true
-                            end
-                        end
-                        if !t43595_md
-                            if ((t43593_scrut) isa PNil)
-                                t43594_m = ml_failwith("reshuffle")
-                                t43595_md = true
-                            end
-                        end
-                        if !t43595_md
+                        if ((t43593_scrut) isa PCons)
+                            l43597_fn_ = getfield((t43593_scrut), :head)
+                            l43596_gvs = getfield((t43593_scrut), :tail)
+                            t43594_m = (l43597_fn_, l43596_gvs)
+                        elseif ((t43593_scrut) isa PNil)
+                            t43594_m = ml_failwith("reshuffle")
+                        else
                             throw(Match_failure("recursion.ml", 73, 6))
                         end
                         t43598_lv = t43594_m
@@ -191,10 +173,9 @@ end
 end
 end
 end
-    l43619_scrub_def = (t43611_a) -> begin
+    l43619_scrub_def = (t43611_a::Term) -> begin
     @nospecialize t43611_a
-        return (t43612_a) -> begin
-    @nospecialize t43612_a
+        return (t43612_a::Theorem) -> begin
             t43613_lv = dest_eq(t43611_a)
             l43614_l = getfield((t43613_lv), 1)
             l43615_r = getfield((t43613_lv), 2)
@@ -204,9 +185,8 @@ end
     return (((t6613_g))(t43618_ar))(t43616_ar)
 end
 end
-    (t43620_a) -> begin
-    @nospecialize t43620_a
-        return (t43621_a) -> begin
+    (t43620_a::Theorem) -> begin
+        return (t43621_a::Term) -> begin
     @nospecialize t43621_a
             l43622_rawcls = ((t2141_g))(t43621_a)
             t43623_ar = (((t301_g))(ml_snd))(t2146_g)
@@ -222,7 +202,7 @@ end
             l43633_tth = ((((t11246_g))(t6263_g))(PCons(t11487_g, l43632_trths)))(t43621_a)
             t43634_ar = concl(l43633_tth)
             t43635_ar = rand(t43634_ar)
-            l43636_eth = (((l43572_prove_canon_recursive_functions_exist))(t43620_a))(t43635_ar)
+            l43636_eth = l43572_prove_canon_recursive_functions_exist(t43620_a, t43635_ar)
             t43637_ar = concl(l43636_eth)
             t43638_lv = ((t2149_g))(t43637_ar)
             l43639_evs = getfield((t43638_lv), 1)
@@ -241,10 +221,9 @@ end
 # source recursion.ml:100:0
 const t43648_g = let
     l43649_the_recursive_definitions = ml_ref(NIL)
-    l43656_find_redefinition = (t43650_a) -> begin
+    l43656_find_redefinition = (t43650_a::Term) -> begin
     @nospecialize t43650_a
-        return (t43651_a) -> begin
-    @nospecialize t43651_a
+        return (t43651_a::Theorem) -> begin
             l43652_th_ = ((((t8158_g))(t282_g))(t43651_a))(t43650_a)
             t43653_ar = concl(t43651_a)
             t43654_ar = ((((t8158_g))(t282_g))(l43652_th_))(t43653_ar)
@@ -252,9 +231,8 @@ const t43648_g = let
     return l43652_th_
 end
 end
-    (t43657_a) -> begin
-    @nospecialize t43657_a
-        return (t43658_a) -> begin
+    (t43657_a::Theorem) -> begin
+        return (t43658_a::Term) -> begin
     @nospecialize t43658_a
             t43659_tryr = nothing
             try
@@ -288,7 +266,7 @@ end
                         l43678_lpats = (((t339_g))(t43677_ar))(l43676_spcls)
                         t43679_ar = (((t301_g))(t777_g))(ml_fst)
                         l43680_ufns = t450_g(t43679_ar, l43678_lpats, NIL)
-                        l43683_fvs = (((t339_g))((t43681_a) -> begin
+                        l43683_fvs = (((t339_g))((t43681_a::Term) -> begin
     @nospecialize t43681_a
                             t43682_ar = frees(t43681_a)
     return t796_g(t43682_ar, l43680_ufns)

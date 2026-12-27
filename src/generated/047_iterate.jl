@@ -276,8 +276,7 @@ const t84803_g = let
 end
 # source iterate.ml:145:0
 const t84808_g = let
-    t84813_c = t9477_g((t84809_a) -> begin
-    @nospecialize t84809_a
+    t84813_c = t9477_g((t84809_a::Theorem) -> begin
         t84810_ar = ((t9046_g))(t84809_a)
         t84811_ar = t5809_g("x - p:num")
         t84812_ar = ((t9224_g))(t84811_ar)
@@ -421,7 +420,7 @@ const t84923_g = let
     l84931_m_tm = t5809_g("m:num")
     l84932_n_tm = t5809_g("n:num")
     t84933_cell = MLRef(nothing)
-    t84933_cell[] = (t84934_a) -> begin
+    t84933_cell[] = (t84934_a::Term) -> begin
     @nospecialize t84934_a
         t84935_lv = dest_comb(t84934_a)
         l84936_nstm = getfield((t84935_lv), 1)
@@ -502,8 +501,7 @@ const t84952_g = let
     t84991_ar = PCons(t8567_g, t84990_c)
     t84992_ar = ((t11330_g))(PCons(t76116_g, PCons(t84657_g, NIL)))
     t84993_ar = t11326_g(PCons(t14008_g, NIL))
-    t84999_ar = ((t8739_g))((t84994_a) -> begin
-    @nospecialize t84994_a
+    t84999_ar = ((t8739_g))((t84994_a::Theorem) -> begin
         t84995_ar = t5809_g("~(b = a) ==> (b IN s <=> b IN (s DELETE a))")
         t84996_ar = t76249_g(t84995_ar)
         t84997_c = (((t8160_g))(t84996_ar))(t84994_a)
@@ -531,8 +529,7 @@ end)
     t85018_c = (((t8548_g))(t85017_ar))(t74756_g)
     t85019_ar = PCons(t85018_c, PCons(t8567_g, NIL))
     t85021_ar = t5809_g("!i. i IN 1..SUC n <=> i = 1 \\/ 1 < i /\\ (i - 1) IN 1..n")
-    t85022_ar = (((t9575_g))(t85021_ar))((t85020_a) -> begin
-    @nospecialize t85020_a
+    t85022_ar = (((t9575_g))(t85021_ar))((t85020_a::Theorem) -> begin
     return t11320_g(PCons(t75995_g, PCons(t76116_g, PCons(t85020_a, NIL))))
 end)
     t85023_ar = t5809_g("1 <= k ==> ~(SUC k = 1)")
@@ -944,8 +941,7 @@ const t85354_g = let
 end
 # source iterate.ml:485:0
 const t85362_g = let
-    t85366_ar = t9571_g((t85363_a) -> begin
-    @nospecialize t85363_a
+    t85366_ar = t9571_g((t85363_a::Theorem) -> begin
         t85364_c = (((t8160_g))(t85207_g))(t85363_a)
         t85365_ar = PCons(t85364_c, NIL)
     return t11320_g(t85365_ar)
@@ -1242,8 +1238,7 @@ const t85609_g = let
     t85623_ar = (((t8548_g))(t85622_ar))(t85621_ar)
     t85624_c = (((t8548_g))(t85623_ar))(t85619_ar)
     t85625_ar = PCons(t85624_c, t85618_c)
-    t85633_ar = ((t8739_g))((t85626_a) -> begin
-    @nospecialize t85626_a
+    t85633_ar = ((t8739_g))((t85626_a::Theorem) -> begin
         t85627_ar = (((t8160_g))(t85544_g))(t85626_a)
         t85628_ar = (((t301_g))(t5817_g))(rand)
         t85629_ar = (((t8158_g))(t85628_ar))(t85627_ar)
@@ -1259,8 +1254,7 @@ end)
     t85638_ar = (((t8548_g))(t85637_ar))(t85636_ar)
     t85639_c = (((t8548_g))(t85638_ar))(t85635_ar)
     t85640_ar = PCons(t85639_c, PCons(t8567_g, NIL))
-    t85648_ar = ((t8739_g))((t85641_a) -> begin
-    @nospecialize t85641_a
+    t85648_ar = ((t8739_g))((t85641_a::Theorem) -> begin
         t85642_ar = (((t8160_g))(t85318_g))(t85641_a)
         t85643_ar = (((t301_g))(t5817_g))(rand)
         t85644_ar = (((t8158_g))(t85643_ar))(t85642_ar)
@@ -1570,8 +1564,7 @@ end
 # source iterate.ml:798:0
 const t85912_g = let
     t85913_ar = ((t11397_g))(PCons(t77660_g, NIL))
-    t85921_ar = ((t8739_g))((t85914_a) -> begin
-    @nospecialize t85914_a
+    t85921_ar = ((t8739_g))((t85914_a::Theorem) -> begin
         t85915_ar = (((t8160_g))(t85858_g))(t85914_a)
         t85916_ar = (((t301_g))(t5817_g))(rand)
         t85917_ar = (((t8158_g))(t85916_ar))(t85915_ar)
@@ -1624,8 +1617,7 @@ const t85954_g = let
     t85960_c = (((t8548_g))(t85959_ar))(t85955_ar)
     t85961_c = PCons(t85960_c, NIL)
     t85962_ar = ((t76218_g))(NIL)
-    t85971_ar = ((t8739_g))((t85963_a) -> begin
-    @nospecialize t85963_a
+    t85971_ar = ((t8739_g))((t85963_a::Theorem) -> begin
         t85964_ar = t5809_g("DISJOINT {x | x IN s /\\ P x} {x | x IN s /\\ ~P x}")
         t85965_c = t76249_g(t85964_ar)
         t85966_c = PCons(t85965_c, NIL)
@@ -2148,8 +2140,7 @@ end
 const t86443_g = let
     t86444_ar = (((t8824_g))(t76218_g))(NIL)
     t86445_ar = t9360_g(t79257_g)
-    t86449_ar = t9571_g((t86446_a) -> begin
-    @nospecialize t86446_a
+    t86449_ar = t9571_g((t86446_a::Theorem) -> begin
         t86447_c = t5870_g(t86446_a)
         t86448_ar = PCons(t86447_c, NIL)
     return t11311_g(t5977_g, t86448_ar)
@@ -2570,8 +2561,7 @@ const t86831_g = let
     t86851_ar = t9477_g(t86850_ar)
     t86852_c = (((t8548_g))(t86851_ar))(t86849_ar)
     t86853_c = PCons(t86852_c, NIL)
-    t86859_c = t9477_g((t86854_a) -> begin
-    @nospecialize t86854_a
+    t86859_c = t9477_g((t86854_a::Theorem) -> begin
         t86855_ar = ((t9046_g))(t86854_a)
         t86856_c = ((t6377_g))(t84641_g)
         t86857_ar = PCons(t86856_c, NIL)
@@ -3255,8 +3245,7 @@ const t87345_g = let
 end
 # source iterate.ml:1575:0
 const t87356_g = let
-    t87360_ar = t9477_g((t87357_a) -> begin
-    @nospecialize t87357_a
+    t87360_ar = t9477_g((t87357_a::Theorem) -> begin
         t87358_c = (((t8160_g))(t87235_g))(t87357_a)
         t87359_ar = PCons(t87358_c, NIL)
     return t11320_g(t87359_ar)
@@ -3281,8 +3270,7 @@ const t87371_g = let
     t87372_ar = t11320_g(PCons(t43829_g, NIL))
     t87373_ar = ((t11397_g))(PCons(t87175_g, PCons(t77516_g, NIL)))
     t87374_ar = t9360_g(t87167_g)
-    t87378_ar = ((t8739_g))((t87375_a) -> begin
-    @nospecialize t87375_a
+    t87378_ar = ((t8739_g))((t87375_a::Theorem) -> begin
         t87376_c = (((t8160_g))(t87356_g))(t87375_a)
         t87377_ar = PCons(t87376_c, NIL)
     return t11326_g(t87377_ar)
@@ -3433,8 +3421,7 @@ const t87494_g = let
     t87507_c = t76249_g(t87506_ar)
     t87508_ar = PCons(t87507_c, t87505_c)
     t87509_ar = t11320_g(t87508_ar)
-    t87517_ar = t9477_g((t87510_a) -> begin
-    @nospecialize t87510_a
+    t87517_ar = t9477_g((t87510_a::Theorem) -> begin
         t87511_ar = t5809_g("u DIFF v :A->bool")
         t87512_ar = (((t6794_g))(t87511_ar))(t87510_a)
         t87513_ar = ((t9046_g))(t87512_ar)
@@ -3636,8 +3623,7 @@ const t87667_g = let
     t87675_ar = PCons(t87674_c, t87673_c)
     t87676_ar = ((t11397_g))(PCons(t87019_g, NIL))
     t87677_ar = t11326_g(PCons(t11517_g, NIL))
-    t87680_ar = t9477_g((t87678_a) -> begin
-    @nospecialize t87678_a
+    t87680_ar = t9477_g((t87678_a::Theorem) -> begin
         t87679_ar = ((t9046_g))(t87678_a)
     return (((t8548_g))(t9550_g))(t87679_ar)
 end)
@@ -4172,8 +4158,7 @@ const t88104_g = let
     t88110_ar = (((t9434_g))(t88109_ar))(t9517_g)
     t88111_ar = t9477_g(t88110_ar)
     t88112_ar = ((t11397_g))(PCons(t87019_g, NIL))
-    t88115_ar = t9477_g((t88113_a) -> begin
-    @nospecialize t88113_a
+    t88115_ar = t9477_g((t88113_a::Theorem) -> begin
         t88114_ar = ((t9046_g))(t88113_a)
     return (((t8548_g))(t9550_g))(t88114_ar)
 end)
@@ -4232,7 +4217,7 @@ const t88145_g = let
     l88155_m_tm = t5809_g("m:num")
     l88156_n_tm = t5809_g("n:num")
     t88157_cell = MLRef(nothing)
-    t88157_cell[] = (t88158_a) -> begin
+    t88157_cell[] = (t88158_a::Term) -> begin
     @nospecialize t88158_a
         t88159_lv = dest_comb(t88158_a)
         l88160_smn = getfield((t88159_lv), 1)
@@ -4891,8 +4876,7 @@ const t88628_g = let
 end
 # source iterate.ml:2383:0
 const t88639_g = let
-    t88643_ar = t9477_g((t88640_a) -> begin
-    @nospecialize t88640_a
+    t88643_ar = t9477_g((t88640_a::Theorem) -> begin
         t88641_c = (((t8160_g))(t88543_g))(t88640_a)
         t88642_ar = PCons(t88641_c, NIL)
     return t11320_g(t88642_ar)
@@ -4917,8 +4901,7 @@ const t88654_g = let
     t88655_ar = t11320_g(PCons(t64474_g, NIL))
     t88656_ar = ((t11397_g))(PCons(t88424_g, PCons(t77516_g, NIL)))
     t88657_ar = t9360_g(t88399_g)
-    t88661_ar = ((t8739_g))((t88658_a) -> begin
-    @nospecialize t88658_a
+    t88661_ar = ((t8739_g))((t88658_a::Theorem) -> begin
         t88659_c = (((t8160_g))(t88639_g))(t88658_a)
         t88660_ar = PCons(t88659_c, NIL)
     return t11326_g(t88660_ar)
@@ -5090,8 +5073,7 @@ const t88788_g = let
     t88808_c = t76249_g(t88807_ar)
     t88809_ar = PCons(t88808_c, t88806_c)
     t88810_ar = t11320_g(t88809_ar)
-    t88818_ar = t9477_g((t88811_a) -> begin
-    @nospecialize t88811_a
+    t88818_ar = t9477_g((t88811_a::Theorem) -> begin
         t88812_ar = t5809_g("u DIFF v :A->bool")
         t88813_ar = (((t6794_g))(t88812_ar))(t88811_a)
         t88814_ar = ((t9046_g))(t88813_ar)
@@ -5257,8 +5239,7 @@ const t88935_g = let
     t88943_ar = PCons(t88942_c, t88941_c)
     t88944_ar = ((t11397_g))(PCons(t88224_g, NIL))
     t88945_ar = t11326_g(PCons(t11517_g, NIL))
-    t88948_ar = t9477_g((t88946_a) -> begin
-    @nospecialize t88946_a
+    t88948_ar = t9477_g((t88946_a::Theorem) -> begin
         t88947_ar = ((t9046_g))(t88946_a)
     return (((t8548_g))(t9550_g))(t88947_ar)
 end)
@@ -5850,7 +5831,7 @@ const t89397_g = let
     l89407_m_tm = t5809_g("m:num")
     l89408_n_tm = t5809_g("n:num")
     t89409_cell = MLRef(nothing)
-    t89409_cell[] = (t89410_a) -> begin
+    t89409_cell[] = (t89410_a::Term) -> begin
     @nospecialize t89410_a
         t89411_lv = dest_comb(t89410_a)
         l89412_smn = getfield((t89411_lv), 1)
@@ -6088,8 +6069,7 @@ const t89583_g = let
     t89606_c = t76249_g(t89605_ar)
     t89607_ar = PCons(t89606_c, NIL)
     t89608_ar = t11320_g(t89607_ar)
-    t89610_ar = t9477_g((t89609_a) -> begin
-    @nospecialize t89609_a
+    t89610_ar = t9477_g((t89609_a::Theorem) -> begin
     return t11320_g(PCons(t89609_a, PCons(t64429_g, PCons(t64392_g, NIL))))
 end)
     t89611_ar = t5809_g("1 <= SUC n")
@@ -6611,8 +6591,7 @@ const t90055_g = let
     t90073_ar = t11326_g(t90072_ar)
     t90074_ar = t11320_g(PCons(t89782_g, NIL))
     t90076_ar = t5809_g("!p. polynomial_function p ==> (FINITE {x | p x = &0} <=> ~(!x. p x = &0))")
-    t90077_ar = (((t9575_g))(t90076_ar))((t90075_a) -> begin
-    @nospecialize t90075_a
+    t90077_ar = (((t9575_g))(t90076_ar))((t90075_a::Theorem) -> begin
     return t11388_g(PCons(t90075_a, PCons(t89901_g, PCons(t89784_g, NIL))))
 end)
     t90078_c = ((t6377_g))(t64392_g)

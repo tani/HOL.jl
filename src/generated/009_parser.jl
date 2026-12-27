@@ -7,12 +7,12 @@ ml_tag(::_E22) = 1000001
 ml_fields(::_E22) = ()
 ml_exn_name(::_E22) = "Noparse"
 mutable struct _C24
-    f1;
+    f1::String;
 end
 ml_tag(::_C24) = 1000000
 ml_fields(x::_C24) = (x.f1)
 mutable struct _C25
-    f1;
+    f1::String;
 end
 ml_tag(::_C25) = 1000001
 ml_fields(x::_C25) = (x.f1)
@@ -45,13 +45,7 @@ function t4740_g(t4741_a, t4742_a, t4743_a)
 end
 function t4740_g(t4747_a)
     @nospecialize t4747_a
-    return (t4748_a) -> begin
-    @nospecialize t4748_a
-        return (t4749_a) -> begin
-    @nospecialize t4749_a
-        return t4740_g(t4747_a, t4748_a, t4749_a)
-end
-end
+    return Port._Bound3(t4740_g, t4747_a)
 end
 # source parser.ml:29:0
 function t4750_g(t4751_a, t4752_a, t4753_a)
@@ -68,13 +62,7 @@ function t4750_g(t4751_a, t4752_a, t4753_a)
 end
 function t4750_g(t4760_a)
     @nospecialize t4760_a
-    return (t4761_a) -> begin
-    @nospecialize t4761_a
-        return (t4762_a) -> begin
-    @nospecialize t4762_a
-        return t4750_g(t4760_a, t4761_a, t4762_a)
-end
-end
+    return Port._Bound3(t4750_g, t4760_a)
 end
 # source parser.ml:34:0
 function t4763_g(t4764_a, t4765_a)
@@ -104,10 +92,7 @@ function t4763_g(t4764_a, t4765_a)
 end
 function t4763_g(t4775_a)
     @nospecialize t4775_a
-    return (t4776_a) -> begin
-    @nospecialize t4776_a
-        return t4763_g(t4775_a, t4776_a)
-end
+    return Port._Bound2(t4763_g, t4775_a)
 end
 # source parser.ml:40:0
 function t4777_g(t4778_a, t4779_a, t4780_a)
@@ -122,17 +107,10 @@ function t4777_g(t4778_a, t4779_a, t4780_a)
 end
 function t4777_g(t4785_a)
     @nospecialize t4785_a
-    return (t4786_a) -> begin
-    @nospecialize t4786_a
-        return (t4787_a) -> begin
-    @nospecialize t4787_a
-        return t4777_g(t4785_a, t4786_a, t4787_a)
-end
-end
+    return Port._Bound3(t4777_g, t4785_a)
 end
 # source parser.ml:44:0
-function t4788_g(t4789_a, t4790_a, t4791_a)
-    @nospecialize t4789_a
+function t4788_g(t4789_a::String, t4790_a, t4791_a)
     @nospecialize t4790_a
     @nospecialize t4791_a
     t4792_tryr = nothing
@@ -152,27 +130,19 @@ function t4788_g(t4789_a, t4790_a, t4791_a)
     end
     return t4792_tryr
 end
-function t4788_g(t4796_a)
-    @nospecialize t4796_a
-    return (t4797_a) -> begin
-    @nospecialize t4797_a
-        return (t4798_a) -> begin
-    @nospecialize t4798_a
-        return t4788_g(t4796_a, t4797_a, t4798_a)
-end
-end
+function t4788_g(t4796_a::String)
+    return Port._Bound3(t4788_g, t4796_a)
 end
 # source parser.ml:48:0
-function t4799_g(t4800_a, t4801_a, t4802_a)
+function t4799_g(t4800_a, t4801_a, t4802_a::String)
     @nospecialize t4800_a
     @nospecialize t4801_a
-    @nospecialize t4802_a
     t4806_ar = (((t4788_g))(t4802_a))(t4800_a)
     t4807_ar = (((t4750_g))(t4801_a))(t4806_ar)
     t4808_ar = (((t4777_g))(t4807_ar))(ml_snd)
     t4809_ar = ((t4763_g))(t4808_ar)
     t4810_ar = (((t4750_g))(t4800_a))(t4809_ar)
-    return (((t4777_g))(t4810_ar))((t4803_a) -> begin
+    return (((t4777_g))(t4810_ar))((t4803_a::Tuple{Any, PList}) -> begin
     @nospecialize t4803_a
         l4804_h = getfield((t4803_a), 1)
         l4805_t = getfield((t4803_a), 2)
@@ -181,13 +151,7 @@ end)
 end
 function t4799_g(t4811_a)
     @nospecialize t4811_a
-    return (t4812_a) -> begin
-    @nospecialize t4812_a
-        return (t4813_a) -> begin
-    @nospecialize t4813_a
-        return t4799_g(t4811_a, t4812_a, t4813_a)
-end
-end
+    return Port._Bound3(t4799_g, t4811_a)
 end
 # source parser.ml:51:0
 function t4814_g(t4815_a)
@@ -195,34 +159,26 @@ function t4814_g(t4815_a)
     return (NIL, t4815_a)
 end
 # source parser.ml:53:0
-function t4816_g(t4817_a, t4818_a, t4819_a)
+function t4816_g(t4817_a, t4818_a, t4819_a::String)
     @nospecialize t4817_a
     @nospecialize t4818_a
-    @nospecialize t4819_a
     t4820_ar = t4799_g(t4817_a, t4818_a, t4819_a)
     return (((t4740_g))(t4820_ar))(t4814_g)
 end
 function t4816_g(t4821_a)
     @nospecialize t4821_a
-    return (t4822_a) -> begin
-    @nospecialize t4822_a
-        return (t4823_a) -> begin
-    @nospecialize t4823_a
-        return t4816_g(t4821_a, t4822_a, t4823_a)
-end
-end
+    return Port._Bound3(t4816_g, t4821_a)
 end
 # source parser.ml:56:0
-function t4824_g(t4825_a, t4826_a, t4827_a, t4828_a)
+function t4824_g(t4825_a, t4826_a, t4827_a, t4828_a::String)
     @nospecialize t4825_a
     @nospecialize t4826_a
     @nospecialize t4827_a
-    @nospecialize t4828_a
     t4840_ar = (((t4788_g))(t4828_a))(t4825_a)
     t4841_ar = (((t4750_g))(t4826_a))(t4840_ar)
     t4842_ar = ((t4763_g))(t4841_ar)
     t4843_ar = (((t4750_g))(t4825_a))(t4842_ar)
-    return (((t4777_g))(t4843_ar))((t4829_a) -> begin
+    return (((t4777_g))(t4843_ar))((t4829_a::Tuple{Any, PList}) -> begin
     @nospecialize t4829_a
         l4830_x = getfield((t4829_a), 1)
         l4831_opxs = getfield((t4829_a), 2)
@@ -249,29 +205,27 @@ function t4824_g(t4844_a)
     @nospecialize t4845_a
         return (t4846_a) -> begin
     @nospecialize t4846_a
-        return (t4847_a) -> begin
-    @nospecialize t4847_a
+        return (t4847_a::String) -> begin
         return t4824_g(t4844_a, t4845_a, t4846_a, t4847_a)
 end
 end
 end
 end
 # source parser.ml:61:0
-function t4848_g(t4849_a, t4850_a, t4851_a, t4852_a)
+function t4848_g(t4849_a, t4850_a, t4851_a, t4852_a::String)
     @nospecialize t4849_a
     @nospecialize t4850_a
     @nospecialize t4851_a
-    @nospecialize t4852_a
     t4863_ar = (((t4788_g))(t4852_a))(t4849_a)
     t4864_ar = (((t4750_g))(t4850_a))(t4863_ar)
     t4865_ar = ((t4763_g))(t4864_ar)
     t4866_ar = (((t4750_g))(t4849_a))(t4865_ar)
-    return (((t4777_g))(t4866_ar))((t4853_a) -> begin
+    return (((t4777_g))(t4866_ar))((t4853_a::Tuple{Any, PList}) -> begin
     @nospecialize t4853_a
         l4854_x = getfield((t4853_a), 1)
         l4855_opxs = getfield((t4853_a), 2)
         t4856_ifr = nothing
-        if (ml_eq(l4855_opxs, NIL))
+        if ((l4855_opxs === NIL))
             t4856_ifr = l4854_x
         else
             t4857_lv = t855_g(l4855_opxs)
@@ -291,8 +245,7 @@ function t4848_g(t4867_a)
     @nospecialize t4868_a
         return (t4869_a) -> begin
     @nospecialize t4869_a
-        return (t4870_a) -> begin
-    @nospecialize t4870_a
+        return (t4870_a::String) -> begin
         return t4848_g(t4867_a, t4868_a, t4869_a, t4870_a)
 end
 end
@@ -323,50 +276,32 @@ function t4871_g(t4872_a, t4873_a)
 end
 function t4871_g(t4880_a)
     @nospecialize t4880_a
-    return (t4881_a) -> begin
-    @nospecialize t4881_a
-        return t4871_g(t4880_a, t4881_a)
-end
+    return Port._Bound2(t4871_g, t4880_a)
 end
 # source parser.ml:71:0
-function t4882_g(t4883_a, t4884_a)
+function t4882_g(t4883_a, t4884_a::PList)
     @nospecialize t4883_a
     @nospecialize t4884_a
-    t4885_m = nothing
-    t4886_md = false
-    if !t4886_md
-        if ((t4884_a) isa PNil)
-            t4885_m = ml_raise(_Es23)
-            t4886_md = true
+    if ((t4884_a) isa PNil)
+        t4885_m = ml_raise(_Es23)
+    elseif ((t4884_a) isa PCons)
+        l4888_h = getfield((t4884_a), :head)
+        l4887_t = getfield((t4884_a), :tail)
+        t4889_ifr = nothing
+        if (((t4883_a))(l4888_h))
+            t4889_ifr = (l4888_h, l4887_t)
+        else
+            t4889_ifr = ml_raise(_Es23)
         end
-    end
-    if !t4886_md
-        l4888_h = nothing
-        l4887_t = nothing
-        if ((t4884_a) isa PCons)
-            l4888_h = getfield((t4884_a), :head)
-            l4887_t = getfield((t4884_a), :tail)
-            t4889_ifr = nothing
-            if (((t4883_a))(l4888_h))
-                t4889_ifr = (l4888_h, l4887_t)
-            else
-                t4889_ifr = ml_raise(_Es23)
-            end
-            t4885_m = t4889_ifr
-            t4886_md = true
-        end
-    end
-    if !t4886_md
+        t4885_m = t4889_ifr
+    else
         throw(Match_failure("_none_", 1, -1))
     end
     return t4885_m
 end
 function t4882_g(t4890_a)
     @nospecialize t4890_a
-    return (t4891_a) -> begin
-    @nospecialize t4891_a
-        return t4882_g(t4890_a, t4891_a)
-end
+    return Port._Bound2(t4882_g, t4890_a)
 end
 # source parser.ml:76:0
 function t4892_g(t4893_a)
@@ -377,8 +312,7 @@ function t4892_g(t4893_a)
 end)
 end
 # source parser.ml:78:0
-function t4895_g(t4896_a, t4897_a, t4898_a)
-    @nospecialize t4896_a
+function t4895_g(t4896_a::Int, t4897_a, t4898_a)
     @nospecialize t4897_a
     @nospecialize t4898_a
     t4899_ifr = nothing
@@ -388,7 +322,7 @@ function t4895_g(t4896_a, t4897_a, t4898_a)
         t4903_ar = ml_isub(t4896_a, 1)
         t4904_ar = (((t4895_g))(t4903_ar))(t4897_a)
         t4905_ar = (((t4750_g))(t4897_a))(t4904_ar)
-        t4899_ifr = (((t4777_g))(t4905_ar))((t4900_a) -> begin
+        t4899_ifr = (((t4777_g))(t4905_ar))((t4900_a::Tuple{Any, PList}) -> begin
     @nospecialize t4900_a
             l4901_h = getfield((t4900_a), 1)
             l4902_t = getfield((t4900_a), 2)
@@ -398,21 +332,14 @@ end)
     t4906_fn = t4899_ifr
     return ((t4906_fn))(t4898_a)
 end
-function t4895_g(t4907_a)
-    @nospecialize t4907_a
-    return (t4908_a) -> begin
-    @nospecialize t4908_a
-        return (t4909_a) -> begin
-    @nospecialize t4909_a
-        return t4895_g(t4907_a, t4908_a, t4909_a)
-end
-end
+function t4895_g(t4907_a::Int)
+    return Port._Bound3(t4895_g, t4907_a)
 end
 # source parser.ml:82:0
-function t4910_g(t4911_a)
+function t4910_g(t4911_a::PList)
     @nospecialize t4911_a
     t4912_ifr = nothing
-    if (ml_eq(t4911_a, NIL))
+    if ((t4911_a === NIL))
         t4912_ifr = (0, t4911_a)
     else
         t4912_ifr = ml_failwith("Unparsed input")
@@ -431,7 +358,7 @@ const t4915_g = let
 end
 # source parser.ml:102:0
 const t4916_g = let
-    l4920_collect = (t4917_a) -> begin
+    l4920_collect = (t4917_a::Tuple{String, PList}) -> begin
     @nospecialize t4917_a
         l4918_h = getfield((t4917_a), 1)
         l4919_t = getfield((t4917_a), 2)
@@ -439,30 +366,20 @@ const t4916_g = let
 end
     l4928_reserve = (t4921_a) -> begin
     @nospecialize t4921_a
-        t4922_m = nothing
-        t4923_md = false
-        if !t4923_md
-            l4925_tok = nothing
-            l4924_n = nothing
-            if ((t4921_a) isa _C24)
-                l4925_tok = t4921_a
-                l4924_n = getfield((t4921_a), :f1)
-                t4926_ifr = nothing
-                if (((t2819_g))(l4924_n))
-                    t4926_ifr = _C25(l4924_n)
-                else
-                    t4926_ifr = l4925_tok
-                end
-                t4922_m = t4926_ifr
-                t4923_md = true
+        if ((t4921_a) isa _C24)
+            l4925_tok = t4921_a
+            l4924_n = getfield((t4921_a), :f1)
+            t4926_ifr = nothing
+            if (((t2819_g))(l4924_n))
+                t4926_ifr = _C25(l4924_n)
+            else
+                t4926_ifr = l4925_tok
             end
-        end
-        if !t4923_md
+            t4922_m = t4926_ifr
+        elseif (true)
             l4927_t = t4921_a
             t4922_m = l4927_t
-            t4923_md = true
-        end
-        if !t4923_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t4922_m
@@ -489,7 +406,7 @@ end
     l4946_ident = (((t4777_g))(t4945_ar))(l4920_collect)
     t4947_ar = ((t4882_g))(t2795_g)
     l4948_septok = ((l4932_stringof))(t4947_ar)
-    l4978_escapecode = (t4949_a) -> begin
+    l4978_escapecode = (t4949_a::PList) -> begin
     @nospecialize t4949_a
         t4950_scrut = t4949_a
         t4951_m = nothing
@@ -608,8 +525,7 @@ end
     t4979_ar = t4892_g("\\")
     t4980_ar = (((t4750_g))(t4979_ar))(l4978_escapecode)
     t4981_ar = (((t4777_g))(t4980_ar))(ml_snd)
-    t4985_ar = ((t4882_g))((t4982_a) -> begin
-    @nospecialize t4982_a
+    t4985_ar = ((t4882_g))((t4982_a::String) -> begin
         t4983_bl = ml_neq(t4982_a, "\\")
         t4984_br = false
         if t4983_bl
@@ -623,7 +539,7 @@ end)
     t4993_ar = t4892_g("\"")
     t4994_ar = (((t4750_g))(t4993_ar))(t4992_ar)
     t4995_ar = (((t4750_g))(t4994_ar))(t4991_ar)
-    l4996_string = (((t4777_g))(t4995_ar))((t4987_a) -> begin
+    l4996_string = (((t4777_g))(t4995_ar))((t4987_a::Tuple{Tuple{String, PList}, String}) -> begin
     @nospecialize t4987_a
         l4988_s = getfield((getfield((t4987_a), 1)), 2)
         t4989_ar = t924_g(l4988_s)
@@ -634,8 +550,7 @@ end)
     t4999_ar = (((t4740_g))(l4996_string))(t4998_ar)
     t5000_ar = (((t4740_g))(t4999_ar))(l4948_septok)
     t5001_ar = (((t4740_g))(t5000_ar))(l4946_ident)
-    l5002_rawtoken = (((t4777_g))(t5001_ar))((t4997_a) -> begin
-    @nospecialize t4997_a
+    l5002_rawtoken = (((t4777_g))(t5001_ar))((t4997_a::String) -> begin
     return _C24(t4997_a)
 end)
     t5003_ar = (((t301_g))(l4928_reserve))(ml_snd)
@@ -644,7 +559,7 @@ end)
     t5006_ar = (((t4750_g))(t5005_ar))(l5002_rawtoken)
     l5007_simptoken = (((t4777_g))(t5006_ar))(t5003_ar)
     t5008_cell = MLRef(nothing)
-    t5008_cell[] = (t5009_a) -> begin
+    t5008_cell[] = (t5009_a::PList) -> begin
     @nospecialize t5009_a
         t5010_tryr = nothing
         try
@@ -654,9 +569,9 @@ end)
             t5015_ar = ml_deref(t4915_g)
             t5016_ifr = nothing
             if (ml_eq(l5013_t, t5015_ar))
-                t5023_ar = ((t4763_g))((t5017_a) -> begin
+                t5023_ar = ((t4763_g))((t5017_a::PList) -> begin
     @nospecialize t5017_a
-                    t5018_bl = ml_neq(t5017_a, NIL)
+                    t5018_bl = (t5017_a !== NIL)
                     t5019_br = false
                     if t5018_bl
                         t5020_ar = t325_g(t5017_a)
@@ -741,8 +656,7 @@ end
         end
     return t5049_ifr
 end
-    l5055_btyop = (t5051_a) -> begin
-    @nospecialize t5051_a
+    l5055_btyop = (t5051_a::String) -> begin
         return (t5052_a) -> begin
     @nospecialize t5052_a
             return (t5053_a) -> begin
@@ -754,155 +668,120 @@ end
 end
 end
 end
-    l5062_mk_apptype = (t5056_a) -> begin
+    l5062_mk_apptype = (t5056_a::Tuple{PList, PList}) -> begin
     @nospecialize t5056_a
-        t5057_m = nothing
-        t5058_md = false
-        if !t5058_md
-            l5059_s = nothing
-            if ((((getfield((t5056_a), 1)) isa PCons) && ((getfield((getfield((t5056_a), 1)), :tail)) isa PNil)) && ((getfield((t5056_a), 2)) isa PNil))
-                l5059_s = getfield((getfield((t5056_a), 1)), :head)
-                t5057_m = l5059_s
-                t5058_md = true
-            end
-        end
-        if !t5058_md
-            l5060_tys = nothing
-            l5061_c = nothing
-            if (((getfield((t5056_a), 2)) isa PCons) && ((getfield((getfield((t5056_a), 2)), :tail)) isa PNil))
-                l5060_tys = getfield((t5056_a), 1)
-                l5061_c = getfield((getfield((t5056_a), 2)), :head)
-                t5057_m = _C15(l5061_c, l5060_tys)
-                t5058_md = true
-            end
-        end
-        if !t5058_md
+        if ((((getfield((t5056_a), 1)) isa PCons) && ((getfield((getfield((t5056_a), 1)), :tail)) isa PNil)) && ((getfield((t5056_a), 2)) isa PNil))
+            l5059_s = getfield((getfield((t5056_a), 1)), :head)
+            t5057_m = l5059_s
+        elseif (((getfield((t5056_a), 2)) isa PCons) && ((getfield((getfield((t5056_a), 2)), :tail)) isa PNil))
+            l5060_tys = getfield((t5056_a), 1)
+            l5061_c = getfield((getfield((t5056_a), 2)), :head)
+            t5057_m = _C15(l5061_c, l5060_tys)
+        elseif (true)
             t5057_m = ml_failwith("Bad type construction")
-            t5058_md = true
-        end
-        if !t5058_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5057_m
 end
-    l5084_type_atom = (t5063_a) -> begin
+    l5084_type_atom = (t5063_a::PList) -> begin
     @nospecialize t5063_a
         t5064_scrut = t5063_a
-        t5065_m = nothing
-        t5066_md = false
-        if !t5066_md
-            l5068_s = nothing
-            l5067_rest = nothing
-            if (((t5064_scrut) isa PCons) && ((getfield((t5064_scrut), :head)) isa _C24))
-                l5068_s = getfield((getfield((t5064_scrut), :head)), :f1)
-                l5067_rest = getfield((t5064_scrut), :tail)
-                t5069_tryr = nothing
-                try
-                    t5071_ar = ((t4178_g))(nothing)
-                    t5072_ar = t816_g(l5068_s, t5071_ar)
-                    t5069_tryr = t4200_g(t5072_ar)
-                catch t5073_exn
-                    if !(t5073_exn isa MLException); rethrow(); end
-                    t5070_tryd = false
-                    if !t5070_tryd
-                        if ((t5073_exn) isa HolError)
-                            t5074_tryr = nothing
-                            try
-                                t5076_ar = ((t1609_g))(l5068_s)
-                                t5074_tryr = ((l5050_mk_prefinty))(t5076_ar)
-                            catch t5077_exn
-                                if !(t5077_exn isa MLException); rethrow(); end
-                                t5075_tryd = false
-                                if !t5075_tryd
-                                    if ((t5077_exn) isa HolError)
-                                        t5078_tryr = nothing
-                                        try
-                                            t5080_ar = get_type_arity(l5068_s)
-                                            t5078_tryr = ml_eq(t5080_ar, 0)
-                                        catch t5081_exn
-                                            if !(t5081_exn isa MLException); rethrow(); end
-                                            t5079_tryd = false
-                                            if !t5079_tryd
-                                                if ((t5081_exn) isa HolError)
-                                                    t5078_tryr = false
-                                                    t5079_tryd = true
-                                                end
+        if (((t5064_scrut) isa PCons) && ((getfield((t5064_scrut), :head)) isa _C24))
+            l5068_s = getfield((getfield((t5064_scrut), :head)), :f1)
+            l5067_rest = getfield((t5064_scrut), :tail)
+            t5069_tryr = nothing
+            try
+                t5071_ar = ((t4178_g))(nothing)
+                t5072_ar = t816_g(l5068_s, t5071_ar)
+                t5069_tryr = t4200_g(t5072_ar)
+            catch t5073_exn
+                if !(t5073_exn isa MLException); rethrow(); end
+                t5070_tryd = false
+                if !t5070_tryd
+                    if ((t5073_exn) isa HolError)
+                        t5074_tryr = nothing
+                        try
+                            t5076_ar = ((t1609_g))(l5068_s)
+                            t5074_tryr = ((l5050_mk_prefinty))(t5076_ar)
+                        catch t5077_exn
+                            if !(t5077_exn isa MLException); rethrow(); end
+                            t5075_tryd = false
+                            if !t5075_tryd
+                                if ((t5077_exn) isa HolError)
+                                    t5078_tryr = nothing
+                                    try
+                                        t5080_ar = get_type_arity(l5068_s)
+                                        t5078_tryr = (t5080_ar === 0)
+                                    catch t5081_exn
+                                        if !(t5081_exn isa MLException); rethrow(); end
+                                        t5079_tryd = false
+                                        if !t5079_tryd
+                                            if ((t5081_exn) isa HolError)
+                                                t5078_tryr = false
+                                                t5079_tryd = true
                                             end
-                                            if !t5079_tryd; rethrow(); end
                                         end
-                                        t5082_ifr = nothing
-                                        if (t5078_tryr)
-                                            t5082_ifr = _C15(l5068_s, NIL)
-                                        else
-                                            t5082_ifr = _C14(l5068_s)
-                                        end
-                                        t5074_tryr = t5082_ifr
-                                        t5075_tryd = true
+                                        if !t5079_tryd; rethrow(); end
                                     end
+                                    t5082_ifr = nothing
+                                    if (t5078_tryr)
+                                        t5082_ifr = _C15(l5068_s, NIL)
+                                    else
+                                        t5082_ifr = _C14(l5068_s)
+                                    end
+                                    t5074_tryr = t5082_ifr
+                                    t5075_tryd = true
                                 end
-                                if !t5075_tryd; rethrow(); end
                             end
-                            t5069_tryr = t5074_tryr
-                            t5070_tryd = true
+                            if !t5075_tryd; rethrow(); end
                         end
+                        t5069_tryr = t5074_tryr
+                        t5070_tryd = true
                     end
-                    if !t5070_tryd; rethrow(); end
                 end
-                t5083_tp = t5069_tryr
-                t5065_m = (t5083_tp, l5067_rest)
-                t5066_md = true
+                if !t5070_tryd; rethrow(); end
             end
-        end
-        if !t5066_md
+            t5083_tp = t5069_tryr
+            t5065_m = (t5083_tp, l5067_rest)
+        elseif (true)
             t5065_m = ml_raise(_Es23)
-            t5066_md = true
-        end
-        if !t5066_md
+        else
             throw(Match_failure("parser.ml", 197, 4))
         end
     return t5065_m
 end
-    l5096_type_constructor = (t5085_a) -> begin
+    l5096_type_constructor = (t5085_a::PList) -> begin
     @nospecialize t5085_a
         t5086_scrut = t5085_a
-        t5087_m = nothing
-        t5088_md = false
-        if !t5088_md
-            l5090_s = nothing
-            l5089_rest = nothing
-            if (((t5086_scrut) isa PCons) && ((getfield((t5086_scrut), :head)) isa _C24))
-                l5090_s = getfield((getfield((t5086_scrut), :head)), :f1)
-                l5089_rest = getfield((t5086_scrut), :tail)
-                t5091_tryr = nothing
-                try
-                    t5093_ar = get_type_arity(l5090_s)
-                    t5091_tryr = ml_gt(t5093_ar, 0)
-                catch t5094_exn
-                    if !(t5094_exn isa MLException); rethrow(); end
-                    t5092_tryd = false
-                    if !t5092_tryd
-                        if ((t5094_exn) isa HolError)
-                            t5091_tryr = false
-                            t5092_tryd = true
-                        end
+        if (((t5086_scrut) isa PCons) && ((getfield((t5086_scrut), :head)) isa _C24))
+            l5090_s = getfield((getfield((t5086_scrut), :head)), :f1)
+            l5089_rest = getfield((t5086_scrut), :tail)
+            t5091_tryr = nothing
+            try
+                t5093_ar = get_type_arity(l5090_s)
+                t5091_tryr = ml_gt(t5093_ar, 0)
+            catch t5094_exn
+                if !(t5094_exn isa MLException); rethrow(); end
+                t5092_tryd = false
+                if !t5092_tryd
+                    if ((t5094_exn) isa HolError)
+                        t5091_tryr = false
+                        t5092_tryd = true
                     end
-                    if !t5092_tryd; rethrow(); end
                 end
-                t5095_ifr = nothing
-                if (t5091_tryr)
-                    t5095_ifr = (l5090_s, l5089_rest)
-                else
-                    t5095_ifr = ml_raise(_Es23)
-                end
-                t5087_m = t5095_ifr
-                t5088_md = true
+                if !t5092_tryd; rethrow(); end
             end
-        end
-        if !t5088_md
+            t5095_ifr = nothing
+            if (t5091_tryr)
+                t5095_ifr = (l5090_s, l5089_rest)
+            else
+                t5095_ifr = ml_raise(_Es23)
+            end
+            t5087_m = t5095_ifr
+        elseif (true)
             t5087_m = ml_raise(_Es23)
-            t5088_md = true
-        end
-        if !t5088_md
+        else
             throw(Match_failure("parser.ml", 205, 4))
         end
     return t5087_m
@@ -914,41 +793,40 @@ end
     t5101_cell = MLRef(nothing)
     t5102_cell = MLRef(nothing)
     t5103_cell = MLRef(nothing)
-    t5097_cell[] = (t5104_a) -> begin
+    t5097_cell[] = (t5104_a::PList) -> begin
     @nospecialize t5104_a
         t5105_ar = ((l5055_btyop))("fun")
         t5106_ar = t4892_g(_C25("->"))
     return ((((((t4848_g))(t5098_cell[]))(t5106_ar))(t5105_ar))("proper use of type operator (->)"))(t5104_a)
 end
-    t5098_cell[] = (t5107_a) -> begin
+    t5098_cell[] = (t5107_a::PList) -> begin
     @nospecialize t5107_a
         t5108_ar = ((l5055_btyop))("sum")
         t5109_ar = t4892_g(_C24("+"))
     return ((((((t4848_g))(t5099_cell[]))(t5109_ar))(t5108_ar))("proper use of type operator (+)"))(t5107_a)
 end
-    t5099_cell[] = (t5110_a) -> begin
+    t5099_cell[] = (t5110_a::PList) -> begin
     @nospecialize t5110_a
         t5111_ar = ((l5055_btyop))("prod")
         t5112_ar = t4892_g(_C24("#"))
     return ((((((t4848_g))(t5100_cell[]))(t5112_ar))(t5111_ar))("proper use of type operator (#)"))(t5110_a)
 end
-    t5100_cell[] = (t5113_a) -> begin
+    t5100_cell[] = (t5113_a::PList) -> begin
     @nospecialize t5113_a
         t5114_ar = ((l5055_btyop))("cart")
         t5115_ar = t4892_g(_C24("^"))
     return ((((((t4824_g))(t5101_cell[]))(t5115_ar))(t5114_ar))("proper use of type operator (^)"))(t5113_a)
 end
-    t5101_cell[] = (t5116_a) -> begin
+    t5101_cell[] = (t5116_a::PList) -> begin
     @nospecialize t5116_a
-        t5118_ar = (((t4777_g))(l5096_type_constructor))((t5117_a) -> begin
-    @nospecialize t5117_a
+        t5118_ar = (((t4777_g))(l5096_type_constructor))((t5117_a::String) -> begin
     return PCons(t5117_a, NIL)
 end)
         t5119_ar = (((t4740_g))(t5118_ar))(t4814_g)
         t5120_ar = (((t4750_g))(t5102_cell[]))(t5119_ar)
     return t4777_g(t5120_ar, l5062_mk_apptype, t5116_a)
 end
-    t5102_cell[] = (t5121_a) -> begin
+    t5102_cell[] = (t5121_a::PList) -> begin
     @nospecialize t5121_a
         t5123_ar = (((t4777_g))(l5084_type_atom))((t5122_a) -> begin
     @nospecialize t5122_a
@@ -962,7 +840,7 @@ end)
         t5129_ar = (((t4777_g))(t5128_ar))(t5124_ar)
     return t4740_g(t5129_ar, t5123_ar, t5121_a)
 end
-    t5103_cell[] = (t5130_a) -> begin
+    t5103_cell[] = (t5130_a::PList) -> begin
     @nospecialize t5130_a
         t5131_ar = t4892_g(_C24(","))
     return (((((t4799_g))(t5097_cell[]))(t5131_ar))("comma separated list for type constructor"))(t5130_a)
@@ -972,47 +850,44 @@ end
 # source parser.ml:226:0
 const t5132_initres = let
     t5133_cell = MLRef(nothing)
-    t5133_cell[] = (t5134_a) -> begin
+    t5133_cell[] = (t5134_a::PList, t5135_a) -> begin
     @nospecialize t5134_a
-        return (t5135_a) -> begin
     @nospecialize t5135_a
-            t5136_ifr = nothing
-            if (ml_eq(t5134_a, NIL))
-                t5136_ifr = ml_raise(_Es23)
-            else
-                t5137_tryr = nothing
-                try
-                    t5139_ar = t325_g(t5134_a)
-                    t5137_tryr = (((ml_snd))(t5139_ar))(t5135_a)
-                catch t5140_exn
-                    if !(t5140_exn isa MLException); rethrow(); end
-                    t5138_tryd = false
-                    if !t5138_tryd
-                        if ((t5140_exn) isa _E22)
-                            t5141_ar = t332_g(t5134_a)
-                            t5137_tryr = (((t5133_cell[]))(t5141_ar))(t5135_a)
-                            t5138_tryd = true
-                        end
+        t5136_ifr = nothing
+        if ((t5134_a === NIL))
+            t5136_ifr = ml_raise(_Es23)
+        else
+            t5137_tryr = nothing
+            try
+                t5139_ar = t325_g(t5134_a)
+                t5137_tryr = (((ml_snd))(t5139_ar))(t5135_a)
+            catch t5140_exn
+                if !(t5140_exn isa MLException); rethrow(); end
+                t5138_tryd = false
+                if !t5138_tryd
+                    if ((t5140_exn) isa _E22)
+                        t5141_ar = t332_g(t5134_a)
+                        t5137_tryr = t5133_cell[](t5141_ar, t5135_a)
+                        t5138_tryd = true
                     end
-                    if !t5138_tryd; rethrow(); end
                 end
-                t5136_ifr = t5137_tryr
+                if !t5138_tryd; rethrow(); end
             end
+            t5136_ifr = t5137_tryr
+        end
     return t5136_ifr
 end
-end
     l5142_parser_list = ml_ref(NIL)
-    t5158_lv = ((t5143_a) -> begin
+    t5158_lv = ((t5143_a::Tuple{String, Any}) -> begin
     @nospecialize t5143_a
         t5144_c = ml_deref(l5142_parser_list)
         t5145_ar = PCons(t5143_a, t5144_c)
     return ml_assign!(l5142_parser_list, t5145_ar)
-end, (t5146_a) -> begin
-    @nospecialize t5146_a
+end, (t5146_a::String) -> begin
         t5147_tryr = nothing
         try
             t5149_ar = ml_deref(l5142_parser_list)
-            t5152_ar = t710_g((t5150_a) -> begin
+            t5152_ar = t710_g((t5150_a::Tuple{String, Any}) -> begin
     @nospecialize t5150_a
                 l5151_key_ = getfield((t5150_a), 1)
     return ml_eq(t5146_a, l5151_key_)
@@ -1031,13 +906,12 @@ end, t5149_ar)
             if !t5148_tryd; rethrow(); end
         end
     return t5147_tryr
-end, (t5155_a) -> begin
-    @nospecialize t5155_a
+end, (t5155_a::Nothing) -> begin
     return ml_deref(l5142_parser_list)
-end, (t5156_a) -> begin
+end, (t5156_a::PList) -> begin
     @nospecialize t5156_a
         t5157_ar = ml_deref(l5142_parser_list)
-    return (((t5133_cell[]))(t5157_ar))(t5156_a)
+    return t5133_cell[](t5157_ar, t5156_a)
 end)
     l5159_install_parser = getfield((t5158_lv), 1)
     l5160_delete_parser = getfield((t5158_lv), 2)
@@ -1052,128 +926,85 @@ const t5166_g = getfield(t5132_initres, 4)
 # source parser.ml:272:0
 const t5167_g = let
     t5168_cell = MLRef(nothing)
-    t5168_cell[] = (t5169_a) -> begin
+    t5168_cell[] = (t5169_a, t5170_a::PList) -> begin
     @nospecialize t5169_a
-        return (t5170_a) -> begin
     @nospecialize t5170_a
-            t5171_scrut = t5170_a
-            t5172_m = nothing
-            t5173_md = false
-            if !t5173_md
-                if ((t5171_scrut) isa PNil)
-                    t5172_m = true
-                    t5173_md = true
-                end
+        t5171_scrut = t5170_a
+        if ((t5171_scrut) isa PNil)
+            t5172_m = true
+        elseif ((t5171_scrut) isa PCons)
+            l5175_h = getfield((t5171_scrut), :head)
+            l5174_t = getfield((t5171_scrut), :tail)
+            t5176_ar = ((t5169_a))(l5175_h)
+            t5177_bl = t592_g(t5176_ar, l5174_t)
+            t5178_br = false
+            if t5177_bl
+                t5178_br = t5168_cell[](t5169_a, l5174_t)
             end
-            if !t5173_md
-                l5175_h = nothing
-                l5174_t = nothing
-                if ((t5171_scrut) isa PCons)
-                    l5175_h = getfield((t5171_scrut), :head)
-                    l5174_t = getfield((t5171_scrut), :tail)
-                    t5176_ar = ((t5169_a))(l5175_h)
-                    t5177_bl = t592_g(t5176_ar, l5174_t)
-                    t5178_br = false
-                    if t5177_bl
-                        t5178_br = (((t5168_cell[]))(t5169_a))(l5174_t)
-                    end
-                    t5172_m = t5178_br
-                    t5173_md = true
-                end
-            end
-            if !t5173_md
-                throw(Match_failure("parser.ml", 274, 4))
-            end
+            t5172_m = t5178_br
+        else
+            throw(Match_failure("parser.ml", 274, 4))
+        end
     return t5172_m
-end
 end
     t5179_cell = MLRef(nothing)
     t5179_cell[] = (t5180_a) -> begin
     @nospecialize t5180_a
         t5181_scrut = t5180_a
-        t5182_m = nothing
-        t5183_md = false
-        if !t5183_md
-            l5184_v = nothing
-            l5185_pty = nothing
-            if ((t5181_scrut) isa _C17)
-                l5184_v = getfield((t5181_scrut), :f1)
-                l5185_pty = getfield((t5181_scrut), :f2)
-                t5186_bl = ml_eq(l5184_v, "")
-                t5187_br = false
-                if t5186_bl
-                    t5187_br = ml_eq(l5185_pty, t4199_g)
-                end
-                t5188_ifr = nothing
-                if (t5187_br)
-                    t5188_ifr = NIL
-                else
-                    t5189_bl = t416_g(get_const_type, l5184_v)
-                    t5190_br = true
-                    if !(t5189_bl)
-                        t5191_bl = t416_g(t1609_g, l5184_v)
-                        t5192_br = true
-                        if !(t5191_bl)
-                            t5193_ar = ml_deref(t2908_g)
-                            t5192_br = t620_g((t5194_a) -> begin
+        if ((t5181_scrut) isa _C17)
+            l5184_v = getfield((t5181_scrut), :f1)
+            l5185_pty = getfield((t5181_scrut), :f2)
+            t5186_bl = ml_eq(l5184_v, "")
+            t5187_br = false
+            if t5186_bl
+                t5187_br = ml_eq(l5185_pty, t4199_g)
+            end
+            t5188_ifr = nothing
+            if (t5187_br)
+                t5188_ifr = NIL
+            else
+                t5189_bl = t416_g(get_const_type, l5184_v)
+                t5190_br = true
+                if !(t5189_bl)
+                    t5191_bl = t416_g(t1609_g, l5184_v)
+                    t5192_br = true
+                    if !(t5191_bl)
+                        t5193_ar = ml_deref(t2908_g)
+                        t5192_br = t620_g((t5194_a::Tuple{String, Tuple{String, HolType}}) -> begin
     @nospecialize t5194_a
-                                l5195_w = getfield((t5194_a), 1)
+                            l5195_w = getfield((t5194_a), 1)
     return ml_eq(l5184_v, l5195_w)
 end, t5193_ar)
-                        end
-                        t5190_br = t5192_br
                     end
-                    t5196_ifr = nothing
-                    if (t5190_br)
-                        t5196_ifr = NIL
-                    else
-                        t5196_ifr = PCons(t5180_a, NIL)
-                    end
-                    t5188_ifr = t5196_ifr
+                    t5190_br = t5192_br
                 end
-                t5182_m = t5188_ifr
-                t5183_md = true
+                t5196_ifr = nothing
+                if (t5190_br)
+                    t5196_ifr = NIL
+                else
+                    t5196_ifr = PCons(t5180_a, NIL)
+                end
+                t5188_ifr = t5196_ifr
             end
-        end
-        if !t5183_md
-            if ((t5181_scrut) isa _C18)
-                t5182_m = NIL
-                t5183_md = true
-            end
-        end
-        if !t5183_md
-            l5197_p1 = nothing
-            l5198_p2 = nothing
-            if ((t5181_scrut) isa _C19)
-                l5197_p1 = getfield((t5181_scrut), :f1)
-                l5198_p2 = getfield((t5181_scrut), :f2)
-                t5199_ar = ((t5179_cell[]))(l5198_p2)
-                t5200_ar = ((t5179_cell[]))(l5197_p1)
-                t5182_m = t783_g(t5200_ar, t5199_ar)
-                t5183_md = true
-            end
-        end
-        if !t5183_md
-            l5201_p1 = nothing
-            l5202_p2 = nothing
-            if ((t5181_scrut) isa _C20)
-                l5201_p1 = getfield((t5181_scrut), :f1)
-                l5202_p2 = getfield((t5181_scrut), :f2)
-                t5203_ar = ((t5179_cell[]))(l5201_p1)
-                t5204_ar = ((t5179_cell[]))(l5202_p2)
-                t5182_m = t796_g(t5204_ar, t5203_ar)
-                t5183_md = true
-            end
-        end
-        if !t5183_md
-            l5205_p = nothing
-            if ((t5181_scrut) isa _C21)
-                l5205_p = getfield((t5181_scrut), :f1)
-                t5182_m = ((t5179_cell[]))(l5205_p)
-                t5183_md = true
-            end
-        end
-        if !t5183_md
+            t5182_m = t5188_ifr
+        elseif ((t5181_scrut) isa _C18)
+            t5182_m = NIL
+        elseif ((t5181_scrut) isa _C19)
+            l5197_p1 = getfield((t5181_scrut), :f1)
+            l5198_p2 = getfield((t5181_scrut), :f2)
+            t5199_ar = ((t5179_cell[]))(l5198_p2)
+            t5200_ar = ((t5179_cell[]))(l5197_p1)
+            t5182_m = t783_g(t5200_ar, t5199_ar)
+        elseif ((t5181_scrut) isa _C20)
+            l5201_p1 = getfield((t5181_scrut), :f1)
+            l5202_p2 = getfield((t5181_scrut), :f2)
+            t5203_ar = ((t5179_cell[]))(l5201_p1)
+            t5204_ar = ((t5179_cell[]))(l5202_p2)
+            t5182_m = t796_g(t5204_ar, t5203_ar)
+        elseif ((t5181_scrut) isa _C21)
+            l5205_p = getfield((t5181_scrut), :f1)
+            t5182_m = ((t5179_cell[]))(l5205_p)
+        else
             throw(Match_failure("parser.ml", 278, 4))
         end
     return t5182_m
@@ -1193,7 +1024,7 @@ end
         end
     return (l5207_l, l5208_r)
 end
-    l5232_pmk_let = (t5210_a) -> begin
+    l5232_pmk_let = (t5210_a::Tuple{PList, Any}) -> begin
     @nospecialize t5210_a
         l5211_letbindings = getfield((t5210_a), 1)
         l5212_body = getfield((t5210_a), 2)
@@ -1201,16 +1032,16 @@ end
         t5214_lv = t855_g(t5213_ar)
         l5215_vars = getfield((t5214_lv), 1)
         l5216_tms = getfield((t5214_lv), 2)
-        t5222_ar = (((t5168_cell[]))((t5217_a) -> begin
+        t5222_ar = t5168_cell[]((t5217_a) -> begin
     @nospecialize t5217_a
             return (t5218_a) -> begin
     @nospecialize t5218_a
                 t5219_ar = ((t5179_cell[]))(t5218_a)
                 t5220_ar = ((t5179_cell[]))(t5217_a)
                 t5221_ar = t790_g(t5220_ar, t5219_ar)
-    return ml_eq(t5221_ar, NIL)
+    return (t5221_ar === NIL)
 end
-end))(l5215_vars)
+end, l5215_vars)
         t5223_ar = ml_not(t5222_ar)
         t5224_d = t1007_g(t5223_ar, "duplicate names on left of let-binding: latest is used")
         l5225_lend = _C19(_C17("LET_END", t4199_g), l5212_body)
@@ -1230,7 +1061,7 @@ end, l5215_vars, l5225_lend)
 end
 end, l5216_tms, l5229_labs)
 end
-    l5238_pmk_vbinder = (t5233_a) -> begin
+    l5238_pmk_vbinder = (t5233_a::Tuple{String, Any, Any}) -> begin
     @nospecialize t5233_a
         l5234_n = getfield((t5233_a), 1)
         l5235_v = getfield((t5233_a), 2)
@@ -1243,7 +1074,7 @@ end
         end
     return t5237_ifr
 end
-    l5245_pmk_binder = (t5239_a) -> begin
+    l5245_pmk_binder = (t5239_a::Tuple{String, PList, Any}) -> begin
     @nospecialize t5239_a
         l5240_n = getfield((t5239_a), 1)
         l5241_vs = getfield((t5239_a), 2)
@@ -1256,7 +1087,7 @@ end
 end
 end, l5241_vs, l5242_bod)
 end
-    l5249_pmk_set_enum = (t5246_a) -> begin
+    l5249_pmk_set_enum = (t5246_a::PList) -> begin
     @nospecialize t5246_a
     return t450_g((t5247_a) -> begin
     @nospecialize t5247_a
@@ -1266,19 +1097,18 @@ end
 end
 end, t5246_a, _C17("EMPTY", t4199_g))
 end
-    l5253_pgenvar = (t5250_a) -> begin
-    @nospecialize t5250_a
+    l5253_pgenvar = (t5250_a::Int) -> begin
         t5251_ar = ml_string_of_int(t5250_a)
         t5252_c = ml_string_concat("GEN%PVAR%", t5251_ar)
     return _C17(t5252_c, t4199_g)
 end
-    l5257_pmk_exists = (t5254_a) -> begin
+    l5257_pmk_exists = (t5254_a::Tuple{Any, Any}) -> begin
     @nospecialize t5254_a
         l5255_v = getfield((t5254_a), 1)
         l5256_ptm = getfield((t5254_a), 2)
     return _C19(_C17("?", t4199_g), _C20(l5255_v, l5256_ptm))
 end
-    l5261_pmk_list = (t5258_a) -> begin
+    l5261_pmk_list = (t5258_a::PList) -> begin
     @nospecialize t5258_a
     return t450_g((t5259_a) -> begin
     @nospecialize t5259_a
@@ -1290,8 +1120,7 @@ end, t5258_a, _C17("NIL", t4199_g))
 end
     l5262_tt = _C17("T", t4199_g)
     l5263_ff = _C17("F", t4199_g)
-    l5266_pmk_bool = (t5264_a) -> begin
-    @nospecialize t5264_a
+    l5266_pmk_bool = (t5264_a::Bool) -> begin
         t5265_ifr = nothing
         if (t5264_a)
             t5265_ifr = l5262_tt
@@ -1300,15 +1129,13 @@ end
         end
     return t5265_ifr
 end
-    l5277_pmk_char = (t5267_a) -> begin
-    @nospecialize t5267_a
+    l5277_pmk_char = (t5267_a::Int) -> begin
         t5268_ar = t584_g(0, 7)
-        l5274_lis = (((t339_g))((t5269_a) -> begin
-    @nospecialize t5269_a
+        l5274_lis = (((t339_g))((t5269_a::Int) -> begin
             t5270_ar = ml_ilsl(1, t5269_a)
             t5271_ar = ml_idiv(t5267_a, t5270_ar)
             t5272_ar = ml_imod(t5271_ar, 2)
-            t5273_ar = ml_eq(t5272_ar, 1)
+            t5273_ar = (t5272_ar === 1)
     return ((l5266_pmk_bool))(t5273_ar)
 end))(t5268_ar)
     return t450_g((t5275_a) -> begin
@@ -1319,171 +1146,147 @@ end))(t5268_ar)
 end
 end, l5274_lis, _C17("ASCII", t4199_g))
 end
-    l5286_pmk_string = (t5278_a) -> begin
-    @nospecialize t5278_a
+    l5286_pmk_string = (t5278_a::String) -> begin
         t5279_ar = ml_string_length(t5278_a)
         t5280_ar = ml_isub(t5279_ar, 1)
         t5281_ar = t584_g(0, t5280_ar)
-        l5284_ns = (((t339_g))((t5282_a) -> begin
-    @nospecialize t5282_a
+        l5284_ns = (((t339_g))((t5282_a::Int) -> begin
             t5283_ar = ml_string_get_char(t5278_a, t5282_a)
     return ml_char_code(t5283_ar)
 end))(t5281_ar)
         t5285_ar = (((t339_g))(l5277_pmk_char))(l5284_ns)
     return ((l5261_pmk_list))(t5285_ar)
 end
-    l5296_pmk_setcompr = (t5287_a) -> begin
-    @nospecialize t5287_a
-        return (t5288_a) -> begin
+    l5296_pmk_setcompr = (t5287_a::Int, t5288_a::Tuple{Any, PList, Any}) -> begin
     @nospecialize t5288_a
-            l5289_fabs = getfield((t5288_a), 1)
-            l5290_bvs = getfield((t5288_a), 2)
-            l5291_babs = getfield((t5288_a), 3)
-            t5292_ar = ml_imul(3, t5287_a)
-            l5293_v = ((l5253_pgenvar))(t5292_ar)
-            t5294_ar = ((t268_g))(l5257_pmk_exists)
-            l5295_bod = t450_g(t5294_ar, l5290_bvs, _C19(_C19(_C19(_C17("SETSPEC", t4199_g), l5293_v), l5291_babs), l5289_fabs))
+        l5289_fabs = getfield((t5288_a), 1)
+        l5290_bvs = getfield((t5288_a), 2)
+        l5291_babs = getfield((t5288_a), 3)
+        t5292_ar = ml_imul(3, t5287_a)
+        l5293_v = ((l5253_pgenvar))(t5292_ar)
+        t5294_ar = ((t268_g))(l5257_pmk_exists)
+        l5295_bod = t450_g(t5294_ar, l5290_bvs, _C19(_C19(_C19(_C17("SETSPEC", t4199_g), l5293_v), l5291_babs), l5289_fabs))
     return _C19(_C17("GSPEC", t4199_g), _C20(l5293_v, l5295_bod))
 end
-end
-    l5308_pmk_setabs = (t5297_a) -> begin
-    @nospecialize t5297_a
-        return (t5298_a) -> begin
+    l5308_pmk_setabs = (t5297_a::Int, t5298_a::Tuple{Any, Any}) -> begin
     @nospecialize t5298_a
-            l5299_fabs = getfield((t5298_a), 1)
-            l5300_babs = getfield((t5298_a), 2)
-            l5301_fvs = ((t5179_cell[]))(l5299_fabs)
-            l5302_bvs = ((t5179_cell[]))(l5300_babs)
-            t5303_ar = ((t632_g))(l5301_fvs)
-            t5304_bl = ml_le(t5303_ar, 1)
-            t5305_br = true
-            if !(t5304_bl)
-                t5305_br = ml_eq(l5302_bvs, NIL)
-            end
-            t5306_ifr = nothing
-            if (t5305_br)
-                t5306_ifr = l5301_fvs
-            else
-                t5306_ifr = t790_g(l5301_fvs, l5302_bvs)
-            end
-            l5307_evs = t5306_ifr
-    return (((l5296_pmk_setcompr))(t5297_a))((l5299_fabs, l5307_evs, l5300_babs))
-end
+        l5299_fabs = getfield((t5298_a), 1)
+        l5300_babs = getfield((t5298_a), 2)
+        l5301_fvs = ((t5179_cell[]))(l5299_fabs)
+        l5302_bvs = ((t5179_cell[]))(l5300_babs)
+        t5303_ar = ((t632_g))(l5301_fvs)
+        t5304_bl = ml_le(t5303_ar, 1)
+        t5305_br = true
+        if !(t5304_bl)
+            t5305_br = (l5302_bvs === NIL)
+        end
+        t5306_ifr = nothing
+        if (t5305_br)
+            t5306_ifr = l5301_fvs
+        else
+            t5306_ifr = t790_g(l5301_fvs, l5302_bvs)
+        end
+        l5307_evs = t5306_ifr
+    return l5296_pmk_setcompr(t5297_a, (l5299_fabs, l5307_evs, l5300_babs))
 end
     t5309_cell = MLRef(nothing)
-    t5309_cell[] = (t5310_a) -> begin
+    t5309_cell[] = (t5310_a::PList) -> begin
     @nospecialize t5310_a
         return (t5311_a) -> begin
     @nospecialize t5311_a
-            return (t5312_a) -> begin
+            return (t5312_a::PList) -> begin
     @nospecialize t5312_a
                 t5313_scrut = t5310_a
-                t5314_m = nothing
-                t5315_md = false
-                if !t5315_md
-                    l5316_s = nothing
-                    l5317_p = nothing
-                    l5318_at = nothing
-                    if ((t5313_scrut) isa PCons)
-                        l5316_s = getfield((getfield((t5313_scrut), :head)), 1)
-                        l5317_p = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 1)
-                        l5318_at = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 2)
-                        t5322_lv = t653_g((t5319_a) -> begin
+                if ((t5313_scrut) isa PCons)
+                    l5316_s = getfield((getfield((t5313_scrut), :head)), 1)
+                    l5317_p = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 1)
+                    l5318_at = getfield((getfield((getfield((t5313_scrut), :head)), 2)), 2)
+                    t5322_lv = t653_g((t5319_a::Tuple{String, Tuple{Any, String}}) -> begin
     @nospecialize t5319_a
-                            l5320_s_ = getfield((t5319_a), 1)
-                            l5321_pat_ = getfield((t5319_a), 2)
+                        l5320_s_ = getfield((t5319_a), 1)
+                        l5321_pat_ = getfield((t5319_a), 2)
     return ml_eq(l5321_pat_, (l5317_p, l5318_at))
 end, t5310_a)
-                        l5323_topins = getfield((t5322_lv), 1)
-                        l5324_rest = getfield((t5322_lv), 2)
-                        t5331_ar = (((t339_g))((t5329_a) -> begin
+                    l5323_topins = getfield((t5322_lv), 1)
+                    l5324_rest = getfield((t5322_lv), 2)
+                    t5331_ar = (((t339_g))((t5329_a::Tuple{String, Tuple{Any, String}}) -> begin
     @nospecialize t5329_a
-                            l5330_s = getfield((t5329_a), 1)
+                        l5330_s = getfield((t5329_a), 1)
     return t4892_g(_C24(l5330_s))
 end))(l5323_topins)
-                        t5332_ar = t476_g(t4740_g, t5331_ar)
-                        t5333_ar = (((t5309_cell[]))(l5324_rest))(t5311_a)
-                        t5334_ifr = nothing
-                        if (ml_eq(l5318_at, "right"))
-                            t5334_ifr = t4848_g
-                        else
-                            t5334_ifr = t4824_g
-                        end
-                        t5335_fn = t5334_ifr
-                        t5314_m = ((((((t5335_fn))(t5333_ar))(t5332_ar))((t5325_a) -> begin
+                    t5332_ar = t476_g(t4740_g, t5331_ar)
+                    t5333_ar = (((t5309_cell[]))(l5324_rest))(t5311_a)
+                    t5334_ifr = nothing
+                    if (ml_eq(l5318_at, "right"))
+                        t5334_ifr = t4848_g
+                    else
+                        t5334_ifr = t4824_g
+                    end
+                    t5335_fn = t5334_ifr
+                    t5314_m = ((((((t5335_fn))(t5333_ar))(t5332_ar))((t5325_a) -> begin
     @nospecialize t5325_a
-                            l5326_op = nothing
-                            if ((t5325_a) isa _C24)
-                                l5326_op = getfield((t5325_a), :f1)
-                            else
-                                throw(Match_failure("parser.ml", 349, 26))
-                            end
-                            return (t5327_a) -> begin
+                        l5326_op = nothing
+                        if ((t5325_a) isa _C24)
+                            l5326_op = getfield((t5325_a), :f1)
+                        else
+                            throw(Match_failure("parser.ml", 349, 26))
+                        end
+                        return (t5327_a) -> begin
     @nospecialize t5327_a
-                                return (t5328_a) -> begin
+                            return (t5328_a) -> begin
     @nospecialize t5328_a
     return _C19(_C19(_C17(l5326_op, t4199_g), t5327_a), t5328_a)
 end
 end
 end))("term after binary operator"))(t5312_a)
-                        t5315_md = true
-                    end
-                end
-                if !t5315_md
+                elseif (true)
                     t5314_m = ((t5311_a))(t5312_a)
-                    t5315_md = true
-                end
-                if !t5315_md
+                else
                     throw(Match_failure("parser.ml", 343, 4))
                 end
     return t5314_m
 end
 end
 end
-    l5338_pmk_geq = (t5336_a) -> begin
+    l5338_pmk_geq = (t5336_a, t5337_a) -> begin
     @nospecialize t5336_a
-        return (t5337_a) -> begin
     @nospecialize t5337_a
     return _C19(_C19(_C17("GEQ", t4199_g), t5336_a), t5337_a)
 end
-end
-    l5364_pmk_pattern = (t5339_a) -> begin
-    @nospecialize t5339_a
-        return (t5340_a) -> begin
+    l5364_pmk_pattern = (t5339_a::Int, t5340_a::Tuple{Tuple{Any, PList}, Any}) -> begin
     @nospecialize t5340_a
-            l5341_pat = getfield((getfield((t5340_a), 1)), 1)
-            l5342_guards = getfield((getfield((t5340_a), 1)), 2)
-            l5343_res = getfield((t5340_a), 2)
-            t5344_ar = ml_imul(3, t5339_a)
-            t5345_ar = ml_iadd(t5344_ar, 1)
-            l5346_x = ((l5253_pgenvar))(t5345_ar)
-            t5347_ar = ml_imul(3, t5339_a)
-            t5348_ar = ml_iadd(t5347_ar, 2)
-            l5349_y = ((l5253_pgenvar))(t5348_ar)
-            l5350_vs = ((t5179_cell[]))(l5341_pat)
-            t5351_ifr = nothing
-            if (ml_eq(l5342_guards, NIL))
-                t5352_c = (((l5338_pmk_geq))(l5343_res))(l5349_y)
-                t5353_c = (((l5338_pmk_geq))(l5341_pat))(l5346_x)
-                t5354_c = _C19(_C17("_UNGUARDED_PATTERN", t4199_g), t5353_c)
-                t5351_ifr = _C19(t5354_c, t5352_c)
-            else
-                t5355_c = (((l5338_pmk_geq))(l5343_res))(l5349_y)
-                t5356_c = t325_g(l5342_guards)
-                t5357_c = (((l5338_pmk_geq))(l5341_pat))(l5346_x)
-                t5358_c = _C19(_C17("_GUARDED_PATTERN", t4199_g), t5357_c)
-                t5359_c = _C19(t5358_c, t5356_c)
-                t5351_ifr = _C19(t5359_c, t5355_c)
-            end
-            l5360_bod = t5351_ifr
-            t5361_ar = ((t268_g))(l5257_pmk_exists)
-            t5362_c = t450_g(t5361_ar, l5350_vs, l5360_bod)
-            t5363_c = _C20(l5349_y, t5362_c)
+        l5341_pat = getfield((getfield((t5340_a), 1)), 1)
+        l5342_guards = getfield((getfield((t5340_a), 1)), 2)
+        l5343_res = getfield((t5340_a), 2)
+        t5344_ar = ml_imul(3, t5339_a)
+        t5345_ar = ml_iadd(t5344_ar, 1)
+        l5346_x = ((l5253_pgenvar))(t5345_ar)
+        t5347_ar = ml_imul(3, t5339_a)
+        t5348_ar = ml_iadd(t5347_ar, 2)
+        l5349_y = ((l5253_pgenvar))(t5348_ar)
+        l5350_vs = ((t5179_cell[]))(l5341_pat)
+        t5351_ifr = nothing
+        if ((l5342_guards === NIL))
+            t5352_c = l5338_pmk_geq(l5343_res, l5349_y)
+            t5353_c = l5338_pmk_geq(l5341_pat, l5346_x)
+            t5354_c = _C19(_C17("_UNGUARDED_PATTERN", t4199_g), t5353_c)
+            t5351_ifr = _C19(t5354_c, t5352_c)
+        else
+            t5355_c = l5338_pmk_geq(l5343_res, l5349_y)
+            t5356_c = t325_g(l5342_guards)
+            t5357_c = l5338_pmk_geq(l5341_pat, l5346_x)
+            t5358_c = _C19(_C17("_GUARDED_PATTERN", t4199_g), t5357_c)
+            t5359_c = _C19(t5358_c, t5356_c)
+            t5351_ifr = _C19(t5359_c, t5355_c)
+        end
+        l5360_bod = t5351_ifr
+        t5361_ar = ((t268_g))(l5257_pmk_exists)
+        t5362_c = t450_g(t5361_ar, l5350_vs, l5360_bod)
+        t5363_c = _C20(l5349_y, t5362_c)
     return _C20(l5346_x, t5363_c)
 end
-end
     l5365_pretype = t5035_g
-    l5384_string = (t5366_a) -> begin
+    l5384_string = (t5366_a::PList) -> begin
     @nospecialize t5366_a
         t5367_scrut = t5366_a
         t5368_m = nothing
@@ -1531,51 +1334,36 @@ end
     @nospecialize t5385_a
     return PCons(t5385_a, NIL)
 end
-    l5391_lmk_ite = (t5387_a) -> begin
+    l5391_lmk_ite = (t5387_a::Tuple{Tuple{Tuple{Tuple{Tuple{Any, Any}, Any}, Any}, Any}, Any}) -> begin
     @nospecialize t5387_a
         l5388_b = getfield((getfield((getfield((getfield((getfield((t5387_a), 1)), 1)), 1)), 1)), 2)
         l5389_l = getfield((getfield((getfield((t5387_a), 1)), 1)), 2)
         l5390_r = getfield((t5387_a), 2)
     return _C19(_C19(_C19(_C17("COND", t4199_g), l5388_b), l5389_l), l5390_r)
 end
-    l5398_lmk_typed = (t5392_a) -> begin
+    l5398_lmk_typed = (t5392_a::Tuple{Any, PList}) -> begin
     @nospecialize t5392_a
-        t5393_m = nothing
-        t5394_md = false
-        if !t5394_md
-            l5395_p = nothing
-            if ((getfield((t5392_a), 2)) isa PNil)
-                l5395_p = getfield((t5392_a), 1)
-                t5393_m = l5395_p
-                t5394_md = true
-            end
-        end
-        if !t5394_md
-            l5396_p = nothing
-            l5397_ty = nothing
-            if (((getfield((t5392_a), 2)) isa PCons) && ((getfield((getfield((t5392_a), 2)), :tail)) isa PNil))
-                l5396_p = getfield((t5392_a), 1)
-                l5397_ty = getfield((getfield((t5392_a), 2)), :head)
-                t5393_m = _C21(l5396_p, l5397_ty)
-                t5394_md = true
-            end
-        end
-        if !t5394_md
+        if ((getfield((t5392_a), 2)) isa PNil)
+            l5395_p = getfield((t5392_a), 1)
+            t5393_m = l5395_p
+        elseif (((getfield((t5392_a), 2)) isa PCons) && ((getfield((getfield((t5392_a), 2)), :tail)) isa PNil))
+            l5396_p = getfield((t5392_a), 1)
+            l5397_ty = getfield((getfield((t5392_a), 2)), :head)
+            t5393_m = _C21(l5396_p, l5397_ty)
+        elseif (true)
             t5393_m = t266_g(nothing)
-            t5394_md = true
-        end
-        if !t5394_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5393_m
 end
-    l5402_lmk_let = (t5399_a) -> begin
+    l5402_lmk_let = (t5399_a::Tuple{Tuple{Tuple{Any, PList}, Any}, Any}) -> begin
     @nospecialize t5399_a
         l5400_bnds = getfield((getfield((getfield((t5399_a), 1)), 1)), 2)
         l5401_ptm = getfield((t5399_a), 2)
     return ((l5232_pmk_let))((l5400_bnds, l5401_ptm))
 end
-    l5408_lmk_binder = (t5403_a) -> begin
+    l5408_lmk_binder = (t5403_a::Tuple{Tuple{Tuple{Tuple{String, Any}, PList}, Any}, Any}) -> begin
     @nospecialize t5403_a
         l5404_s = getfield((getfield((getfield((getfield((t5403_a), 1)), 1)), 1)), 1)
         l5405_h = getfield((getfield((getfield((getfield((t5403_a), 1)), 1)), 1)), 2)
@@ -1583,38 +1371,32 @@ end
         l5407_p = getfield((t5403_a), 2)
     return ((l5245_pmk_binder))((l5404_s, PCons(l5405_h, l5406_t), l5407_p))
 end
-    l5411_lmk_setenum = (t5409_a) -> begin
+    l5411_lmk_setenum = (t5409_a::Tuple{PList, Any}) -> begin
     @nospecialize t5409_a
         l5410_l = getfield((t5409_a), 1)
     return ((l5249_pmk_set_enum))(l5410_l)
 end
-    l5416_lmk_setabs = (t5412_a) -> begin
-    @nospecialize t5412_a
-        return (t5413_a) -> begin
+    l5416_lmk_setabs = (t5412_a::Int, t5413_a::Tuple{Tuple{Tuple{Any, Any}, Any}, Any}) -> begin
     @nospecialize t5413_a
-            l5414_l = getfield((getfield((getfield((t5413_a), 1)), 1)), 1)
-            l5415_r = getfield((getfield((t5413_a), 1)), 2)
-    return (((l5308_pmk_setabs))(t5412_a))((l5414_l, l5415_r))
+        l5414_l = getfield((getfield((getfield((t5413_a), 1)), 1)), 1)
+        l5415_r = getfield((getfield((t5413_a), 1)), 2)
+    return l5308_pmk_setabs(t5412_a, (l5414_l, l5415_r))
 end
-end
-    l5424_lmk_setcompr = (t5417_a) -> begin
-    @nospecialize t5417_a
-        return (t5418_a) -> begin
+    l5424_lmk_setcompr = (t5417_a::Int, t5418_a::Tuple{Tuple{Tuple{Tuple{Tuple{Any, Any}, Any}, Any}, Any}, Any}) -> begin
     @nospecialize t5418_a
-            l5419_f = getfield((getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 1)), 1)
-            l5420_vs = getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 2)
-            l5421_b = getfield((getfield((t5418_a), 1)), 2)
-            t5422_tp = ((t5179_cell[]))(l5420_vs)
-            t5423_ar = (l5419_f, t5422_tp, l5421_b)
-    return (((l5296_pmk_setcompr))(t5417_a))(t5423_ar)
+        l5419_f = getfield((getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 1)), 1)
+        l5420_vs = getfield((getfield((getfield((getfield((t5418_a), 1)), 1)), 1)), 2)
+        l5421_b = getfield((getfield((t5418_a), 1)), 2)
+        t5422_tp = ((t5179_cell[]))(l5420_vs)
+        t5423_ar = (l5419_f, t5422_tp, l5421_b)
+    return l5296_pmk_setcompr(t5417_a, t5423_ar)
 end
-end
-    l5443_lmk_decimal = (t5425_a) -> begin
+    l5443_lmk_decimal = (t5425_a::Tuple{Tuple{Any, String}, PList}) -> begin
     @nospecialize t5425_a
         l5426_l0 = getfield((getfield((t5425_a), 1)), 2)
         l5427_ropt = getfield((t5425_a), 2)
         t5428_ifr = nothing
-        if (ml_eq(l5427_ropt, NIL))
+        if ((l5427_ropt === NIL))
             t5428_ifr = (l5426_l0, "1")
         else
             l5429_r0 = t325_g(l5427_ropt)
@@ -1635,127 +1417,87 @@ end
         l5442_r = getfield((t5440_lv), 2)
     return _C19(_C19(_C17("DECIMAL", t4199_g), _C17(l5441_l, t4199_g)), _C17(l5442_r, t4199_g))
 end
-    l5446_lmk_univ = (t5444_a) -> begin
+    l5446_lmk_univ = (t5444_a::Tuple{Tuple{Any, Any}, Any}) -> begin
     @nospecialize t5444_a
         l5445_pty = getfield((getfield((t5444_a), 1)), 2)
     return _C21(_C17("UNIV", t4199_g), _C15("fun", PCons(l5445_pty, PCons(_C15("bool", NIL), NIL))))
 end
-    l5452_any_identifier = (t5447_a) -> begin
+    l5452_any_identifier = (t5447_a::PList) -> begin
     @nospecialize t5447_a
-        t5448_m = nothing
-        t5449_md = false
-        if !t5449_md
-            l5451_s = nothing
-            l5450_rest = nothing
-            if (((t5447_a) isa PCons) && ((getfield((t5447_a), :head)) isa _C24))
-                l5451_s = getfield((getfield((t5447_a), :head)), :f1)
-                l5450_rest = getfield((t5447_a), :tail)
-                t5448_m = (l5451_s, l5450_rest)
-                t5449_md = true
-            end
-        end
-        if !t5449_md
+        if (((t5447_a) isa PCons) && ((getfield((t5447_a), :head)) isa _C24))
+            l5451_s = getfield((getfield((t5447_a), :head)), :f1)
+            l5450_rest = getfield((t5447_a), :tail)
+            t5448_m = (l5451_s, l5450_rest)
+        elseif (true)
             t5448_m = ml_raise(_Es23)
-            t5449_md = true
-        end
-        if !t5449_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5448_m
 end
-    l5463_identifier = (t5453_a) -> begin
+    l5463_identifier = (t5453_a::PList) -> begin
     @nospecialize t5453_a
-        t5454_m = nothing
-        t5455_md = false
-        if !t5455_md
-            l5457_s = nothing
-            l5456_rest = nothing
-            if (((t5453_a) isa PCons) && ((getfield((t5453_a), :head)) isa _C24))
-                l5457_s = getfield((getfield((t5453_a), :head)), :f1)
-                l5456_rest = getfield((t5453_a), :tail)
-                t5458_bl = t416_g(t2906_g, l5457_s)
-                t5459_br = true
-                if !(t5458_bl)
-                    t5460_bl = ((t2859_g))(l5457_s)
-                    t5461_br = true
-                    if !(t5460_bl)
-                        t5461_br = ((t2839_g))(l5457_s)
-                    end
-                    t5459_br = t5461_br
+        if (((t5453_a) isa PCons) && ((getfield((t5453_a), :head)) isa _C24))
+            l5457_s = getfield((getfield((t5453_a), :head)), :f1)
+            l5456_rest = getfield((t5453_a), :tail)
+            t5458_bl = t416_g(t2906_g, l5457_s)
+            t5459_br = true
+            if !(t5458_bl)
+                t5460_bl = ((t2859_g))(l5457_s)
+                t5461_br = true
+                if !(t5460_bl)
+                    t5461_br = ((t2839_g))(l5457_s)
                 end
-                t5462_ifr = nothing
-                if (t5459_br)
-                    t5462_ifr = ml_raise(_Es23)
-                else
-                    t5462_ifr = (l5457_s, l5456_rest)
-                end
-                t5454_m = t5462_ifr
-                t5455_md = true
+                t5459_br = t5461_br
             end
-        end
-        if !t5455_md
+            t5462_ifr = nothing
+            if (t5459_br)
+                t5462_ifr = ml_raise(_Es23)
+            else
+                t5462_ifr = (l5457_s, l5456_rest)
+            end
+            t5454_m = t5462_ifr
+        elseif (true)
             t5454_m = ml_raise(_Es23)
-            t5455_md = true
-        end
-        if !t5455_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5454_m
 end
-    l5470_binder = (t5464_a) -> begin
+    l5470_binder = (t5464_a::PList) -> begin
     @nospecialize t5464_a
-        t5465_m = nothing
-        t5466_md = false
-        if !t5466_md
-            l5468_s = nothing
-            l5467_rest = nothing
-            if (((t5464_a) isa PCons) && ((getfield((t5464_a), :head)) isa _C24))
-                l5468_s = getfield((getfield((t5464_a), :head)), :f1)
-                l5467_rest = getfield((t5464_a), :tail)
-                t5469_ifr = nothing
-                if (((t2839_g))(l5468_s))
-                    t5469_ifr = (l5468_s, l5467_rest)
-                else
-                    t5469_ifr = ml_raise(_Es23)
-                end
-                t5465_m = t5469_ifr
-                t5466_md = true
+        if (((t5464_a) isa PCons) && ((getfield((t5464_a), :head)) isa _C24))
+            l5468_s = getfield((getfield((t5464_a), :head)), :f1)
+            l5467_rest = getfield((t5464_a), :tail)
+            t5469_ifr = nothing
+            if (((t2839_g))(l5468_s))
+                t5469_ifr = (l5468_s, l5467_rest)
+            else
+                t5469_ifr = ml_raise(_Es23)
             end
-        end
-        if !t5466_md
+            t5465_m = t5469_ifr
+        elseif (true)
             t5465_m = ml_raise(_Es23)
-            t5466_md = true
-        end
-        if !t5466_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5465_m
 end
-    l5477_pre_fix = (t5471_a) -> begin
+    l5477_pre_fix = (t5471_a::PList) -> begin
     @nospecialize t5471_a
-        t5472_m = nothing
-        t5473_md = false
-        if !t5473_md
-            l5475_s = nothing
-            l5474_rest = nothing
-            if (((t5471_a) isa PCons) && ((getfield((t5471_a), :head)) isa _C24))
-                l5475_s = getfield((getfield((t5471_a), :head)), :f1)
-                l5474_rest = getfield((t5471_a), :tail)
-                t5476_ifr = nothing
-                if (((t2859_g))(l5475_s))
-                    t5476_ifr = (l5475_s, l5474_rest)
-                else
-                    t5476_ifr = ml_raise(_Es23)
-                end
-                t5472_m = t5476_ifr
-                t5473_md = true
+        if (((t5471_a) isa PCons) && ((getfield((t5471_a), :head)) isa _C24))
+            l5475_s = getfield((getfield((t5471_a), :head)), :f1)
+            l5474_rest = getfield((t5471_a), :tail)
+            t5476_ifr = nothing
+            if (((t2859_g))(l5475_s))
+                t5476_ifr = (l5475_s, l5474_rest)
+            else
+                t5476_ifr = ml_raise(_Es23)
             end
-        end
-        if !t5473_md
+            t5472_m = t5476_ifr
+        elseif (true)
             t5472_m = ml_raise(_Es23)
-            t5473_md = true
-        end
-        if !t5473_md
+        else
             throw(Match_failure("_none_", 1, -1))
         end
     return t5472_m
@@ -1770,22 +1512,22 @@ end
     t5485_cell = MLRef(nothing)
     t5486_cell = MLRef(nothing)
     t5487_cell = MLRef(nothing)
-    t5478_cell[] = (t5488_a) -> begin
+    t5478_cell[] = (t5488_a::PList) -> begin
     @nospecialize t5488_a
         t5489_ar = ((t2907_g))(nothing)
     return ((((t5309_cell[]))(t5489_ar))(t5480_cell[]))(t5488_a)
 end
-    t5479_cell[] = (t5490_a) -> begin
+    t5479_cell[] = (t5490_a::PList) -> begin
     @nospecialize t5490_a
         t5491_ar = ((t2907_g))(nothing)
-        l5494_infs = t640_g((t5492_a) -> begin
+        l5494_infs = t640_g((t5492_a::Tuple{String, Tuple{Int, String}}) -> begin
     @nospecialize t5492_a
             l5493_s = getfield((t5492_a), 1)
     return ml_neq(l5493_s, ",")
 end, t5491_ar)
     return ((((t5309_cell[]))(l5494_infs))(t5480_cell[]))(t5490_a)
 end
-    t5480_cell[] = (t5495_a) -> begin
+    t5480_cell[] = (t5495_a::PList) -> begin
     @nospecialize t5495_a
         t5496_ar = t4892_g(_C25(":"))
         t5497_ar = (((t4750_g))(t5496_ar))(l5365_pretype)
@@ -1794,11 +1536,11 @@ end
         t5500_ar = (((t4750_g))(t5481_cell[]))(t5499_ar)
     return t4777_g(t5500_ar, l5398_lmk_typed, t5495_a)
 end
-    t5481_cell[] = (t5501_a) -> begin
+    t5481_cell[] = (t5501_a::PList) -> begin
     @nospecialize t5501_a
         t5508_ar = ((t4763_g))(t5482_cell[])
         t5509_ar = (((t4750_g))(t5482_cell[]))(t5508_ar)
-        t5510_ar = (((t4777_g))(t5509_ar))((t5502_a) -> begin
+        t5510_ar = (((t4777_g))(t5509_ar))((t5502_a::Tuple{Any, PList}) -> begin
     @nospecialize t5502_a
             l5503_h = getfield((t5502_a), 1)
             l5504_t = getfield((t5502_a), 2)
@@ -1812,7 +1554,7 @@ end
 end, t5505_ar, l5503_h)
 end)
         t5514_ar = (((t4750_g))(l5477_pre_fix))(t5481_cell[])
-        t5515_ar = (((t4777_g))(t5514_ar))((t5511_a) -> begin
+        t5515_ar = (((t4777_g))(t5514_ar))((t5511_a::Tuple{String, Any}) -> begin
     @nospecialize t5511_a
             l5512_x = getfield((t5511_a), 1)
             l5513_y = getfield((t5511_a), 2)
@@ -1820,7 +1562,7 @@ end)
 end)
     return t4740_g(t5515_ar, t5510_ar, t5501_a)
 end
-    t5482_cell[] = (t5516_a) -> begin
+    t5482_cell[] = (t5516_a::PList) -> begin
     @nospecialize t5516_a
         t5517_ar = t4892_g(_C25("."))
         t5518_ar = ((t4763_g))(t5483_cell[])
@@ -1842,7 +1584,7 @@ end
         t5534_ar = (((t4740_g))(t5533_ar))(t5523_ar)
     return t4740_g(t5534_ar, t5484_cell[], t5516_a)
 end
-    t5483_cell[] = (t5535_a) -> begin
+    t5483_cell[] = (t5535_a::PList) -> begin
     @nospecialize t5535_a
         t5536_ar = t4892_g(_C25(":"))
         t5537_ar = (((t4750_g))(t5536_ar))(l5365_pretype)
@@ -1851,10 +1593,9 @@ end
         t5540_ar = (((t4750_g))(t5484_cell[]))(t5539_ar)
     return t4777_g(t5540_ar, l5398_lmk_typed, t5535_a)
 end
-    t5484_cell[] = (t5541_a) -> begin
+    t5484_cell[] = (t5541_a::PList) -> begin
     @nospecialize t5541_a
-        t5543_ar = (((t4777_g))(l5463_identifier))((t5542_a) -> begin
-    @nospecialize t5542_a
+        t5543_ar = (((t4777_g))(l5463_identifier))((t5542_a::String) -> begin
     return _C17(t5542_a, t4199_g)
 end)
         t5545_ar = t4892_g(_C24("#"))
@@ -1877,7 +1618,7 @@ end)
 end)
         t5560_ar = t4892_g(_C25("function"))
         t5561_ar = (((t4750_g))(t5560_ar))(t5487_cell[])
-        t5562_ar = (((t4777_g))(t5561_ar))((t5558_a) -> begin
+        t5562_ar = (((t4777_g))(t5561_ar))((t5558_a::Tuple{Any, Any}) -> begin
     @nospecialize t5558_a
             l5559_c = getfield((t5558_a), 2)
     return _C19(_C17("_FUNCTION", t4199_g), l5559_c)
@@ -1892,7 +1633,7 @@ end)
         t5571_ar = (((t4750_g))(t5570_ar))(t5478_cell[])
         t5572_ar = (((t4750_g))(t5571_ar))(t5569_ar)
         t5573_ar = (((t4750_g))(t5572_ar))(t5487_cell[])
-        t5574_ar = (((t4777_g))(t5573_ar))((t5566_a) -> begin
+        t5574_ar = (((t4777_g))(t5573_ar))((t5566_a::Tuple{Tuple{Tuple{Any, Any}, Any}, Any}) -> begin
     @nospecialize t5566_a
             l5567_e = getfield((getfield((getfield((t5566_a), 1)), 1)), 2)
             l5568_c = getfield((t5566_a), 2)
@@ -1911,20 +1652,20 @@ end)
         t5585_ar = (((t4750_g))(t5584_ar))(t5581_ar)
         t5586_ar = (((t4750_g))(t5585_ar))(t5478_cell[])
         t5587_ar = (((t4750_g))(t5586_ar))(t5580_ar)
-        t5588_ar = (((t4777_g))(t5587_ar))((t5578_a) -> begin
+        t5588_ar = (((t4777_g))(t5587_ar))((t5578_a::Tuple{Tuple{Tuple{Tuple{Tuple{Any, Any}, Any}, Any}, Any}, Any}) -> begin
     @nospecialize t5578_a
             t5579_ar = ((t632_g))(t5541_a)
-    return (((l5424_lmk_setcompr))(t5579_ar))(t5578_a)
+    return l5424_lmk_setcompr(t5579_ar, t5578_a)
 end)
         t5591_ar = t4892_g(_C25("}"))
         t5592_ar = t4892_g(_C25("|"))
         t5593_ar = (((t4750_g))(t5478_cell[]))(t5592_ar)
         t5594_ar = (((t4750_g))(t5593_ar))(t5478_cell[])
         t5595_ar = (((t4750_g))(t5594_ar))(t5591_ar)
-        t5596_ar = (((t4777_g))(t5595_ar))((t5589_a) -> begin
+        t5596_ar = (((t4777_g))(t5595_ar))((t5589_a::Tuple{Tuple{Tuple{Any, Any}, Any}, Any}) -> begin
     @nospecialize t5589_a
             t5590_ar = ((t632_g))(t5541_a)
-    return (((l5416_lmk_setabs))(t5590_ar))(t5589_a)
+    return l5416_lmk_setabs(t5590_ar, t5589_a)
 end)
         t5597_ar = t4892_g(_C25("}"))
         t5598_ar = t4892_g(_C24(","))
@@ -1940,7 +1681,7 @@ end)
         t5609_ar = t4816_g(t5478_cell[], t5608_ar, "semicolon separated list of terms")
         t5610_ar = t4892_g(_C25("["))
         t5611_ar = (((t4750_g))(t5610_ar))(t5609_ar)
-        t5612_ar = (((t4777_g))(t5611_ar))((t5607_a) -> begin
+        t5612_ar = (((t4777_g))(t5611_ar))((t5607_a::Tuple{Any, PList}) -> begin
     @nospecialize t5607_a
     return ml_failwith("closing square bracket of list expected")
 end)
@@ -1960,7 +1701,7 @@ end)
 end)
         t5626_ar = t4892_g(_C25("if"))
         t5627_ar = (((t4750_g))(t5626_ar))(t5478_cell[])
-        t5628_ar = (((t4777_g))(t5627_ar))((t5625_a) -> begin
+        t5628_ar = (((t4777_g))(t5627_ar))((t5625_a::Tuple{Any, Any}) -> begin
     @nospecialize t5625_a
     return ml_failwith("missing 'then' reserved word in if-then-else statement")
 end)
@@ -1968,7 +1709,7 @@ end)
         t5631_ar = t4892_g(_C25("if"))
         t5632_ar = (((t4750_g))(t5631_ar))(t5478_cell[])
         t5633_ar = (((t4750_g))(t5632_ar))(t5630_ar)
-        t5634_ar = (((t4777_g))(t5633_ar))((t5629_a) -> begin
+        t5634_ar = (((t4777_g))(t5633_ar))((t5629_a::Tuple{Tuple{Any, Any}, Any}) -> begin
     @nospecialize t5629_a
     return ml_failwith("malformed then clause in if-then-else statement")
 end)
@@ -1977,7 +1718,7 @@ end)
         t5638_ar = (((t4750_g))(t5637_ar))(t5478_cell[])
         t5639_ar = (((t4750_g))(t5638_ar))(t5636_ar)
         t5640_ar = (((t4750_g))(t5639_ar))(t5478_cell[])
-        t5641_ar = (((t4777_g))(t5640_ar))((t5635_a) -> begin
+        t5641_ar = (((t4777_g))(t5640_ar))((t5635_a::Tuple{Tuple{Tuple{Any, Any}, Any}, Any}) -> begin
     @nospecialize t5635_a
     return ml_failwith("missing else following then clause")
 end)
@@ -1988,7 +1729,7 @@ end)
         t5647_ar = (((t4750_g))(t5646_ar))(t5644_ar)
         t5648_ar = (((t4750_g))(t5647_ar))(t5478_cell[])
         t5649_ar = (((t4750_g))(t5648_ar))(t5643_ar)
-        t5650_ar = (((t4777_g))(t5649_ar))((t5642_a) -> begin
+        t5650_ar = (((t4777_g))(t5649_ar))((t5642_a::Tuple{Tuple{Tuple{Tuple{Any, Any}, Any}, Any}, Any}) -> begin
     @nospecialize t5642_a
     return ml_failwith("malformed else clause")
 end)
@@ -2009,8 +1750,7 @@ end)
         t5665_ar = (((t4777_g))(t5664_ar))(t5660_ar)
         t5666_ar = (((t301_g))(ml_snd))(ml_fst)
         t5667_ar = t4892_g(_C25(")"))
-        t5669_ar = (((t4777_g))(l5452_any_identifier))((t5668_a) -> begin
-    @nospecialize t5668_a
+        t5669_ar = (((t4777_g))(l5452_any_identifier))((t5668_a::String) -> begin
     return _C17(t5668_a, t4199_g)
 end)
         t5670_ar = t4892_g(_C25("("))
@@ -2021,7 +1761,7 @@ end)
         t5676_ar = t4892_g(_C25(":"))
         t5677_ar = t4892_g(_C25("("))
         t5678_ar = (((t4750_g))(t5677_ar))(t5676_ar)
-        t5679_ar = (((t4777_g))(t5678_ar))((t5675_a) -> begin
+        t5679_ar = (((t4777_g))(t5678_ar))((t5675_a::Tuple{Any, Any}) -> begin
     @nospecialize t5675_a
     return ml_failwith("type in universe construction expected")
 end)
@@ -2029,7 +1769,7 @@ end)
         t5682_ar = t4892_g(_C25("("))
         t5683_ar = (((t4750_g))(t5682_ar))(t5681_ar)
         t5684_ar = (((t4750_g))(t5683_ar))(l5365_pretype)
-        t5685_ar = (((t4777_g))(t5684_ar))((t5680_a) -> begin
+        t5685_ar = (((t4777_g))(t5684_ar))((t5680_a::Tuple{Tuple{Any, Any}, Any}) -> begin
     @nospecialize t5680_a
     return ml_failwith("closing right parenthesis on universe expected")
 end)
@@ -2064,7 +1804,7 @@ end)
         t5714_ar = (((t4740_g))(t5713_ar))(t5546_ar)
     return t4740_g(t5714_ar, t5543_ar, t5541_a)
 end
-    t5485_cell[] = (t5715_a) -> begin
+    t5485_cell[] = (t5715_a::PList) -> begin
     @nospecialize t5715_a
         t5716_ar = t4892_g(_C25("when"))
         t5717_ar = (((t4750_g))(t5716_ar))(t5478_cell[])
@@ -2072,19 +1812,19 @@ end
         t5719_ar = ((t4871_g))(t5718_ar)
     return t4750_g(t5478_cell[], t5719_ar, t5715_a)
 end
-    t5486_cell[] = (t5720_a) -> begin
+    t5486_cell[] = (t5720_a::PList) -> begin
     @nospecialize t5720_a
         t5723_ar = t4892_g(_C25("->"))
         t5724_ar = (((t4750_g))(t5723_ar))(t5478_cell[])
         t5725_ar = (((t4777_g))(t5724_ar))(ml_snd)
         t5726_ar = (((t4750_g))(t5485_cell[]))(t5725_ar)
-    return t4777_g(t5726_ar, (t5721_a) -> begin
+    return t4777_g(t5726_ar, (t5721_a::Tuple{Tuple{Any, PList}, Any}) -> begin
     @nospecialize t5721_a
             t5722_ar = ((t632_g))(t5720_a)
-    return (((l5364_pmk_pattern))(t5722_ar))(t5721_a)
+    return l5364_pmk_pattern(t5722_ar, t5721_a)
 end, t5720_a)
 end
-    t5487_cell[] = (t5727_a) -> begin
+    t5487_cell[] = (t5727_a::PList) -> begin
     @nospecialize t5727_a
         t5730_ar = ((t476_g))((t5728_a) -> begin
     @nospecialize t5728_a
@@ -2101,8 +1841,7 @@ end)
         t5736_ar = (((t4777_g))(t5735_ar))(ml_snd)
     return t4777_g(t5736_ar, t5730_ar, t5727_a)
 end
-    l5742_is_pvar = (t5737_a) -> begin
-    @nospecialize t5737_a
+    l5742_is_pvar = (t5737_a::String) -> begin
         t5738_ar = ml_string_length(t5737_a)
         t5739_bl = ml_gt(t5738_ar, 9)
         t5740_br = false
@@ -2113,10 +1852,9 @@ end
     return t5740_br
 end
     t5743_cell = MLRef(nothing)
-    t5743_cell[] = (t5744_a) -> begin
+    t5743_cell[] = (t5744_a::PList) -> begin
     @nospecialize t5744_a
-        return (t5745_a) -> begin
-    @nospecialize t5745_a
+        return (t5745_a::Int) -> begin
             return (t5746_a) -> begin
     @nospecialize t5746_a
                 t5747_scrut = t5746_a
@@ -2129,7 +1867,7 @@ end
                         l5750_s = getfield((t5747_scrut), :f1)
                         l5751_ty = getfield((t5747_scrut), :f2)
                         t5752_ifr = nothing
-                        if (ml_eq(t5744_a, NIL))
+                        if ((t5744_a === NIL))
                             t5752_ifr = t5746_a
                         else
                             t5753_tryr = nothing
@@ -2248,7 +1986,7 @@ end
 end
 end
     l5782_canonicalize = (((t5743_cell[]))(NIL))(0)
-    (t5783_a) -> begin
+    (t5783_a::PList) -> begin
     @nospecialize t5783_a
         t5784_scrut = t5783_a
         t5785_m = nothing
@@ -2294,14 +2032,13 @@ end
 end
 end
 # source parser.ml:559:0
-function t5802_g(t5803_a)
-    @nospecialize t5803_a
+function t5802_g(t5803_a::String)
     t5804_ar = (((t301_g))(t5035_g))(t4916_g)
     t5805_lv = t301_g(t5804_ar, t926_g, t5803_a)
     l5806_pty = getfield((t5805_lv), 1)
     l5807_l = getfield((t5805_lv), 2)
     t5808_ifr = nothing
-    if (ml_eq(l5807_l, NIL))
+    if ((l5807_l === NIL))
         t5808_ifr = ((t4735_g))(l5806_pty)
     else
         t5808_ifr = ml_failwith("Unparsed input following type")
@@ -2309,14 +2046,13 @@ function t5802_g(t5803_a)
     return t5808_ifr
 end
 # source parser.ml:564:0
-function t5809_g(t5810_a)
-    @nospecialize t5810_a
+function t5809_g(t5810_a::String)
     t5811_ar = (((t301_g))(t5167_g))(t4916_g)
     t5812_lv = t301_g(t5811_ar, t926_g, t5810_a)
     l5813_ptm = getfield((t5812_lv), 1)
     l5814_l = getfield((t5812_lv), 2)
     t5815_ifr = nothing
-    if (ml_eq(l5814_l, NIL))
+    if ((l5814_l === NIL))
         t5816_ar = ((t4737_g))(NIL)
         t5815_ifr = t301_g(t4736_g, t5816_ar, l5813_ptm)
     else

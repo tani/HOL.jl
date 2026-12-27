@@ -189,8 +189,7 @@ const t43006_g = let
     t43045_c = (((t8549_g))(t43044_ar))(t43043_ar)
     t43046_ar = PCons(t43045_c, t43017_c)
     t43047_ar = (((t431_g))(2))(t5817_g)
-    t43049_ar = (((t289_g))(t9575_g))((t43048_a) -> begin
-    @nospecialize t43048_a
+    t43049_ar = (((t289_g))(t9575_g))((t43048_a::Theorem) -> begin
     return t11320_g(PCons(t43048_a, NIL))
 end)
     t43050_ar = (((t301_g))(t43049_ar))(t43047_ar)
@@ -225,8 +224,7 @@ const t43066_g = let
     t43076_ar = (((t8548_g))(t43075_ar))(t43068_ar)
     t43077_c = (((t8548_g))(t43076_ar))(t43067_ar)
     t43078_c = PCons(t43077_c, NIL)
-    t43082_ar = ((t8739_g))((t43079_a) -> begin
-    @nospecialize t43079_a
+    t43082_ar = ((t8739_g))((t43079_a::Theorem) -> begin
         t43080_c = ((t6377_g))(t43079_a)
         t43081_ar = PCons(t43080_c, NIL)
     return t11311_g(t282_g, t43081_ar)
@@ -273,8 +271,7 @@ end)
     t43122_c = ((t6377_g))(t42954_g)
     t43123_ar = PCons(t43122_c, PCons(t42954_g, PCons(t42965_g, PCons(t11590_g, NIL))))
     t43124_ar = t11320_g(t43123_ar)
-    t43128_ar = ((t8739_g))((t43125_a) -> begin
-    @nospecialize t43125_a
+    t43128_ar = ((t8739_g))((t43125_a::Theorem) -> begin
         t43126_c = ((t6377_g))(t43125_a)
         t43127_ar = PCons(t43126_c, NIL)
     return t11311_g(t6052_g, t43127_ar)
@@ -436,160 +433,135 @@ const t43244_g = let
     l43249_BIT1_tm = mk_const(("BIT1", NIL))
     l43250_NUMERAL_tm = mk_const(("NUMERAL", NIL))
     t43251_cell = MLRef(nothing)
-    t43251_cell[] = (t43252_a) -> begin
+    t43251_cell[] = (t43252_a::PList) -> begin
     @nospecialize t43252_a
         t43253_scrut = t43252_a
-        t43254_m = nothing
-        t43255_md = false
-        if !t43255_md
-            l43256_t = nothing
-            if (((t43253_scrut) isa PCons) && ((getfield((t43253_scrut), :head)) === false))
-                l43256_t = getfield((t43253_scrut), :tail)
-                t43254_m = ((t43251_cell[]))(l43256_t)
-                t43255_md = true
-            end
-        end
-        if !t43255_md
+        if (((t43253_scrut) isa PCons) && ((getfield((t43253_scrut), :head)) === false))
+            l43256_t = getfield((t43253_scrut), :tail)
+            t43254_m = ((t43251_cell[]))(l43256_t)
+        elseif (true)
             t43254_m = t43252_a
-            t43255_md = true
-        end
-        if !t43255_md
+        else
             throw(Match_failure("nums.ml", 217, 25))
         end
     return t43254_m
 end
     t43257_cell = MLRef(nothing)
-    t43257_cell[] = (t43258_a) -> begin
+    t43257_cell[] = (t43258_a::PList, t43259_a) -> begin
     @nospecialize t43258_a
-        return (t43259_a) -> begin
     @nospecialize t43259_a
-            t43260_ifr = nothing
-            if (bn_eq_slash(t43259_a, l43246_num_0))
-                t43260_ifr = ((t43251_cell[]))(t43258_a)
-            else
-                t43261_ar = bn_mod_num(t43259_a, l43245_pow24)
-                l43262_h = bn_int_of_num(t43261_ar)
-                t43263_ar = bn_quo_num(t43259_a, l43245_pow24)
-                t43264_ar = ml_iland(l43262_h, 1)
-                t43265_c = ml_neq(t43264_ar, 0)
-                t43266_c = PCons(t43265_c, t43258_a)
-                t43267_ar = ml_iland(l43262_h, 2)
-                t43268_c = ml_neq(t43267_ar, 0)
-                t43269_c = PCons(t43268_c, t43266_c)
-                t43270_ar = ml_iland(l43262_h, 4)
-                t43271_c = ml_neq(t43270_ar, 0)
-                t43272_c = PCons(t43271_c, t43269_c)
-                t43273_ar = ml_iland(l43262_h, 8)
-                t43274_c = ml_neq(t43273_ar, 0)
-                t43275_c = PCons(t43274_c, t43272_c)
-                t43276_ar = ml_iland(l43262_h, 16)
-                t43277_c = ml_neq(t43276_ar, 0)
-                t43278_c = PCons(t43277_c, t43275_c)
-                t43279_ar = ml_iland(l43262_h, 32)
-                t43280_c = ml_neq(t43279_ar, 0)
-                t43281_c = PCons(t43280_c, t43278_c)
-                t43282_ar = ml_iland(l43262_h, 64)
-                t43283_c = ml_neq(t43282_ar, 0)
-                t43284_c = PCons(t43283_c, t43281_c)
-                t43285_ar = ml_iland(l43262_h, 128)
-                t43286_c = ml_neq(t43285_ar, 0)
-                t43287_c = PCons(t43286_c, t43284_c)
-                t43288_ar = ml_iland(l43262_h, 256)
-                t43289_c = ml_neq(t43288_ar, 0)
-                t43290_c = PCons(t43289_c, t43287_c)
-                t43291_ar = ml_iland(l43262_h, 512)
-                t43292_c = ml_neq(t43291_ar, 0)
-                t43293_c = PCons(t43292_c, t43290_c)
-                t43294_ar = ml_iland(l43262_h, 1024)
-                t43295_c = ml_neq(t43294_ar, 0)
-                t43296_c = PCons(t43295_c, t43293_c)
-                t43297_ar = ml_iland(l43262_h, 2048)
-                t43298_c = ml_neq(t43297_ar, 0)
-                t43299_c = PCons(t43298_c, t43296_c)
-                t43300_ar = ml_iland(l43262_h, 4096)
-                t43301_c = ml_neq(t43300_ar, 0)
-                t43302_c = PCons(t43301_c, t43299_c)
-                t43303_ar = ml_iland(l43262_h, 8192)
-                t43304_c = ml_neq(t43303_ar, 0)
-                t43305_c = PCons(t43304_c, t43302_c)
-                t43306_ar = ml_iland(l43262_h, 16384)
-                t43307_c = ml_neq(t43306_ar, 0)
-                t43308_c = PCons(t43307_c, t43305_c)
-                t43309_ar = ml_iland(l43262_h, 32768)
-                t43310_c = ml_neq(t43309_ar, 0)
-                t43311_c = PCons(t43310_c, t43308_c)
-                t43312_ar = ml_iland(l43262_h, 65536)
-                t43313_c = ml_neq(t43312_ar, 0)
-                t43314_c = PCons(t43313_c, t43311_c)
-                t43315_ar = ml_iland(l43262_h, 131072)
-                t43316_c = ml_neq(t43315_ar, 0)
-                t43317_c = PCons(t43316_c, t43314_c)
-                t43318_ar = ml_iland(l43262_h, 262144)
-                t43319_c = ml_neq(t43318_ar, 0)
-                t43320_c = PCons(t43319_c, t43317_c)
-                t43321_ar = ml_iland(l43262_h, 524288)
-                t43322_c = ml_neq(t43321_ar, 0)
-                t43323_c = PCons(t43322_c, t43320_c)
-                t43324_ar = ml_iland(l43262_h, 1048576)
-                t43325_c = ml_neq(t43324_ar, 0)
-                t43326_c = PCons(t43325_c, t43323_c)
-                t43327_ar = ml_iland(l43262_h, 2097152)
-                t43328_c = ml_neq(t43327_ar, 0)
-                t43329_c = PCons(t43328_c, t43326_c)
-                t43330_ar = ml_iland(l43262_h, 4194304)
-                t43331_c = ml_neq(t43330_ar, 0)
-                t43332_c = PCons(t43331_c, t43329_c)
-                t43333_ar = ml_iland(l43262_h, 8388608)
-                t43334_c = ml_neq(t43333_ar, 0)
-                t43335_ar = PCons(t43334_c, t43332_c)
-                t43260_ifr = (((t43257_cell[]))(t43335_ar))(t43263_ar)
-            end
+        t43260_ifr = nothing
+        if (bn_eq_slash(t43259_a, l43246_num_0))
+            t43260_ifr = ((t43251_cell[]))(t43258_a)
+        else
+            t43261_ar = bn_mod_num(t43259_a, l43245_pow24)
+            l43262_h = bn_int_of_num(t43261_ar)
+            t43263_ar = bn_quo_num(t43259_a, l43245_pow24)
+            t43264_ar = ml_iland(l43262_h, 1)
+            t43265_c = (t43264_ar !== 0)
+            t43266_c = PCons(t43265_c, t43258_a)
+            t43267_ar = ml_iland(l43262_h, 2)
+            t43268_c = (t43267_ar !== 0)
+            t43269_c = PCons(t43268_c, t43266_c)
+            t43270_ar = ml_iland(l43262_h, 4)
+            t43271_c = (t43270_ar !== 0)
+            t43272_c = PCons(t43271_c, t43269_c)
+            t43273_ar = ml_iland(l43262_h, 8)
+            t43274_c = (t43273_ar !== 0)
+            t43275_c = PCons(t43274_c, t43272_c)
+            t43276_ar = ml_iland(l43262_h, 16)
+            t43277_c = (t43276_ar !== 0)
+            t43278_c = PCons(t43277_c, t43275_c)
+            t43279_ar = ml_iland(l43262_h, 32)
+            t43280_c = (t43279_ar !== 0)
+            t43281_c = PCons(t43280_c, t43278_c)
+            t43282_ar = ml_iland(l43262_h, 64)
+            t43283_c = (t43282_ar !== 0)
+            t43284_c = PCons(t43283_c, t43281_c)
+            t43285_ar = ml_iland(l43262_h, 128)
+            t43286_c = (t43285_ar !== 0)
+            t43287_c = PCons(t43286_c, t43284_c)
+            t43288_ar = ml_iland(l43262_h, 256)
+            t43289_c = (t43288_ar !== 0)
+            t43290_c = PCons(t43289_c, t43287_c)
+            t43291_ar = ml_iland(l43262_h, 512)
+            t43292_c = (t43291_ar !== 0)
+            t43293_c = PCons(t43292_c, t43290_c)
+            t43294_ar = ml_iland(l43262_h, 1024)
+            t43295_c = (t43294_ar !== 0)
+            t43296_c = PCons(t43295_c, t43293_c)
+            t43297_ar = ml_iland(l43262_h, 2048)
+            t43298_c = (t43297_ar !== 0)
+            t43299_c = PCons(t43298_c, t43296_c)
+            t43300_ar = ml_iland(l43262_h, 4096)
+            t43301_c = (t43300_ar !== 0)
+            t43302_c = PCons(t43301_c, t43299_c)
+            t43303_ar = ml_iland(l43262_h, 8192)
+            t43304_c = (t43303_ar !== 0)
+            t43305_c = PCons(t43304_c, t43302_c)
+            t43306_ar = ml_iland(l43262_h, 16384)
+            t43307_c = (t43306_ar !== 0)
+            t43308_c = PCons(t43307_c, t43305_c)
+            t43309_ar = ml_iland(l43262_h, 32768)
+            t43310_c = (t43309_ar !== 0)
+            t43311_c = PCons(t43310_c, t43308_c)
+            t43312_ar = ml_iland(l43262_h, 65536)
+            t43313_c = (t43312_ar !== 0)
+            t43314_c = PCons(t43313_c, t43311_c)
+            t43315_ar = ml_iland(l43262_h, 131072)
+            t43316_c = (t43315_ar !== 0)
+            t43317_c = PCons(t43316_c, t43314_c)
+            t43318_ar = ml_iland(l43262_h, 262144)
+            t43319_c = (t43318_ar !== 0)
+            t43320_c = PCons(t43319_c, t43317_c)
+            t43321_ar = ml_iland(l43262_h, 524288)
+            t43322_c = (t43321_ar !== 0)
+            t43323_c = PCons(t43322_c, t43320_c)
+            t43324_ar = ml_iland(l43262_h, 1048576)
+            t43325_c = (t43324_ar !== 0)
+            t43326_c = PCons(t43325_c, t43323_c)
+            t43327_ar = ml_iland(l43262_h, 2097152)
+            t43328_c = (t43327_ar !== 0)
+            t43329_c = PCons(t43328_c, t43326_c)
+            t43330_ar = ml_iland(l43262_h, 4194304)
+            t43331_c = (t43330_ar !== 0)
+            t43332_c = PCons(t43331_c, t43329_c)
+            t43333_ar = ml_iland(l43262_h, 8388608)
+            t43334_c = (t43333_ar !== 0)
+            t43335_ar = PCons(t43334_c, t43332_c)
+            t43260_ifr = t43257_cell[](t43335_ar, t43263_ar)
+        end
     return t43260_ifr
 end
-end
     t43336_cell = MLRef(nothing)
-    t43336_cell[] = (t43337_a) -> begin
+    t43336_cell[] = (t43337_a::Term, t43338_a::PList) -> begin
     @nospecialize t43337_a
-        return (t43338_a) -> begin
     @nospecialize t43338_a
-            t43339_scrut = t43338_a
-            t43340_m = nothing
-            t43341_md = false
-            if !t43341_md
-                if ((t43339_scrut) isa PNil)
-                    t43340_m = t43337_a
-                    t43341_md = true
-                end
+        t43339_scrut = t43338_a
+        if ((t43339_scrut) isa PNil)
+            t43340_m = t43337_a
+        elseif ((t43339_scrut) isa PCons)
+            l43343_b = getfield((t43339_scrut), :head)
+            l43342_r = getfield((t43339_scrut), :tail)
+            t43344_ifr = nothing
+            if (l43343_b)
+                t43344_ifr = l43249_BIT1_tm
+            else
+                t43344_ifr = l43248_BIT0_tm
             end
-            if !t43341_md
-                l43343_b = nothing
-                l43342_r = nothing
-                if ((t43339_scrut) isa PCons)
-                    l43343_b = getfield((t43339_scrut), :head)
-                    l43342_r = getfield((t43339_scrut), :tail)
-                    t43344_ifr = nothing
-                    if (l43343_b)
-                        t43344_ifr = l43249_BIT1_tm
-                    else
-                        t43344_ifr = l43248_BIT0_tm
-                    end
-                    t43345_tp = t43344_ifr
-                    t43346_ar = (t43345_tp, t43337_a)
-                    t43347_ar = mk_comb(t43346_ar)
-                    t43340_m = (((t43336_cell[]))(t43347_ar))(l43342_r)
-                    t43341_md = true
-                end
-            end
-            if !t43341_md
-                throw(Match_failure("nums.ml", 231, 4))
-            end
+            t43345_tp = t43344_ifr
+            t43346_ar = (t43345_tp, t43337_a)
+            t43347_ar = mk_comb(t43346_ar)
+            t43340_m = t43336_cell[](t43347_ar, l43342_r)
+        else
+            throw(Match_failure("nums.ml", 231, 4))
+        end
     return t43340_m
-end
 end
     l43350_mk_raw_numeral = (t43348_a) -> begin
     @nospecialize t43348_a
-        t43349_ar = (((t43257_cell[]))(NIL))(t43348_a)
-    return (((t43336_cell[]))(l43247_zero_tm))(t43349_ar)
+        t43349_ar = t43257_cell[](NIL, t43348_a)
+    return t43336_cell[](l43247_zero_tm, t43349_ar)
 end
     (t43351_a) -> begin
     @nospecialize t43351_a
@@ -605,13 +577,12 @@ end
 end
 end
 # source nums.ml:238:0
-function t43355_g(t43356_a)
-    @nospecialize t43356_a
+function t43355_g(t43356_a::Int)
     t43357_ar = bn_num_of_int(t43356_a)
     return ((t43244_g))(t43357_ar)
 end
 # source nums.ml:240:0
-function t43358_g(t43359_a)
+function t43358_g(t43359_a::Term)
     @nospecialize t43359_a
     t43360_ar = ((t2188_g))(t43359_a)
     return bn_int_of_num(t43360_ar)
@@ -626,26 +597,24 @@ const t43362_g = let
 end
 # source nums.ml:256:0
 const t43363_g = let
-    l43367_code = (t43364_a) -> begin
-    @nospecialize t43364_a
+    l43367_code = (t43364_a::String) -> begin
         t43365_ar = ml_string_get_char(t43364_a, 0)
         t43366_ar = ml_char_code(t43365_ar)
     return t43355_g(t43366_ar)
 end
-    l43372_mk_code = (t43368_a) -> begin
-    @nospecialize t43368_a
+    l43372_mk_code = (t43368_a::String) -> begin
         t43369_ar = t926_g(t43368_a)
         t43370_ar = (((t339_g))(l43367_code))(t43369_ar)
         t43371_ar = ((t268_g))(t41104_g)
     return t476_g(t43371_ar, t43370_ar)
 end
-    l43381_check_distinct = (t43373_a) -> begin
+    l43381_check_distinct = (t43373_a::PList) -> begin
     @nospecialize t43373_a
         t43374_tryr = nothing
         try
             t43379_disc = t450_g((t43376_a) -> begin
     @nospecialize t43376_a
-                return (t43377_a) -> begin
+                return (t43377_a::PList) -> begin
     @nospecialize t43377_a
                     t43378_ifr = nothing
                     if (t764_g(t43376_a, t43377_a))
@@ -670,90 +639,70 @@ end, t43373_a, NIL)
         end
     return t43374_tryr
 end
-    l43412_specify = (t43382_a) -> begin
-    @nospecialize t43382_a
-        return (t43383_a) -> begin
-    @nospecialize t43383_a
-            l43384_ntm = ((l43372_mk_code))(t43382_a)
-            t43385_tp = type_of(l43384_ntm)
-            t43386_ar = ("tag", t43385_tp)
-            t43387_ar = mk_var(t43386_ar)
-            t43388_ar = concl(t43383_a)
-            t43389_ar = ((t1872_g))(t43388_ar)
-            l43390_gv = variant(t43389_ar, t43387_ar)
-            t43391_ar = (((t6899_g))(l43390_gv))(t43383_a)
-            t43392_ar = ((t10225_g))(t14127_g)
-            l43393_th0 = t6333_g(t43392_ar, t43391_ar)
-            t43394_ar = ((t10225_g))(t13550_g)
-            t43395_ar = ((t5966_g))(t43394_ar)
-            t43396_ar = (((t5919_g))(t43395_ar))(t5839_g)
-            l43397_th1 = t6333_g(t43396_ar, l43393_th0)
-            t43398_ar = concl(l43397_th1)
-            t43399_lv = dest_comb(t43398_ar)
-            l43400_l = getfield((t43399_lv), 1)
-            l43401_r = getfield((t43399_lv), 2)
-            l43402_rn = mk_comb((l43401_r, l43384_ntm))
-            l43403_ty = type_of(l43402_rn)
-            t43404_tp = mk_var((t43382_a, l43403_ty))
-            t43405_ar = (t43404_tp, l43402_rn)
-            t43406_ar = mk_eq(t43405_ar)
-            l43407_th2 = ((t41122_g))(t43406_ar)
-            t43408_ar = t6333_g(t5839_g, l43397_th1)
-            t43409_ar = (((t6794_g))(l43384_ntm))(t43408_ar)
-            t43410_c = ((t6377_g))(l43407_th2)
-            t43411_ar = PCons(t43410_c, NIL)
+    l43412_specify = (t43382_a::String, t43383_a::Theorem) -> begin
+        l43384_ntm = ((l43372_mk_code))(t43382_a)
+        t43385_tp = type_of(l43384_ntm)
+        t43386_ar = ("tag", t43385_tp)
+        t43387_ar = mk_var(t43386_ar)
+        t43388_ar = concl(t43383_a)
+        t43389_ar = ((t1872_g))(t43388_ar)
+        l43390_gv = variant(t43389_ar, t43387_ar)
+        t43391_ar = (((t6899_g))(l43390_gv))(t43383_a)
+        t43392_ar = ((t10225_g))(t14127_g)
+        l43393_th0 = t6333_g(t43392_ar, t43391_ar)
+        t43394_ar = ((t10225_g))(t13550_g)
+        t43395_ar = ((t5966_g))(t43394_ar)
+        t43396_ar = (((t5919_g))(t43395_ar))(t5839_g)
+        l43397_th1 = t6333_g(t43396_ar, l43393_th0)
+        t43398_ar = concl(l43397_th1)
+        t43399_lv = dest_comb(t43398_ar)
+        l43400_l = getfield((t43399_lv), 1)
+        l43401_r = getfield((t43399_lv), 2)
+        l43402_rn = mk_comb((l43401_r, l43384_ntm))
+        l43403_ty = type_of(l43402_rn)
+        t43404_tp = mk_var((t43382_a, l43403_ty))
+        t43405_ar = (t43404_tp, l43402_rn)
+        t43406_ar = mk_eq(t43405_ar)
+        l43407_th2 = ((t41122_g))(t43406_ar)
+        t43408_ar = t6333_g(t5839_g, l43397_th1)
+        t43409_ar = (((t6794_g))(l43384_ntm))(t43408_ar)
+        t43410_c = ((t6377_g))(l43407_th2)
+        t43411_ar = PCons(t43410_c, NIL)
     return ((((t11261_g))(t6261_g))(t43411_ar))(t43409_ar)
 end
-end
     t43413_cell = MLRef(nothing)
-    t43413_cell[] = (t43414_a) -> begin
+    t43413_cell[] = (t43414_a::PList, t43415_a::Theorem) -> begin
     @nospecialize t43414_a
-        return (t43415_a) -> begin
-    @nospecialize t43415_a
-            t43416_scrut = t43414_a
-            t43417_m = nothing
-            t43418_md = false
-            if !t43418_md
-                if ((t43416_scrut) isa PNil)
-                    t43417_m = t43415_a
-                    t43418_md = true
-                end
-            end
-            if !t43418_md
-                l43420_name = nothing
-                l43419_onames = nothing
-                if ((t43416_scrut) isa PCons)
-                    l43420_name = getfield((t43416_scrut), :head)
-                    l43419_onames = getfield((t43416_scrut), :tail)
-                    l43421_th_ = (((l43412_specify))(l43420_name))(t43415_a)
-                    t43417_m = (((t43413_cell[]))(l43419_onames))(l43421_th_)
-                    t43418_md = true
-                end
-            end
-            if !t43418_md
-                throw(Match_failure("nums.ml", 278, 4))
-            end
+        t43416_scrut = t43414_a
+        if ((t43416_scrut) isa PNil)
+            t43417_m = t43415_a
+        elseif ((t43416_scrut) isa PCons)
+            l43420_name = getfield((t43416_scrut), :head)
+            l43419_onames = getfield((t43416_scrut), :tail)
+            l43421_th_ = l43412_specify(l43420_name, t43415_a)
+            t43417_m = t43413_cell[](l43419_onames, l43421_th_)
+        else
+            throw(Match_failure("nums.ml", 278, 4))
+        end
     return t43417_m
 end
-end
-    (t43422_a) -> begin
+    (t43422_a::PList) -> begin
     @nospecialize t43422_a
-        return (t43423_a) -> begin
-    @nospecialize t43423_a
+        return (t43423_a::Theorem) -> begin
             t43424_lv = dest_thm(t43423_a)
             l43425_asl = getfield((t43424_lv), 1)
             l43426_c = getfield((t43424_lv), 2)
-            t43427_ar = ml_eq(l43425_asl, NIL)
+            t43427_ar = (l43425_asl === NIL)
             t43428_ifr = nothing
             if (ml_not(t43427_ar))
                 t43428_ifr = ml_failwith("new_specification: Assumptions not allowed in theorem")
             else
                 t43429_ar = frees(l43426_c)
-                t43430_ar = ml_eq(t43429_ar, NIL)
+                t43430_ar = (t43429_ar === NIL)
                 t43431_ifr = nothing
                 if (ml_not(t43430_ar))
                     t43432_ar = frees(l43426_c)
-                    t43435_ar = (((t339_g))((t43433_a) -> begin
+                    t43435_ar = (((t339_g))((t43433_a::Term) -> begin
     @nospecialize t43433_a
                         l43434_name = nothing
                         if ((t43433_a) isa Variable)
@@ -770,7 +719,7 @@ end))(t43432_ar)
                     t43438_ar = ((t2149_g))(l43426_c)
                     l43439_avs = ml_fst(t43438_ar)
                     t43440_ar = ((t632_g))(t43422_a)
-                    t43441_bl = ml_eq(t43440_ar, 0)
+                    t43441_bl = (t43440_ar === 0)
                     t43442_br = true
                     if !(t43441_bl)
                         t43443_ar = ((t632_g))(l43439_avs)
@@ -789,7 +738,7 @@ end))(t43432_ar)
                             t43448_tryr = nothing
                             try
                                 t43450_ar = ml_deref(t43362_g)
-                                t43459_ar = t684_g((t43451_a) -> begin
+                                t43459_ar = t684_g((t43451_a::Tuple{Tuple{PList, Theorem}, Theorem}) -> begin
     @nospecialize t43451_a
                                     l43452_names_ = getfield((getfield((t43451_a), 1)), 1)
                                     l43453_th_ = getfield((getfield((t43451_a), 1)), 2)
@@ -811,7 +760,7 @@ end, t43450_ar)
                                 t43449_tryd = false
                                 if !t43449_tryd
                                     if ((t43462_exn) isa HolError)
-                                        l43463_sth = (((t43413_cell[]))(t43422_a))(t43423_a)
+                                        l43463_sth = t43413_cell[](t43422_a, t43423_a)
                                         t43464_c = ml_deref(t43362_g)
                                         t43465_ar = PCons(((t43422_a, t43423_a), l43463_sth), t43464_c)
                                         t43466_disc = ml_assign!(t43362_g, t43465_ar)

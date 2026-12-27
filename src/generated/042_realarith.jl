@@ -2,17 +2,17 @@
 # Translation carries the upstream copyright and licence notice; see LICENSE.
 # Type and constructor declarations from realarith.ml
 mutable struct _C243
-    f1;
+    f1::Int;
 end
 ml_tag(::_C243) = 1000000
 ml_fields(x::_C243) = (x.f1)
 mutable struct _C244
-    f1;
+    f1::Int;
 end
 ml_tag(::_C244) = 1000001
 ml_fields(x::_C244) = (x.f1)
 mutable struct _C245
-    f1;
+    f1::Int;
 end
 ml_tag(::_C245) = 1000002
 ml_fields(x::_C245) = (x.f1)
@@ -32,12 +32,12 @@ end
 ml_tag(::_C248) = 1000005
 ml_fields(x::_C248) = (x.f1)
 mutable struct _C249
-    f1;
+    f1::Term;
 end
 ml_tag(::_C249) = 1000006
 ml_fields(x::_C249) = (x.f1)
 mutable struct _C250
-    f1;
+    f1::Term;
     f2;
 end
 ml_tag(::_C250) = 1000007
@@ -220,8 +220,7 @@ end
 # source realarith.ml:96:0
 const t64429_g = let
     t64430_ar = t11320_g(PCons(t63046_g, PCons(t63761_g, NIL)))
-    t64434_ar = ((t8739_g))((t64431_a) -> begin
-    @nospecialize t64431_a
+    t64434_ar = ((t8739_g))((t64431_a::Theorem) -> begin
         t64432_c = (((t8160_g))(t63055_g))(t64431_a)
         t64433_ar = PCons(t64432_c, NIL)
     return t11320_g(t64433_ar)
@@ -259,8 +258,7 @@ end
 # source realarith.ml:110:0
 const t64460_g = let
     t64461_ar = t11320_g(PCons(t63777_g, PCons(t63773_g, PCons(t63769_g, NIL))))
-    t64465_ar = ((t8710_g))((t64462_a) -> begin
-    @nospecialize t64462_a
+    t64465_ar = ((t8710_g))((t64462_a::Theorem) -> begin
         t64463_ar = (((t6508_g))(t64462_a))(t64462_a)
         t64464_ar = (((t8160_g))(t63053_g))(t64463_ar)
     return ((t9046_g))(t64464_ar)
@@ -375,18 +373,15 @@ const t64516_g = let
     t64548_tp = t5809_g("!x. x * x >= &0")
     t64549_ar = (t64548_tp, t64547_tp)
     l64550_pth_square = t9927_g(t64549_ar)
-    l64561_MATCH_MP_RULE = (t64551_a) -> begin
-    @nospecialize t64551_a
+    l64561_MATCH_MP_RULE = (t64551_a::Theorem) -> begin
         t64552_ar = ((t6609_g))(t64551_a)
-        l64557_net = t450_g((t64553_a) -> begin
-    @nospecialize t64553_a
+        l64557_net = t450_g((t64553_a::Theorem) -> begin
             t64554_ar = (((t8158_g))(t5817_g))(t64553_a)
             t64555_ar = concl(t64553_a)
             t64556_ar = ((t5817_g))(t64555_ar)
     return (((t10366_g))(t64556_ar))(t64554_ar)
 end, t64552_ar, t2471_g)
-    return (t64558_a) -> begin
-    @nospecialize t64558_a
+    return (t64558_a::Theorem) -> begin
             t64559_ar = concl(t64558_a)
             t64560_ar = t10454_g(l64557_net, t64559_ar)
     return (((t6613_g))(t64560_ar))(t64558_a)
@@ -415,7 +410,7 @@ end
     l64582_is_ge = ((t2106_g))(l64566_ge_tm)
     l64583_is_gt = ((t2106_g))(l64565_gt_tm)
     l64584_is_req = ((t2106_g))(l64567_eq_tm)
-    (t64585_a) -> begin
+    (t64585_a::Tuple{Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any}) -> begin
     @nospecialize t64585_a
         l64586_mk_numeric = getfield((t64585_a), 1)
         l64587_NUMERIC_EQ_CONV = getfield((t64585_a), 2)
@@ -429,9 +424,8 @@ end
         l64595_absterm = getfield((t64585_a), 10)
         l64596_absconv2 = getfield((t64585_a), 11)
         l64597_prover = getfield((t64585_a), 12)
-        l64610_REAL_INEQ_CONV = (t64598_a) -> begin
-    @nospecialize t64598_a
-            return (t64599_a) -> begin
+        l64610_REAL_INEQ_CONV = (t64598_a::Theorem) -> begin
+            return (t64599_a::Term) -> begin
     @nospecialize t64599_a
                 t64600_lv = dest_comb(t64599_a)
                 l64601_lop = getfield((t64600_lv), 1)
@@ -472,7 +466,7 @@ end
         end
         t64622_ar = ((t6609_g))(l64524_pth)
         l64623_pth = t350_g(t64622_ar)
-        l64642_REAL_NOT_EQ_CONV = (t64624_a) -> begin
+        l64642_REAL_NOT_EQ_CONV = (t64624_a::Term) -> begin
     @nospecialize t64624_a
             t64625_lv = dest_eq(t64624_a)
             l64626_l = getfield((t64625_lv), 1)
@@ -494,49 +488,49 @@ end
     return TRANS(l64628_th, l64641_th_)
 end
         t64653_ar = ((t275_g))(t10366_g)
-        l64654_net_single = t450_g(t64653_ar, PCons((l64572_xy_lt, l64621_REAL_LT_CONV), PCons((l64573_xy_nlt, (t64643_a) -> begin
+        l64654_net_single = t450_g(t64653_ar, PCons((l64572_xy_lt, l64621_REAL_LT_CONV), PCons((l64573_xy_nlt, (t64643_a::Term) -> begin
     @nospecialize t64643_a
             t64644_ar = rand(t64643_a)
     return ((l64616_REAL_NOT_LT_CONV))(t64644_ar)
-end), PCons((l64574_xy_le, l64620_REAL_LE_CONV), PCons((l64575_xy_nle, (t64645_a) -> begin
+end), PCons((l64574_xy_le, l64620_REAL_LE_CONV), PCons((l64575_xy_nle, (t64645_a::Term) -> begin
     @nospecialize t64645_a
             t64646_ar = rand(t64645_a)
     return ((l64615_REAL_NOT_LE_CONV))(t64646_ar)
-end), PCons((l64576_xy_gt, l64619_REAL_GT_CONV), PCons((l64577_xy_ngt, (t64647_a) -> begin
+end), PCons((l64576_xy_gt, l64619_REAL_GT_CONV), PCons((l64577_xy_ngt, (t64647_a::Term) -> begin
     @nospecialize t64647_a
             t64648_ar = rand(t64647_a)
     return ((l64614_REAL_NOT_GT_CONV))(t64648_ar)
-end), PCons((l64578_xy_ge, l64618_REAL_GE_CONV), PCons((l64579_xy_nge, (t64649_a) -> begin
+end), PCons((l64578_xy_ge, l64618_REAL_GE_CONV), PCons((l64579_xy_nge, (t64649_a::Term) -> begin
     @nospecialize t64649_a
             t64650_ar = rand(t64649_a)
     return ((l64613_REAL_NOT_GE_CONV))(t64650_ar)
-end), PCons((l64580_xy_eq, l64617_REAL_EQ_CONV), PCons((l64581_xy_ne, (t64651_a) -> begin
+end), PCons((l64580_xy_eq, l64617_REAL_EQ_CONV), PCons((l64581_xy_ne, (t64651_a::Term) -> begin
     @nospecialize t64651_a
             t64652_ar = rand(t64651_a)
     return ((l64642_REAL_NOT_EQ_CONV))(t64652_ar)
 end), NIL)))))))))), t2471_g)
         t64670_ar = ((t275_g))(t10366_g)
-        l64671_net_double = t450_g(t64670_ar, PCons((l64572_xy_lt, (t64655_a) -> begin
+        l64671_net_double = t450_g(t64670_ar, PCons((l64572_xy_lt, (t64655_a::Term) -> begin
     @nospecialize t64655_a
             t64656_tp = ((l64616_REAL_NOT_LT_CONV))(t64655_a)
             t64657_tp = ((l64621_REAL_LT_CONV))(t64655_a)
     return (t64657_tp, t64656_tp)
-end), PCons((l64574_xy_le, (t64658_a) -> begin
+end), PCons((l64574_xy_le, (t64658_a::Term) -> begin
     @nospecialize t64658_a
             t64659_tp = ((l64615_REAL_NOT_LE_CONV))(t64658_a)
             t64660_tp = ((l64620_REAL_LE_CONV))(t64658_a)
     return (t64660_tp, t64659_tp)
-end), PCons((l64576_xy_gt, (t64661_a) -> begin
+end), PCons((l64576_xy_gt, (t64661_a::Term) -> begin
     @nospecialize t64661_a
             t64662_tp = ((l64614_REAL_NOT_GT_CONV))(t64661_a)
             t64663_tp = ((l64619_REAL_GT_CONV))(t64661_a)
     return (t64663_tp, t64662_tp)
-end), PCons((l64578_xy_ge, (t64664_a) -> begin
+end), PCons((l64578_xy_ge, (t64664_a::Term) -> begin
     @nospecialize t64664_a
             t64665_tp = ((l64613_REAL_NOT_GE_CONV))(t64664_a)
             t64666_tp = ((l64618_REAL_GE_CONV))(t64664_a)
     return (t64666_tp, t64665_tp)
-end), PCons((l64580_xy_eq, (t64667_a) -> begin
+end), PCons((l64580_xy_eq, (t64667_a::Term) -> begin
     @nospecialize t64667_a
             t64668_tp = ((l64642_REAL_NOT_EQ_CONV))(t64667_a)
             t64669_tp = ((l64617_REAL_EQ_CONV))(t64667_a)
@@ -546,37 +540,34 @@ end), NIL))))), t2471_g)
         l64673_REAL_INEQ_NORM_DCONV = ((t10454_g))(l64671_net_double)
         l64674_NNF_NORM_CONV = (((t14496_g))(false))((l64672_REAL_INEQ_NORM_CONV, l64673_REAL_INEQ_NORM_DCONV))
         l64675_rules = ((l64561_MATCH_MP_RULE))(l64542_pth_mul)
-        l64679_MUL_RULE = (t64676_a) -> begin
-    @nospecialize t64676_a
+        l64679_MUL_RULE = (t64676_a::Theorem) -> begin
             t64677_ar = ((l64675_rules))(t64676_a)
             t64678_ar = ((t5990_g))(l64593_POLY_MUL_CONV)
     return t6333_g(t64678_ar, t64677_ar)
 end
         l64680_rules = ((l64561_MATCH_MP_RULE))(l64534_pth_add)
-        l64684_ADD_RULE = (t64681_a) -> begin
-    @nospecialize t64681_a
+        l64684_ADD_RULE = (t64681_a::Theorem) -> begin
             t64682_ar = ((l64680_rules))(t64681_a)
             t64683_ar = ((t5990_g))(l64592_POLY_ADD_CONV)
     return t6333_g(t64683_ar, t64682_ar)
 end
         l64685_rule = t8160_g(l64546_pth_emul)
-        l64691_EMUL_RULE = (t64686_a) -> begin
+        l64691_EMUL_RULE = (t64686_a::Term) -> begin
     @nospecialize t64686_a
-            return (t64687_a) -> begin
-    @nospecialize t64687_a
+            return (t64687_a::Theorem) -> begin
                 t64688_ar = ((l64685_rule))(t64687_a)
                 t64689_ar = (((t6794_g))(t64686_a))(t64688_ar)
                 t64690_ar = ((t5990_g))(l64593_POLY_MUL_CONV)
     return t6333_g(t64690_ar, t64689_ar)
 end
 end
-        l64695_SQUARE_RULE = (t64692_a) -> begin
+        l64695_SQUARE_RULE = (t64692_a::Term) -> begin
     @nospecialize t64692_a
             t64693_ar = (((t6794_g))(t64692_a))(l64550_pth_square)
             t64694_ar = ((t5990_g))(l64593_POLY_MUL_CONV)
     return t6333_g(t64694_ar, t64693_ar)
 end
-        l64746_hol_of_positivstellensatz = (t64696_a) -> begin
+        l64746_hol_of_positivstellensatz = (t64696_a::Tuple{PList, PList, PList}) -> begin
     @nospecialize t64696_a
             l64697_eqs = getfield((t64696_a), 1)
             l64698_les = getfield((t64696_a), 2)
@@ -585,120 +576,65 @@ end
             t64700_cell[] = (t64701_a) -> begin
     @nospecialize t64701_a
                 t64702_scrut = t64701_a
-                t64703_m = nothing
-                t64704_md = false
-                if !t64704_md
-                    l64705_n = nothing
-                    if ((t64702_scrut) isa _C243)
-                        l64705_n = getfield((t64702_scrut), :f1)
-                        t64703_m = t366_g(l64705_n, l64697_eqs)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64706_n = nothing
-                    if ((t64702_scrut) isa _C244)
-                        l64706_n = getfield((t64702_scrut), :f1)
-                        t64703_m = t366_g(l64706_n, l64698_les)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64707_n = nothing
-                    if ((t64702_scrut) isa _C245)
-                        l64707_n = getfield((t64702_scrut), :f1)
-                        t64703_m = t366_g(l64707_n, l64699_lts)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64708_x = nothing
-                    if ((t64702_scrut) isa _C246)
-                        l64708_x = getfield((t64702_scrut), :f1)
-                        t64709_tp = ((l64586_mk_numeric))(l64708_x)
-                        t64710_ar = (l64567_eq_tm, t64709_tp)
-                        t64711_tp = mk_comb(t64710_ar)
-                        t64712_ar = (t64711_tp, l64571_z_tm)
-                        t64713_ar = mk_comb(t64712_ar)
-                        t64714_ar = ((l64587_NUMERIC_EQ_CONV))(t64713_ar)
-                        t64703_m = t6484_g(t64714_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64715_x = nothing
-                    if ((t64702_scrut) isa _C247)
-                        l64715_x = getfield((t64702_scrut), :f1)
-                        t64716_tp = ((l64586_mk_numeric))(l64715_x)
-                        t64717_ar = (l64566_ge_tm, t64716_tp)
-                        t64718_tp = mk_comb(t64717_ar)
-                        t64719_ar = (t64718_tp, l64571_z_tm)
-                        t64720_ar = mk_comb(t64719_ar)
-                        t64721_ar = ((l64588_NUMERIC_GE_CONV))(t64720_ar)
-                        t64703_m = t6484_g(t64721_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64722_x = nothing
-                    if ((t64702_scrut) isa _C248)
-                        l64722_x = getfield((t64702_scrut), :f1)
-                        t64723_tp = ((l64586_mk_numeric))(l64722_x)
-                        t64724_ar = (l64565_gt_tm, t64723_tp)
-                        t64725_tp = mk_comb(t64724_ar)
-                        t64726_ar = (t64725_tp, l64571_z_tm)
-                        t64727_ar = mk_comb(t64726_ar)
-                        t64728_ar = ((l64589_NUMERIC_GT_CONV))(t64727_ar)
-                        t64703_m = t6484_g(t64728_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64729_t = nothing
-                    if ((t64702_scrut) isa _C249)
-                        l64729_t = getfield((t64702_scrut), :f1)
-                        t64703_m = ((l64695_SQUARE_RULE))(l64729_t)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64730_t = nothing
-                    l64731_p = nothing
-                    if ((t64702_scrut) isa _C250)
-                        l64730_t = getfield((t64702_scrut), :f1)
-                        l64731_p = getfield((t64702_scrut), :f2)
-                        t64732_ar = ((t64700_cell[]))(l64731_p)
-                        t64703_m = (((l64691_EMUL_RULE))(l64730_t))(t64732_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64733_p1 = nothing
-                    l64734_p2 = nothing
-                    if ((t64702_scrut) isa _C251)
-                        l64733_p1 = getfield((t64702_scrut), :f1)
-                        l64734_p2 = getfield((t64702_scrut), :f2)
-                        t64735_ar = ((t64700_cell[]))(l64734_p2)
-                        t64736_ar = ((t64700_cell[]))(l64733_p1)
-                        t64737_ar = (((t6508_g))(t64736_ar))(t64735_ar)
-                        t64703_m = ((l64684_ADD_RULE))(t64737_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
-                    l64738_p1 = nothing
-                    l64739_p2 = nothing
-                    if ((t64702_scrut) isa _C252)
-                        l64738_p1 = getfield((t64702_scrut), :f1)
-                        l64739_p2 = getfield((t64702_scrut), :f2)
-                        t64740_ar = ((t64700_cell[]))(l64739_p2)
-                        t64741_ar = ((t64700_cell[]))(l64738_p1)
-                        t64742_ar = (((t6508_g))(t64741_ar))(t64740_ar)
-                        t64703_m = ((l64679_MUL_RULE))(t64742_ar)
-                        t64704_md = true
-                    end
-                end
-                if !t64704_md
+                if ((t64702_scrut) isa _C243)
+                    l64705_n = getfield((t64702_scrut), :f1)
+                    t64703_m = t366_g(l64705_n, l64697_eqs)
+                elseif ((t64702_scrut) isa _C244)
+                    l64706_n = getfield((t64702_scrut), :f1)
+                    t64703_m = t366_g(l64706_n, l64698_les)
+                elseif ((t64702_scrut) isa _C245)
+                    l64707_n = getfield((t64702_scrut), :f1)
+                    t64703_m = t366_g(l64707_n, l64699_lts)
+                elseif ((t64702_scrut) isa _C246)
+                    l64708_x = getfield((t64702_scrut), :f1)
+                    t64709_tp = ((l64586_mk_numeric))(l64708_x)
+                    t64710_ar = (l64567_eq_tm, t64709_tp)
+                    t64711_tp = mk_comb(t64710_ar)
+                    t64712_ar = (t64711_tp, l64571_z_tm)
+                    t64713_ar = mk_comb(t64712_ar)
+                    t64714_ar = ((l64587_NUMERIC_EQ_CONV))(t64713_ar)
+                    t64703_m = t6484_g(t64714_ar)
+                elseif ((t64702_scrut) isa _C247)
+                    l64715_x = getfield((t64702_scrut), :f1)
+                    t64716_tp = ((l64586_mk_numeric))(l64715_x)
+                    t64717_ar = (l64566_ge_tm, t64716_tp)
+                    t64718_tp = mk_comb(t64717_ar)
+                    t64719_ar = (t64718_tp, l64571_z_tm)
+                    t64720_ar = mk_comb(t64719_ar)
+                    t64721_ar = ((l64588_NUMERIC_GE_CONV))(t64720_ar)
+                    t64703_m = t6484_g(t64721_ar)
+                elseif ((t64702_scrut) isa _C248)
+                    l64722_x = getfield((t64702_scrut), :f1)
+                    t64723_tp = ((l64586_mk_numeric))(l64722_x)
+                    t64724_ar = (l64565_gt_tm, t64723_tp)
+                    t64725_tp = mk_comb(t64724_ar)
+                    t64726_ar = (t64725_tp, l64571_z_tm)
+                    t64727_ar = mk_comb(t64726_ar)
+                    t64728_ar = ((l64589_NUMERIC_GT_CONV))(t64727_ar)
+                    t64703_m = t6484_g(t64728_ar)
+                elseif ((t64702_scrut) isa _C249)
+                    l64729_t = getfield((t64702_scrut), :f1)
+                    t64703_m = ((l64695_SQUARE_RULE))(l64729_t)
+                elseif ((t64702_scrut) isa _C250)
+                    l64730_t = getfield((t64702_scrut), :f1)
+                    l64731_p = getfield((t64702_scrut), :f2)
+                    t64732_ar = ((t64700_cell[]))(l64731_p)
+                    t64703_m = (((l64691_EMUL_RULE))(l64730_t))(t64732_ar)
+                elseif ((t64702_scrut) isa _C251)
+                    l64733_p1 = getfield((t64702_scrut), :f1)
+                    l64734_p2 = getfield((t64702_scrut), :f2)
+                    t64735_ar = ((t64700_cell[]))(l64734_p2)
+                    t64736_ar = ((t64700_cell[]))(l64733_p1)
+                    t64737_ar = (((t6508_g))(t64736_ar))(t64735_ar)
+                    t64703_m = ((l64684_ADD_RULE))(t64737_ar)
+                elseif ((t64702_scrut) isa _C252)
+                    l64738_p1 = getfield((t64702_scrut), :f1)
+                    l64739_p2 = getfield((t64702_scrut), :f2)
+                    t64740_ar = ((t64700_cell[]))(l64739_p2)
+                    t64741_ar = ((t64700_cell[]))(l64738_p1)
+                    t64742_ar = (((t6508_g))(t64741_ar))(t64740_ar)
+                    t64703_m = ((l64679_MUL_RULE))(t64742_ar)
+                else
                     throw(Match_failure("realarith.ml", 313, 6))
                 end
     return t64703_m
@@ -710,25 +646,16 @@ end
     return t6333_g(t64745_ar, t64744_ar)
 end
 end
-        l64751_is_quantifier = (t64747_a) -> begin
+        l64751_is_quantifier = (t64747_a::Term) -> begin
     @nospecialize t64747_a
             t64748_scrut = t64747_a
-            t64749_m = nothing
-            t64750_md = false
-            if !t64750_md
-                if (((t64748_scrut) isa Constant) && (ml_equal((getfield((t64748_scrut), :name)), "!")))
-                    t64749_m = true
-                    t64750_md = true
-                elseif (((t64748_scrut) isa Constant) && (ml_equal((getfield((t64748_scrut), :name)), "?")))
-                    t64749_m = true
-                    t64750_md = true
-                end
-            end
-            if !t64750_md
+            if (((t64748_scrut) isa Constant) && (ml_equal((getfield((t64748_scrut), :name)), "!")))
+                t64749_m = true
+            elseif (((t64748_scrut) isa Constant) && (ml_equal((getfield((t64748_scrut), :name)), "?")))
+                t64749_m = true
+            elseif (true)
                 t64749_m = false
-                t64750_md = true
-            end
-            if !t64750_md
+            else
                 throw(Match_failure("realarith.ml", 332, 6))
             end
     return t64749_m
@@ -739,7 +666,7 @@ end
         t64758_ar = (((t5919_g))(t64757_ar))(t15053_g)
         t64759_ar = (((t5919_g))(t64758_ar))(t64755_ar)
         t64760_ar = (((t5919_g))(t64759_ar))(l64674_NNF_NORM_CONV)
-        l64761_init_conv = (((t5919_g))(t64760_ar))((t64752_a) -> begin
+        l64761_init_conv = (((t5919_g))(t64760_ar))((t64752_a::Term) -> begin
     @nospecialize t64752_a
             t64753_ar = ((t2046_g))(l64751_is_quantifier)
             t64754_ifr = nothing
@@ -754,25 +681,22 @@ end)
         t64763_ar = ((t6067_g))(t64762_ar)
         t64764_ar = (((t5919_g))(l64594_absconv1))(t64763_ar)
         l64765_ABS1_CONV = ((t6264_g))(t64764_ar)
-        l64771_unused = (t64766_a) -> begin
-    @nospecialize t64766_a
-            return (t64767_a) -> begin
-    @nospecialize t64767_a
-                t64768_ar = hyp(t64767_a)
-                t64769_ar = ((ml_curried(aconv, 2)))(t64766_a)
-                t64770_ar = t620_g(t64769_ar, t64768_ar)
+        l64771_unused = (t64766_a::Term, t64767_a::Theorem) -> begin
+        @nospecialize t64766_a
+            t64768_ar = hyp(t64767_a)
+            t64769_ar = ((ml_curried(aconv, 2)))(t64766_a)
+            t64770_ar = t620_g(t64769_ar, t64768_ar)
     return ml_not(t64770_ar)
 end
-end
-    return (t64772_a) -> begin
+    return (t64772_a::Term) -> begin
     @nospecialize t64772_a
             t64774_tp = ((t6382_g))(l64672_REAL_INEQ_NORM_CONV)
-            t64775_ar = (t64774_tp, (t64773_a) -> begin
+            t64775_ar = (t64774_tp, (t64773_a::Term) -> begin
     @nospecialize t64773_a
     return ml_failwith("")
 end)
             l64776_NNF_NORM_CONV_ = (((t14496_g))(false))(t64775_ar)
-            l64782_ABS2_RULE = (t64777_a) -> begin
+            l64782_ABS2_RULE = (t64777_a::Term) -> begin
     @nospecialize t64777_a
                 t64778_ar = ((t6067_g))(l64765_ABS1_CONV)
                 t64779_ar = ((l64596_absconv2))(t64777_a)
@@ -781,121 +705,94 @@ end)
     return ((t6333_g))(t64781_ar)
 end
             t64783_cell = MLRef(nothing)
-            t64783_cell[] = (t64784_a) -> begin
-    @nospecialize t64784_a
-                return (t64785_a) -> begin
-    @nospecialize t64785_a
-                    return (t64786_a) -> begin
-    @nospecialize t64786_a
-                        t64787_scrut = t64786_a
-                        t64788_m = nothing
-                        t64789_md = false
-                        if !t64789_md
-                            if ((t64787_scrut) isa PNil)
-                                t64790_scrut = t64785_a
-                                t64791_m = nothing
-                                t64792_md = false
-                                if !t64792_md
-                                    if ((t64790_scrut) isa PNil)
-                                        t64793_ar = (((t301_g))(l64584_is_req))(concl)
-                                        t64794_lv = t653_g(t64793_ar, t64784_a)
-                                        l64795_eq = getfield((t64794_lv), 1)
-                                        l64796_ne = getfield((t64794_lv), 2)
-                                        t64797_ar = (((t301_g))(l64582_is_ge))(concl)
-                                        t64798_lv = t653_g(t64797_ar, l64796_ne)
-                                        l64799_le = getfield((t64798_lv), 1)
-                                        l64800_nl = getfield((t64798_lv), 2)
-                                        t64801_ar = (((t301_g))(l64583_is_gt))(concl)
-                                        l64802_lt = t640_g(t64801_ar, l64800_nl)
-                                        t64791_m = (((l64597_prover))(l64746_hol_of_positivstellensatz))((l64795_eq, l64799_le, l64802_lt))
-                                        t64792_md = true
-                                    end
-                                end
-                                if !t64792_md
-                                    l64803_ath = nothing
-                                    if ((t64790_scrut) isa PCons)
-                                        l64803_ath = getfield((t64790_scrut), :head)
-                                        t64804_ar = concl(l64803_ath)
-                                        l64805_t = ((l64595_absterm))(t64804_ar)
-                                        t64806_ar = ((t2027_g))(l64805_t)
-                                        t64807_ar = (((t301_g))(t64806_ar))(concl)
-                                        t64808_lv = t653_g(t64807_ar, t64785_a)
-                                        l64809_aths = getfield((t64808_lv), 1)
-                                        l64810_oths = getfield((t64808_lv), 2)
-                                        t64811_ar = t476_g(t6508_g, l64809_aths)
-                                        t64812_c = (((l64782_ABS2_RULE))(l64805_t))(t64811_ar)
-                                        t64813_ar = PCons(t64812_c, NIL)
-                                        t64791_m = ((((t64783_cell[]))(t64784_a))(l64810_oths))(t64813_ar)
-                                        t64792_md = true
-                                    end
-                                end
-                                if !t64792_md
-                                    throw(Match_failure("realarith.ml", 359, 10))
-                                end
-                                t64788_m = t64791_m
-                                t64789_md = true
-                            end
-                        end
-                        if !t64789_md
-                            l64815_th = nothing
-                            l64814_oths = nothing
-                            if ((t64787_scrut) isa PCons)
-                                l64815_th = getfield((t64787_scrut), :head)
-                                l64814_oths = getfield((t64787_scrut), :tail)
-                                l64816_tm = concl(l64815_th)
-                                t64817_ifr = nothing
-                                if (((t2139_g))(l64816_tm))
-                                    t64818_lv = t6602_g(l64815_th)
-                                    l64819_th1 = getfield((t64818_lv), 1)
-                                    l64820_th2 = getfield((t64818_lv), 2)
-                                    t64817_ifr = ((((t64783_cell[]))(t64784_a))(t64785_a))(PCons(l64819_th1, PCons(l64820_th2, l64814_oths)))
+            t64783_cell[] = (t64784_a::PList, t64785_a::PList, t64786_a::PList) -> begin
+            @nospecialize t64784_a
+            @nospecialize t64785_a
+            @nospecialize t64786_a
+                t64787_scrut = t64786_a
+                if ((t64787_scrut) isa PNil)
+                    t64790_scrut = t64785_a
+                    if ((t64790_scrut) isa PNil)
+                        t64793_ar = (((t301_g))(l64584_is_req))(concl)
+                        t64794_lv = t653_g(t64793_ar, t64784_a)
+                        l64795_eq = getfield((t64794_lv), 1)
+                        l64796_ne = getfield((t64794_lv), 2)
+                        t64797_ar = (((t301_g))(l64582_is_ge))(concl)
+                        t64798_lv = t653_g(t64797_ar, l64796_ne)
+                        l64799_le = getfield((t64798_lv), 1)
+                        l64800_nl = getfield((t64798_lv), 2)
+                        t64801_ar = (((t301_g))(l64583_is_gt))(concl)
+                        l64802_lt = t640_g(t64801_ar, l64800_nl)
+                        t64791_m = (((l64597_prover))(l64746_hol_of_positivstellensatz))((l64795_eq, l64799_le, l64802_lt))
+                    elseif ((t64790_scrut) isa PCons)
+                        l64803_ath = getfield((t64790_scrut), :head)
+                        t64804_ar = concl(l64803_ath)
+                        l64805_t = ((l64595_absterm))(t64804_ar)
+                        t64806_ar = ((t2027_g))(l64805_t)
+                        t64807_ar = (((t301_g))(t64806_ar))(concl)
+                        t64808_lv = t653_g(t64807_ar, t64785_a)
+                        l64809_aths = getfield((t64808_lv), 1)
+                        l64810_oths = getfield((t64808_lv), 2)
+                        t64811_ar = t476_g(t6508_g, l64809_aths)
+                        t64812_c = (((l64782_ABS2_RULE))(l64805_t))(t64811_ar)
+                        t64813_ar = PCons(t64812_c, NIL)
+                        t64791_m = t64783_cell[](t64784_a, l64810_oths, t64813_ar)
+                    else
+                        throw(Match_failure("realarith.ml", 359, 10))
+                    end
+                    t64788_m = t64791_m
+                elseif ((t64787_scrut) isa PCons)
+                    l64815_th = getfield((t64787_scrut), :head)
+                    l64814_oths = getfield((t64787_scrut), :tail)
+                    l64816_tm = concl(l64815_th)
+                    t64817_ifr = nothing
+                    if (((t2139_g))(l64816_tm))
+                        t64818_lv = t6602_g(l64815_th)
+                        l64819_th1 = getfield((t64818_lv), 1)
+                        l64820_th2 = getfield((t64818_lv), 2)
+                        t64817_ifr = t64783_cell[](t64784_a, t64785_a, PCons(l64819_th1, PCons(l64820_th2, l64814_oths)))
+                    else
+                        t64821_ifr = nothing
+                        if (((t2150_g))(l64816_tm))
+                            t64822_ar = ((t5817_g))(l64816_tm)
+                            t64823_c = ASSUME(t64822_ar)
+                            t64824_ar = PCons(t64823_c, l64814_oths)
+                            l64825_th1 = t64783_cell[](t64784_a, t64785_a, t64824_ar)
+                            t64826_ar = ((t5817_g))(l64816_tm)
+                            t64827_ifr = nothing
+                            if (l64771_unused(t64826_ar, l64825_th1))
+                                t64827_ifr = l64825_th1
+                            else
+                                t64828_ar = rand(l64816_tm)
+                                t64829_c = ASSUME(t64828_ar)
+                                t64830_ar = PCons(t64829_c, l64814_oths)
+                                l64831_th2 = t64783_cell[](t64784_a, t64785_a, t64830_ar)
+                                t64832_ar = rand(l64816_tm)
+                                t64833_ifr = nothing
+                                if (l64771_unused(t64832_ar, l64831_th2))
+                                    t64833_ifr = l64831_th2
                                 else
-                                    t64821_ifr = nothing
-                                    if (((t2150_g))(l64816_tm))
-                                        t64822_ar = ((t5817_g))(l64816_tm)
-                                        t64823_c = ASSUME(t64822_ar)
-                                        t64824_ar = PCons(t64823_c, l64814_oths)
-                                        l64825_th1 = ((((t64783_cell[]))(t64784_a))(t64785_a))(t64824_ar)
-                                        t64826_ar = ((t5817_g))(l64816_tm)
-                                        t64827_ifr = nothing
-                                        if ((((l64771_unused))(t64826_ar))(l64825_th1))
-                                            t64827_ifr = l64825_th1
-                                        else
-                                            t64828_ar = rand(l64816_tm)
-                                            t64829_c = ASSUME(t64828_ar)
-                                            t64830_ar = PCons(t64829_c, l64814_oths)
-                                            l64831_th2 = ((((t64783_cell[]))(t64784_a))(t64785_a))(t64830_ar)
-                                            t64832_ar = rand(l64816_tm)
-                                            t64833_ifr = nothing
-                                            if ((((l64771_unused))(t64832_ar))(l64831_th2))
-                                                t64833_ifr = l64831_th2
-                                            else
-                                                t64833_ifr = ((((t7113_g))(l64815_th))(l64825_th1))(l64831_th2)
-                                            end
-                                            t64827_ifr = t64833_ifr
-                                        end
-                                        t64821_ifr = t64827_ifr
-                                    else
-                                        t64834_ifr = nothing
-                                        if (t416_g(l64595_absterm, l64816_tm))
-                                            t64834_ifr = ((((t64783_cell[]))(t64784_a))(PCons(l64815_th, t64785_a)))(l64814_oths)
-                                        else
-                                            t64834_ifr = ((((t64783_cell[]))(PCons(l64815_th, t64784_a)))(t64785_a))(l64814_oths)
-                                        end
-                                        t64821_ifr = t64834_ifr
-                                    end
-                                    t64817_ifr = t64821_ifr
+                                    t64833_ifr = ((((t7113_g))(l64815_th))(l64825_th1))(l64831_th2)
                                 end
-                                t64788_m = t64817_ifr
-                                t64789_md = true
+                                t64827_ifr = t64833_ifr
                             end
+                            t64821_ifr = t64827_ifr
+                        else
+                            t64834_ifr = nothing
+                            if (t416_g(l64595_absterm, l64816_tm))
+                                t64834_ifr = t64783_cell[](t64784_a, PCons(l64815_th, t64785_a), l64814_oths)
+                            else
+                                t64834_ifr = t64783_cell[](PCons(l64815_th, t64784_a), t64785_a, l64814_oths)
+                            end
+                            t64821_ifr = t64834_ifr
                         end
-                        if !t64789_md
-                            throw(Match_failure("realarith.ml", 357, 6))
-                        end
+                        t64817_ifr = t64821_ifr
+                    end
+                    t64788_m = t64817_ifr
+                else
+                    throw(Match_failure("realarith.ml", 357, 6))
+                end
     return t64788_m
-end
-end
 end
             t64835_ar = ((t7168_g))(t64772_a)
             l64836_th0 = ((l64761_init_conv))(t64835_ar)
@@ -913,7 +810,7 @@ end
                 l64845_avs = getfield((t64844_lv), 1)
                 l64846_ibod = getfield((t64844_lv), 2)
                 t64847_ifr = nothing
-                if (ml_eq(l64845_avs, NIL))
+                if ((l64845_avs === NIL))
                     t64847_ifr = l64765_ABS1_CONV
                 else
                     t64847_ifr = (((t5919_g))(l64674_NNF_NORM_CONV))(l64765_ABS1_CONV)
@@ -926,7 +823,7 @@ end
                 t64853_ar = ASSUME(t64852_ar)
                 t64854_c = t6823_g(l64845_avs, t64853_ar)
                 t64855_ar = PCons(t64854_c, NIL)
-                l64856_th2 = ((((t64783_cell[]))(NIL))(NIL))(t64855_ar)
+                l64856_th2 = t64783_cell[](NIL, NIL, t64855_ar)
                 t64857_ar = ASSUME(l64843_bod)
                 t64858_ar = EQ_MP(l64850_th1, t64857_ar)
                 t64859_ar = t6468_g(t64858_ar, l64856_th2)
@@ -959,7 +856,7 @@ end
     l64873_one_tm = t5809_g("&1")
     l64887_contradictory = (t64874_a) -> begin
     @nospecialize t64874_a
-        return (t64875_a) -> begin
+        return (t64875_a::Tuple{Any, Any}) -> begin
     @nospecialize t64875_a
             l64876_e = getfield((t64875_a), 1)
             t64877_bl = t1153_g(l64876_e)
@@ -985,179 +882,177 @@ end
 end
 end
     t64888_cell = MLRef(nothing)
-    t64888_cell[] = (t64889_a) -> begin
+    t64888_cell[] = (t64889_a::PList, t64890_a::Tuple{PList, PList}) -> begin
     @nospecialize t64889_a
-        return (t64890_a) -> begin
     @nospecialize t64890_a
-            l64891_les = getfield((t64890_a), 1)
-            l64892_lts = getfield((t64890_a), 2)
-            t64893_tryr = nothing
-            try
-                t64896_ar = ((l64887_contradictory))((t64895_a) -> begin
+        l64891_les = getfield((t64890_a), 1)
+        l64892_lts = getfield((t64890_a), 2)
+        t64893_tryr = nothing
+        try
+            t64896_ar = ((l64887_contradictory))((t64895_a) -> begin
     @nospecialize t64895_a
     return bn_gt_slash(t64895_a, t948_g)
 end)
-                t64893_tryr = t684_g(t64896_ar, l64892_lts)
-            catch t64897_exn
-                if !(t64897_exn isa MLException); rethrow(); end
-                t64894_tryd = false
-                if !t64894_tryd
-                    if ((t64897_exn) isa HolError)
-                        t64898_tryr = nothing
-                        try
-                            t64901_ar = ((l64887_contradictory))((t64900_a) -> begin
+            t64893_tryr = t684_g(t64896_ar, l64892_lts)
+        catch t64897_exn
+            if !(t64897_exn isa MLException); rethrow(); end
+            t64894_tryd = false
+            if !t64894_tryd
+                if ((t64897_exn) isa HolError)
+                    t64898_tryr = nothing
+                    try
+                        t64901_ar = ((l64887_contradictory))((t64900_a) -> begin
     @nospecialize t64900_a
     return bn_ge_slash(t64900_a, t948_g)
 end)
-                            t64898_tryr = t684_g(t64901_ar, l64891_les)
-                        catch t64902_exn
-                            if !(t64902_exn isa MLException); rethrow(); end
-                            t64899_tryd = false
-                            if !t64899_tryd
-                                if ((t64902_exn) isa HolError)
-                                    t64903_ifr = nothing
-                                    if (ml_eq(t64889_a, NIL))
-                                        t64903_ifr = ml_failwith("linear_ineqs: no contradiction")
-                                    else
-                                        l64904_ineqs = ml_append_list(l64891_les, l64892_lts)
-                                        l64916_blowup = (t64905_a) -> begin
+                        t64898_tryr = t684_g(t64901_ar, l64891_les)
+                    catch t64902_exn
+                        if !(t64902_exn isa MLException); rethrow(); end
+                        t64899_tryd = false
+                        if !t64899_tryd
+                            if ((t64902_exn) isa HolError)
+                                t64903_ifr = nothing
+                                if ((t64889_a === NIL))
+                                    t64903_ifr = ml_failwith("linear_ineqs: no contradiction")
+                                else
+                                    l64904_ineqs = ml_append_list(l64891_les, l64892_lts)
+                                    l64916_blowup = (t64905_a::Term) -> begin
     @nospecialize t64905_a
-                                            t64909_ar = t640_g((t64906_a) -> begin
+                                        t64909_ar = t640_g((t64906_a::Tuple{Any, Any}) -> begin
     @nospecialize t64906_a
-                                                l64907_e = getfield((t64906_a), 1)
-                                                t64908_ar = t1294_g(l64907_e, t64905_a, t948_g)
+                                            l64907_e = getfield((t64906_a), 1)
+                                            t64908_ar = t1294_g(l64907_e, t64905_a, t948_g)
     return bn_lt_slash(t64908_ar, t948_g)
 end, l64904_ineqs)
-                                            t64910_ar = ((t632_g))(t64909_ar)
-                                            t64914_ar = t640_g((t64911_a) -> begin
+                                        t64910_ar = ((t632_g))(t64909_ar)
+                                        t64914_ar = t640_g((t64911_a::Tuple{Any, Any}) -> begin
     @nospecialize t64911_a
-                                                l64912_e = getfield((t64911_a), 1)
-                                                t64913_ar = t1294_g(l64912_e, t64905_a, t948_g)
+                                            l64912_e = getfield((t64911_a), 1)
+                                            t64913_ar = t1294_g(l64912_e, t64905_a, t948_g)
     return bn_gt_slash(t64913_ar, t948_g)
 end, l64904_ineqs)
-                                            t64915_ar = ((t632_g))(t64914_ar)
+                                        t64915_ar = ((t632_g))(t64914_ar)
     return ml_imul(t64915_ar, t64910_ar)
 end
-                                        t64919_ar = (((t339_g))((t64917_a) -> begin
+                                    t64919_ar = (((t339_g))((t64917_a::Term) -> begin
     @nospecialize t64917_a
-                                            t64918_tp = ((l64916_blowup))(t64917_a)
+                                        t64918_tp = ((l64916_blowup))(t64917_a)
     return (t64917_a, t64918_tp)
 end))(t64889_a)
-                                        t64924_ar = t889_g((t64920_a) -> begin
+                                    t64924_ar = t889_g((t64920_a::Tuple{Term, Int}) -> begin
     @nospecialize t64920_a
-                                            l64921_i = getfield((t64920_a), 2)
-                                            return (t64922_a) -> begin
+                                        l64921_i = getfield((t64920_a), 2)
+                                        return (t64922_a::Tuple{Term, Int}) -> begin
     @nospecialize t64922_a
-                                                l64923_j = getfield((t64922_a), 2)
+                                            l64923_j = getfield((t64922_a), 2)
     return ml_lt(l64921_i, l64923_j)
 end
 end, t64919_ar)
-                                        t64925_ar = t325_g(t64924_ar)
-                                        l64926_v = ml_fst(t64925_ar)
-                                        l64950_addup = (t64927_a) -> begin
+                                    t64925_ar = t325_g(t64924_ar)
+                                    l64926_v = ml_fst(t64925_ar)
+                                    l64950_addup = (t64927_a::Tuple{Any, Any}) -> begin
     @nospecialize t64927_a
-                                            l64928_e1 = getfield((t64927_a), 1)
-                                            l64929_p1 = getfield((t64927_a), 2)
-                                            return (t64930_a) -> begin
+                                        l64928_e1 = getfield((t64927_a), 1)
+                                        l64929_p1 = getfield((t64927_a), 2)
+                                        return (t64930_a::Tuple{Any, Any}) -> begin
     @nospecialize t64930_a
-                                                l64931_e2 = getfield((t64930_a), 1)
-                                                l64932_p2 = getfield((t64930_a), 2)
-                                                return (t64933_a) -> begin
+                                            l64931_e2 = getfield((t64930_a), 1)
+                                            l64932_p2 = getfield((t64930_a), 2)
+                                            return (t64933_a::PList) -> begin
     @nospecialize t64933_a
-                                                    l64934_c1 = t1294_g(l64928_e1, l64926_v, t948_g)
-                                                    l64935_c2 = t1294_g(l64931_e2, l64926_v, t948_g)
-                                                    t64936_ar = bn_mul_slash(l64934_c1, l64935_c2)
-                                                    t64937_ifr = nothing
-                                                    if (bn_ge_slash(t64936_ar, t948_g))
-                                                        t64937_ifr = t64933_a
-                                                    else
-                                                        t64938_ar = bn_abs_num(l64935_c2)
-                                                        l64939_e1_ = (((l64872_linear_cmul))(t64938_ar))(l64928_e1)
-                                                        t64940_ar = bn_abs_num(l64934_c1)
-                                                        l64941_e2_ = (((l64872_linear_cmul))(t64940_ar))(l64931_e2)
-                                                        t64942_c = bn_abs_num(l64935_c2)
-                                                        t64943_c = _C248(t64942_c)
-                                                        l64944_p1_ = _C252(t64943_c, l64929_p1)
-                                                        t64945_c = bn_abs_num(l64934_c1)
-                                                        t64946_c = _C248(t64945_c)
-                                                        l64947_p2_ = _C252(t64946_c, l64932_p2)
-                                                        t64948_tp = (((l64869_linear_add))(l64939_e1_))(l64941_e2_)
-                                                        t64949_c = (t64948_tp, _C251(l64944_p1_, l64947_p2_))
-                                                        t64937_ifr = PCons(t64949_c, t64933_a)
-                                                    end
+                                                l64934_c1 = t1294_g(l64928_e1, l64926_v, t948_g)
+                                                l64935_c2 = t1294_g(l64931_e2, l64926_v, t948_g)
+                                                t64936_ar = bn_mul_slash(l64934_c1, l64935_c2)
+                                                t64937_ifr = nothing
+                                                if (bn_ge_slash(t64936_ar, t948_g))
+                                                    t64937_ifr = t64933_a
+                                                else
+                                                    t64938_ar = bn_abs_num(l64935_c2)
+                                                    l64939_e1_ = (((l64872_linear_cmul))(t64938_ar))(l64928_e1)
+                                                    t64940_ar = bn_abs_num(l64934_c1)
+                                                    l64941_e2_ = (((l64872_linear_cmul))(t64940_ar))(l64931_e2)
+                                                    t64942_c = bn_abs_num(l64935_c2)
+                                                    t64943_c = _C248(t64942_c)
+                                                    l64944_p1_ = _C252(t64943_c, l64929_p1)
+                                                    t64945_c = bn_abs_num(l64934_c1)
+                                                    t64946_c = _C248(t64945_c)
+                                                    l64947_p2_ = _C252(t64946_c, l64932_p2)
+                                                    t64948_tp = (((l64869_linear_add))(l64939_e1_))(l64941_e2_)
+                                                    t64949_c = (t64948_tp, _C251(l64944_p1_, l64947_p2_))
+                                                    t64937_ifr = PCons(t64949_c, t64933_a)
+                                                end
     return t64937_ifr
 end
 end
 end
-                                        t64954_lv = t653_g((t64951_a) -> begin
+                                    t64954_lv = t653_g((t64951_a::Tuple{Any, Any}) -> begin
     @nospecialize t64951_a
-                                            l64952_e = getfield((t64951_a), 1)
-                                            t64953_ar = t1294_g(l64952_e, l64926_v, t948_g)
+                                        l64952_e = getfield((t64951_a), 1)
+                                        t64953_ar = t1294_g(l64952_e, l64926_v, t948_g)
     return bn_eq_slash(t64953_ar, t948_g)
 end, l64891_les)
-                                        l64955_les0 = getfield((t64954_lv), 1)
-                                        l64956_les1 = getfield((t64954_lv), 2)
-                                        t64960_lv = t653_g((t64957_a) -> begin
+                                    l64955_les0 = getfield((t64954_lv), 1)
+                                    l64956_les1 = getfield((t64954_lv), 2)
+                                    t64960_lv = t653_g((t64957_a::Tuple{Any, Any}) -> begin
     @nospecialize t64957_a
-                                            l64958_e = getfield((t64957_a), 1)
-                                            t64959_ar = t1294_g(l64958_e, l64926_v, t948_g)
+                                        l64958_e = getfield((t64957_a), 1)
+                                        t64959_ar = t1294_g(l64958_e, l64926_v, t948_g)
     return bn_eq_slash(t64959_ar, t948_g)
 end, l64892_lts)
-                                        l64961_lts0 = getfield((t64960_lv), 1)
-                                        l64962_lts1 = getfield((t64960_lv), 2)
-                                        t64966_lv = t653_g((t64963_a) -> begin
+                                    l64961_lts0 = getfield((t64960_lv), 1)
+                                    l64962_lts1 = getfield((t64960_lv), 2)
+                                    t64966_lv = t653_g((t64963_a::Tuple{Any, Any}) -> begin
     @nospecialize t64963_a
-                                            l64964_e = getfield((t64963_a), 1)
-                                            t64965_ar = t1294_g(l64964_e, l64926_v, t948_g)
+                                        l64964_e = getfield((t64963_a), 1)
+                                        t64965_ar = t1294_g(l64964_e, l64926_v, t948_g)
     return bn_gt_slash(t64965_ar, t948_g)
 end, l64956_les1)
-                                        l64967_lesp = getfield((t64966_lv), 1)
-                                        l64968_lesn = getfield((t64966_lv), 2)
-                                        t64972_lv = t653_g((t64969_a) -> begin
+                                    l64967_lesp = getfield((t64966_lv), 1)
+                                    l64968_lesn = getfield((t64966_lv), 2)
+                                    t64972_lv = t653_g((t64969_a::Tuple{Any, Any}) -> begin
     @nospecialize t64969_a
-                                            l64970_e = getfield((t64969_a), 1)
-                                            t64971_ar = t1294_g(l64970_e, l64926_v, t948_g)
+                                        l64970_e = getfield((t64969_a), 1)
+                                        t64971_ar = t1294_g(l64970_e, l64926_v, t948_g)
     return bn_gt_slash(t64971_ar, t948_g)
 end, l64962_lts1)
-                                        l64973_ltsp = getfield((t64972_lv), 1)
-                                        l64974_ltsn = getfield((t64972_lv), 2)
-                                        l64977_les_ = t450_g((t64975_a) -> begin
+                                    l64973_ltsp = getfield((t64972_lv), 1)
+                                    l64974_ltsn = getfield((t64972_lv), 2)
+                                    l64977_les_ = t450_g((t64975_a::Tuple{Any, Any}) -> begin
     @nospecialize t64975_a
-                                            t64976_ar = ((l64950_addup))(t64975_a)
+                                        t64976_ar = ((l64950_addup))(t64975_a)
     return (((t450_g))(t64976_ar))(l64967_lesp)
 end, l64968_lesn, l64955_les0)
-                                        t64981_ar = t450_g((t64978_a) -> begin
+                                    t64981_ar = t450_g((t64978_a::Tuple{Any, Any}) -> begin
     @nospecialize t64978_a
-                                            t64979_ar = ml_append_list(l64968_lesn, l64974_ltsn)
-                                            t64980_ar = ((l64950_addup))(t64978_a)
+                                        t64979_ar = ml_append_list(l64968_lesn, l64974_ltsn)
+                                        t64980_ar = ((l64950_addup))(t64978_a)
     return (((t450_g))(t64980_ar))(t64979_ar)
 end, l64973_ltsp, l64961_lts0)
-                                        l64985_lts_ = t450_g((t64982_a) -> begin
+                                    l64985_lts_ = t450_g((t64982_a::Tuple{Any, Any}) -> begin
     @nospecialize t64982_a
-                                            t64983_ar = ml_append_list(l64967_lesp, l64973_ltsp)
-                                            t64984_ar = ((l64950_addup))(t64982_a)
+                                        t64983_ar = ml_append_list(l64967_lesp, l64973_ltsp)
+                                        t64984_ar = ((l64950_addup))(t64982_a)
     return (((t450_g))(t64984_ar))(t64983_ar)
 end, l64974_ltsn, t64981_ar)
-                                        t64986_ar = t796_g(t64889_a, PCons(l64926_v, NIL))
-                                        t64903_ifr = (((t64888_cell[]))(t64986_ar))((l64977_les_, l64985_lts_))
-                                    end
-                                    t64898_tryr = t64903_ifr
-                                    t64899_tryd = true
+                                    t64986_ar = t796_g(t64889_a, PCons(l64926_v, NIL))
+                                    t64903_ifr = t64888_cell[](t64986_ar, (l64977_les_, l64985_lts_))
                                 end
+                                t64898_tryr = t64903_ifr
+                                t64899_tryd = true
                             end
-                            if !t64899_tryd; rethrow(); end
                         end
-                        t64893_tryr = t64898_tryr
-                        t64894_tryd = true
+                        if !t64899_tryd; rethrow(); end
                     end
+                    t64893_tryr = t64898_tryr
+                    t64894_tryd = true
                 end
-                if !t64894_tryd; rethrow(); end
             end
+            if !t64894_tryd; rethrow(); end
+        end
     return t64893_tryr
 end
-end
     t64987_cell = MLRef(nothing)
-    t64987_cell[] = (t64988_a) -> begin
+    t64987_cell[] = (t64988_a::Tuple{PList, PList, PList}) -> begin
     @nospecialize t64988_a
         l64989_eqs = getfield((t64988_a), 1)
         l64990_les = getfield((t64988_a), 2)
@@ -1175,73 +1070,60 @@ end)
             if !t64993_tryd
                 if ((t64996_exn) isa HolError)
                     t64997_scrut = l64989_eqs
-                    t64998_m = nothing
-                    t64999_md = false
-                    if !t64999_md
-                        if ((t64997_scrut) isa PNil)
-                            t65000_ar = ml_append_list(l64990_les, l64991_lts)
-                            t65001_ar = (((t301_g))(t783_g))(t1244_g)
-                            t65002_ar = (((t301_g))(t65001_ar))(ml_fst)
-                            t65003_ar = t450_g(t65002_ar, t65000_ar, NIL)
-                            l65004_vars = t796_g(t65003_ar, PCons(l64873_one_tm, NIL))
-                            t64998_m = (((t64888_cell[]))(l65004_vars))((l64990_les, l64991_lts))
-                            t64999_md = true
-                        end
-                    end
-                    if !t64999_md
-                        l65006_e = nothing
-                        l65007_p = nothing
-                        l65005_es = nothing
-                        if ((t64997_scrut) isa PCons)
-                            l65006_e = getfield((getfield((t64997_scrut), :head)), 1)
-                            l65007_p = getfield((getfield((t64997_scrut), :head)), 2)
-                            l65005_es = getfield((t64997_scrut), :tail)
-                            t65008_ifr = nothing
-                            if (t1153_g(l65006_e))
-                                t65008_ifr = ((t64987_cell[]))((l65005_es, l64990_les, l64991_lts))
-                            else
-                                t65009_ar = (((t1311_g))(l64873_one_tm))(l65006_e)
-                                t65010_lv = t1548_g(t65009_ar)
-                                l65011_x = getfield((t65010_lv), 1)
-                                l65012_c = getfield((t65010_lv), 2)
-                                l65032_xform = (t65013_a) -> begin
+                    if ((t64997_scrut) isa PNil)
+                        t65000_ar = ml_append_list(l64990_les, l64991_lts)
+                        t65001_ar = (((t301_g))(t783_g))(t1244_g)
+                        t65002_ar = (((t301_g))(t65001_ar))(ml_fst)
+                        t65003_ar = t450_g(t65002_ar, t65000_ar, NIL)
+                        l65004_vars = t796_g(t65003_ar, PCons(l64873_one_tm, NIL))
+                        t64998_m = t64888_cell[](l65004_vars, (l64990_les, l64991_lts))
+                    elseif ((t64997_scrut) isa PCons)
+                        l65006_e = getfield((getfield((t64997_scrut), :head)), 1)
+                        l65007_p = getfield((getfield((t64997_scrut), :head)), 2)
+                        l65005_es = getfield((t64997_scrut), :tail)
+                        t65008_ifr = nothing
+                        if (t1153_g(l65006_e))
+                            t65008_ifr = ((t64987_cell[]))((l65005_es, l64990_les, l64991_lts))
+                        else
+                            t65009_ar = (((t1311_g))(l64873_one_tm))(l65006_e)
+                            t65010_lv = t1548_g(t65009_ar)
+                            l65011_x = getfield((t65010_lv), 1)
+                            l65012_c = getfield((t65010_lv), 2)
+                            l65032_xform = (t65013_a::Tuple{Any, Any}) -> begin
     @nospecialize t65013_a
-                                    l65016_inp = t65013_a
-                                    l65014_t = getfield((t65013_a), 1)
-                                    l65015_q = getfield((t65013_a), 2)
-                                    l65017_d = t1294_g(l65014_t, l65011_x, t948_g)
-                                    t65018_ifr = nothing
-                                    if (bn_eq_slash(l65017_d, t948_g))
-                                        t65018_ifr = l65016_inp
-                                    else
-                                        t65019_ar = bn_abs_num(l65012_c)
-                                        t65020_ar = bn_minus_num(l65017_d)
-                                        t65021_ar = bn_mul_slash(t65020_ar, t65019_ar)
-                                        l65022_k = bn_div_slash(t65021_ar, l65012_c)
-                                        l65023_e_ = (((l64872_linear_cmul))(l65022_k))(l65006_e)
-                                        t65024_ar = bn_abs_num(l65012_c)
-                                        l65025_t_ = (((l64872_linear_cmul))(t65024_ar))(l65014_t)
-                                        t65026_c = ((t63723_g))(l65022_k)
-                                        l65027_p_ = _C250(t65026_c, l65007_p)
-                                        t65028_c = bn_abs_num(l65012_c)
-                                        t65029_c = _C248(t65028_c)
-                                        l65030_q_ = _C252(t65029_c, l65015_q)
-                                        t65031_tp = (((l64869_linear_add))(l65023_e_))(l65025_t_)
-                                        t65018_ifr = (t65031_tp, _C251(l65027_p_, l65030_q_))
-                                    end
+                                l65016_inp = t65013_a
+                                l65014_t = getfield((t65013_a), 1)
+                                l65015_q = getfield((t65013_a), 2)
+                                l65017_d = t1294_g(l65014_t, l65011_x, t948_g)
+                                t65018_ifr = nothing
+                                if (bn_eq_slash(l65017_d, t948_g))
+                                    t65018_ifr = l65016_inp
+                                else
+                                    t65019_ar = bn_abs_num(l65012_c)
+                                    t65020_ar = bn_minus_num(l65017_d)
+                                    t65021_ar = bn_mul_slash(t65020_ar, t65019_ar)
+                                    l65022_k = bn_div_slash(t65021_ar, l65012_c)
+                                    l65023_e_ = (((l64872_linear_cmul))(l65022_k))(l65006_e)
+                                    t65024_ar = bn_abs_num(l65012_c)
+                                    l65025_t_ = (((l64872_linear_cmul))(t65024_ar))(l65014_t)
+                                    t65026_c = ((t63723_g))(l65022_k)
+                                    l65027_p_ = _C250(t65026_c, l65007_p)
+                                    t65028_c = bn_abs_num(l65012_c)
+                                    t65029_c = _C248(t65028_c)
+                                    l65030_q_ = _C252(t65029_c, l65015_q)
+                                    t65031_tp = (((l64869_linear_add))(l65023_e_))(l65025_t_)
+                                    t65018_ifr = (t65031_tp, _C251(l65027_p_, l65030_q_))
+                                end
     return t65018_ifr
 end
-                                t65033_tp = (((t339_g))(l65032_xform))(l64991_lts)
-                                t65034_tp = (((t339_g))(l65032_xform))(l64990_les)
-                                t65035_tp = (((t339_g))(l65032_xform))(l65005_es)
-                                t65036_ar = (t65035_tp, t65034_tp, t65033_tp)
-                                t65008_ifr = ((t64987_cell[]))(t65036_ar)
-                            end
-                            t64998_m = t65008_ifr
-                            t64999_md = true
+                            t65033_tp = (((t339_g))(l65032_xform))(l64991_lts)
+                            t65034_tp = (((t339_g))(l65032_xform))(l64990_les)
+                            t65035_tp = (((t339_g))(l65032_xform))(l65005_es)
+                            t65036_ar = (t65035_tp, t65034_tp, t65033_tp)
+                            t65008_ifr = ((t64987_cell[]))(t65036_ar)
                         end
-                    end
-                    if !t64999_md
+                        t64998_m = t65008_ifr
+                    else
                         throw(Match_failure("realarith.ml", 445, 4))
                     end
                     t64992_tryr = t64998_m
@@ -1253,65 +1135,39 @@ end
     return t64992_tryr
 end
     t65037_cell = MLRef(nothing)
-    t65037_cell[] = (t65038_a) -> begin
+    t65037_cell[] = (t65038_a, t65039_a, t65040_a) -> begin
     @nospecialize t65038_a
-        return (t65039_a) -> begin
     @nospecialize t65039_a
-            return (t65040_a) -> begin
     @nospecialize t65040_a
-                t65041_scrut = t65039_a
-                t65042_m = nothing
-                t65043_md = false
-                if !t65043_md
-                    l65044_p1 = nothing
-                    l65045_p2 = nothing
-                    if ((t65041_scrut) isa _C251)
-                        l65044_p1 = getfield((t65041_scrut), :f1)
-                        l65045_p2 = getfield((t65041_scrut), :f2)
-                        t65046_ar = ((((t65037_cell[]))(t65038_a))(l65045_p2))(t65040_a)
-                        t65042_m = ((((t65037_cell[]))(t65038_a))(l65044_p1))(t65046_ar)
-                        t65043_md = true
-                    end
-                end
-                if !t65043_md
-                    l65047_d = nothing
-                    l65048_p = nothing
-                    if (((t65041_scrut) isa _C252) && ((getfield((t65041_scrut), :f1)) isa _C248))
-                        l65047_d = getfield((getfield((t65041_scrut), :f1)), :f1)
-                        l65048_p = getfield((t65041_scrut), :f2)
-                        t65049_ar = bn_mul_slash(t65038_a, l65047_d)
-                        t65042_m = ((((t65037_cell[]))(t65049_ar))(l65048_p))(t65040_a)
-                        t65043_md = true
-                    end
-                end
-                if !t65043_md
-                    l65050_t = nothing
-                    l65051_p = nothing
-                    if ((t65041_scrut) isa _C250)
-                        l65050_t = getfield((t65041_scrut), :f1)
-                        l65051_p = getfield((t65041_scrut), :f2)
-                        t65052_ar = t63710_g(l65050_t)
-                        t65053_ar = bn_mul_slash(t65038_a, t65052_ar)
-                        t65042_m = ((((t65037_cell[]))(t65053_ar))(l65051_p))(t65040_a)
-                        t65043_md = true
-                    end
-                end
-                if !t65043_md
-                    t65054_ar = t1294_g(t65040_a, t65039_a, t948_g)
-                    t65055_ar = bn_add_slash(t65038_a, t65054_ar)
-                    t65042_m = ((((t1541_g))(t65039_a))(t65055_ar))(t65040_a)
-                    t65043_md = true
-                end
-                if !t65043_md
-                    throw(Match_failure("realarith.ml", 466, 4))
-                end
+        t65041_scrut = t65039_a
+        if ((t65041_scrut) isa _C251)
+            l65044_p1 = getfield((t65041_scrut), :f1)
+            l65045_p2 = getfield((t65041_scrut), :f2)
+            t65046_ar = t65037_cell[](t65038_a, l65045_p2, t65040_a)
+            t65042_m = t65037_cell[](t65038_a, l65044_p1, t65046_ar)
+        elseif (((t65041_scrut) isa _C252) && ((getfield((t65041_scrut), :f1)) isa _C248))
+            l65047_d = getfield((getfield((t65041_scrut), :f1)), :f1)
+            l65048_p = getfield((t65041_scrut), :f2)
+            t65049_ar = bn_mul_slash(t65038_a, l65047_d)
+            t65042_m = t65037_cell[](t65049_ar, l65048_p, t65040_a)
+        elseif ((t65041_scrut) isa _C250)
+            l65050_t = getfield((t65041_scrut), :f1)
+            l65051_p = getfield((t65041_scrut), :f2)
+            t65052_ar = t63710_g(l65050_t)
+            t65053_ar = bn_mul_slash(t65038_a, t65052_ar)
+            t65042_m = t65037_cell[](t65053_ar, l65051_p, t65040_a)
+        elseif (true)
+            t65054_ar = t1294_g(t65040_a, t65039_a, t948_g)
+            t65055_ar = bn_add_slash(t65038_a, t65054_ar)
+            t65042_m = ((((t1541_g))(t65039_a))(t65055_ar))(t65040_a)
+        else
+            throw(Match_failure("realarith.ml", 466, 4))
+        end
     return t65042_m
-end
-end
 end
     l65075_combination = (t65056_a) -> begin
     @nospecialize t65056_a
-        l65065_scale = (t65057_a) -> begin
+        l65065_scale = (t65057_a::Tuple{Any, Any}) -> begin
     @nospecialize t65057_a
             l65058_p = getfield((t65057_a), 1)
             l65059_c = getfield((t65057_a), 2)
@@ -1320,29 +1176,21 @@ end
                 t65060_ifr = l65058_p
             else
                 t65061_scrut = l65058_p
-                t65062_m = nothing
-                t65063_md = false
-                if !t65063_md
-                    if ((t65061_scrut) isa _C243)
-                        t65064_c = ((t63723_g))(l65059_c)
-                        t65062_m = _C250(t65064_c, l65058_p)
-                        t65063_md = true
-                    end
-                end
-                if !t65063_md
+                if ((t65061_scrut) isa _C243)
+                    t65064_c = ((t63723_g))(l65059_c)
+                    t65062_m = _C250(t65064_c, l65058_p)
+                elseif (true)
                     t65062_m = _C252(_C248(l65059_c), l65058_p)
-                    t65063_md = true
-                end
-                if !t65063_md
+                else
                     throw(Match_failure("realarith.ml", 474, 6))
                 end
                 t65060_ifr = t65062_m
             end
     return t65060_ifr
 end
-        t65066_ar = ((((t65037_cell[]))(t949_g))(t65056_a))(t1152_g)
+        t65066_ar = t65037_cell[](t949_g, t65056_a, t1152_g)
         t65067_ar = t1238_g(t65066_ar)
-        t65071_ar = t640_g((t65068_a) -> begin
+        t65071_ar = t640_g((t65068_a::Tuple{Any, Any}) -> begin
     @nospecialize t65068_a
             l65069_p = getfield((t65068_a), 1)
             l65070_c = getfield((t65068_a), 2)
@@ -1357,7 +1205,7 @@ end, t65067_ar)
 end
 end, t65072_ar)
 end
-    l65102_linear_prover = (t65076_a) -> begin
+    l65102_linear_prover = (t65076_a::Tuple{PList, PList, PList}) -> begin
     @nospecialize t65076_a
         l65077_eq = getfield((t65076_a), 1)
         l65078_le = getfield((t65076_a), 2)
@@ -1367,8 +1215,7 @@ end
         t65082_ar = t584_g(0, t65081_ar)
         l65085_eqs = t384_g((t65083_a) -> begin
     @nospecialize t65083_a
-            return (t65084_a) -> begin
-    @nospecialize t65084_a
+            return (t65084_a::Int) -> begin
     return (t65083_a, _C243(t65084_a))
 end
 end, l65077_eq, t65082_ar)
@@ -1377,8 +1224,7 @@ end, l65077_eq, t65082_ar)
         t65088_ar = t584_g(0, t65087_ar)
         l65091_les = t384_g((t65089_a) -> begin
     @nospecialize t65089_a
-            return (t65090_a) -> begin
-    @nospecialize t65090_a
+            return (t65090_a::Int) -> begin
     return (t65089_a, _C244(t65090_a))
 end
 end, l65078_le, t65088_ar)
@@ -1387,8 +1233,7 @@ end, l65078_le, t65088_ar)
         t65094_ar = t584_g(0, t65093_ar)
         l65097_lts = t384_g((t65095_a) -> begin
     @nospecialize t65095_a
-            return (t65096_a) -> begin
-    @nospecialize t65096_a
+            return (t65096_a::Int) -> begin
     return (t65095_a, _C245(t65096_a))
 end
 end, l65079_lt, t65094_ar)
@@ -1403,7 +1248,7 @@ end
     l65105_add_tm = t5809_g("(+):real->real->real")
     l65106_mul_tm = t5809_g("(*):real->real->real")
     t65107_cell = MLRef(nothing)
-    t65107_cell[] = (t65108_a) -> begin
+    t65107_cell[] = (t65108_a::Term) -> begin
     @nospecialize t65108_a
         t65109_ifr = nothing
         if (ml_eq(t65108_a, l65104_zero_tm))
@@ -1464,7 +1309,7 @@ end
     return t65109_ifr
 end
     l65132_lin_of_hol = t65107_cell[]
-    l65139_is_alien = (t65133_a) -> begin
+    l65139_is_alien = (t65133_a::Term) -> begin
     @nospecialize t65133_a
         t65134_scrut = t65133_a
         t65135_m = nothing
@@ -1489,44 +1334,27 @@ end
         end
     return t65135_m
 end
-    l65144_is_suc_alien = (t65140_a) -> begin
+    l65144_is_suc_alien = (t65140_a::Term) -> begin
     @nospecialize t65140_a
         t65141_scrut = t65140_a
-        t65142_m = nothing
-        t65143_md = false
-        if !t65143_md
-            if (((t65141_scrut) isa Application) && ((((getfield((t65141_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t65141_scrut), :fn)), :name)), "real_of_num"))) && (((getfield((t65141_scrut), :arg)) isa Application) && (((getfield((getfield((t65141_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t65141_scrut), :arg)), :fn)), :name)), "SUC"))))))
-                t65142_m = true
-                t65143_md = true
-            end
-        end
-        if !t65143_md
+        if (((t65141_scrut) isa Application) && ((((getfield((t65141_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t65141_scrut), :fn)), :name)), "real_of_num"))) && (((getfield((t65141_scrut), :arg)) isa Application) && (((getfield((getfield((t65141_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t65141_scrut), :arg)), :fn)), :name)), "SUC"))))))
+            t65142_m = true
+        elseif (true)
             t65142_m = false
-            t65143_md = true
-        end
-        if !t65143_md
+        else
             throw(Match_failure("realarith.ml", 508, 4))
         end
     return t65142_m
 end
-    l65150_dest_suc_alien = (t65145_a) -> begin
+    l65150_dest_suc_alien = (t65145_a::Term) -> begin
     @nospecialize t65145_a
         t65146_scrut = t65145_a
-        t65147_m = nothing
-        t65148_md = false
-        if !t65148_md
-            l65149_n = nothing
-            if (((t65146_scrut) isa Application) && ((((getfield((t65146_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t65146_scrut), :fn)), :name)), "real_of_num"))) && (((getfield((t65146_scrut), :arg)) isa Application) && (((getfield((getfield((t65146_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t65146_scrut), :arg)), :fn)), :name)), "SUC"))))))
-                l65149_n = getfield((getfield((t65146_scrut), :arg)), :arg)
-                t65147_m = l65149_n
-                t65148_md = true
-            end
-        end
-        if !t65148_md
+        if (((t65146_scrut) isa Application) && ((((getfield((t65146_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t65146_scrut), :fn)), :name)), "real_of_num"))) && (((getfield((t65146_scrut), :arg)) isa Application) && (((getfield((getfield((t65146_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t65146_scrut), :arg)), :fn)), :name)), "SUC"))))))
+            l65149_n = getfield((getfield((t65146_scrut), :arg)), :arg)
+            t65147_m = l65149_n
+        elseif (true)
             t65147_m = ml_failwith("")
-            t65148_md = true
-        end
-        if !t65148_md
+        else
             throw(Match_failure("realarith.ml", 512, 4))
         end
     return t65147_m
@@ -1542,7 +1370,7 @@ end
     l65159_pth_suc = (((t11270_g))(t65158_ar))(t65156_ar)
     (t65160_a) -> begin
     @nospecialize t65160_a
-        return (t65161_a) -> begin
+        return (t65161_a::Tuple{PList, PList, PList}) -> begin
     @nospecialize t65161_a
             l65162_eq = getfield((t65161_a), 1)
             l65163_le = getfield((t65161_a), 2)
@@ -1564,13 +1392,13 @@ end
             t65179_lv = t653_g(l65144_is_suc_alien, l65178_all_aliens)
             l65180_suc_aliens = getfield((t65179_lv), 1)
             l65181_aliens = getfield((t65179_lv), 2)
-            t65184_ar = (((t339_g))((t65182_a) -> begin
+            t65184_ar = (((t339_g))((t65182_a::Term) -> begin
     @nospecialize t65182_a
                 t65183_ar = bn_num_of_int(1)
     return t1543_g(t65182_a, t65183_ar)
 end))(l65181_aliens)
             l65185_le_pols_ = ml_append_list(l65170_le_pols, t65184_ar)
-            t65188_ar = (((t339_g))((t65186_a) -> begin
+            t65188_ar = (((t339_g))((t65186_a::Term) -> begin
     @nospecialize t65186_a
                 t65187_ar = bn_num_of_int(1)
     return t1543_g(t65186_a, t65187_ar)
@@ -1578,7 +1406,7 @@ end))(l65180_suc_aliens)
             l65189_lt_pols_ = ml_append_list(l65173_lt_pols, t65188_ar)
             t65190_lv = ((l65102_linear_prover))((l65167_eq_pols, l65185_le_pols_, l65189_lt_pols_))
             l65191_proof = getfield((t65190_lv), 2)
-            t65196_ar = (((t339_g))((t65192_a) -> begin
+            t65196_ar = (((t339_g))((t65192_a::Term) -> begin
     @nospecialize t65192_a
                 t65193_tp = rand(t65192_a)
                 t65194_c = (t65193_tp, l65151_n_tm)
@@ -1586,7 +1414,7 @@ end))(l65180_suc_aliens)
     return INST(t65195_ar, l65155_pth)
 end))(l65181_aliens)
             l65197_le_ = ml_append_list(l65163_le, t65196_ar)
-            t65202_ar = (((t339_g))((t65198_a) -> begin
+            t65202_ar = (((t339_g))((t65198_a::Term) -> begin
     @nospecialize t65198_a
                 t65199_tp = ((l65150_dest_suc_alien))(t65198_a)
                 t65200_c = (t65199_tp, l65151_n_tm)
@@ -1608,13 +1436,13 @@ const t65204_g = let
     l65210_REAL_POLY_POW_CONV = getfield((t65205_lv), 5)
     l65211_REAL_POLY_CONV = getfield((t65205_lv), 6)
     t65212_tp = ((t284_g))(t5916_g)
-    t65214_ar = (t63682_g, t64051_g, t64049_g, t64050_g, l65211_REAL_POLY_CONV, l65206_REAL_POLY_NEG_CONV, l65207_REAL_POLY_ADD_CONV, l65209_REAL_POLY_MUL_CONV, t5916_g, (t65213_a) -> begin
+    t65214_ar = (t63682_g, t64051_g, t64049_g, t64050_g, l65211_REAL_POLY_CONV, l65206_REAL_POLY_NEG_CONV, l65207_REAL_POLY_ADD_CONV, l65209_REAL_POLY_MUL_CONV, t5916_g, (t65213_a::Term) -> begin
     @nospecialize t65213_a
     return ml_failwith("")
 end, t65212_tp, t64867_g)
     l65215_rule = ((t64516_g))(t65214_ar)
     l65216_deabs_conv = t11253_g(PCons(t63124_g, PCons(t63130_g, PCons(t63132_g, NIL))))
-    (t65217_a) -> begin
+    (t65217_a::Term) -> begin
     @nospecialize t65217_a
         l65218_th1 = ((l65216_deabs_conv))(t65217_a)
         t65219_ar = concl(l65218_th1)
@@ -1659,7 +1487,7 @@ const t65223_g = let
     l65254_is_max = ((t2106_g))(t65253_ar)
     t65255_ar = t5809_g("real_min")
     l65256_is_min = ((t2106_g))(t65255_ar)
-    l65261_is_abs = (t65257_a) -> begin
+    l65261_is_abs = (t65257_a::Term) -> begin
     @nospecialize t65257_a
         t65258_bl = is_comb(t65257_a)
         t65259_br = false
@@ -1669,9 +1497,9 @@ const t65223_g = let
         end
     return t65259_br
 end
-    t65307_lv = ((t65262_a) -> begin
+    t65307_lv = ((t65262_a::Term) -> begin
     @nospecialize t65262_a
-    return t2046_g((t65263_a) -> begin
+    return t2046_g((t65263_a::Term) -> begin
     @nospecialize t65263_a
             t65264_bl = ((l65261_is_abs))(t65263_a)
             t65265_br = true
@@ -1690,9 +1518,9 @@ end
             end
     return t65269_br
 end, t65262_a)
-end, (t65270_a) -> begin
+end, (t65270_a::Term) -> begin
     @nospecialize t65270_a
-        return (t65271_a) -> begin
+        return (t65271_a::Term) -> begin
     @nospecialize t65271_a
             t65272_tp = type_of(t65270_a)
             t65273_tp = ((t1690_g))(PCons(t65271_a, NIL))
@@ -1744,7 +1572,7 @@ end
 end)
     l65308_ABSMAXMIN_TERM = getfield((t65307_lv), 1)
     l65309_ABSMAXMIN_ELIM_CONV2 = getfield((t65307_lv), 2)
-    (t65310_a) -> begin
+    (t65310_a::Tuple{Any, Any, Any, Any, Any, Any, Any, Any, Any}) -> begin
     @nospecialize t65310_a
         l65311_mkconst = getfield((t65310_a), 1)
         l65312_EQ = getfield((t65310_a), 2)

@@ -252,11 +252,25 @@ upstream checkout, or the network.
 
 ## Precompilation and stack usage
 
-Package precompilation is enabled. On Linux, the generated proof stack is
-evaluated once while creating the package image, so the first `using HOL` after
-a source change performs the full upstream load (about 10–11 minutes on the
-reference Linux ARM64 environment); subsequent loads use the precompiled image
-and take about one second.
+The first `using HOL` builds the package image by running the proof scripts
+through `define.ml`. Subsequent processes reuse that image. To measure both
+loads in separate processes with an empty temporary depot, run
+
+```sh
+julia --startup-file=no tools/bench_load.jl
+```
+
+The timer covers `using HOL`, including precompilation on the first run.
+Both processes run `check_axioms()` after the timer stops. For per-file times
+without package image creation, run
+`HOLLIGHT_TIMED_LOAD=1 julia --startup-file=no --project=. src/port/Port.jl`.
+
+The generator reads OCaml Typedtree types for parameters, constructor fields
+and records. It maps the kernel's `term`, `hol_type` and `thm` to `Term`,
+`HolType` and `Theorem`. It preserves tuple shapes and uses the runtime's
+`PList` for lists. Polymorphic values and callbacks stay generic. Local
+functions used only in fully applied calls can take all arguments at once.
+Partially applied functions keep their curried interface.
 
 The accelerated exception path resolves `throw_internal` by parsing ELF symbol
 tables and is therefore Linux-only. On macOS and Windows it falls back to

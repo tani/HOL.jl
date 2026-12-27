@@ -58,51 +58,31 @@ const t6430_evalres = let
     nothing
 end
 # source bool.ml:39:0
-function t6432_g(t6433_a)
+function t6432_g(t6433_a::Term)
     @nospecialize t6433_a
     t6434_scrut = t6433_a
-    t6435_m = nothing
-    t6436_md = false
-    if !t6436_md
-        l6437_l = nothing
-        l6438_r = nothing
-        if (((t6434_scrut) isa Application) && (((getfield((t6434_scrut), :fn)) isa Application) && (((getfield((getfield((t6434_scrut), :fn)), :fn)) isa Constant) && ((ml_equal((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :name)), "=")) && (((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)) isa TypeApplication) && ((ml_equal((getfield((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)), :name)), "fun")) && (((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))) isa PCons) && ((((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)) isa TypeApplication) && ((ml_equal((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)), :name)), "bool")) && ((ml_tyarg_list((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)))) isa PNil))) && (((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :tail)) isa PCons) && ((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :tail)), :tail)) isa PNil))))))))))
-            l6437_l = getfield((getfield((t6434_scrut), :fn)), :arg)
-            l6438_r = getfield((t6434_scrut), :arg)
-            t6435_m = true
-            t6436_md = true
-        end
-    end
-    if !t6436_md
+    if (((t6434_scrut) isa Application) && (((getfield((t6434_scrut), :fn)) isa Application) && (((getfield((getfield((t6434_scrut), :fn)), :fn)) isa Constant) && ((ml_equal((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :name)), "=")) && (((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)) isa TypeApplication) && ((ml_equal((getfield((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)), :name)), "fun")) && (((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))) isa PCons) && ((((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)) isa TypeApplication) && ((ml_equal((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)), :name)), "bool")) && ((ml_tyarg_list((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :head)))) isa PNil))) && (((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :tail)) isa PCons) && ((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6434_scrut), :fn)), :fn)), :ty)))), :tail)), :tail)) isa PNil))))))))))
+        l6437_l = getfield((getfield((t6434_scrut), :fn)), :arg)
+        l6438_r = getfield((t6434_scrut), :arg)
+        t6435_m = true
+    elseif (true)
         t6435_m = false
-        t6436_md = true
-    end
-    if !t6436_md
+    else
         throw(Match_failure("bool.ml", 40, 2))
     end
     return t6435_m
 end
 # source bool.ml:44:0
-function t6439_g(t6440_a)
+function t6439_g(t6440_a::Term)
     @nospecialize t6440_a
     t6441_scrut = t6440_a
-    t6442_m = nothing
-    t6443_md = false
-    if !t6443_md
-        l6444_l = nothing
-        l6445_r = nothing
-        if (((t6441_scrut) isa Application) && (((getfield((t6441_scrut), :fn)) isa Application) && (((getfield((getfield((t6441_scrut), :fn)), :fn)) isa Constant) && ((ml_equal((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :name)), "=")) && (((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)) isa TypeApplication) && ((ml_equal((getfield((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)), :name)), "fun")) && (((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))) isa PCons) && ((((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)) isa TypeApplication) && ((ml_equal((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)), :name)), "bool")) && ((ml_tyarg_list((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)))) isa PNil))) && (((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :tail)) isa PCons) && ((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :tail)), :tail)) isa PNil))))))))))
-            l6444_l = getfield((getfield((t6441_scrut), :fn)), :arg)
-            l6445_r = getfield((t6441_scrut), :arg)
-            t6442_m = (l6444_l, l6445_r)
-            t6443_md = true
-        end
-    end
-    if !t6443_md
+    if (((t6441_scrut) isa Application) && (((getfield((t6441_scrut), :fn)) isa Application) && (((getfield((getfield((t6441_scrut), :fn)), :fn)) isa Constant) && ((ml_equal((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :name)), "=")) && (((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)) isa TypeApplication) && ((ml_equal((getfield((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)), :name)), "fun")) && (((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))) isa PCons) && ((((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)) isa TypeApplication) && ((ml_equal((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)), :name)), "bool")) && ((ml_tyarg_list((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :head)))) isa PNil))) && (((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :tail)) isa PCons) && ((getfield((getfield((ml_tyarg_list((getfield((getfield((getfield((t6441_scrut), :fn)), :fn)), :ty)))), :tail)), :tail)) isa PNil))))))))))
+        l6444_l = getfield((getfield((t6441_scrut), :fn)), :arg)
+        l6445_r = getfield((t6441_scrut), :arg)
+        t6442_m = (l6444_l, l6445_r)
+    elseif (true)
         t6442_m = ml_failwith("dest_iff")
-        t6443_md = true
-    end
-    if !t6443_md
+    else
         throw(Match_failure("bool.ml", 45, 2))
     end
     return t6442_m
@@ -110,7 +90,7 @@ end
 # source bool.ml:49:0
 const t6446_g = let
     l6447_eq_tm = t5809_g("(<=>)")
-    (t6448_a) -> begin
+    (t6448_a::Tuple{Term, Term}) -> begin
     @nospecialize t6448_a
         l6449_l = getfield((t6448_a), 1)
         l6450_r = getfield((t6448_a), 2)
@@ -120,7 +100,7 @@ const t6446_g = let
 end
 end
 # source bool.ml:57:0
-function t6453_g(t6454_a, t6455_a)
+function t6453_g(t6454_a::PList, t6455_a::PList)
     @nospecialize t6454_a
     @nospecialize t6455_a
     t6456_ar = ((ml_curried(inst, 2)))(t6454_a)
@@ -128,8 +108,7 @@ function t6453_g(t6454_a, t6455_a)
     t6458_ar = (((t339_g))(t6457_ar))(t6455_a)
     l6459_iterm_fn = ((ml_curried(INST, 2)))(t6458_ar)
     l6460_itype_fn = ((ml_curried(INST_TYPE, 2)))(t6454_a)
-    return (t6461_a) -> begin
-    @nospecialize t6461_a
+    return (t6461_a::Theorem) -> begin
         t6462_tryr = nothing
         try
             t6464_ar = ((l6460_itype_fn))(t6461_a)
@@ -148,17 +127,12 @@ function t6453_g(t6454_a, t6455_a)
     return t6462_tryr
 end
 end
-function t6453_g(t6466_a)
+function t6453_g(t6466_a::PList)
     @nospecialize t6466_a
-    return (t6467_a) -> begin
-    @nospecialize t6467_a
-        return t6453_g(t6466_a, t6467_a)
-end
+    return Port._Bound2(t6453_g, t6466_a)
 end
 # source bool.ml:67:0
-function t6468_g(t6469_a, t6470_a)
-    @nospecialize t6469_a
-    @nospecialize t6470_a
+function t6468_g(t6469_a::Theorem, t6470_a::Theorem)
     t6471_ar = hyp(t6470_a)
     t6472_ar = concl(t6469_a)
     t6473_ar = ((ml_curried(aconv, 2)))(t6472_ar)
@@ -171,12 +145,8 @@ function t6468_g(t6469_a, t6470_a)
     end
     return t6474_ifr
 end
-function t6468_g(t6476_a)
-    @nospecialize t6476_a
-    return (t6477_a) -> begin
-    @nospecialize t6477_a
-        return t6468_g(t6476_a, t6477_a)
-end
+function t6468_g(t6476_a::Theorem)
+    return Port._Bound2(t6468_g, t6476_a)
 end
 # source bool.ml:76:0
 const t6478_g = let
@@ -191,8 +161,7 @@ const t6480_g = let
     EQ_MP(t6483_ar, t6482_ar)
 end
 # source bool.ml:81:0
-function t6484_g(t6485_a)
-    @nospecialize t6485_a
+function t6484_g(t6485_a::Theorem)
     t6486_tryr = nothing
     try
         t6488_ar = t5870_g(t6485_a)
@@ -219,8 +188,7 @@ const t6490_g = let
     t6495_ar = ASSUME(t6494_ar)
     l6496_th2 = t6484_g(t6495_ar)
     l6497_pth = DEDUCT_ANTISYM_RULE(l6496_th2, l6493_th1)
-    (t6498_a) -> begin
-    @nospecialize t6498_a
+    (t6498_a::Theorem) -> begin
         t6499_tp = concl(t6498_a)
         t6500_c = (t6499_tp, l6491_t)
         t6501_ar = PCons(t6500_c, NIL)
@@ -274,10 +242,8 @@ const t6508_g = let
     t6536_ar = t5870_g(l6535_th3)
     l6537_pth2 = EQ_MP(t6536_ar, l6532_th2)
     l6538_pth = DEDUCT_ANTISYM_RULE(l6524_pth1, l6537_pth2)
-    (t6539_a) -> begin
-    @nospecialize t6539_a
-        return (t6540_a) -> begin
-    @nospecialize t6540_a
+    (t6539_a::Theorem) -> begin
+        return (t6540_a::Theorem) -> begin
             t6541_tp = concl(t6540_a)
             t6542_c = (t6541_tp, l6511_q)
             t6543_c = PCons(t6542_c, NIL)
@@ -308,8 +274,7 @@ const t6550_g = let
     t6563_ar = t5860_g(l6561_th3, t6562_ar)
     t6564_ar = ((t6375_g))(t6563_ar)
     l6565_pth = t6484_g(t6564_ar)
-    (t6566_a) -> begin
-    @nospecialize t6566_a
+    (t6566_a::Theorem) -> begin
         t6567_tryr = nothing
         try
             t6569_ar = concl(t6566_a)
@@ -350,8 +315,7 @@ const t6576_g = let
     t6589_ar = t5860_g(l6587_th3, t6588_ar)
     t6590_ar = ((t6375_g))(t6589_ar)
     l6591_pth = t6484_g(t6590_ar)
-    (t6592_a) -> begin
-    @nospecialize t6592_a
+    (t6592_a::Theorem) -> begin
         t6593_tryr = nothing
         try
             t6595_ar = concl(t6592_a)
@@ -376,8 +340,7 @@ const t6576_g = let
 end
 end
 # source bool.ml:148:0
-function t6602_g(t6603_a)
-    @nospecialize t6603_a
+function t6602_g(t6603_a::Theorem)
     t6604_tryr = nothing
     try
         t6606_tp = ((t6576_g))(t6603_a)
@@ -436,10 +399,8 @@ const t6613_g = let
     t6636_ar = EQ_MP(t6635_ar, t6634_ar)
     l6637_qth = ((t6576_g))(t6636_ar)
     l6638_rth = DEDUCT_ANTISYM_RULE(l6627_pth, l6637_qth)
-    (t6639_a) -> begin
-    @nospecialize t6639_a
-        return (t6640_a) -> begin
-    @nospecialize t6640_a
+    (t6639_a::Theorem) -> begin
+        return (t6640_a::Theorem) -> begin
             t6641_ar = concl(t6639_a)
             t6642_lv = ((t2143_g))(t6641_ar)
             l6643_ant = getfield((t6642_lv), 1)
@@ -466,10 +427,9 @@ const t6650_g = let
     t6654_ar = t5860_g(t6653_ar, l6652_q)
     t6655_ar = ((t6375_g))(t6654_ar)
     l6656_pth = t5870_g(t6655_ar)
-    (t6657_a) -> begin
+    (t6657_a::Term) -> begin
     @nospecialize t6657_a
-        return (t6658_a) -> begin
-    @nospecialize t6658_a
+        return (t6658_a::Theorem) -> begin
             t6659_ar = ASSUME(t6657_a)
             l6660_th1 = (((t6508_g))(t6659_ar))(t6658_a)
             t6661_ar = concl(l6660_th1)
@@ -486,8 +446,7 @@ end
 end
 end
 # source bool.ml:192:0
-function t6670_g(t6671_a)
-    @nospecialize t6671_a
+function t6670_g(t6671_a::Theorem)
     t6672_tryr = nothing
     try
         t6674_ar = hyp(t6671_a)
@@ -508,8 +467,7 @@ function t6670_g(t6671_a)
     return t6672_tryr
 end
 # source bool.ml:196:0
-function t6678_g(t6679_a)
-    @nospecialize t6679_a
+function t6678_g(t6679_a::Theorem)
     t6680_tryr = nothing
     try
         t6682_ar = concl(t6679_a)
@@ -531,8 +489,7 @@ function t6678_g(t6679_a)
     return t6680_tryr
 end
 # source bool.ml:200:0
-function t6687_g(t6688_a)
-    @nospecialize t6688_a
+function t6687_g(t6688_a::Theorem)
     t6689_ar = concl(t6688_a)
     t6690_ifr = nothing
     if (((t2142_g))(t6689_ar))
@@ -572,10 +529,8 @@ const t6692_g = let
     t6717_ar = EQ_MP(t6716_ar, l6707_pth4)
     l6718_pth6 = (((t6508_g))(t6717_ar))(t6713_ar)
     l6719_pth = DEDUCT_ANTISYM_RULE(l6718_pth6, l6705_pth3)
-    (t6720_a) -> begin
-    @nospecialize t6720_a
-        return (t6721_a) -> begin
-    @nospecialize t6721_a
+    (t6720_a::Theorem) -> begin
+        return (t6721_a::Theorem) -> begin
             t6722_ar = concl(t6720_a)
             t6723_lv = ((t2143_g))(t6722_ar)
             l6724_p1 = getfield((t6723_lv), 1)
@@ -587,19 +542,15 @@ end
 end
 end
 # source bool.ml:217:0
-function t6728_g(t6729_a, t6730_a)
+function t6728_g(t6729_a::Term, t6730_a::Theorem)
     @nospecialize t6729_a
-    @nospecialize t6730_a
     t6731_ar = ASSUME(t6729_a)
     t6732_ar = (((t6650_g))(t6729_a))(t6730_a)
     return (((t6613_g))(t6732_ar))(t6731_ar)
 end
-function t6728_g(t6733_a)
+function t6728_g(t6733_a::Term)
     @nospecialize t6733_a
-    return (t6734_a) -> begin
-    @nospecialize t6734_a
-        return t6728_g(t6733_a, t6734_a)
-end
+    return Port._Bound2(t6728_g, t6733_a)
 end
 # source bool.ml:219:0
 const t6735_g = let
@@ -618,8 +569,7 @@ const t6735_g = let
     t6748_ar = EQ_MP(t6747_ar, t6745_ar)
     t6749_ar = (((t6650_g))(l6739_q))(t6748_ar)
     l6750_pth2 = (((t6650_g))(l6736_peq))(t6749_ar)
-    (t6751_a) -> begin
-    @nospecialize t6751_a
+    (t6751_a::Theorem) -> begin
         t6752_ar = concl(t6751_a)
         t6753_lv = t6439_g(t6752_ar)
         l6754_l = getfield((t6753_lv), 1)
@@ -645,10 +595,8 @@ const t6760_g = let
     t6770_ar = ASSUME(l6762_qr)
     t6771_ar = (((t6613_g))(t6770_ar))(t6769_ar)
     l6772_pth = t450_g(t6650_g, PCons(l6761_pq, PCons(l6762_qr, PCons(l6764_p, NIL))), t6771_ar)
-    (t6773_a) -> begin
-    @nospecialize t6773_a
-        return (t6774_a) -> begin
-    @nospecialize t6774_a
+    (t6773_a::Theorem) -> begin
+        return (t6774_a::Theorem) -> begin
             t6775_ar = concl(t6773_a)
             t6776_lv = ((t2143_g))(t6775_ar)
             l6777_x = getfield((t6776_lv), 1)
@@ -679,7 +627,7 @@ const t6788_g = let
     t2094_g("!")
 end
 # source bool.ml:247:0
-function t6789_g(t6790_a)
+function t6789_g(t6790_a::Tuple{PList, Term})
     @nospecialize t6790_a
     l6791_vs = getfield((t6790_a), 1)
     l6792_bod = getfield((t6790_a), 2)
@@ -702,10 +650,9 @@ const t6794_g = let
     l6806_th3 = t6333_g(t6805_ar, l6804_th2)
     t6807_ar = t6484_g(l6806_th3)
     l6808_pth = t6670_g(t6807_ar)
-    (t6809_a) -> begin
+    (t6809_a::Term) -> begin
     @nospecialize t6809_a
-        return (t6810_a) -> begin
-    @nospecialize t6810_a
+        return (t6810_a::Theorem) -> begin
             t6811_tryr = nothing
             try
                 t6813_ar = concl(t6810_a)
@@ -734,9 +681,8 @@ end
 end
 end
 # source bool.ml:263:0
-function t6823_g(t6824_a, t6825_a)
+function t6823_g(t6824_a::PList, t6825_a::Theorem)
     @nospecialize t6824_a
-    @nospecialize t6825_a
     t6826_tryr = nothing
     try
         t6826_tryr = t463_g(t6794_g, t6824_a, t6825_a)
@@ -753,16 +699,12 @@ function t6823_g(t6824_a, t6825_a)
     end
     return t6826_tryr
 end
-function t6823_g(t6829_a)
+function t6823_g(t6829_a::PList)
     @nospecialize t6829_a
-    return (t6830_a) -> begin
-    @nospecialize t6830_a
-        return t6823_g(t6829_a, t6830_a)
-end
+    return Port._Bound2(t6823_g, t6829_a)
 end
 # source bool.ml:267:0
-function t6831_g(t6832_a)
-    @nospecialize t6832_a
+function t6831_g(t6832_a::Theorem)
     t6833_ar = concl(t6832_a)
     t6834_ar = rand(t6833_ar)
     t6835_ar = t1806_g(t6834_ar)
@@ -774,40 +716,36 @@ end
 # source bool.ml:277:0
 const t6839_g = let
     t6840_cell = MLRef(nothing)
-    t6840_cell[] = (t6841_a) -> begin
+    t6840_cell[] = (t6841_a::PList, t6842_a::Theorem) -> begin
     @nospecialize t6841_a
-        return (t6842_a) -> begin
-    @nospecialize t6842_a
-            l6843_tm = concl(t6842_a)
-            t6844_ar = ((t2144_g))(l6843_tm)
-            t6845_ifr = nothing
-            if (ml_not(t6844_ar))
-                t6845_ifr = t6842_a
+        l6843_tm = concl(t6842_a)
+        t6844_ar = ((t2144_g))(l6843_tm)
+        t6845_ifr = nothing
+        if (ml_not(t6844_ar))
+            t6845_ifr = t6842_a
+        else
+            t6846_lv = ((t2145_g))(l6843_tm)
+            l6847_v = getfield((t6846_lv), 1)
+            l6848_bod = getfield((t6846_lv), 2)
+            l6849_v_ = variant(t6841_a, l6847_v)
+            t6850_ar = (((t6794_g))(l6849_v_))(t6842_a)
+            t6851_ifr = nothing
+            if (vfree_in(l6847_v, l6848_bod))
+                t6851_ifr = PCons(l6849_v_, t6841_a)
             else
-                t6846_lv = ((t2145_g))(l6843_tm)
-                l6847_v = getfield((t6846_lv), 1)
-                l6848_bod = getfield((t6846_lv), 2)
-                l6849_v_ = variant(t6841_a, l6847_v)
-                t6850_ar = (((t6794_g))(l6849_v_))(t6842_a)
-                t6851_ifr = nothing
-                if (vfree_in(l6847_v, l6848_bod))
-                    t6851_ifr = PCons(l6849_v_, t6841_a)
-                else
-                    t6851_ifr = t6841_a
-                end
-                t6852_ar = t6851_ifr
-                t6845_ifr = (((t6840_cell[]))(t6852_ar))(t6850_ar)
+                t6851_ifr = t6841_a
             end
+            t6852_ar = t6851_ifr
+            t6845_ifr = t6840_cell[](t6852_ar, t6850_ar)
+        end
     return t6845_ifr
 end
-end
-    (t6853_a) -> begin
-    @nospecialize t6853_a
+    (t6853_a::Theorem) -> begin
         t6854_ar = concl(t6853_a)
         t6855_ifr = nothing
         if (((t2144_g))(t6854_ar))
             t6856_ar = t2020_g(t6853_a)
-            t6855_ifr = (((t6840_cell[]))(t6856_ar))(t6853_a)
+            t6855_ifr = t6840_cell[](t6856_ar, t6853_a)
         else
             t6855_ifr = t6853_a
         end
@@ -815,9 +753,8 @@ end
 end
 end
 # source bool.ml:286:0
-function t6857_g(t6858_a, t6859_a)
+function t6857_g(t6858_a::Term, t6859_a::Theorem)
     @nospecialize t6858_a
-    @nospecialize t6859_a
     t6860_tryr = nothing
     try
         t6862_ar = concl(t6859_a)
@@ -870,21 +807,17 @@ function t6857_g(t6858_a, t6859_a)
     end
     return t6873_tryr
 end
-function t6857_g(t6877_a)
+function t6857_g(t6877_a::Term)
     @nospecialize t6877_a
-    return (t6878_a) -> begin
-    @nospecialize t6878_a
-        return t6857_g(t6877_a, t6878_a)
-end
+    return Port._Bound2(t6857_g, t6877_a)
 end
 # source bool.ml:294:0
-function t6879_g(t6880_a, t6881_a)
+function t6879_g(t6880_a::PList, t6881_a::Theorem)
     @nospecialize t6880_a
-    @nospecialize t6881_a
     t6882_tryr = nothing
     try
         t6884_ifr = nothing
-        if (ml_eq(t6880_a, NIL))
+        if ((t6880_a === NIL))
             t6884_ifr = t6881_a
         else
             t6885_ar = concl(t6881_a)
@@ -914,12 +847,9 @@ function t6879_g(t6880_a, t6881_a)
     end
     return t6882_tryr
 end
-function t6879_g(t6897_a)
+function t6879_g(t6897_a::PList)
     @nospecialize t6897_a
-    return (t6898_a) -> begin
-    @nospecialize t6898_a
-        return t6879_g(t6897_a, t6898_a)
-end
+    return Port._Bound2(t6879_g, t6897_a)
 end
 # source bool.ml:302:0
 const t6899_g = let
@@ -928,7 +858,7 @@ const t6899_g = let
     t6902_ar = ((t5977_g))(t5839_g)
     t6903_ar = t6333_g(t6902_ar, t6901_ar)
     l6904_pth = t5870_g(t6903_ar)
-    (t6905_a) -> begin
+    (t6905_a::Term) -> begin
     @nospecialize t6905_a
         t6906_ar = dest_var(t6905_a)
         t6907_tp = ml_snd(t6906_ar)
@@ -938,8 +868,7 @@ const t6899_g = let
         t6911_ar = concl(l6910_qth)
         t6912_ar = rand(t6911_ar)
         l6913_ptm = rand(t6912_ar)
-    return (t6914_a) -> begin
-    @nospecialize t6914_a
+    return (t6914_a::Theorem) -> begin
             t6915_ar = ((t6490_g))(t6914_a)
             l6916_th_ = ABS(t6905_a, t6915_ar)
             t6917_ar = concl(l6916_th_)
@@ -954,8 +883,7 @@ const t6920_g = let
     ((t450_g))(t6899_g)
 end
 # source bool.ml:316:0
-function t6921_g(t6922_a)
-    @nospecialize t6922_a
+function t6921_g(t6922_a::Theorem)
     t6923_lv = dest_thm(t6922_a)
     l6924_asl = getfield((t6923_lv), 1)
     l6925_c = getfield((t6923_lv), 2)
@@ -974,7 +902,7 @@ const t6931_g = let
     t2094_g("?")
 end
 # source bool.ml:329:0
-function t6932_g(t6933_a)
+function t6932_g(t6933_a::Tuple{PList, Term})
     @nospecialize t6933_a
     l6934_vs = getfield((t6933_a), 1)
     l6935_bod = getfield((t6933_a), 2)
@@ -1001,12 +929,11 @@ const t6937_g = let
     t6953_ar = (((t6899_g))(t6952_ar))(l6951_th3)
     t6954_ar = t5870_g(l6942_th1)
     l6955_pth = EQ_MP(t6954_ar, t6953_ar)
-    (t6956_a) -> begin
+    (t6956_a::Tuple{Term, Term}) -> begin
     @nospecialize t6956_a
         l6957_etm = getfield((t6956_a), 1)
         l6958_stm = getfield((t6956_a), 2)
-        return (t6959_a) -> begin
-    @nospecialize t6959_a
+        return (t6959_a::Theorem) -> begin
             t6960_tryr = nothing
             try
                 t6962_lv = dest_comb(l6957_etm)
@@ -1037,21 +964,17 @@ end
 end
 end
 # source bool.ml:345:0
-function t6974_g(t6975_a, t6976_a)
+function t6974_g(t6975_a::Term, t6976_a::Theorem)
     @nospecialize t6975_a
-    @nospecialize t6976_a
     t6977_tp = concl(t6976_a)
     t6978_ar = (t6975_a, t6977_tp)
     t6979_tp = ((t6931_g))(t6978_ar)
     t6980_ar = (t6979_tp, t6975_a)
     return (((t6937_g))(t6980_ar))(t6976_a)
 end
-function t6974_g(t6981_a)
+function t6974_g(t6981_a::Term)
     @nospecialize t6981_a
-    return (t6982_a) -> begin
-    @nospecialize t6982_a
-        return t6974_g(t6981_a, t6982_a)
-end
+    return Port._Bound2(t6974_g, t6981_a)
 end
 # source bool.ml:348:0
 const t6983_g = let
@@ -1069,12 +992,11 @@ const t6983_g = let
     t6995_ar = t5809_g("(?) (P:A->bool)")
     t6996_ar = (((t6650_g))(t6995_ar))(t6994_ar)
     l6997_pth = t6670_g(t6996_ar)
-    (t6998_a) -> begin
+    (t6998_a::Tuple{Term, Theorem}) -> begin
     @nospecialize t6998_a
         l6999_v = getfield((t6998_a), 1)
         l7000_th1 = getfield((t6998_a), 2)
-        return (t7001_a) -> begin
-    @nospecialize t7001_a
+        return (t7001_a::Theorem) -> begin
             t7002_tryr = nothing
             try
                 t7004_ar = concl(l7000_th1)
@@ -1117,9 +1039,8 @@ end
 end
 end
 # source bool.ml:365:0
-function t7028_g(t7029_a, t7030_a)
+function t7028_g(t7029_a::Term, t7030_a::Theorem)
     @nospecialize t7029_a
-    @nospecialize t7030_a
     t7031_ar = hyp(t7030_a)
     t7032_tp = t325_g(t7031_ar)
     t7033_ar = (t7029_a, t7032_tp)
@@ -1128,12 +1049,9 @@ function t7028_g(t7029_a, t7030_a)
     t7036_ar = (t7029_a, t7035_tp)
     return (((t6983_g))(t7036_ar))(t7030_a)
 end
-function t7028_g(t7037_a)
+function t7028_g(t7037_a::Term)
     @nospecialize t7037_a
-    return (t7038_a) -> begin
-    @nospecialize t7038_a
-        return t7028_g(t7037_a, t7038_a)
-end
+    return Port._Bound2(t7028_g, t7037_a)
 end
 # source bool.ml:372:0
 const t7039_g = let
@@ -1174,9 +1092,8 @@ const t7044_g = let
     l7065_th4 = (((t6899_g))(t7064_ar))(t7063_ar)
     t7066_ar = t5870_g(l7054_th2)
     l7067_pth = EQ_MP(t7066_ar, l7065_th4)
-    (t7068_a) -> begin
-    @nospecialize t7068_a
-        return (t7069_a) -> begin
+    (t7068_a::Theorem) -> begin
+        return (t7069_a::Term) -> begin
     @nospecialize t7069_a
             t7070_tryr = nothing
             try
@@ -1226,10 +1143,9 @@ const t7078_g = let
     l7099_th4 = (((t6899_g))(t7098_ar))(t7097_ar)
     t7100_ar = t5870_g(l7088_th2)
     l7101_pth = EQ_MP(t7100_ar, l7099_th4)
-    (t7102_a) -> begin
+    (t7102_a::Term) -> begin
     @nospecialize t7102_a
-        return (t7103_a) -> begin
-    @nospecialize t7103_a
+        return (t7103_a::Theorem) -> begin
             t7104_tryr = nothing
             try
                 t7106_tp = concl(t7103_a)
@@ -1274,12 +1190,9 @@ const t7113_g = let
     l7129_th3 = (((t6794_g))(t7128_ar))(t7127_ar)
     t7130_ar = t6678_g(l7129_th3)
     l7131_pth = t6678_g(t7130_ar)
-    (t7132_a) -> begin
-    @nospecialize t7132_a
-        return (t7133_a) -> begin
-    @nospecialize t7133_a
-            return (t7134_a) -> begin
-    @nospecialize t7134_a
+    (t7132_a::Theorem) -> begin
+        return (t7133_a::Theorem) -> begin
+            return (t7134_a::Theorem) -> begin
                 t7135_tryr = nothing
                 try
                     l7137_c1 = concl(t7133_a)
@@ -1319,9 +1232,7 @@ end
 end
 end
 # source bool.ml:418:0
-function t7152_g(t7153_a, t7154_a)
-    @nospecialize t7153_a
-    @nospecialize t7154_a
+function t7152_g(t7153_a::Theorem, t7154_a::Theorem)
     t7155_ar = hyp(t7154_a)
     t7156_tp = t325_g(t7155_ar)
     t7157_ar = hyp(t7153_a)
@@ -1331,12 +1242,8 @@ function t7152_g(t7153_a, t7154_a)
     t7161_ar = ASSUME(t7160_ar)
     return ((((t7113_g))(t7161_ar))(t7153_a))(t7154_a)
 end
-function t7152_g(t7162_a)
-    @nospecialize t7162_a
-    return (t7163_a) -> begin
-    @nospecialize t7163_a
-        return t7152_g(t7162_a, t7163_a)
-end
+function t7152_g(t7162_a::Theorem)
+    return Port._Bound2(t7152_g, t7162_a)
 end
 # source bool.ml:425:0
 const t7164_g = let
@@ -1351,7 +1258,7 @@ end
 # source bool.ml:431:0
 const t7168_g = let
     l7169_neg_tm = t5809_g("(~)")
-    (t7170_a) -> begin
+    (t7170_a::Term) -> begin
     @nospecialize t7170_a
         t7171_tryr = nothing
         try
@@ -1376,8 +1283,7 @@ const t7174_g = let
     t7176_ar = t5860_g(t7166_g, l7175_P)
     t7177_ar = ((t5977_g))(t5839_g)
     l7178_pth = t6333_g(t7177_ar, t7176_ar)
-    (t7179_a) -> begin
-    @nospecialize t7179_a
+    (t7179_a::Theorem) -> begin
         t7180_tryr = nothing
         try
             t7182_ar = concl(t7179_a)
@@ -1407,8 +1313,7 @@ const t7188_g = let
     t7191_ar = ((t5977_g))(t5839_g)
     t7192_ar = t6333_g(t7191_ar, t7190_ar)
     l7193_pth = t5870_g(t7192_ar)
-    (t7194_a) -> begin
-    @nospecialize t7194_a
+    (t7194_a::Theorem) -> begin
         t7195_tryr = nothing
         try
             t7197_ar = concl(t7194_a)
@@ -1446,8 +1351,7 @@ const t7204_g = let
     l7214_th2 = (((t6650_g))(t7213_ar))(t7212_ar)
     t7215_ar = (((t6692_g))(l7208_th1))(l7214_th2)
     l7216_pth = t6670_g(t7215_ar)
-    (t7217_a) -> begin
-    @nospecialize t7217_a
+    (t7217_a::Theorem) -> begin
         t7218_tryr = nothing
         try
             t7220_ar = concl(t7217_a)
@@ -1481,8 +1385,7 @@ const t7226_g = let
     t7233_ar = (((t6650_g))(l7227_P))(l7232_th1)
     t7234_ar = ((t7188_g))(t7233_ar)
     l7235_pth = t6670_g(t7234_ar)
-    (t7236_a) -> begin
-    @nospecialize t7236_a
+    (t7236_a::Theorem) -> begin
         t7237_tryr = nothing
         try
             t7239_ar = concl(t7236_a)
@@ -1514,10 +1417,9 @@ const t7246_g = let
     t7250_ar = ASSUME(t7249_ar)
     t7251_ar = EQ_MP(t7164_g, t7250_ar)
     l7252_pth = (((t6794_g))(l7247_P))(t7251_ar)
-    (t7253_a) -> begin
+    (t7253_a::Term) -> begin
     @nospecialize t7253_a
-        return (t7254_a) -> begin
-    @nospecialize t7254_a
+        return (t7254_a::Theorem) -> begin
             t7255_ar = concl(t7254_a)
             t7256_ifr = nothing
             if (ml_neq(t7255_ar, l7248_f_tm))
@@ -1551,8 +1453,7 @@ const t7262_g = let
     l7269_th2 = t6678_g(t7268_ar)
     t7270_ar = ((t6550_g))(l7269_th2)
     l7271_pth = t6670_g(t7270_ar)
-    (t7272_a) -> begin
-    @nospecialize t7272_a
+    (t7272_a::Theorem) -> begin
         t7273_tryr = nothing
         try
             t7275_ar = concl(t7272_a)
@@ -1577,8 +1478,7 @@ const t7262_g = let
 end
 end
 # source bool.ml:502:0
-function t7282_g(t7283_a)
-    @nospecialize t7283_a
+function t7282_g(t7283_a::Nothing)
     t7284_disc = t878_g(t2838_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
     t7285_tp = t5809_g("T")
     t7286_ar = ("true", t7285_tp)
@@ -1597,8 +1497,7 @@ function t7282_g(t7283_a)
     return t4096_g(t7298_ar)
 end
 # source bool.ml:510:0
-function t7299_g(t7300_a)
-    @nospecialize t7300_a
+function t7299_g(t7300_a::Nothing)
     t7301_disc = t878_g(t2837_g, PCons("forall", PCons("exists", PCons("existsunique", NIL))))
     return t878_g(t4079_g, PCons("true", PCons("false", PCons("forall", PCons("exists", PCons("existsunique", NIL))))))
 end

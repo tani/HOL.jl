@@ -3,6 +3,28 @@
 # and the handwritten kernel.  Included into module `Port` after kernel.jl.
 # =============================================================================
 
+# Shared partial applications for generated binary and ternary functions.
+# Do not specialize a new closure type on every captured parser or tactic.
+struct _Bound2 <: Function
+    f
+    a
+    _Bound2(@nospecialize(f), @nospecialize(a)) = new(f, a)
+end
+struct _Bound3 <: Function
+    f
+    a
+    _Bound3(@nospecialize(f), @nospecialize(a)) = new(f, a)
+end
+struct _Bound3Pair <: Function
+    f
+    a
+    b
+    _Bound3Pair(@nospecialize(f), @nospecialize(a), @nospecialize(b)) = new(f, a, b)
+end
+(p::_Bound2)(@nospecialize(x)) = p.f(p.a, x)
+(p::_Bound3)(@nospecialize(x)) = _Bound3Pair(p.f, p.a, x)
+(p::_Bound3Pair)(@nospecialize(x)) = p.f(p.a, p.b, x)
+
 # Generic unary-curried wrappers for raw Julia multi-argument runtime helpers.
 struct CurriedCall
     f

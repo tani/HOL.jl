@@ -144,8 +144,7 @@ const t48201_g = let
     t48205_ar = (((t301_g))(t9046_g))(t48204_ar)
     t48206_ar = t9477_g(t48205_ar)
     t48208_ar = t5809_g("~(SUC 1 * m = SUC (SUC 1 * n))")
-    t48209_ar = (((t9575_g))(t48208_ar))((t48207_a) -> begin
-    @nospecialize t48207_a
+    t48209_ar = (((t9575_g))(t48208_ar))((t48207_a::Theorem) -> begin
     return t11320_g(PCons(t48207_a, NIL))
 end)
     t48210_c = t5809_g("n:num")
@@ -173,8 +172,7 @@ end)
     t48232_c = t11320_g(t48231_ar)
     t48233_ar = PCons(t48232_c, t48226_c)
     t48235_ar = t5809_g("2 = SUC 1")
-    t48236_ar = (((t9575_g))(t48235_ar))((t48234_a) -> begin
-    @nospecialize t48234_a
+    t48236_ar = (((t9575_g))(t48235_ar))((t48234_a::Theorem) -> begin
     return t11320_g(PCons(t48234_a, NIL))
 end)
     t48237_ar = t11320_g(PCons(t44521_g, NIL))
@@ -394,46 +392,28 @@ const t48366_initres = let
     l48413_p_tm = mk_var(("p", l48369_num_ty))
     l48414_ilist = PCons((l48372_BIT0_tm, l48372_BIT0_tm), PCons((l48373_BIT1_tm, l48373_BIT1_tm), PCons((l48374_zero_tm, l48374_zero_tm), PCons((l48377_suc_tm, l48377_suc_tm), PCons((l48385_add_tm, l48385_add_tm), PCons((l48391_mul_tm, l48391_mul_tm), PCons((l48397_exp_tm, l48397_exp_tm), PCons((l48400_eq_tm, l48400_eq_tm), PCons((l48371_NUMERAL_tm, l48371_NUMERAL_tm), PCons((l48404_a_tm, l48404_a_tm), PCons((l48405_b_tm, l48405_b_tm), PCons((l48406_c_tm, l48406_c_tm), PCons((l48407_d_tm, l48407_d_tm), PCons((l48408_e_tm, l48408_e_tm), PCons((l48409_h_tm, l48409_h_tm), PCons((l48410_l_tm, l48410_l_tm), PCons((l48411_m_tm, l48411_m_tm), PCons((l48412_n_tm, l48412_n_tm), PCons((l48413_p_tm, l48413_p_tm), NIL)))))))))))))))))))
     t48415_cell = MLRef(nothing)
-    t48415_cell[] = (t48416_a) -> begin
+    t48415_cell[] = (t48416_a::Term) -> begin
     @nospecialize t48416_a
         t48417_scrut = t48416_a
-        t48418_m = nothing
-        t48419_md = false
-        if !t48419_md
-            if ((t48417_scrut) isa Variable)
-                t48418_m = t1060_g(t48416_a, l48414_ilist, t48416_a)
-                t48419_md = true
-            elseif ((t48417_scrut) isa Constant)
-                t48418_m = t1060_g(t48416_a, l48414_ilist, t48416_a)
-                t48419_md = true
-            end
-        end
-        if !t48419_md
-            l48420_s = nothing
-            l48421_t = nothing
-            if ((t48417_scrut) isa Application)
-                l48420_s = getfield((t48417_scrut), :fn)
-                l48421_t = getfield((t48417_scrut), :arg)
-                t48422_tp = ((t48415_cell[]))(l48421_t)
-                t48423_tp = ((t48415_cell[]))(l48420_s)
-                t48424_ar = (t48423_tp, t48422_tp)
-                t48418_m = mk_comb(t48424_ar)
-                t48419_md = true
-            end
-        end
-        if !t48419_md
-            if ((t48417_scrut) isa Abstraction)
-                t48418_m = ml_failwith("replace")
-                t48419_md = true
-            end
-        end
-        if !t48419_md
+        if ((t48417_scrut) isa Variable)
+            t48418_m = t1060_g(t48416_a, l48414_ilist, t48416_a)
+        elseif ((t48417_scrut) isa Constant)
+            t48418_m = t1060_g(t48416_a, l48414_ilist, t48416_a)
+        elseif ((t48417_scrut) isa Application)
+            l48420_s = getfield((t48417_scrut), :fn)
+            l48421_t = getfield((t48417_scrut), :arg)
+            t48422_tp = ((t48415_cell[]))(l48421_t)
+            t48423_tp = ((t48415_cell[]))(l48420_s)
+            t48424_ar = (t48423_tp, t48422_tp)
+            t48418_m = mk_comb(t48424_ar)
+        elseif ((t48417_scrut) isa Abstraction)
+            t48418_m = ml_failwith("replace")
+        else
             throw(Match_failure("calc_num.ml", 248, 6))
         end
     return t48418_m
 end
-    l48429_STANDARDIZE = (t48425_a) -> begin
-    @nospecialize t48425_a
+    l48429_STANDARDIZE = (t48425_a::Theorem) -> begin
         t48426_ar = concl(t48425_a)
         l48427_tm_ = ((t48415_cell[]))(t48426_ar)
         t48428_ar = REFL(l48427_tm_)
@@ -443,97 +423,55 @@ end
     l48431_REFL_bit0 = ((l48429_STANDARDIZE))(t48430_ar)
     t48432_ar = REFL(l48373_BIT1_tm)
     l48433_REFL_bit1 = ((l48429_STANDARDIZE))(t48432_ar)
-    l48435_AP_BIT0 = (t48434_a) -> begin
-    @nospecialize t48434_a
+    l48435_AP_BIT0 = (t48434_a::Theorem) -> begin
     return MK_COMB((l48431_REFL_bit0, t48434_a))
 end
-    l48437_AP_BIT1 = (t48436_a) -> begin
-    @nospecialize t48436_a
+    l48437_AP_BIT1 = (t48436_a::Theorem) -> begin
     return MK_COMB((l48433_REFL_bit1, t48436_a))
 end
-    l48441_QUICK_PROVE_HYP = (t48438_a) -> begin
-    @nospecialize t48438_a
-        return (t48439_a) -> begin
-    @nospecialize t48439_a
-            t48440_ar = DEDUCT_ANTISYM_RULE(t48438_a, t48439_a)
+    l48441_QUICK_PROVE_HYP = (t48438_a::Theorem, t48439_a::Theorem) -> begin
+        t48440_ar = DEDUCT_ANTISYM_RULE(t48438_a, t48439_a)
     return EQ_MP(t48440_ar, t48438_a)
 end
-end
     t48442_cell = MLRef(nothing)
-    t48442_cell[] = (t48443_a) -> begin
+    t48442_cell[] = (t48443_a::Term) -> begin
     @nospecialize t48443_a
         t48444_scrut = t48443_a
-        t48445_m = nothing
-        t48446_md = false
-        if !t48446_md
-            l48447_t = nothing
-            if (((t48444_scrut) isa Application) && (((getfield((t48444_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48444_scrut), :fn)), :name)), "BIT1"))))
-                l48447_t = getfield((t48444_scrut), :arg)
-                t48448_ar = ((t48442_cell[]))(l48447_t)
-                t48449_ar = bn_mul_slash(l48403_num_2, t48448_ar)
-                t48445_m = bn_add_slash(t48449_ar, l48402_num_1)
-                t48446_md = true
-            end
-        end
-        if !t48446_md
-            l48450_t = nothing
-            if (((t48444_scrut) isa Application) && (((getfield((t48444_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48444_scrut), :fn)), :name)), "BIT0"))))
-                l48450_t = getfield((t48444_scrut), :arg)
-                t48451_ar = ((t48442_cell[]))(l48450_t)
-                t48445_m = bn_mul_slash(l48403_num_2, t48451_ar)
-                t48446_md = true
-            end
-        end
-        if !t48446_md
-            if (((t48444_scrut) isa Constant) && (ml_equal((getfield((t48444_scrut), :name)), "_0")))
-                t48445_m = l48401_num_0
-                t48446_md = true
-            end
-        end
-        if !t48446_md
+        if (((t48444_scrut) isa Application) && (((getfield((t48444_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48444_scrut), :fn)), :name)), "BIT1"))))
+            l48447_t = getfield((t48444_scrut), :arg)
+            t48448_ar = ((t48442_cell[]))(l48447_t)
+            t48449_ar = bn_mul_slash(l48403_num_2, t48448_ar)
+            t48445_m = bn_add_slash(t48449_ar, l48402_num_1)
+        elseif (((t48444_scrut) isa Application) && (((getfield((t48444_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48444_scrut), :fn)), :name)), "BIT0"))))
+            l48450_t = getfield((t48444_scrut), :arg)
+            t48451_ar = ((t48442_cell[]))(l48450_t)
+            t48445_m = bn_mul_slash(l48403_num_2, t48451_ar)
+        elseif (((t48444_scrut) isa Constant) && (ml_equal((getfield((t48444_scrut), :name)), "_0")))
+            t48445_m = l48401_num_0
+        else
             throw(Match_failure("calc_num.ml", 259, 4))
         end
     return t48445_m
 end
     t48452_cell = MLRef(nothing)
-    t48452_cell[] = (t48453_a) -> begin
-    @nospecialize t48453_a
-        return (t48454_a) -> begin
-    @nospecialize t48454_a
-            return (t48455_a) -> begin
+    t48452_cell[] = (t48453_a::Int) -> begin
+        return (t48454_a::Int) -> begin
+            return (t48455_a::Term) -> begin
     @nospecialize t48455_a
                 t48456_scrut = t48455_a
-                t48457_m = nothing
-                t48458_md = false
-                if !t48458_md
-                    if (((t48456_scrut) isa Constant) && (ml_equal((getfield((t48456_scrut), :name)), "_0")))
-                        t48457_m = (t48453_a, t48454_a)
-                        t48458_md = true
-                    end
-                end
-                if !t48458_md
-                    l48459_t = nothing
-                    if (((t48456_scrut) isa Application) && (((getfield((t48456_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48456_scrut), :fn)), :name)), "BIT0"))))
-                        l48459_t = getfield((t48456_scrut), :arg)
-                        t48460_ar = ml_iadd(t48454_a, 1)
-                        t48457_m = ((((t48452_cell[]))(t48453_a))(t48460_ar))(l48459_t)
-                        t48458_md = true
-                    end
-                end
-                if !t48458_md
-                    l48461_t = nothing
-                    if (((t48456_scrut) isa Application) && (((getfield((t48456_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48456_scrut), :fn)), :name)), "BIT1"))))
-                        l48461_t = getfield((t48456_scrut), :arg)
-                        t48462_ar = ml_iadd(t48453_a, 1)
-                        t48457_m = ((((t48452_cell[]))(t48462_ar))(t48454_a))(l48461_t)
-                        t48458_md = true
-                    end
-                end
-                if !t48458_md
+                if (((t48456_scrut) isa Constant) && (ml_equal((getfield((t48456_scrut), :name)), "_0")))
+                    t48457_m = (t48453_a, t48454_a)
+                elseif (((t48456_scrut) isa Application) && (((getfield((t48456_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48456_scrut), :fn)), :name)), "BIT0"))))
+                    l48459_t = getfield((t48456_scrut), :arg)
+                    t48460_ar = ml_iadd(t48454_a, 1)
+                    t48457_m = ((((t48452_cell[]))(t48453_a))(t48460_ar))(l48459_t)
+                elseif (((t48456_scrut) isa Application) && (((getfield((t48456_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48456_scrut), :fn)), :name)), "BIT1"))))
+                    l48461_t = getfield((t48456_scrut), :arg)
+                    t48462_ar = ml_iadd(t48453_a, 1)
+                    t48457_m = ((((t48452_cell[]))(t48462_ar))(t48454_a))(l48461_t)
+                elseif (true)
                     t48457_m = ml_failwith("malformed numeral")
-                    t48458_md = true
-                end
-                if !t48458_md
+                else
                     throw(Match_failure("calc_num.ml", 265, 6))
                 end
     return t48457_m
@@ -542,147 +480,95 @@ end
 end
     l48463_bitcounts = (((t48452_cell[]))(0))(0)
     t48464_cell = MLRef(nothing)
-    t48464_cell[] = (t48465_a) -> begin
+    t48464_cell[] = (t48465_a::Term) -> begin
     @nospecialize t48465_a
         t48466_scrut = t48465_a
-        t48467_m = nothing
-        t48468_md = false
-        if !t48468_md
-            if (((t48466_scrut) isa Constant) && (ml_equal((getfield((t48466_scrut), :name)), "_0")))
-                t48467_m = true
-                t48468_md = true
-            end
-        end
-        if !t48468_md
-            l48469_t = nothing
-            l48469_t = nothing
-            if (((t48466_scrut) isa Application) && (((getfield((t48466_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48466_scrut), :fn)), :name)), "BIT0"))))
-                l48469_t = getfield((t48466_scrut), :arg)
-                t48467_m = ((t48464_cell[]))(l48469_t)
-                t48468_md = true
-            elseif (((t48466_scrut) isa Application) && (((getfield((t48466_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48466_scrut), :fn)), :name)), "BIT1"))))
-                l48469_t = getfield((t48466_scrut), :arg)
-                t48467_m = ((t48464_cell[]))(l48469_t)
-                t48468_md = true
-            end
-        end
-        if !t48468_md
+        if (((t48466_scrut) isa Constant) && (ml_equal((getfield((t48466_scrut), :name)), "_0")))
+            t48467_m = true
+        elseif (((t48466_scrut) isa Application) && (((getfield((t48466_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48466_scrut), :fn)), :name)), "BIT0"))))
+            l48469_t = getfield((t48466_scrut), :arg)
+            t48467_m = ((t48464_cell[]))(l48469_t)
+        elseif (((t48466_scrut) isa Application) && (((getfield((t48466_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48466_scrut), :fn)), :name)), "BIT1"))))
+            l48469_t = getfield((t48466_scrut), :arg)
+            t48467_m = ((t48464_cell[]))(l48469_t)
+        elseif (true)
             t48467_m = false
-            t48468_md = true
-        end
-        if !t48468_md
+        else
             throw(Match_failure("calc_num.ml", 272, 4))
         end
     return t48467_m
 end
     t48470_cell = MLRef(nothing)
-    t48470_cell[] = (t48471_a) -> begin
+    t48470_cell[] = (t48471_a::Term, t48472_a::Term) -> begin
     @nospecialize t48471_a
-        return (t48472_a) -> begin
     @nospecialize t48472_a
-            t48473_ifr = nothing
-            if (ml_phys_eq(t48471_a, t48472_a))
-                t48474_ifr = nothing
-                if (((t48464_cell[]))(t48471_a))
-                    t48474_ifr = 0
-                else
-                    t48474_ifr = ml_failwith("orderrelation")
-                end
-                t48473_ifr = t48474_ifr
+        t48473_ifr = nothing
+        if (ml_phys_eq(t48471_a, t48472_a))
+            t48474_ifr = nothing
+            if (((t48464_cell[]))(t48471_a))
+                t48474_ifr = 0
             else
-                t48475_scrut = (t48471_a, t48472_a)
-                t48476_m = nothing
-                t48477_md = false
-                if !t48477_md
-                    if ((((getfield((t48475_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 1)), :name)), "_0"))) && (((getfield((t48475_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 2)), :name)), "_0"))))
-                        t48476_m = 0
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    if (((getfield((t48475_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 1)), :name)), "_0")))
-                        t48478_ifr = nothing
-                        if (((t48464_cell[]))(t48472_a))
-                            t48478_ifr = -1
-                        else
-                            t48478_ifr = ml_failwith("orderrelation")
-                        end
-                        t48476_m = t48478_ifr
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    if (((getfield((t48475_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 2)), :name)), "_0")))
-                        t48479_ifr = nothing
-                        if (((t48464_cell[]))(t48472_a))
-                            t48479_ifr = 1
-                        else
-                            t48479_ifr = ml_failwith("orderrelation")
-                        end
-                        t48476_m = t48479_ifr
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    l48480_mt = nothing
-                    l48481_nt = nothing
-                    l48480_mt = nothing
-                    l48481_nt = nothing
-                    if ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT0")))))
-                        l48480_mt = getfield((getfield((t48475_scrut), 1)), :arg)
-                        l48481_nt = getfield((getfield((t48475_scrut), 2)), :arg)
-                        t48476_m = (((t48470_cell[]))(l48480_mt))(l48481_nt)
-                        t48477_md = true
-                    elseif ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT1")))))
-                        l48480_mt = getfield((getfield((t48475_scrut), 1)), :arg)
-                        l48481_nt = getfield((getfield((t48475_scrut), 2)), :arg)
-                        t48476_m = (((t48470_cell[]))(l48480_mt))(l48481_nt)
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    l48482_mt = nothing
-                    l48483_nt = nothing
-                    if ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT1")))))
-                        l48482_mt = getfield((getfield((t48475_scrut), 1)), :arg)
-                        l48483_nt = getfield((getfield((t48475_scrut), 2)), :arg)
-                        t48484_ar = (((t48470_cell[]))(l48482_mt))(l48483_nt)
-                        t48485_ifr = nothing
-                        if (ml_gt(t48484_ar, 0))
-                            t48485_ifr = 1
-                        else
-                            t48485_ifr = -1
-                        end
-                        t48476_m = t48485_ifr
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    l48486_mt = nothing
-                    l48487_nt = nothing
-                    if ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT0")))))
-                        l48486_mt = getfield((getfield((t48475_scrut), 1)), :arg)
-                        l48487_nt = getfield((getfield((t48475_scrut), 2)), :arg)
-                        t48488_ar = (((t48470_cell[]))(l48486_mt))(l48487_nt)
-                        t48489_ifr = nothing
-                        if (ml_lt(t48488_ar, 0))
-                            t48489_ifr = -1
-                        else
-                            t48489_ifr = 1
-                        end
-                        t48476_m = t48489_ifr
-                        t48477_md = true
-                    end
-                end
-                if !t48477_md
-                    throw(Match_failure("calc_num.ml", 280, 6))
-                end
-                t48473_ifr = t48476_m
+                t48474_ifr = ml_failwith("orderrelation")
             end
+            t48473_ifr = t48474_ifr
+        else
+            t48475_scrut = (t48471_a, t48472_a)
+            if ((((getfield((t48475_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 1)), :name)), "_0"))) && (((getfield((t48475_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 2)), :name)), "_0"))))
+                t48476_m = 0
+            elseif (((getfield((t48475_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 1)), :name)), "_0")))
+                t48478_ifr = nothing
+                if (((t48464_cell[]))(t48472_a))
+                    t48478_ifr = -1
+                else
+                    t48478_ifr = ml_failwith("orderrelation")
+                end
+                t48476_m = t48478_ifr
+            elseif (((getfield((t48475_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48475_scrut), 2)), :name)), "_0")))
+                t48479_ifr = nothing
+                if (((t48464_cell[]))(t48472_a))
+                    t48479_ifr = 1
+                else
+                    t48479_ifr = ml_failwith("orderrelation")
+                end
+                t48476_m = t48479_ifr
+            elseif ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT0")))))
+                l48480_mt = getfield((getfield((t48475_scrut), 1)), :arg)
+                l48481_nt = getfield((getfield((t48475_scrut), 2)), :arg)
+                t48476_m = t48470_cell[](l48480_mt, l48481_nt)
+            elseif ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT1")))))
+                l48480_mt = getfield((getfield((t48475_scrut), 1)), :arg)
+                l48481_nt = getfield((getfield((t48475_scrut), 2)), :arg)
+                t48476_m = t48470_cell[](l48480_mt, l48481_nt)
+            elseif ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT1")))))
+                l48482_mt = getfield((getfield((t48475_scrut), 1)), :arg)
+                l48483_nt = getfield((getfield((t48475_scrut), 2)), :arg)
+                t48484_ar = t48470_cell[](l48482_mt, l48483_nt)
+                t48485_ifr = nothing
+                if (ml_gt(t48484_ar, 0))
+                    t48485_ifr = 1
+                else
+                    t48485_ifr = -1
+                end
+                t48476_m = t48485_ifr
+            elseif ((((getfield((t48475_scrut), 1)) isa Application) && (((getfield((getfield((t48475_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48475_scrut), 2)) isa Application) && (((getfield((getfield((t48475_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48475_scrut), 2)), :fn)), :name)), "BIT0")))))
+                l48486_mt = getfield((getfield((t48475_scrut), 1)), :arg)
+                l48487_nt = getfield((getfield((t48475_scrut), 2)), :arg)
+                t48488_ar = t48470_cell[](l48486_mt, l48487_nt)
+                t48489_ifr = nothing
+                if (ml_lt(t48488_ar, 0))
+                    t48489_ifr = -1
+                else
+                    t48489_ifr = 1
+                end
+                t48476_m = t48489_ifr
+            else
+                throw(Match_failure("calc_num.ml", 280, 6))
+            end
+            t48473_ifr = t48476_m
+        end
     return t48473_ifr
 end
-end
-    l48492_doublebn = (t48490_a) -> begin
+    l48492_doublebn = (t48490_a::Term) -> begin
     @nospecialize t48490_a
         t48491_ifr = nothing
         if (ml_eq(t48490_a, l48374_zero_tm))
@@ -694,375 +580,181 @@ end
 end
     t48493_cell = MLRef(nothing)
     t48494_cell = MLRef(nothing)
-    t48493_cell[] = (t48495_a) -> begin
+    t48493_cell[] = (t48495_a::Term, t48496_a::Term) -> begin
     @nospecialize t48495_a
-        return (t48496_a) -> begin
     @nospecialize t48496_a
-            t48497_scrut = (t48495_a, t48496_a)
-            t48498_m = nothing
-            t48499_md = false
-            if !t48499_md
-                if (((getfield((t48497_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48497_scrut), 2)), :name)), "_0")))
-                    t48498_m = t48495_a
-                    t48499_md = true
-                end
-            end
-            if !t48499_md
-                l48500_mt = nothing
-                l48501_nt = nothing
-                if ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT0")))))
-                    l48500_mt = getfield((getfield((t48497_scrut), 1)), :arg)
-                    l48501_nt = getfield((getfield((t48497_scrut), 2)), :arg)
-                    t48502_ar = (((t48493_cell[]))(l48500_mt))(l48501_nt)
-                    t48498_m = ((l48492_doublebn))(t48502_ar)
-                    t48499_md = true
-                end
-            end
-            if !t48499_md
-                l48503_mt = nothing
-                l48504_nt = nothing
-                if ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT1")))))
-                    l48503_mt = getfield((getfield((t48497_scrut), 1)), :arg)
-                    l48504_nt = getfield((getfield((t48497_scrut), 2)), :arg)
-                    t48505_ar = (((t48493_cell[]))(l48503_mt))(l48504_nt)
-                    t48498_m = ((l48492_doublebn))(t48505_ar)
-                    t48499_md = true
-                end
-            end
-            if !t48499_md
-                l48506_mt = nothing
-                l48507_nt = nothing
-                if ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT0")))))
-                    l48506_mt = getfield((getfield((t48497_scrut), 1)), :arg)
-                    l48507_nt = getfield((getfield((t48497_scrut), 2)), :arg)
-                    t48508_tp = (((t48493_cell[]))(l48506_mt))(l48507_nt)
-                    t48509_ar = (l48373_BIT1_tm, t48508_tp)
-                    t48498_m = mk_comb(t48509_ar)
-                    t48499_md = true
-                end
-            end
-            if !t48499_md
-                l48510_mt = nothing
-                l48511_nt = nothing
-                if ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT1")))))
-                    l48510_mt = getfield((getfield((t48497_scrut), 1)), :arg)
-                    l48511_nt = getfield((getfield((t48497_scrut), 2)), :arg)
-                    t48512_tp = (((t48494_cell[]))(l48510_mt))(l48511_nt)
-                    t48513_ar = (l48373_BIT1_tm, t48512_tp)
-                    t48498_m = mk_comb(t48513_ar)
-                    t48499_md = true
-                end
-            end
-            if !t48499_md
-                t48498_m = ml_failwith("malformed numeral or wrong relation")
-                t48499_md = true
-            end
-            if !t48499_md
-                throw(Match_failure("calc_num.ml", 295, 4))
-            end
+        t48497_scrut = (t48495_a, t48496_a)
+        if (((getfield((t48497_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48497_scrut), 2)), :name)), "_0")))
+            t48498_m = t48495_a
+        elseif ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT0")))))
+            l48500_mt = getfield((getfield((t48497_scrut), 1)), :arg)
+            l48501_nt = getfield((getfield((t48497_scrut), 2)), :arg)
+            t48502_ar = t48493_cell[](l48500_mt, l48501_nt)
+            t48498_m = ((l48492_doublebn))(t48502_ar)
+        elseif ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT1")))))
+            l48503_mt = getfield((getfield((t48497_scrut), 1)), :arg)
+            l48504_nt = getfield((getfield((t48497_scrut), 2)), :arg)
+            t48505_ar = t48493_cell[](l48503_mt, l48504_nt)
+            t48498_m = ((l48492_doublebn))(t48505_ar)
+        elseif ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT0")))))
+            l48506_mt = getfield((getfield((t48497_scrut), 1)), :arg)
+            l48507_nt = getfield((getfield((t48497_scrut), 2)), :arg)
+            t48508_tp = t48493_cell[](l48506_mt, l48507_nt)
+            t48509_ar = (l48373_BIT1_tm, t48508_tp)
+            t48498_m = mk_comb(t48509_ar)
+        elseif ((((getfield((t48497_scrut), 1)) isa Application) && (((getfield((getfield((t48497_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48497_scrut), 2)) isa Application) && (((getfield((getfield((t48497_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48497_scrut), 2)), :fn)), :name)), "BIT1")))))
+            l48510_mt = getfield((getfield((t48497_scrut), 1)), :arg)
+            l48511_nt = getfield((getfield((t48497_scrut), 2)), :arg)
+            t48512_tp = t48494_cell[](l48510_mt, l48511_nt)
+            t48513_ar = (l48373_BIT1_tm, t48512_tp)
+            t48498_m = mk_comb(t48513_ar)
+        elseif (true)
+            t48498_m = ml_failwith("malformed numeral or wrong relation")
+        else
+            throw(Match_failure("calc_num.ml", 295, 4))
+        end
     return t48498_m
 end
-end
-    t48494_cell[] = (t48514_a) -> begin
+    t48494_cell[] = (t48514_a::Term, t48515_a::Term) -> begin
     @nospecialize t48514_a
-        return (t48515_a) -> begin
     @nospecialize t48515_a
-            t48516_scrut = (t48514_a, t48515_a)
-            t48517_m = nothing
-            t48518_md = false
-            if !t48518_md
-                l48519_mt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48516_scrut), 2)), :name)), "_0"))))
-                    l48519_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    t48520_tp = (((t48494_cell[]))(l48519_mt))(t48515_a)
-                    t48521_ar = (l48373_BIT1_tm, t48520_tp)
-                    t48517_m = mk_comb(t48521_ar)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                l48522_mt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48516_scrut), 2)), :name)), "_0"))))
-                    l48522_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    t48517_m = ((l48492_doublebn))(l48522_mt)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                l48523_mt = nothing
-                l48524_nt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT0")))))
-                    l48523_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    l48524_nt = getfield((getfield((t48516_scrut), 2)), :arg)
-                    t48525_tp = (((t48494_cell[]))(l48523_mt))(l48524_nt)
-                    t48526_ar = (l48373_BIT1_tm, t48525_tp)
-                    t48517_m = mk_comb(t48526_ar)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                l48527_mt = nothing
-                l48528_nt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT1")))))
-                    l48527_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    l48528_nt = getfield((getfield((t48516_scrut), 2)), :arg)
-                    t48529_tp = (((t48494_cell[]))(l48527_mt))(l48528_nt)
-                    t48530_ar = (l48373_BIT1_tm, t48529_tp)
-                    t48517_m = mk_comb(t48530_ar)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                l48531_mt = nothing
-                l48532_nt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT0")))))
-                    l48531_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    l48532_nt = getfield((getfield((t48516_scrut), 2)), :arg)
-                    t48533_ar = (((t48493_cell[]))(l48531_mt))(l48532_nt)
-                    t48517_m = ((l48492_doublebn))(t48533_ar)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                l48534_mt = nothing
-                l48535_nt = nothing
-                if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT1")))))
-                    l48534_mt = getfield((getfield((t48516_scrut), 1)), :arg)
-                    l48535_nt = getfield((getfield((t48516_scrut), 2)), :arg)
-                    t48536_ar = (((t48494_cell[]))(l48534_mt))(l48535_nt)
-                    t48517_m = ((l48492_doublebn))(t48536_ar)
-                    t48518_md = true
-                end
-            end
-            if !t48518_md
-                t48517_m = ml_failwith("malformed numeral or wrong relation")
-                t48518_md = true
-            end
-            if !t48518_md
-                throw(Match_failure("calc_num.ml", 307, 4))
-            end
+        t48516_scrut = (t48514_a, t48515_a)
+        if ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48516_scrut), 2)), :name)), "_0"))))
+            l48519_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            t48520_tp = t48494_cell[](l48519_mt, t48515_a)
+            t48521_ar = (l48373_BIT1_tm, t48520_tp)
+            t48517_m = mk_comb(t48521_ar)
+        elseif ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t48516_scrut), 2)), :name)), "_0"))))
+            l48522_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            t48517_m = ((l48492_doublebn))(l48522_mt)
+        elseif ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT0")))))
+            l48523_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            l48524_nt = getfield((getfield((t48516_scrut), 2)), :arg)
+            t48525_tp = t48494_cell[](l48523_mt, l48524_nt)
+            t48526_ar = (l48373_BIT1_tm, t48525_tp)
+            t48517_m = mk_comb(t48526_ar)
+        elseif ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT1")))))
+            l48527_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            l48528_nt = getfield((getfield((t48516_scrut), 2)), :arg)
+            t48529_tp = t48494_cell[](l48527_mt, l48528_nt)
+            t48530_ar = (l48373_BIT1_tm, t48529_tp)
+            t48517_m = mk_comb(t48530_ar)
+        elseif ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT0")))))
+            l48531_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            l48532_nt = getfield((getfield((t48516_scrut), 2)), :arg)
+            t48533_ar = t48493_cell[](l48531_mt, l48532_nt)
+            t48517_m = ((l48492_doublebn))(t48533_ar)
+        elseif ((((getfield((t48516_scrut), 1)) isa Application) && (((getfield((getfield((t48516_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t48516_scrut), 2)) isa Application) && (((getfield((getfield((t48516_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48516_scrut), 2)), :fn)), :name)), "BIT1")))))
+            l48534_mt = getfield((getfield((t48516_scrut), 1)), :arg)
+            l48535_nt = getfield((getfield((t48516_scrut), 2)), :arg)
+            t48536_ar = t48494_cell[](l48534_mt, l48535_nt)
+            t48517_m = ((l48492_doublebn))(t48536_ar)
+        elseif (true)
+            t48517_m = ml_failwith("malformed numeral or wrong relation")
+        else
+            throw(Match_failure("calc_num.ml", 307, 4))
+        end
     return t48517_m
 end
-end
-    l48557_topsplit = (t48537_a) -> begin
+    l48557_topsplit = (t48537_a::Term) -> begin
     @nospecialize t48537_a
         t48538_scrut = t48537_a
-        t48539_m = nothing
-        t48540_md = false
-        if !t48540_md
-            if (((t48538_scrut) isa Constant) && (ml_equal((getfield((t48538_scrut), :name)), "_0")))
-                t48539_m = (0, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :arg)), :name)), "_0")))))
-                t48539_m = (1, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :name)), "_0")))))))
-                t48539_m = (2, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :name)), "_0")))))))
-                t48539_m = (3, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
-                t48539_m = (4, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
-                t48539_m = (5, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
-                t48539_m = (6, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
-                t48539_m = (7, l48374_zero_tm)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48541_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48541_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (0, l48541_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48542_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48542_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (1, l48542_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48543_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48543_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (2, l48543_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48544_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48544_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (3, l48544_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48545_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48545_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (4, l48545_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48546_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48546_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (5, l48546_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48547_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48547_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (6, l48547_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48548_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
-                l48548_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (7, l48548_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48549_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48549_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (8, l48549_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48550_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48550_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (9, l48550_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48551_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48551_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (10, l48551_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48552_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48552_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (11, l48552_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48553_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48553_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (12, l48553_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48554_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48554_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (13, l48554_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48555_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48555_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (14, l48555_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
-            l48556_n = nothing
-            if (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
-                l48556_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
-                t48539_m = (15, l48556_n)
-                t48540_md = true
-            end
-        end
-        if !t48540_md
+        if (((t48538_scrut) isa Constant) && (ml_equal((getfield((t48538_scrut), :name)), "_0")))
+            t48539_m = (0, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :arg)), :name)), "_0")))))
+            t48539_m = (1, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :name)), "_0")))))))
+            t48539_m = (2, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :name)), "_0")))))))
+            t48539_m = (3, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
+            t48539_m = (4, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
+            t48539_m = (5, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
+            t48539_m = (6, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :name)), "_0")))))))))
+            t48539_m = (7, l48374_zero_tm)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48541_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (0, l48541_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48542_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (1, l48542_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48543_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (2, l48543_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48544_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (3, l48544_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48545_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (4, l48545_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48546_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (5, l48546_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48547_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (6, l48547_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT0"))))))))))
+            l48548_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (7, l48548_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48549_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (8, l48549_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48550_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (9, l48550_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48551_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (10, l48551_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48552_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (11, l48552_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48553_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (12, l48553_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT0"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48554_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (13, l48554_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48555_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (14, l48555_n)
+        elseif (((t48538_scrut) isa Application) && ((((getfield((t48538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t48538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t48538_scrut), :arg)) isa Application) && ((((getfield((getfield((t48538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t48538_scrut), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t48538_scrut), :arg)), :arg)) isa Application) && ((((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :fn)), :name)), "BIT1"))))))))))
+            l48556_n = getfield((getfield((getfield((getfield((t48538_scrut), :arg)), :arg)), :arg)), :arg)
+            t48539_m = (15, l48556_n)
+        elseif (true)
             t48539_m = ml_failwith("malformed numeral")
-            t48540_md = true
-        end
-        if !t48540_md
+        else
             throw(Match_failure("calc_num.ml", 322, 4))
         end
     return t48539_m
 end
     t48558_cell = MLRef(nothing)
-    t48558_cell[] = (t48559_a) -> begin
-    @nospecialize t48559_a
-        return (t48560_a) -> begin
+    t48558_cell[] = (t48559_a::Int, t48560_a::Term) -> begin
     @nospecialize t48560_a
-            t48561_ifr = nothing
-            if (ml_eq(t48559_a, 0))
-                t48561_ifr = t48560_a
+        t48561_ifr = nothing
+        if ((t48559_a === 0))
+            t48561_ifr = t48560_a
+        else
+            t48562_ar = ml_idiv(t48559_a, 2)
+            l48563_t = t48558_cell[](t48562_ar, t48560_a)
+            t48564_ar = ml_imod(t48559_a, 2)
+            t48565_ifr = nothing
+            if ((t48564_ar === 1))
+                t48565_ifr = mk_comb((l48373_BIT1_tm, l48563_t))
             else
-                t48562_ar = ml_idiv(t48559_a, 2)
-                l48563_t = (((t48558_cell[]))(t48562_ar))(t48560_a)
-                t48564_ar = ml_imod(t48559_a, 2)
-                t48565_ifr = nothing
-                if (ml_eq(t48564_ar, 1))
-                    t48565_ifr = mk_comb((l48373_BIT1_tm, l48563_t))
-                else
-                    t48565_ifr = mk_comb((l48372_BIT0_tm, l48563_t))
-                end
-                t48561_ifr = t48565_ifr
+                t48565_ifr = mk_comb((l48372_BIT0_tm, l48563_t))
             end
+            t48561_ifr = t48565_ifr
+        end
     return t48561_ifr
 end
-end
-    l48580_bases = (t48566_a) -> begin
+    l48580_bases = (t48566_a::Term) -> begin
     @nospecialize t48566_a
         t48567_ar = t584_g(8, 15)
-        l48569_part2 = (((t339_g))((t48568_a) -> begin
-    @nospecialize t48568_a
-    return (((t48558_cell[]))(t48568_a))(t48566_a)
+        l48569_part2 = (((t339_g))((t48568_a::Int) -> begin
+    return t48558_cell[](t48568_a, t48566_a)
 end))(t48567_ar)
         t48570_tp = mk_comb((l48373_BIT1_tm, t48566_a))
         t48571_tp = mk_comb((l48372_BIT0_tm, t48566_a))
@@ -1071,18 +763,17 @@ end))(t48567_ar)
         t48574_ar = ((t1894_g))(t48573_ar)
         l48575_part1 = (((t339_g))(t48574_ar))(l48569_part2)
         t48576_ar = t584_g(0, 15)
-        l48578_part0 = (((t339_g))((t48577_a) -> begin
-    @nospecialize t48577_a
-    return (((t48558_cell[]))(t48577_a))(l48374_zero_tm)
+        l48578_part0 = (((t339_g))((t48577_a::Int) -> begin
+    return t48558_cell[](t48577_a, l48374_zero_tm)
 end))(t48576_ar)
         t48579_ar = ml_append_list(l48575_part1, l48569_part2)
     return ml_append_list(l48578_part0, t48579_ar)
 end
     t48581_ar = ((l48580_bases))(l48412_n_tm)
     t48582_ar = ((l48580_bases))(l48411_m_tm)
-    l48587_starts = t988_g((t48583_a) -> begin
+    l48587_starts = t988_g((t48583_a::Term) -> begin
     @nospecialize t48583_a
-        return (t48584_a) -> begin
+        return (t48584_a::Term) -> begin
     @nospecialize t48584_a
             t48585_tp = mk_comb((l48385_add_tm, t48583_a))
             t48586_ar = (t48585_tp, t48584_a)
@@ -1111,9 +802,8 @@ end, t48582_ar, t48581_ar)
     t48607_c = (t48606_tp, t48605_tp)
     t48608_ar = PCons(t48607_c, t48604_c)
     l48609_patadj = ((t1894_g))(t48608_ar)
-    l48636_mkclauses = (t48610_a) -> begin
-    @nospecialize t48610_a
-        return (t48611_a) -> begin
+    l48636_mkclauses = (t48610_a::Bool) -> begin
+        return (t48611_a::Term) -> begin
     @nospecialize t48611_a
             t48612_ifr = nothing
             if (t48610_a)
@@ -1186,9 +876,9 @@ end
     l48658_adc_flags = getfield((t48656_lv), 2)
     t48659_cell = MLRef(nothing)
     t48660_cell = MLRef(nothing)
-    t48659_cell[] = (t48661_a) -> begin
+    t48659_cell[] = (t48661_a::Term) -> begin
     @nospecialize t48661_a
-        return (t48662_a) -> begin
+        return (t48662_a::Term) -> begin
     @nospecialize t48662_a
             t48663_lv = ((l48557_topsplit))(t48661_a)
             l48664_m_lo = getfield((t48663_lv), 1)
@@ -1215,73 +905,41 @@ end
             l48675_th1 = ml_array_get(l48646_add_clauses, l48674_ind)
             l48676_fl = ml_array_get(l48647_add_flags, l48674_ind)
             t48677_scrut = l48676_fl
-            t48678_m = nothing
-            t48679_md = false
-            if !t48679_md
-                if (ml_equal((t48677_scrut), 0))
-                    t48678_m = INST(PCons((l48665_m_hi, l48411_m_tm), NIL), l48675_th1)
-                    t48679_md = true
+            if (ml_equal((t48677_scrut), 0))
+                t48678_m = INST(PCons((l48665_m_hi, l48411_m_tm), NIL), l48675_th1)
+            elseif (ml_equal((t48677_scrut), 1))
+                t48678_m = INST(PCons((l48668_n_hi, l48412_n_tm), NIL), l48675_th1)
+            elseif (ml_equal((t48677_scrut), 2))
+                l48680_th2 = (((t48659_cell[]))(l48665_m_hi))(l48668_n_hi)
+                t48681_scrut = concl(l48680_th2)
+                if ((t48681_scrut) isa Application)
+                    l48684_ptm = getfield((t48681_scrut), :arg)
+                    l48685_th3 = INST(PCons((l48665_m_hi, l48411_m_tm), PCons((l48668_n_hi, l48412_n_tm), PCons((l48684_ptm, l48413_p_tm), NIL))), l48675_th1)
+                    t48682_m = EQ_MP(l48685_th3, l48680_th2)
+                else
+                    throw(Match_failure("calc_num.ml", 399, 13))
                 end
-            end
-            if !t48679_md
-                if (ml_equal((t48677_scrut), 1))
-                    t48678_m = INST(PCons((l48668_n_hi, l48412_n_tm), NIL), l48675_th1)
-                    t48679_md = true
+                t48678_m = t48682_m
+            elseif (ml_equal((t48677_scrut), 3))
+                l48686_th2 = (((t48660_cell[]))(l48665_m_hi))(l48668_n_hi)
+                t48687_scrut = concl(l48686_th2)
+                if ((t48687_scrut) isa Application)
+                    l48690_ptm = getfield((t48687_scrut), :arg)
+                    l48691_th3 = INST(PCons((l48665_m_hi, l48411_m_tm), PCons((l48668_n_hi, l48412_n_tm), PCons((l48690_ptm, l48413_p_tm), NIL))), l48675_th1)
+                    t48688_m = EQ_MP(l48691_th3, l48686_th2)
+                else
+                    throw(Match_failure("calc_num.ml", 403, 13))
                 end
-            end
-            if !t48679_md
-                if (ml_equal((t48677_scrut), 2))
-                    l48680_th2 = (((t48659_cell[]))(l48665_m_hi))(l48668_n_hi)
-                    t48681_scrut = concl(l48680_th2)
-                    t48682_m = nothing
-                    t48683_md = false
-                    if !t48683_md
-                        l48684_ptm = nothing
-                        if ((t48681_scrut) isa Application)
-                            l48684_ptm = getfield((t48681_scrut), :arg)
-                            l48685_th3 = INST(PCons((l48665_m_hi, l48411_m_tm), PCons((l48668_n_hi, l48412_n_tm), PCons((l48684_ptm, l48413_p_tm), NIL))), l48675_th1)
-                            t48682_m = EQ_MP(l48685_th3, l48680_th2)
-                            t48683_md = true
-                        end
-                    end
-                    if !t48683_md
-                        throw(Match_failure("calc_num.ml", 399, 13))
-                    end
-                    t48678_m = t48682_m
-                    t48679_md = true
-                end
-            end
-            if !t48679_md
-                if (ml_equal((t48677_scrut), 3))
-                    l48686_th2 = (((t48660_cell[]))(l48665_m_hi))(l48668_n_hi)
-                    t48687_scrut = concl(l48686_th2)
-                    t48688_m = nothing
-                    t48689_md = false
-                    if !t48689_md
-                        l48690_ptm = nothing
-                        if ((t48687_scrut) isa Application)
-                            l48690_ptm = getfield((t48687_scrut), :arg)
-                            l48691_th3 = INST(PCons((l48665_m_hi, l48411_m_tm), PCons((l48668_n_hi, l48412_n_tm), PCons((l48690_ptm, l48413_p_tm), NIL))), l48675_th1)
-                            t48688_m = EQ_MP(l48691_th3, l48686_th2)
-                            t48689_md = true
-                        end
-                    end
-                    if !t48689_md
-                        throw(Match_failure("calc_num.ml", 403, 13))
-                    end
-                    t48678_m = t48688_m
-                    t48679_md = true
-                end
-            end
-            if !t48679_md
+                t48678_m = t48688_m
+            else
                 throw(Match_failure("calc_num.ml", 395, 6))
             end
     return t48678_m
 end
 end
-    t48660_cell[] = (t48692_a) -> begin
+    t48660_cell[] = (t48692_a::Term) -> begin
     @nospecialize t48692_a
-        return (t48693_a) -> begin
+        return (t48693_a::Term) -> begin
     @nospecialize t48693_a
             t48694_lv = ((l48557_topsplit))(t48692_a)
             l48695_m_lo = getfield((t48694_lv), 1)
@@ -1308,65 +966,33 @@ end
             l48706_th1 = ml_array_get(l48657_adc_clauses, l48705_ind)
             l48707_fl = ml_array_get(l48658_adc_flags, l48705_ind)
             t48708_scrut = l48707_fl
-            t48709_m = nothing
-            t48710_md = false
-            if !t48710_md
-                if (ml_equal((t48708_scrut), 0))
-                    t48709_m = INST(PCons((l48696_m_hi, l48411_m_tm), NIL), l48706_th1)
-                    t48710_md = true
+            if (ml_equal((t48708_scrut), 0))
+                t48709_m = INST(PCons((l48696_m_hi, l48411_m_tm), NIL), l48706_th1)
+            elseif (ml_equal((t48708_scrut), 1))
+                t48709_m = INST(PCons((l48699_n_hi, l48412_n_tm), NIL), l48706_th1)
+            elseif (ml_equal((t48708_scrut), 2))
+                l48711_th2 = (((t48659_cell[]))(l48696_m_hi))(l48699_n_hi)
+                t48712_scrut = concl(l48711_th2)
+                if ((t48712_scrut) isa Application)
+                    l48715_ptm = getfield((t48712_scrut), :arg)
+                    l48716_th3 = INST(PCons((l48696_m_hi, l48411_m_tm), PCons((l48699_n_hi, l48412_n_tm), PCons((l48715_ptm, l48413_p_tm), NIL))), l48706_th1)
+                    t48713_m = EQ_MP(l48716_th3, l48711_th2)
+                else
+                    throw(Match_failure("calc_num.ml", 418, 13))
                 end
-            end
-            if !t48710_md
-                if (ml_equal((t48708_scrut), 1))
-                    t48709_m = INST(PCons((l48699_n_hi, l48412_n_tm), NIL), l48706_th1)
-                    t48710_md = true
+                t48709_m = t48713_m
+            elseif (ml_equal((t48708_scrut), 3))
+                l48717_th2 = (((t48660_cell[]))(l48696_m_hi))(l48699_n_hi)
+                t48718_scrut = concl(l48717_th2)
+                if ((t48718_scrut) isa Application)
+                    l48721_ptm = getfield((t48718_scrut), :arg)
+                    l48722_th3 = INST(PCons((l48696_m_hi, l48411_m_tm), PCons((l48699_n_hi, l48412_n_tm), PCons((l48721_ptm, l48413_p_tm), NIL))), l48706_th1)
+                    t48719_m = EQ_MP(l48722_th3, l48717_th2)
+                else
+                    throw(Match_failure("calc_num.ml", 422, 13))
                 end
-            end
-            if !t48710_md
-                if (ml_equal((t48708_scrut), 2))
-                    l48711_th2 = (((t48659_cell[]))(l48696_m_hi))(l48699_n_hi)
-                    t48712_scrut = concl(l48711_th2)
-                    t48713_m = nothing
-                    t48714_md = false
-                    if !t48714_md
-                        l48715_ptm = nothing
-                        if ((t48712_scrut) isa Application)
-                            l48715_ptm = getfield((t48712_scrut), :arg)
-                            l48716_th3 = INST(PCons((l48696_m_hi, l48411_m_tm), PCons((l48699_n_hi, l48412_n_tm), PCons((l48715_ptm, l48413_p_tm), NIL))), l48706_th1)
-                            t48713_m = EQ_MP(l48716_th3, l48711_th2)
-                            t48714_md = true
-                        end
-                    end
-                    if !t48714_md
-                        throw(Match_failure("calc_num.ml", 418, 13))
-                    end
-                    t48709_m = t48713_m
-                    t48710_md = true
-                end
-            end
-            if !t48710_md
-                if (ml_equal((t48708_scrut), 3))
-                    l48717_th2 = (((t48660_cell[]))(l48696_m_hi))(l48699_n_hi)
-                    t48718_scrut = concl(l48717_th2)
-                    t48719_m = nothing
-                    t48720_md = false
-                    if !t48720_md
-                        l48721_ptm = nothing
-                        if ((t48718_scrut) isa Application)
-                            l48721_ptm = getfield((t48718_scrut), :arg)
-                            l48722_th3 = INST(PCons((l48696_m_hi, l48411_m_tm), PCons((l48699_n_hi, l48412_n_tm), PCons((l48721_ptm, l48413_p_tm), NIL))), l48706_th1)
-                            t48719_m = EQ_MP(l48722_th3, l48717_th2)
-                            t48720_md = true
-                        end
-                    end
-                    if !t48720_md
-                        throw(Match_failure("calc_num.ml", 422, 13))
-                    end
-                    t48709_m = t48719_m
-                    t48710_md = true
-                end
-            end
-            if !t48710_md
+                t48709_m = t48719_m
+            else
                 throw(Match_failure("calc_num.ml", 414, 6))
             end
     return t48709_m
@@ -1448,12 +1074,10 @@ end
     t48796_ar = t11320_g(t48795_ar)
     t48797_ar = (((t301_g))(t8981_g))(t5870_g)
     t48798_ar = t9571_g(t48797_ar)
-    t48800_ar = t9477_g((t48799_a) -> begin
-    @nospecialize t48799_a
+    t48800_ar = t9477_g((t48799_a::Theorem) -> begin
     return t11320_g(PCons(t48799_a, NIL))
 end)
-    t48802_ar = t9477_g((t48801_a) -> begin
-    @nospecialize t48801_a
+    t48802_ar = t9477_g((t48801_a::Theorem) -> begin
     return t11320_g(PCons(t48801_a, NIL))
 end)
     t48803_ar = t5809_g("two = 2")
@@ -1488,12 +1112,10 @@ end)
     t48832_ar = t11320_g(t48831_ar)
     t48833_ar = (((t301_g))(t8981_g))(t5870_g)
     t48834_ar = t9571_g(t48833_ar)
-    t48836_ar = t9477_g((t48835_a) -> begin
-    @nospecialize t48835_a
+    t48836_ar = t9477_g((t48835_a::Theorem) -> begin
     return t11320_g(PCons(t48835_a, NIL))
 end)
-    t48838_ar = t9477_g((t48837_a) -> begin
-    @nospecialize t48837_a
+    t48838_ar = t9477_g((t48837_a::Theorem) -> begin
     return t11320_g(PCons(t48837_a, NIL))
 end)
     t48839_ar = t5809_g("two = 2")
@@ -1522,9 +1144,8 @@ end)
     t48862_ar = (((t301_g))(t48861_ar))(l48429_STANDARDIZE)
     l48863_pths_0 = t301_g(t48862_ar, t9927_g, t48860_ar)
     t48864_cell = MLRef(nothing)
-    t48864_cell[] = (t48865_a) -> begin
-    @nospecialize t48865_a
-        return (t48866_a) -> begin
+    t48864_cell[] = (t48865_a::Int) -> begin
+        return (t48866_a::Term) -> begin
     @nospecialize t48866_a
             t48867_ifr = nothing
             if (ml_le(t48865_a, 0))
@@ -1542,35 +1163,20 @@ end)
                             t48874_ar = ml_isub(t48865_a, 4)
                             l48875_th1 = (((t48864_cell[]))(t48874_ar))(l48873_ntm)
                             t48876_scrut = concl(l48875_th1)
-                            t48877_m = nothing
-                            t48878_md = false
-                            if !t48878_md
-                                l48879_ptm = nothing
-                                l48880_btm = nothing
-                                if (((t48876_scrut) isa Application) && (((getfield((t48876_scrut), :arg)) isa Application) && ((((getfield((getfield((t48876_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)), :name)), "_0")))) && (((getfield((getfield((t48876_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                    l48879_ptm = getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)), :arg)
-                                    l48880_btm = getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :arg)
-                                    l48881_th2 = ml_array_get(l48863_pths_0, l48872_i)
-                                    l48882_th3 = INST(PCons((l48873_ntm, l48412_n_tm), PCons((l48880_btm, l48405_b_tm), PCons((l48879_ptm, l48413_p_tm), NIL))), l48881_th2)
-                                    t48877_m = EQ_MP(l48882_th3, l48875_th1)
-                                    t48878_md = true
-                                end
-                            end
-                            if !t48878_md
-                                l48883_atm = nothing
-                                l48884_ptm = nothing
-                                l48885_btm = nothing
-                                if (((t48876_scrut) isa Application) && (((getfield((t48876_scrut), :arg)) isa Application) && (((getfield((getfield((t48876_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48876_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                    l48883_atm = getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)
-                                    l48884_ptm = getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)), :arg)
-                                    l48885_btm = getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :arg)
-                                    l48886_th2 = ml_array_get(l48823_pths_1, l48872_i)
-                                    l48887_th3 = INST(PCons((l48873_ntm, l48412_n_tm), PCons((l48883_atm, l48404_a_tm), PCons((l48885_btm, l48405_b_tm), PCons((l48884_ptm, l48413_p_tm), NIL)))), l48886_th2)
-                                    t48877_m = EQ_MP(l48887_th3, l48875_th1)
-                                    t48878_md = true
-                                end
-                            end
-                            if !t48878_md
+                            if (((t48876_scrut) isa Application) && (((getfield((t48876_scrut), :arg)) isa Application) && ((((getfield((getfield((t48876_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)), :name)), "_0")))) && (((getfield((getfield((t48876_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                                l48879_ptm = getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)), :arg)
+                                l48880_btm = getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :arg)
+                                l48881_th2 = ml_array_get(l48863_pths_0, l48872_i)
+                                l48882_th3 = INST(PCons((l48873_ntm, l48412_n_tm), PCons((l48880_btm, l48405_b_tm), PCons((l48879_ptm, l48413_p_tm), NIL))), l48881_th2)
+                                t48877_m = EQ_MP(l48882_th3, l48875_th1)
+                            elseif (((t48876_scrut) isa Application) && (((getfield((t48876_scrut), :arg)) isa Application) && (((getfield((getfield((t48876_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48876_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                                l48883_atm = getfield((getfield((getfield((t48876_scrut), :arg)), :fn)), :arg)
+                                l48884_ptm = getfield((getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :fn)), :arg)
+                                l48885_btm = getfield((getfield((getfield((t48876_scrut), :arg)), :arg)), :arg)
+                                l48886_th2 = ml_array_get(l48823_pths_1, l48872_i)
+                                l48887_th3 = INST(PCons((l48873_ntm, l48412_n_tm), PCons((l48883_atm, l48404_a_tm), PCons((l48885_btm, l48405_b_tm), PCons((l48884_ptm, l48413_p_tm), NIL)))), l48886_th2)
+                                t48877_m = EQ_MP(l48887_th3, l48875_th1)
+                            else
                                 throw(Match_failure("calc_num.ml", 573, 10))
                             end
                             t48869_m = t48877_m
@@ -1585,33 +1191,18 @@ end)
                         t48889_ar = ml_isub(t48865_a, 1)
                         l48890_th1 = (((t48864_cell[]))(t48889_ar))(l48888_ntm)
                         t48891_scrut = concl(l48890_th1)
-                        t48892_m = nothing
-                        t48893_md = false
-                        if !t48893_md
-                            l48894_ptm = nothing
-                            l48895_btm = nothing
-                            if (((t48891_scrut) isa Application) && (((getfield((t48891_scrut), :arg)) isa Application) && ((((getfield((getfield((t48891_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)), :name)), "_0")))) && (((getfield((getfield((t48891_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                l48894_ptm = getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)), :arg)
-                                l48895_btm = getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :arg)
-                                t48896_ar = INST(PCons((l48888_ntm, l48412_n_tm), PCons((l48895_btm, l48405_b_tm), PCons((l48894_ptm, l48413_p_tm), NIL))), l48757_pth_z)
-                                t48892_m = EQ_MP(t48896_ar, l48890_th1)
-                                t48893_md = true
-                            end
-                        end
-                        if !t48893_md
-                            l48897_atm = nothing
-                            l48898_ptm = nothing
-                            l48899_btm = nothing
-                            if (((t48891_scrut) isa Application) && (((getfield((t48891_scrut), :arg)) isa Application) && (((getfield((getfield((t48891_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48891_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                l48897_atm = getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)
-                                l48898_ptm = getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)), :arg)
-                                l48899_btm = getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :arg)
-                                t48900_ar = INST(PCons((l48888_ntm, l48412_n_tm), PCons((l48897_atm, l48404_a_tm), PCons((l48899_btm, l48405_b_tm), PCons((l48898_ptm, l48413_p_tm), NIL)))), l48739_pth_0)
-                                t48892_m = EQ_MP(t48900_ar, l48890_th1)
-                                t48893_md = true
-                            end
-                        end
-                        if !t48893_md
+                        if (((t48891_scrut) isa Application) && (((getfield((t48891_scrut), :arg)) isa Application) && ((((getfield((getfield((t48891_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)), :name)), "_0")))) && (((getfield((getfield((t48891_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                            l48894_ptm = getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)), :arg)
+                            l48895_btm = getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :arg)
+                            t48896_ar = INST(PCons((l48888_ntm, l48412_n_tm), PCons((l48895_btm, l48405_b_tm), PCons((l48894_ptm, l48413_p_tm), NIL))), l48757_pth_z)
+                            t48892_m = EQ_MP(t48896_ar, l48890_th1)
+                        elseif (((t48891_scrut) isa Application) && (((getfield((t48891_scrut), :arg)) isa Application) && (((getfield((getfield((t48891_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48891_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                            l48897_atm = getfield((getfield((getfield((t48891_scrut), :arg)), :fn)), :arg)
+                            l48898_ptm = getfield((getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :fn)), :arg)
+                            l48899_btm = getfield((getfield((getfield((t48891_scrut), :arg)), :arg)), :arg)
+                            t48900_ar = INST(PCons((l48888_ntm, l48412_n_tm), PCons((l48897_atm, l48404_a_tm), PCons((l48899_btm, l48405_b_tm), PCons((l48898_ptm, l48413_p_tm), NIL)))), l48739_pth_0)
+                            t48892_m = EQ_MP(t48900_ar, l48890_th1)
+                        else
                             throw(Match_failure("calc_num.ml", 584, 12))
                         end
                         t48869_m = t48892_m
@@ -1625,22 +1216,13 @@ end)
                         t48902_ar = ml_isub(t48865_a, 1)
                         l48903_th1 = (((t48864_cell[]))(t48902_ar))(l48901_ntm)
                         t48904_scrut = concl(l48903_th1)
-                        t48905_m = nothing
-                        t48906_md = false
-                        if !t48906_md
-                            l48907_atm = nothing
-                            l48908_ptm = nothing
-                            l48909_btm = nothing
-                            if (((t48904_scrut) isa Application) && (((getfield((t48904_scrut), :arg)) isa Application) && (((getfield((getfield((t48904_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48904_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                l48907_atm = getfield((getfield((getfield((t48904_scrut), :arg)), :fn)), :arg)
-                                l48908_ptm = getfield((getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :fn)), :arg)
-                                l48909_btm = getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :arg)
-                                t48910_ar = INST(PCons((l48901_ntm, l48412_n_tm), PCons((l48907_atm, l48404_a_tm), PCons((l48909_btm, l48405_b_tm), PCons((l48908_ptm, l48413_p_tm), NIL)))), l48771_pth_1)
-                                t48905_m = EQ_MP(t48910_ar, l48903_th1)
-                                t48906_md = true
-                            end
-                        end
-                        if !t48906_md
+                        if (((t48904_scrut) isa Application) && (((getfield((t48904_scrut), :arg)) isa Application) && (((getfield((getfield((t48904_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48904_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                            l48907_atm = getfield((getfield((getfield((t48904_scrut), :arg)), :fn)), :arg)
+                            l48908_ptm = getfield((getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :fn)), :arg)
+                            l48909_btm = getfield((getfield((getfield((t48904_scrut), :arg)), :arg)), :arg)
+                            t48910_ar = INST(PCons((l48901_ntm, l48412_n_tm), PCons((l48907_atm, l48404_a_tm), PCons((l48909_btm, l48405_b_tm), PCons((l48908_ptm, l48413_p_tm), NIL)))), l48771_pth_1)
+                            t48905_m = EQ_MP(t48910_ar, l48903_th1)
+                        else
                             throw(Match_failure("calc_num.ml", 592, 12))
                         end
                         t48869_m = t48905_m
@@ -1652,22 +1234,13 @@ end)
                         t48911_ar = ml_isub(t48865_a, 1)
                         l48912_th1 = (((t48864_cell[]))(t48911_ar))(t48866_a)
                         t48913_scrut = concl(l48912_th1)
-                        t48914_m = nothing
-                        t48915_md = false
-                        if !t48915_md
-                            l48916_atm = nothing
-                            l48917_ptm = nothing
-                            l48918_btm = nothing
-                            if (((t48913_scrut) isa Application) && (((getfield((t48913_scrut), :arg)) isa Application) && (((getfield((getfield((t48913_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48913_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :fn)) isa Application)))))
-                                l48916_atm = getfield((getfield((getfield((t48913_scrut), :arg)), :fn)), :arg)
-                                l48917_ptm = getfield((getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :fn)), :arg)
-                                l48918_btm = getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :arg)
-                                t48919_ar = INST(PCons((l48916_atm, l48404_a_tm), PCons((l48918_btm, l48405_b_tm), PCons((l48917_ptm, l48413_p_tm), NIL))), l48787_pth_triv)
-                                t48914_m = EQ_MP(t48919_ar, l48912_th1)
-                                t48915_md = true
-                            end
-                        end
-                        if !t48915_md
+                        if (((t48913_scrut) isa Application) && (((getfield((t48913_scrut), :arg)) isa Application) && (((getfield((getfield((t48913_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t48913_scrut), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :fn)) isa Application)))))
+                            l48916_atm = getfield((getfield((getfield((t48913_scrut), :arg)), :fn)), :arg)
+                            l48917_ptm = getfield((getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :fn)), :arg)
+                            l48918_btm = getfield((getfield((getfield((t48913_scrut), :arg)), :arg)), :arg)
+                            t48919_ar = INST(PCons((l48916_atm, l48404_a_tm), PCons((l48918_btm, l48405_b_tm), PCons((l48917_ptm, l48413_p_tm), NIL))), l48787_pth_triv)
+                            t48914_m = EQ_MP(t48919_ar, l48912_th1)
+                        else
                             throw(Match_failure("calc_num.ml", 598, 12))
                         end
                         t48869_m = t48914_m
@@ -1761,12 +1334,10 @@ end
     t48992_ar = t11320_g(t48991_ar)
     t48993_ar = (((t301_g))(t8981_g))(t5870_g)
     t48994_ar = t9571_g(t48993_ar)
-    t48996_ar = t9477_g((t48995_a) -> begin
-    @nospecialize t48995_a
+    t48996_ar = t9477_g((t48995_a::Theorem) -> begin
     return t11320_g(PCons(t48995_a, NIL))
 end)
-    t48998_ar = t9477_g((t48997_a) -> begin
-    @nospecialize t48997_a
+    t48998_ar = t9477_g((t48997_a::Theorem) -> begin
     return t11320_g(PCons(t48997_a, NIL))
 end)
     t48999_ar = t5809_g("two = 2")
@@ -1795,8 +1366,7 @@ end)
     t49022_ar = (((t301_g))(t49021_ar))(l48429_STANDARDIZE)
     l49023_puths_1 = t301_g(t49022_ar, t9927_g, t49020_ar)
     t49024_ar = t584_g(0, 255)
-    t49031_ar = (((t339_g))((t49025_a) -> begin
-    @nospecialize t49025_a
+    t49031_ar = (((t339_g))((t49025_a::Int) -> begin
         t49026_ar = ml_imod(t49025_a, 16)
         l49027_th1 = ml_array_get(l49023_puths_1, t49026_ar)
         t49028_ar = ml_idiv(t49025_a, 16)
@@ -1806,173 +1376,109 @@ end)
 end))(t49024_ar)
     l49032_puths_2 = ml_array_of_list(t49031_ar)
     t49033_cell = MLRef(nothing)
-    t49033_cell[] = (t49034_a) -> begin
+    t49033_cell[] = (t49034_a::Term) -> begin
     @nospecialize t49034_a
         t49035_scrut = t49034_a
-        t49036_m = nothing
-        t49037_md = false
-        if !t49037_md
-            l49038_atm = nothing
-            l49039_ptm = nothing
-            l49040_btm = nothing
-            if (((t49035_scrut) isa Application) && ((((getfield((t49035_scrut), :fn)) isa Application) && (((getfield((getfield((t49035_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49035_scrut), :fn)), :fn)), :name)), "+")))) && (((getfield((t49035_scrut), :arg)) isa Application) && (((getfield((getfield((t49035_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :fn)), :name)), "*")))))))
-                l49038_atm = getfield((getfield((t49035_scrut), :fn)), :arg)
-                l49039_ptm = getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :arg)
-                l49040_btm = getfield((getfield((t49035_scrut), :arg)), :arg)
-                t49041_scrut = (l49038_atm, l49039_ptm, l49040_btm)
-                t49042_m = nothing
-                t49043_md = false
-                if !t49043_md
-                    if (((getfield((t49041_scrut), 3)) isa Constant) && (ml_equal((getfield((getfield((t49041_scrut), 3)), :name)), "_0")))
-                        t49042_m = INST(PCons((l49038_atm, l48404_a_tm), PCons((l49039_ptm, l48413_p_tm), NIL)), l48929_pth_triv)
-                        t49043_md = true
-                    end
+        if (((t49035_scrut) isa Application) && ((((getfield((t49035_scrut), :fn)) isa Application) && (((getfield((getfield((t49035_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49035_scrut), :fn)), :fn)), :name)), "+")))) && (((getfield((t49035_scrut), :arg)) isa Application) && (((getfield((getfield((t49035_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :fn)), :name)), "*")))))))
+            l49038_atm = getfield((getfield((t49035_scrut), :fn)), :arg)
+            l49039_ptm = getfield((getfield((getfield((t49035_scrut), :arg)), :fn)), :arg)
+            l49040_btm = getfield((getfield((t49035_scrut), :arg)), :arg)
+            t49041_scrut = (l49038_atm, l49039_ptm, l49040_btm)
+            if (((getfield((t49041_scrut), 3)) isa Constant) && (ml_equal((getfield((getfield((t49041_scrut), 3)), :name)), "_0")))
+                t49042_m = INST(PCons((l49038_atm, l48404_a_tm), PCons((l49039_ptm, l48413_p_tm), NIL)), l48929_pth_triv)
+            elseif (((getfield((t49041_scrut), 2)) isa Application) && ((((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49041_scrut), 2)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :name)), "_0")))))
+                l49044_th1 = INST(PCons((l49038_atm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), NIL)), l48938_pth_base)
+                t49045_scrut = concl(l49044_th1)
+                if (((t49045_scrut) isa Application) && (((getfield((t49045_scrut), :arg)) isa Application) && ((getfield((getfield((t49045_scrut), :arg)), :fn)) isa Application)))
+                    l49048_mtm = getfield((getfield((getfield((t49045_scrut), :arg)), :fn)), :arg)
+                    l49049_ntm = getfield((getfield((t49045_scrut), :arg)), :arg)
+                    t49050_ar = (((l48724_NUM_ADD_RULE))(l49048_mtm))(l49049_ntm)
+                    t49046_m = TRANS(l49044_th1, t49050_ar)
+                else
+                    throw(Match_failure("calc_num.ml", 699, 16))
                 end
-                if !t49043_md
-                    if (((getfield((t49041_scrut), 2)) isa Application) && ((((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49041_scrut), 2)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :name)), "_0")))))
-                        l49044_th1 = INST(PCons((l49038_atm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), NIL)), l48938_pth_base)
-                        t49045_scrut = concl(l49044_th1)
-                        t49046_m = nothing
-                        t49047_md = false
-                        if !t49047_md
-                            l49048_mtm = nothing
-                            l49049_ntm = nothing
-                            if (((t49045_scrut) isa Application) && (((getfield((t49045_scrut), :arg)) isa Application) && ((getfield((getfield((t49045_scrut), :arg)), :fn)) isa Application)))
-                                l49048_mtm = getfield((getfield((getfield((t49045_scrut), :arg)), :fn)), :arg)
-                                l49049_ntm = getfield((getfield((t49045_scrut), :arg)), :arg)
-                                t49050_ar = (((l48724_NUM_ADD_RULE))(l49048_mtm))(l49049_ntm)
-                                t49046_m = TRANS(l49044_th1, t49050_ar)
-                                t49047_md = true
-                            end
-                        end
-                        if !t49047_md
-                            throw(Match_failure("calc_num.ml", 699, 16))
-                        end
-                        t49042_m = t49046_m
-                        t49043_md = true
-                    end
+                t49042_m = t49046_m
+            elseif ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)), :arg)) isa Application)))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)), :arg)) isa Application))))))
+                l49051_atm_ = getfield((getfield((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)), :arg)), :arg)
+                l49052_ptm_ = getfield((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)), :arg)
+                t49053_lv = ((l48557_topsplit))(l49038_atm)
+                l49054_i = getfield((t49053_lv), 1)
+                t49055_scrut = (l49051_atm_, l49052_ptm_)
+                if ((((getfield((t49055_scrut), 1)) isa Application) && (((getfield((getfield((t49055_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)), :arg)) isa Application)))) && (((getfield((t49055_scrut), 2)) isa Application) && (((getfield((getfield((t49055_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)), :arg)) isa Application))))))
+                    l49058_atm__ = getfield((getfield((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)), :arg)), :arg)
+                    l49059_ptm__ = getfield((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)), :arg)
+                    t49060_lv = ((l48557_topsplit))(l49051_atm_)
+                    l49061_j = getfield((t49060_lv), 1)
+                    t49062_tp = mk_comb((l48391_mul_tm, l49059_ptm__))
+                    t49063_ar = (t49062_tp, l49040_btm)
+                    t49064_tp = mk_comb(t49063_ar)
+                    t49065_tp = mk_comb((l48385_add_tm, l49058_atm__))
+                    t49066_ar = (t49065_tp, t49064_tp)
+                    l49067_tm_ = mk_comb(t49066_ar)
+                    l49068_th1 = ((t49033_cell[]))(l49067_tm_)
+                    t49069_ar = ml_imul(16, l49061_j)
+                    t49070_ar = ml_iadd(t49069_ar, l49054_i)
+                    t49071_ar = ml_array_get(l49032_puths_2, t49070_ar)
+                    t49072_ar = concl(l49068_th1)
+                    t49073_tp = rand(t49072_ar)
+                    t49074_c = (t49073_tp, l48412_n_tm)
+                    t49075_c = PCons(t49074_c, NIL)
+                    t49076_c = PCons((l49040_btm, l48405_b_tm), t49075_c)
+                    t49077_c = PCons((l49059_ptm__, l48413_p_tm), t49076_c)
+                    t49078_ar = PCons((l49058_atm__, l48404_a_tm), t49077_c)
+                    l49079_th2 = INST(t49078_ar, t49071_ar)
+                    t49056_m = EQ_MP(l49079_th2, l49068_th1)
+                elseif (true)
+                    t49080_tp = mk_comb((l48391_mul_tm, l49052_ptm_))
+                    t49081_ar = (t49080_tp, l49040_btm)
+                    t49082_tp = mk_comb(t49081_ar)
+                    t49083_tp = mk_comb((l48385_add_tm, l49051_atm_))
+                    t49084_ar = (t49083_tp, t49082_tp)
+                    l49085_tm_ = mk_comb(t49084_ar)
+                    l49086_th1 = ((t49033_cell[]))(l49085_tm_)
+                    t49087_ar = ml_array_get(l49023_puths_1, l49054_i)
+                    t49088_ar = concl(l49086_th1)
+                    t49089_tp = rand(t49088_ar)
+                    t49090_c = (t49089_tp, l48412_n_tm)
+                    t49091_c = PCons(t49090_c, NIL)
+                    t49092_c = PCons((l49040_btm, l48405_b_tm), t49091_c)
+                    t49093_c = PCons((l49052_ptm_, l48413_p_tm), t49092_c)
+                    t49094_ar = PCons((l49051_atm_, l48404_a_tm), t49093_c)
+                    l49095_th2 = INST(t49094_ar, t49087_ar)
+                    t49056_m = EQ_MP(l49095_th2, l49086_th1)
+                else
+                    throw(Match_failure("calc_num.ml", 704, 16))
                 end
-                if !t49043_md
-                    l49051_atm_ = nothing
-                    l49052_ptm_ = nothing
-                    if ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)), :arg)) isa Application)))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)), :arg)) isa Application))))))
-                        l49051_atm_ = getfield((getfield((getfield((getfield((getfield((t49041_scrut), 1)), :arg)), :arg)), :arg)), :arg)
-                        l49052_ptm_ = getfield((getfield((getfield((getfield((getfield((t49041_scrut), 2)), :arg)), :arg)), :arg)), :arg)
-                        t49053_lv = ((l48557_topsplit))(l49038_atm)
-                        l49054_i = getfield((t49053_lv), 1)
-                        t49055_scrut = (l49051_atm_, l49052_ptm_)
-                        t49056_m = nothing
-                        t49057_md = false
-                        if !t49057_md
-                            l49058_atm__ = nothing
-                            l49059_ptm__ = nothing
-                            if ((((getfield((t49055_scrut), 1)) isa Application) && (((getfield((getfield((t49055_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)), :arg)) isa Application)))) && (((getfield((t49055_scrut), 2)) isa Application) && (((getfield((getfield((t49055_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)), :arg)) isa Application))))))
-                                l49058_atm__ = getfield((getfield((getfield((getfield((getfield((t49055_scrut), 1)), :arg)), :arg)), :arg)), :arg)
-                                l49059_ptm__ = getfield((getfield((getfield((getfield((getfield((t49055_scrut), 2)), :arg)), :arg)), :arg)), :arg)
-                                t49060_lv = ((l48557_topsplit))(l49051_atm_)
-                                l49061_j = getfield((t49060_lv), 1)
-                                t49062_tp = mk_comb((l48391_mul_tm, l49059_ptm__))
-                                t49063_ar = (t49062_tp, l49040_btm)
-                                t49064_tp = mk_comb(t49063_ar)
-                                t49065_tp = mk_comb((l48385_add_tm, l49058_atm__))
-                                t49066_ar = (t49065_tp, t49064_tp)
-                                l49067_tm_ = mk_comb(t49066_ar)
-                                l49068_th1 = ((t49033_cell[]))(l49067_tm_)
-                                t49069_ar = ml_imul(16, l49061_j)
-                                t49070_ar = ml_iadd(t49069_ar, l49054_i)
-                                t49071_ar = ml_array_get(l49032_puths_2, t49070_ar)
-                                t49072_ar = concl(l49068_th1)
-                                t49073_tp = rand(t49072_ar)
-                                t49074_c = (t49073_tp, l48412_n_tm)
-                                t49075_c = PCons(t49074_c, NIL)
-                                t49076_c = PCons((l49040_btm, l48405_b_tm), t49075_c)
-                                t49077_c = PCons((l49059_ptm__, l48413_p_tm), t49076_c)
-                                t49078_ar = PCons((l49058_atm__, l48404_a_tm), t49077_c)
-                                l49079_th2 = INST(t49078_ar, t49071_ar)
-                                t49056_m = EQ_MP(l49079_th2, l49068_th1)
-                                t49057_md = true
-                            end
-                        end
-                        if !t49057_md
-                            t49080_tp = mk_comb((l48391_mul_tm, l49052_ptm_))
-                            t49081_ar = (t49080_tp, l49040_btm)
-                            t49082_tp = mk_comb(t49081_ar)
-                            t49083_tp = mk_comb((l48385_add_tm, l49051_atm_))
-                            t49084_ar = (t49083_tp, t49082_tp)
-                            l49085_tm_ = mk_comb(t49084_ar)
-                            l49086_th1 = ((t49033_cell[]))(l49085_tm_)
-                            t49087_ar = ml_array_get(l49023_puths_1, l49054_i)
-                            t49088_ar = concl(l49086_th1)
-                            t49089_tp = rand(t49088_ar)
-                            t49090_c = (t49089_tp, l48412_n_tm)
-                            t49091_c = PCons(t49090_c, NIL)
-                            t49092_c = PCons((l49040_btm, l48405_b_tm), t49091_c)
-                            t49093_c = PCons((l49052_ptm_, l48413_p_tm), t49092_c)
-                            t49094_ar = PCons((l49051_atm_, l48404_a_tm), t49093_c)
-                            l49095_th2 = INST(t49094_ar, t49087_ar)
-                            t49056_m = EQ_MP(l49095_th2, l49086_th1)
-                            t49057_md = true
-                        end
-                        if !t49057_md
-                            throw(Match_failure("calc_num.ml", 704, 16))
-                        end
-                        t49042_m = t49056_m
-                        t49043_md = true
-                    end
-                end
-                if !t49043_md
-                    l49096_qtm = nothing
-                    if ((((getfield((t49041_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t49041_scrut), 1)), :name)), "_0"))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
-                        l49096_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
-                        l49097_th1 = INST(PCons((l49040_btm, l48405_b_tm), PCons((l49096_qtm, l48413_p_tm), NIL)), l48983_pth_z)
-                        t49098_ar = ((t5977_g))(t49033_cell[])
-                        t49099_ar = ((t5977_g))(t49098_ar)
-                        t49042_m = t6333_g(t49099_ar, l49097_th1)
-                        t49043_md = true
-                    end
-                end
-                if !t49043_md
-                    l49100_ctm = nothing
-                    l49101_qtm = nothing
-                    if ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
-                        l49100_ctm = getfield((getfield((t49041_scrut), 1)), :arg)
-                        l49101_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
-                        l49102_th1 = INST(PCons((l49100_ctm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), PCons((l49101_qtm, l48413_p_tm), NIL))), l48952_pth_0)
-                        t49103_ar = ((t5977_g))(t49033_cell[])
-                        t49104_ar = ((t5977_g))(t49103_ar)
-                        t49042_m = t6333_g(t49104_ar, l49102_th1)
-                        t49043_md = true
-                    end
-                end
-                if !t49043_md
-                    l49105_ctm = nothing
-                    l49106_qtm = nothing
-                    if ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
-                        l49105_ctm = getfield((getfield((t49041_scrut), 1)), :arg)
-                        l49106_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
-                        l49107_th1 = INST(PCons((l49105_ctm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), PCons((l49106_qtm, l48413_p_tm), NIL))), l48970_pth_1)
-                        t49108_ar = ((t5977_g))(t49033_cell[])
-                        t49109_ar = ((t5977_g))(t49108_ar)
-                        t49042_m = t6333_g(t49109_ar, l49107_th1)
-                        t49043_md = true
-                    end
-                end
-                if !t49043_md
-                    t49042_m = ml_failwith("malformed numeral")
-                    t49043_md = true
-                end
-                if !t49043_md
-                    throw(Match_failure("calc_num.ml", 694, 9))
-                end
-                t49036_m = t49042_m
-                t49037_md = true
+                t49042_m = t49056_m
+            elseif ((((getfield((t49041_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t49041_scrut), 1)), :name)), "_0"))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
+                l49096_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
+                l49097_th1 = INST(PCons((l49040_btm, l48405_b_tm), PCons((l49096_qtm, l48413_p_tm), NIL)), l48983_pth_z)
+                t49098_ar = ((t5977_g))(t49033_cell[])
+                t49099_ar = ((t5977_g))(t49098_ar)
+                t49042_m = t6333_g(t49099_ar, l49097_th1)
+            elseif ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 1)), :fn)), :name)), "BIT0")))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
+                l49100_ctm = getfield((getfield((t49041_scrut), 1)), :arg)
+                l49101_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
+                l49102_th1 = INST(PCons((l49100_ctm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), PCons((l49101_qtm, l48413_p_tm), NIL))), l48952_pth_0)
+                t49103_ar = ((t5977_g))(t49033_cell[])
+                t49104_ar = ((t5977_g))(t49103_ar)
+                t49042_m = t6333_g(t49104_ar, l49102_th1)
+            elseif ((((getfield((t49041_scrut), 1)) isa Application) && (((getfield((getfield((t49041_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t49041_scrut), 2)) isa Application) && (((getfield((getfield((t49041_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49041_scrut), 2)), :fn)), :name)), "BIT0")))))
+                l49105_ctm = getfield((getfield((t49041_scrut), 1)), :arg)
+                l49106_qtm = getfield((getfield((t49041_scrut), 2)), :arg)
+                l49107_th1 = INST(PCons((l49105_ctm, l48404_a_tm), PCons((l49040_btm, l48405_b_tm), PCons((l49106_qtm, l48413_p_tm), NIL))), l48970_pth_1)
+                t49108_ar = ((t5977_g))(t49033_cell[])
+                t49109_ar = ((t5977_g))(t49108_ar)
+                t49042_m = t6333_g(t49109_ar, l49107_th1)
+            elseif (true)
+                t49042_m = ml_failwith("malformed numeral")
+            else
+                throw(Match_failure("calc_num.ml", 694, 9))
             end
-        end
-        if !t49037_md
+            t49036_m = t49042_m
+        elseif (true)
             t49036_m = ml_failwith("malformed numeral")
-            t49037_md = true
-        end
-        if !t49037_md
+        else
             throw(Match_failure("calc_num.ml", 692, 6))
         end
     return t49036_m
@@ -2198,8 +1704,7 @@ end
     t49328_ar = ((t8871_g))(t49327_ar)
     t49329_ar = t11320_g(PCons(t43829_g, PCons(t43735_g, NIL)))
     t49330_ar = t584_g(1, 4)
-    t49337_ar = (((t339_g))((t49331_a) -> begin
-    @nospecialize t49331_a
+    t49337_ar = (((t339_g))((t49331_a::Int) -> begin
         t49332_ar = ml_isub(t49331_a, 1)
         t49333_tp = t43355_g(t49332_ar)
         t49334_ar = (l48377_suc_tm, t49333_tp)
@@ -2219,8 +1724,7 @@ end))(t49330_ar)
     t49347_ar = ((t8871_g))(t49346_ar)
     t49348_ar = t11320_g(PCons(t43829_g, PCons(t43735_g, NIL)))
     t49349_ar = t584_g(1, 5)
-    t49356_ar = (((t339_g))((t49350_a) -> begin
-    @nospecialize t49350_a
+    t49356_ar = (((t339_g))((t49350_a::Int) -> begin
         t49351_ar = ml_isub(t49350_a, 1)
         t49352_tp = t43355_g(t49351_ar)
         t49353_ar = (l48377_suc_tm, t49352_tp)
@@ -2284,8 +1788,7 @@ end))(t49349_ar)
     t49410_c = (((t8548_g))(t49409_ar))(t49406_ar)
     t49411_ar = PCons(t49410_c, t49405_c)
     t49413_ar = t5809_g("!p x y z. (x + p * (y + p * z)) EXP 2 =\n                  x * x + p * (2 * x * y + p * ((2 * x * z + y * y) +\n                            p * (2 * y * z + p * z * z)))")
-    t49414_ar = (((t9575_g))(t49413_ar))((t49412_a) -> begin
-    @nospecialize t49412_a
+    t49414_ar = (((t9575_g))(t49413_ar))((t49412_a::Theorem) -> begin
     return t11320_g(PCons(t49412_a, NIL))
 end)
     t49415_ar = t11320_g(PCons(t48349_g, NIL))
@@ -2374,324 +1877,242 @@ end)
     t49498_ar = ((t5977_g))(l49497_NUM_UNSHIFT3_CONV)
     t49499_ar = ((t5977_g))(t49498_ar)
     l49500_NUM_UNSHIFT4_CONV = (((t5919_g))(t49499_ar))(l49110_NUM_UNSHIFT_CONV)
-    l49504_BINOP2_CONV = (t49501_a) -> begin
+    l49504_BINOP2_CONV = (t49501_a, t49502_a) -> begin
     @nospecialize t49501_a
-        return (t49502_a) -> begin
     @nospecialize t49502_a
-            t49503_ar = ((t5977_g))(t49501_a)
+        t49503_ar = ((t5977_g))(t49501_a)
     return (((t5991_g))(t49503_ar))(t49502_a)
 end
-end
     t49505_ar = ((t5990_g))(l49494_NUM_UNSHIFT2_CONV)
-    l49506_TOOM3_CONV = (((l49504_BINOP2_CONV))(t49505_ar))(l49500_NUM_UNSHIFT4_CONV)
+    l49506_TOOM3_CONV = l49504_BINOP2_CONV(t49505_ar, l49500_NUM_UNSHIFT4_CONV)
     t49507_cell = MLRef(nothing)
     t49508_cell = MLRef(nothing)
-    t49507_cell[] = (t49509_a) -> begin
-    @nospecialize t49509_a
-        return (t49510_a) -> begin
-    @nospecialize t49510_a
-            return (t49511_a) -> begin
+    t49507_cell[] = (t49509_a::Int, t49510_a::Int, t49511_a::Term) -> begin
     @nospecialize t49511_a
-                t49512_scrut = t49511_a
-                t49513_m = nothing
-                t49514_md = false
-                if !t49514_md
-                    if (((t49512_scrut) isa Constant) && (ml_equal((getfield((t49512_scrut), :name)), "_0")))
-                        t49513_m = l49118_pth_0
-                        t49514_md = true
-                    end
+        t49512_scrut = t49511_a
+        if (((t49512_scrut) isa Constant) && (ml_equal((getfield((t49512_scrut), :name)), "_0")))
+            t49513_m = l49118_pth_0
+        elseif (((t49512_scrut) isa Application) && (((getfield((t49512_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49512_scrut), :fn)), :name)), "BIT0"))))
+            l49515_mtm = getfield((t49512_scrut), :arg)
+            t49516_scrut = l49515_mtm
+            if (((t49516_scrut) isa Application) && ((((getfield((t49516_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49516_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t49516_scrut), :arg)) isa Application) && (((getfield((getfield((t49516_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49516_scrut), :arg)), :fn)), :name)), "BIT0"))))))
+                l49519_ptm = getfield((getfield((t49516_scrut), :arg)), :arg)
+                t49520_ar = ml_isub(t49510_a, 3)
+                l49521_th1 = t49507_cell[](t49509_a, t49520_ar, l49519_ptm)
+                t49522_ar = concl(l49521_th1)
+                l49523_ntm = rand(t49522_ar)
+                t49524_ar = INST(PCons((l49519_ptm, l48411_m_tm), PCons((l49523_ntm, l48412_n_tm), NIL)), l49491_pth_even3)
+                t49517_m = EQ_MP(t49524_ar, l49521_th1)
+            elseif (true)
+                t49525_ar = ml_isub(t49510_a, 1)
+                l49526_th1 = t49507_cell[](t49509_a, t49525_ar, l49515_mtm)
+                t49527_ar = concl(l49526_th1)
+                l49528_ntm = rand(t49527_ar)
+                t49529_ar = INST(PCons((l49515_mtm, l48411_m_tm), PCons((l49528_ntm, l48412_n_tm), NIL)), l49148_pth_even)
+                t49517_m = EQ_MP(t49529_ar, l49526_th1)
+            else
+                throw(Match_failure("calc_num.ml", 898, 11))
+            end
+            t49513_m = t49517_m
+        elseif (((t49512_scrut) isa Application) && (((getfield((t49512_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49512_scrut), :fn)), :name)), "BIT1"))))
+            l49530_mtm = getfield((t49512_scrut), :arg)
+            t49531_ifr = nothing
+            if (ml_eq(l49530_mtm, l48374_zero_tm))
+                t49531_ifr = l49126_pth_1
+            else
+                t49532_bl = ml_lt(t49509_a, 100)
+                t49533_br = true
+                if !(t49532_bl)
+                    t49533_br = ml_lt(t49510_a, 20)
                 end
-                if !t49514_md
-                    l49515_mtm = nothing
-                    if (((t49512_scrut) isa Application) && (((getfield((t49512_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49512_scrut), :fn)), :name)), "BIT0"))))
-                        l49515_mtm = getfield((t49512_scrut), :arg)
-                        t49516_scrut = l49515_mtm
-                        t49517_m = nothing
-                        t49518_md = false
-                        if !t49518_md
-                            l49519_ptm = nothing
-                            if (((t49516_scrut) isa Application) && ((((getfield((t49516_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49516_scrut), :fn)), :name)), "BIT0"))) && (((getfield((t49516_scrut), :arg)) isa Application) && (((getfield((getfield((t49516_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49516_scrut), :arg)), :fn)), :name)), "BIT0"))))))
-                                l49519_ptm = getfield((getfield((t49516_scrut), :arg)), :arg)
-                                t49520_ar = ml_isub(t49510_a, 3)
-                                l49521_th1 = ((((t49507_cell[]))(t49509_a))(t49520_ar))(l49519_ptm)
-                                t49522_ar = concl(l49521_th1)
-                                l49523_ntm = rand(t49522_ar)
-                                t49524_ar = INST(PCons((l49519_ptm, l48411_m_tm), PCons((l49523_ntm, l48412_n_tm), NIL)), l49491_pth_even3)
-                                t49517_m = EQ_MP(t49524_ar, l49521_th1)
-                                t49518_md = true
-                            end
-                        end
-                        if !t49518_md
-                            t49525_ar = ml_isub(t49510_a, 1)
-                            l49526_th1 = ((((t49507_cell[]))(t49509_a))(t49525_ar))(l49515_mtm)
-                            t49527_ar = concl(l49526_th1)
-                            l49528_ntm = rand(t49527_ar)
-                            t49529_ar = INST(PCons((l49515_mtm, l48411_m_tm), PCons((l49528_ntm, l48412_n_tm), NIL)), l49148_pth_even)
-                            t49517_m = EQ_MP(t49529_ar, l49526_th1)
-                            t49518_md = true
-                        end
-                        if !t49518_md
-                            throw(Match_failure("calc_num.ml", 898, 11))
-                        end
-                        t49513_m = t49517_m
-                        t49514_md = true
-                    end
+                t49534_bl = t49533_br
+                t49535_br = false
+                if t49534_bl
+                    t49536_ar = ml_iadd(t49509_a, t49510_a)
+                    t49535_br = ml_lt(t49536_ar, 150)
                 end
-                if !t49514_md
-                    l49530_mtm = nothing
-                    if (((t49512_scrut) isa Application) && (((getfield((t49512_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49512_scrut), :fn)), :name)), "BIT1"))))
-                        l49530_mtm = getfield((t49512_scrut), :arg)
-                        t49531_ifr = nothing
-                        if (ml_eq(l49530_mtm, l48374_zero_tm))
-                            t49531_ifr = l49126_pth_1
+                t49537_ifr = nothing
+                if (t49535_br)
+                    t49538_scrut = l49530_mtm
+                    if (((t49538_scrut) isa Application) && ((((getfield((t49538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t49538_scrut), :arg)) isa Application) && (((getfield((getfield((t49538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49538_scrut), :arg)), :fn)), :name)), "BIT1"))))))
+                        l49541_ntm = getfield((getfield((t49538_scrut), :arg)), :arg)
+                        l49542_th1 = (((l48724_NUM_ADD_RULE))(l49541_ntm))(l48379_one_tm)
+                        t49543_ar = concl(l49542_th1)
+                        l49544_mtm = rand(t49543_ar)
+                        l49545_th2 = ((t49508_cell[]))(l49544_mtm)
+                        t49546_ar = concl(l49545_th2)
+                        l49547_ptm = rand(t49546_ar)
+                        t49548_tp = mk_comb((l48372_BIT0_tm, l49547_ptm))
+                        t49549_ar = (l48372_BIT0_tm, t49548_tp)
+                        t49550_ar = mk_comb(t49549_ar)
+                        l49551_atm = t48493_cell[](t49550_ar, l49544_mtm)
+                        l49552_th3 = (((l48724_NUM_ADD_RULE))(l49544_mtm))(l49551_atm)
+                        l49553_th4 = INST(PCons((l49551_atm, l48404_a_tm), PCons((l49544_mtm, l48411_m_tm), PCons((l49541_ntm, l48412_n_tm), PCons((l49547_ptm, l48413_p_tm), NIL)))), l49289_pth_qstep)
+                        t49554_ar = (((t6508_g))(l49545_th2))(l49552_th3)
+                        t49555_ar = (((t6508_g))(l49542_th1))(t49554_ar)
+                        t49539_m = l48441_QUICK_PROVE_HYP(t49555_ar, l49553_th4)
+                    elseif (true)
+                        t49556_ar = ml_isub(t49509_a, 1)
+                        l49557_th1 = t49507_cell[](t49556_ar, t49510_a, l49530_mtm)
+                        t49558_ar = concl(l49557_th1)
+                        l49559_ntm = rand(t49558_ar)
+                        t49560_ar = INST(PCons((l49530_mtm, l48411_m_tm), PCons((l49559_ntm, l48412_n_tm), NIL)), l49195_pth_odd)
+                        l49561_th2 = EQ_MP(t49560_ar, l49557_th1)
+                        t49562_scrut = concl(l49561_th2)
+                        if (((t49562_scrut) isa Application) && (((getfield((t49562_scrut), :arg)) isa Application) && (((getfield((getfield((t49562_scrut), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :fn)) isa Application)))))
+                            l49565_ptm = getfield((getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :fn)), :arg)
+                            l49566_qtm = getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :arg)
+                            l49567_th3 = (((l48724_NUM_ADD_RULE))(l49565_ptm))(l49566_qtm)
+                            t49568_ar = ((l48435_AP_BIT0))(l49567_th3)
+                            t49569_ar = ((l48437_AP_BIT1))(t49568_ar)
+                            t49563_m = TRANS(l49561_th2, t49569_ar)
                         else
-                            t49532_bl = ml_lt(t49509_a, 100)
-                            t49533_br = true
-                            if !(t49532_bl)
-                                t49533_br = ml_lt(t49510_a, 20)
-                            end
-                            t49534_bl = t49533_br
-                            t49535_br = false
-                            if t49534_bl
-                                t49536_ar = ml_iadd(t49509_a, t49510_a)
-                                t49535_br = ml_lt(t49536_ar, 150)
-                            end
-                            t49537_ifr = nothing
-                            if (t49535_br)
-                                t49538_scrut = l49530_mtm
-                                t49539_m = nothing
-                                t49540_md = false
-                                if !t49540_md
-                                    l49541_ntm = nothing
-                                    if (((t49538_scrut) isa Application) && ((((getfield((t49538_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t49538_scrut), :fn)), :name)), "BIT1"))) && (((getfield((t49538_scrut), :arg)) isa Application) && (((getfield((getfield((t49538_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49538_scrut), :arg)), :fn)), :name)), "BIT1"))))))
-                                        l49541_ntm = getfield((getfield((t49538_scrut), :arg)), :arg)
-                                        l49542_th1 = (((l48724_NUM_ADD_RULE))(l49541_ntm))(l48379_one_tm)
-                                        t49543_ar = concl(l49542_th1)
-                                        l49544_mtm = rand(t49543_ar)
-                                        l49545_th2 = ((t49508_cell[]))(l49544_mtm)
-                                        t49546_ar = concl(l49545_th2)
-                                        l49547_ptm = rand(t49546_ar)
-                                        t49548_tp = mk_comb((l48372_BIT0_tm, l49547_ptm))
-                                        t49549_ar = (l48372_BIT0_tm, t49548_tp)
-                                        t49550_ar = mk_comb(t49549_ar)
-                                        l49551_atm = (((t48493_cell[]))(t49550_ar))(l49544_mtm)
-                                        l49552_th3 = (((l48724_NUM_ADD_RULE))(l49544_mtm))(l49551_atm)
-                                        l49553_th4 = INST(PCons((l49551_atm, l48404_a_tm), PCons((l49544_mtm, l48411_m_tm), PCons((l49541_ntm, l48412_n_tm), PCons((l49547_ptm, l48413_p_tm), NIL)))), l49289_pth_qstep)
-                                        t49554_ar = (((t6508_g))(l49545_th2))(l49552_th3)
-                                        t49555_ar = (((t6508_g))(l49542_th1))(t49554_ar)
-                                        t49539_m = (((l48441_QUICK_PROVE_HYP))(t49555_ar))(l49553_th4)
-                                        t49540_md = true
-                                    end
-                                end
-                                if !t49540_md
-                                    t49556_ar = ml_isub(t49509_a, 1)
-                                    l49557_th1 = ((((t49507_cell[]))(t49556_ar))(t49510_a))(l49530_mtm)
-                                    t49558_ar = concl(l49557_th1)
-                                    l49559_ntm = rand(t49558_ar)
-                                    t49560_ar = INST(PCons((l49530_mtm, l48411_m_tm), PCons((l49559_ntm, l48412_n_tm), NIL)), l49195_pth_odd)
-                                    l49561_th2 = EQ_MP(t49560_ar, l49557_th1)
-                                    t49562_scrut = concl(l49561_th2)
-                                    t49563_m = nothing
-                                    t49564_md = false
-                                    if !t49564_md
-                                        l49565_ptm = nothing
-                                        l49566_qtm = nothing
-                                        if (((t49562_scrut) isa Application) && (((getfield((t49562_scrut), :arg)) isa Application) && (((getfield((getfield((t49562_scrut), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :fn)) isa Application)))))
-                                            l49565_ptm = getfield((getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :fn)), :arg)
-                                            l49566_qtm = getfield((getfield((getfield((getfield((t49562_scrut), :arg)), :arg)), :arg)), :arg)
-                                            l49567_th3 = (((l48724_NUM_ADD_RULE))(l49565_ptm))(l49566_qtm)
-                                            t49568_ar = ((l48435_AP_BIT0))(l49567_th3)
-                                            t49569_ar = ((l48437_AP_BIT1))(t49568_ar)
-                                            t49563_m = TRANS(l49561_th2, t49569_ar)
-                                            t49564_md = true
-                                        end
-                                    end
-                                    if !t49564_md
-                                        throw(Match_failure("calc_num.ml", 926, 20))
-                                    end
-                                    t49539_m = t49563_m
-                                    t49540_md = true
-                                end
-                                if !t49540_md
-                                    throw(Match_failure("calc_num.ml", 910, 14))
-                                end
-                                t49537_ifr = t49539_m
-                            else
-                                t49570_ar = ml_iadd(t49509_a, t49510_a)
-                                t49571_ifr = nothing
-                                if (ml_lt(t49570_ar, 800))
-                                    t49572_ar = ml_iadd(t49509_a, t49510_a)
-                                    l49573_k2 = ml_idiv(t49572_ar, 2)
-                                    l49574_th1 = (((l48920_NUM_SHIFT_CONV))(l49573_k2))(t49511_a)
-                                    t49575_ar = concl(l49574_th1)
-                                    t49576_scrut = rand(t49575_ar)
-                                    t49577_m = nothing
-                                    t49578_md = false
-                                    if !t49578_md
-                                        l49579_ltm = nothing
-                                        l49580_ptm = nothing
-                                        l49581_htm = nothing
-                                        if (((t49576_scrut) isa Application) && (((getfield((t49576_scrut), :fn)) isa Application) && (((getfield((t49576_scrut), :arg)) isa Application) && ((getfield((getfield((t49576_scrut), :arg)), :fn)) isa Application))))
-                                            l49579_ltm = getfield((getfield((t49576_scrut), :fn)), :arg)
-                                            l49580_ptm = getfield((getfield((getfield((t49576_scrut), :arg)), :fn)), :arg)
-                                            l49581_htm = getfield((getfield((t49576_scrut), :arg)), :arg)
-                                            l49582_th2 = (((l48724_NUM_ADD_RULE))(l49581_htm))(l49579_ltm)
-                                            t49583_ar = concl(l49582_th2)
-                                            l49584_mtm = rand(t49583_ar)
-                                            l49585_th3 = ((t49508_cell[]))(l49581_htm)
-                                            l49586_th4 = ((t49508_cell[]))(l49579_ltm)
-                                            l49587_th5 = ((t49508_cell[]))(l49584_mtm)
-                                            t49588_ar = concl(l49585_th3)
-                                            l49589_atm = rand(t49588_ar)
-                                            t49590_ar = concl(l49586_th4)
-                                            l49591_ctm = rand(t49590_ar)
-                                            t49592_ar = concl(l49587_th5)
-                                            l49593_dtm = rand(t49592_ar)
-                                            l49594_th6 = (((l48724_NUM_ADD_RULE))(l49589_atm))(l49591_ctm)
-                                            t49595_ar = concl(l49594_th6)
-                                            l49596_etm = rand(t49595_ar)
-                                            l49597_btm = (((t48493_cell[]))(l49593_dtm))(l49596_etm)
-                                            l49598_th7 = (((l48724_NUM_ADD_RULE))(l49596_etm))(l49597_btm)
-                                            t49599_ar = concl(l49598_th7)
-                                            l49600_dtm = rand(t49599_ar)
-                                            l49601_th8 = INST(PCons((l49589_atm, l48404_a_tm), PCons((l49597_btm, l48405_b_tm), PCons((l49591_ctm, l48406_c_tm), PCons((l49600_dtm, l48407_d_tm), PCons((l49596_etm, l48408_e_tm), PCons((l49581_htm, l48409_h_tm), PCons((l49579_ltm, l48410_l_tm), PCons((l49584_mtm, l48411_m_tm), PCons((t49511_a, l48412_n_tm), PCons((l49580_ptm, l48413_p_tm), NIL)))))))))), l49315_pth_rec)
-                                            t49602_ar = t476_g(t6508_g, PCons(l49574_th1, PCons(l49582_th2, PCons(l49585_th3, PCons(l49586_th4, PCons(l49587_th5, PCons(l49594_th6, PCons(l49598_th7, NIL))))))))
-                                            l49603_th9 = (((l48441_QUICK_PROVE_HYP))(t49602_ar))(l49601_th8)
-                                            t49604_ar = ((t5977_g))(l49110_NUM_UNSHIFT_CONV)
-                                            t49605_ar = ((t5977_g))(t49604_ar)
-                                            t49606_ar = (((t5919_g))(t49605_ar))(l49110_NUM_UNSHIFT_CONV)
-                                            t49607_ar = ((t5977_g))(t49606_ar)
-                                            t49577_m = t6333_g(t49607_ar, l49603_th9)
-                                            t49578_md = true
-                                        end
-                                    end
-                                    if !t49578_md
-                                        throw(Match_failure("calc_num.ml", 933, 14))
-                                    end
-                                    t49571_ifr = t49577_m
-                                else
-                                    t49608_ar = ml_iadd(t49509_a, t49510_a)
-                                    l49609_k3 = ml_idiv(t49608_ar, 3)
-                                    t49610_ar = ((l48920_NUM_SHIFT_CONV))(l49609_k3)
-                                    t49611_ar = ((t5977_g))(t49610_ar)
-                                    t49612_ar = ((t5977_g))(t49611_ar)
-                                    t49613_ar = ((l48920_NUM_SHIFT_CONV))(l49609_k3)
-                                    l49614_th0 = t5919_g(t49613_ar, t49612_ar, t49511_a)
-                                    t49615_ar = concl(l49614_th0)
-                                    t49616_scrut = rand(t49615_ar)
-                                    t49617_m = nothing
-                                    t49618_md = false
-                                    if !t49618_md
-                                        l49619_ltm = nothing
-                                        l49620_ptm = nothing
-                                        l49621_mtm = nothing
-                                        l49622_htm = nothing
-                                        if (((t49616_scrut) isa Application) && (((getfield((t49616_scrut), :fn)) isa Application) && (((getfield((t49616_scrut), :arg)) isa Application) && (((getfield((getfield((t49616_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t49616_scrut), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)), :fn)) isa Application))))))))
-                                            l49619_ltm = getfield((getfield((t49616_scrut), :fn)), :arg)
-                                            l49620_ptm = getfield((getfield((getfield((t49616_scrut), :arg)), :fn)), :arg)
-                                            l49621_mtm = getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :fn)), :arg)
-                                            l49622_htm = getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)), :arg)
-                                            l49623_th1 = ((t49508_cell[]))(l49622_htm)
-                                            l49624_th2 = ((t49508_cell[]))(l49619_ltm)
-                                            t49625_ar = concl(l49624_th2)
-                                            l49626_atm = rand(t49625_ar)
-                                            t49627_ar = concl(l49623_th1)
-                                            l49628_etm = rand(t49627_ar)
-                                            l49629_lnum = ((t48442_cell[]))(l49619_ltm)
-                                            l49630_mnum = ((t48442_cell[]))(l49621_mtm)
-                                            l49631_hnum = ((t48442_cell[]))(l49622_htm)
-                                            t49632_ar = bn_mul_slash(l48403_num_2, l49629_lnum)
-                                            t49633_ar = bn_mul_slash(t49632_ar, l49630_mnum)
-                                            t49634_ar = ((t43244_g))(t49633_ar)
-                                            l49635_btm = rand(t49634_ar)
-                                            t49636_ar = bn_mul_slash(l48403_num_2, l49629_lnum)
-                                            t49637_ar = bn_mul_slash(t49636_ar, l49631_hnum)
-                                            t49638_ar = bn_mul_slash(l49630_mnum, l49630_mnum)
-                                            t49639_ar = bn_add_slash(t49638_ar, t49637_ar)
-                                            t49640_ar = ((t43244_g))(t49639_ar)
-                                            l49641_ctm = rand(t49640_ar)
-                                            t49642_ar = bn_mul_slash(l48403_num_2, l49631_hnum)
-                                            t49643_ar = bn_mul_slash(t49642_ar, l49630_mnum)
-                                            t49644_ar = ((t43244_g))(t49643_ar)
-                                            l49645_dtm = rand(t49644_ar)
-                                            l49646_th = INST(PCons((l49626_atm, l48404_a_tm), PCons((l49635_btm, l48405_b_tm), PCons((l49641_ctm, l48406_c_tm), PCons((l49645_dtm, l48407_d_tm), PCons((l49628_etm, l48408_e_tm), PCons((l49622_htm, l48409_h_tm), PCons((l49621_mtm, l48411_m_tm), PCons((l49619_ltm, l48410_l_tm), PCons((l49620_ptm, l48413_p_tm), NIL))))))))), l49469_pth_toom3)
-                                            t49647_ar = (((l49504_BINOP2_CONV))(l49506_TOOM3_CONV))(l49506_TOOM3_CONV)
-                                            t49648_ar = (((l49504_BINOP2_CONV))(l49506_TOOM3_CONV))(t49647_ar)
-                                            t49649_ar = ((t5977_g))(t49648_ar)
-                                            t49650_ar = ((t5977_g))(t49649_ar)
-                                            t49651_ar = (((l49504_BINOP2_CONV))(t49650_ar))(l49506_TOOM3_CONV)
-                                            l49652_th_ = t6333_g(t49651_ar, l49646_th)
-                                            t49653_ar = concl(l49652_th_)
-                                            t49654_ar = ((t5817_g))(t49653_ar)
-                                            t49655_ar = rand(t49654_ar)
-                                            t49656_ar = rand(t49655_ar)
-                                            t49657_scrut = ((t2141_g))(t49656_ar)
-                                            t49658_m = nothing
-                                            t49659_md = false
-                                            if !t49659_md
-                                                l49662_tm3 = nothing
-                                                l49661_tm4 = nothing
-                                                l49660_tm5 = nothing
-                                                if (((t49657_scrut) isa PCons) && (((getfield((t49657_scrut), :tail)) isa PCons) && (((getfield((getfield((t49657_scrut), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((t49657_scrut), :tail)), :tail)), :tail)) isa PNil))))
-                                                    l49662_tm3 = getfield((t49657_scrut), :head)
-                                                    l49661_tm4 = getfield((getfield((t49657_scrut), :tail)), :head)
-                                                    l49660_tm5 = getfield((getfield((getfield((t49657_scrut), :tail)), :tail)), :head)
-                                                    t49663_ar = ((t5817_g))(l49662_tm3)
-                                                    t49664_ar = ((t5817_g))(t49663_ar)
-                                                    l49665_th3 = ((t49508_cell[]))(t49664_ar)
-                                                    t49666_ar = ((t5817_g))(l49661_tm4)
-                                                    t49667_ar = ((t5817_g))(t49666_ar)
-                                                    l49668_th4 = ((t49508_cell[]))(t49667_ar)
-                                                    t49669_ar = ((t5817_g))(l49660_tm5)
-                                                    t49670_ar = ((t5817_g))(t49669_ar)
-                                                    l49671_th5 = ((t49508_cell[]))(t49670_ar)
-                                                    t49672_ar = t476_g(t6508_g, PCons(l49623_th1, PCons(l49624_th2, PCons(l49665_th3, PCons(l49668_th4, PCons(l49671_th5, NIL))))))
-                                                    t49658_m = (((t6613_g))(l49652_th_))(t49672_ar)
-                                                    t49659_md = true
-                                                end
-                                            end
-                                            if !t49659_md
-                                                throw(Match_failure("calc_num.ml", 977, 14))
-                                            end
-                                            t49617_m = t49658_m
-                                            t49618_md = true
-                                        end
-                                    end
-                                    if !t49618_md
-                                        throw(Match_failure("calc_num.ml", 958, 14))
-                                    end
-                                    t49571_ifr = t49617_m
-                                end
-                                t49537_ifr = t49571_ifr
-                            end
-                            t49531_ifr = t49537_ifr
+                            throw(Match_failure("calc_num.ml", 926, 20))
                         end
-                        t49513_m = t49531_ifr
-                        t49514_md = true
+                        t49539_m = t49563_m
+                    else
+                        throw(Match_failure("calc_num.ml", 910, 14))
                     end
+                    t49537_ifr = t49539_m
+                else
+                    t49570_ar = ml_iadd(t49509_a, t49510_a)
+                    t49571_ifr = nothing
+                    if (ml_lt(t49570_ar, 800))
+                        t49572_ar = ml_iadd(t49509_a, t49510_a)
+                        l49573_k2 = ml_idiv(t49572_ar, 2)
+                        l49574_th1 = (((l48920_NUM_SHIFT_CONV))(l49573_k2))(t49511_a)
+                        t49575_ar = concl(l49574_th1)
+                        t49576_scrut = rand(t49575_ar)
+                        if (((t49576_scrut) isa Application) && (((getfield((t49576_scrut), :fn)) isa Application) && (((getfield((t49576_scrut), :arg)) isa Application) && ((getfield((getfield((t49576_scrut), :arg)), :fn)) isa Application))))
+                            l49579_ltm = getfield((getfield((t49576_scrut), :fn)), :arg)
+                            l49580_ptm = getfield((getfield((getfield((t49576_scrut), :arg)), :fn)), :arg)
+                            l49581_htm = getfield((getfield((t49576_scrut), :arg)), :arg)
+                            l49582_th2 = (((l48724_NUM_ADD_RULE))(l49581_htm))(l49579_ltm)
+                            t49583_ar = concl(l49582_th2)
+                            l49584_mtm = rand(t49583_ar)
+                            l49585_th3 = ((t49508_cell[]))(l49581_htm)
+                            l49586_th4 = ((t49508_cell[]))(l49579_ltm)
+                            l49587_th5 = ((t49508_cell[]))(l49584_mtm)
+                            t49588_ar = concl(l49585_th3)
+                            l49589_atm = rand(t49588_ar)
+                            t49590_ar = concl(l49586_th4)
+                            l49591_ctm = rand(t49590_ar)
+                            t49592_ar = concl(l49587_th5)
+                            l49593_dtm = rand(t49592_ar)
+                            l49594_th6 = (((l48724_NUM_ADD_RULE))(l49589_atm))(l49591_ctm)
+                            t49595_ar = concl(l49594_th6)
+                            l49596_etm = rand(t49595_ar)
+                            l49597_btm = t48493_cell[](l49593_dtm, l49596_etm)
+                            l49598_th7 = (((l48724_NUM_ADD_RULE))(l49596_etm))(l49597_btm)
+                            t49599_ar = concl(l49598_th7)
+                            l49600_dtm = rand(t49599_ar)
+                            l49601_th8 = INST(PCons((l49589_atm, l48404_a_tm), PCons((l49597_btm, l48405_b_tm), PCons((l49591_ctm, l48406_c_tm), PCons((l49600_dtm, l48407_d_tm), PCons((l49596_etm, l48408_e_tm), PCons((l49581_htm, l48409_h_tm), PCons((l49579_ltm, l48410_l_tm), PCons((l49584_mtm, l48411_m_tm), PCons((t49511_a, l48412_n_tm), PCons((l49580_ptm, l48413_p_tm), NIL)))))))))), l49315_pth_rec)
+                            t49602_ar = t476_g(t6508_g, PCons(l49574_th1, PCons(l49582_th2, PCons(l49585_th3, PCons(l49586_th4, PCons(l49587_th5, PCons(l49594_th6, PCons(l49598_th7, NIL))))))))
+                            l49603_th9 = l48441_QUICK_PROVE_HYP(t49602_ar, l49601_th8)
+                            t49604_ar = ((t5977_g))(l49110_NUM_UNSHIFT_CONV)
+                            t49605_ar = ((t5977_g))(t49604_ar)
+                            t49606_ar = (((t5919_g))(t49605_ar))(l49110_NUM_UNSHIFT_CONV)
+                            t49607_ar = ((t5977_g))(t49606_ar)
+                            t49577_m = t6333_g(t49607_ar, l49603_th9)
+                        else
+                            throw(Match_failure("calc_num.ml", 933, 14))
+                        end
+                        t49571_ifr = t49577_m
+                    else
+                        t49608_ar = ml_iadd(t49509_a, t49510_a)
+                        l49609_k3 = ml_idiv(t49608_ar, 3)
+                        t49610_ar = ((l48920_NUM_SHIFT_CONV))(l49609_k3)
+                        t49611_ar = ((t5977_g))(t49610_ar)
+                        t49612_ar = ((t5977_g))(t49611_ar)
+                        t49613_ar = ((l48920_NUM_SHIFT_CONV))(l49609_k3)
+                        l49614_th0 = t5919_g(t49613_ar, t49612_ar, t49511_a)
+                        t49615_ar = concl(l49614_th0)
+                        t49616_scrut = rand(t49615_ar)
+                        if (((t49616_scrut) isa Application) && (((getfield((t49616_scrut), :fn)) isa Application) && (((getfield((t49616_scrut), :arg)) isa Application) && (((getfield((getfield((t49616_scrut), :arg)), :fn)) isa Application) && (((getfield((getfield((t49616_scrut), :arg)), :arg)) isa Application) && (((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)) isa Application) && ((getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)), :fn)) isa Application))))))))
+                            l49619_ltm = getfield((getfield((t49616_scrut), :fn)), :arg)
+                            l49620_ptm = getfield((getfield((getfield((t49616_scrut), :arg)), :fn)), :arg)
+                            l49621_mtm = getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :fn)), :arg)
+                            l49622_htm = getfield((getfield((getfield((getfield((t49616_scrut), :arg)), :arg)), :arg)), :arg)
+                            l49623_th1 = ((t49508_cell[]))(l49622_htm)
+                            l49624_th2 = ((t49508_cell[]))(l49619_ltm)
+                            t49625_ar = concl(l49624_th2)
+                            l49626_atm = rand(t49625_ar)
+                            t49627_ar = concl(l49623_th1)
+                            l49628_etm = rand(t49627_ar)
+                            l49629_lnum = ((t48442_cell[]))(l49619_ltm)
+                            l49630_mnum = ((t48442_cell[]))(l49621_mtm)
+                            l49631_hnum = ((t48442_cell[]))(l49622_htm)
+                            t49632_ar = bn_mul_slash(l48403_num_2, l49629_lnum)
+                            t49633_ar = bn_mul_slash(t49632_ar, l49630_mnum)
+                            t49634_ar = ((t43244_g))(t49633_ar)
+                            l49635_btm = rand(t49634_ar)
+                            t49636_ar = bn_mul_slash(l48403_num_2, l49629_lnum)
+                            t49637_ar = bn_mul_slash(t49636_ar, l49631_hnum)
+                            t49638_ar = bn_mul_slash(l49630_mnum, l49630_mnum)
+                            t49639_ar = bn_add_slash(t49638_ar, t49637_ar)
+                            t49640_ar = ((t43244_g))(t49639_ar)
+                            l49641_ctm = rand(t49640_ar)
+                            t49642_ar = bn_mul_slash(l48403_num_2, l49631_hnum)
+                            t49643_ar = bn_mul_slash(t49642_ar, l49630_mnum)
+                            t49644_ar = ((t43244_g))(t49643_ar)
+                            l49645_dtm = rand(t49644_ar)
+                            l49646_th = INST(PCons((l49626_atm, l48404_a_tm), PCons((l49635_btm, l48405_b_tm), PCons((l49641_ctm, l48406_c_tm), PCons((l49645_dtm, l48407_d_tm), PCons((l49628_etm, l48408_e_tm), PCons((l49622_htm, l48409_h_tm), PCons((l49621_mtm, l48411_m_tm), PCons((l49619_ltm, l48410_l_tm), PCons((l49620_ptm, l48413_p_tm), NIL))))))))), l49469_pth_toom3)
+                            t49647_ar = l49504_BINOP2_CONV(l49506_TOOM3_CONV, l49506_TOOM3_CONV)
+                            t49648_ar = l49504_BINOP2_CONV(l49506_TOOM3_CONV, t49647_ar)
+                            t49649_ar = ((t5977_g))(t49648_ar)
+                            t49650_ar = ((t5977_g))(t49649_ar)
+                            t49651_ar = l49504_BINOP2_CONV(t49650_ar, l49506_TOOM3_CONV)
+                            l49652_th_ = t6333_g(t49651_ar, l49646_th)
+                            t49653_ar = concl(l49652_th_)
+                            t49654_ar = ((t5817_g))(t49653_ar)
+                            t49655_ar = rand(t49654_ar)
+                            t49656_ar = rand(t49655_ar)
+                            t49657_scrut = ((t2141_g))(t49656_ar)
+                            if (((t49657_scrut) isa PCons) && (((getfield((t49657_scrut), :tail)) isa PCons) && (((getfield((getfield((t49657_scrut), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((t49657_scrut), :tail)), :tail)), :tail)) isa PNil))))
+                                l49662_tm3 = getfield((t49657_scrut), :head)
+                                l49661_tm4 = getfield((getfield((t49657_scrut), :tail)), :head)
+                                l49660_tm5 = getfield((getfield((getfield((t49657_scrut), :tail)), :tail)), :head)
+                                t49663_ar = ((t5817_g))(l49662_tm3)
+                                t49664_ar = ((t5817_g))(t49663_ar)
+                                l49665_th3 = ((t49508_cell[]))(t49664_ar)
+                                t49666_ar = ((t5817_g))(l49661_tm4)
+                                t49667_ar = ((t5817_g))(t49666_ar)
+                                l49668_th4 = ((t49508_cell[]))(t49667_ar)
+                                t49669_ar = ((t5817_g))(l49660_tm5)
+                                t49670_ar = ((t5817_g))(t49669_ar)
+                                l49671_th5 = ((t49508_cell[]))(t49670_ar)
+                                t49672_ar = t476_g(t6508_g, PCons(l49623_th1, PCons(l49624_th2, PCons(l49665_th3, PCons(l49668_th4, PCons(l49671_th5, NIL))))))
+                                t49658_m = (((t6613_g))(l49652_th_))(t49672_ar)
+                            else
+                                throw(Match_failure("calc_num.ml", 977, 14))
+                            end
+                            t49617_m = t49658_m
+                        else
+                            throw(Match_failure("calc_num.ml", 958, 14))
+                        end
+                        t49571_ifr = t49617_m
+                    end
+                    t49537_ifr = t49571_ifr
                 end
-                if !t49514_md
-                    throw(Match_failure("calc_num.ml", 895, 6))
-                end
+                t49531_ifr = t49537_ifr
+            end
+            t49513_m = t49531_ifr
+        else
+            throw(Match_failure("calc_num.ml", 895, 6))
+        end
     return t49513_m
 end
-end
-end
-    t49508_cell[] = (t49673_a) -> begin
+    t49508_cell[] = (t49673_a::Term) -> begin
     @nospecialize t49673_a
         t49674_lv = ((l48463_bitcounts))(t49673_a)
         l49675_w = getfield((t49674_lv), 1)
         l49676_z = getfield((t49674_lv), 2)
-    return ((((t49507_cell[]))(l49675_w))(l49676_z))(t49673_a)
+    return t49507_cell[](l49675_w, l49676_z, t49673_a)
 end
     l49677_NUM_SQUARE_RULE = t49508_cell[]
-    l49681_QUICK_PROVE_HYP = (t49678_a) -> begin
-    @nospecialize t49678_a
-        return (t49679_a) -> begin
-    @nospecialize t49679_a
-            t49680_ar = DEDUCT_ANTISYM_RULE(t49678_a, t49679_a)
+    l49681_QUICK_PROVE_HYP = (t49678_a::Theorem, t49679_a::Theorem) -> begin
+        t49680_ar = DEDUCT_ANTISYM_RULE(t49678_a, t49679_a)
     return EQ_MP(t49680_ar, t49678_a)
-end
 end
     t49682_tp = t17435_g(PCons(t43165_g, PCons(t43829_g, NIL)))
     t49683_tp = t5809_g("_0 * n = _0 /\\ m * _0 = _0")
@@ -2824,233 +2245,183 @@ end
     t49810_ar = (((t301_g))(t6687_g))(l48429_STANDARDIZE)
     l49811_pth_recoder = t301_g(t49810_ar, t9927_g, t49809_ar)
     t49812_cell = MLRef(nothing)
-    t49812_cell[] = (t49813_a) -> begin
-    @nospecialize t49813_a
-        return (t49814_a) -> begin
-    @nospecialize t49814_a
-            return (t49815_a) -> begin
+    t49812_cell[] = (t49813_a::Int) -> begin
+        return (t49814_a::Int) -> begin
+            return (t49815_a::Term) -> begin
     @nospecialize t49815_a
-                return (t49816_a) -> begin
+                return (t49816_a::Term) -> begin
     @nospecialize t49816_a
                     t49817_scrut = (t49815_a, t49816_a)
-                    t49818_m = nothing
-                    t49819_md = false
-                    if !t49819_md
-                        if (((getfield((t49817_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t49817_scrut), 1)), :name)), "_0")))
-                            t49818_m = INST(PCons((t49816_a, l48412_n_tm), NIL), l49687_pth_0l)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        if (((getfield((t49817_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t49817_scrut), 2)), :name)), "_0")))
-                            t49818_m = INST(PCons((t49815_a, l48411_m_tm), NIL), l49688_pth_0r)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        if (((getfield((t49817_scrut), 1)) isa Application) && ((((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49817_scrut), 1)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :arg)), :name)), "_0")))))
-                            t49818_m = INST(PCons((t49816_a, l48412_n_tm), NIL), l49694_pth_1l)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        if (((getfield((t49817_scrut), 2)) isa Application) && ((((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49817_scrut), 2)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :arg)), :name)), "_0")))))
-                            t49818_m = INST(PCons((t49815_a, l48411_m_tm), NIL), l49695_pth_1r)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        l49820_mtm = nothing
-                        if (((getfield((t49817_scrut), 1)) isa Application) && (((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT0"))))
-                            l49820_mtm = getfield((getfield((t49817_scrut), 1)), :arg)
-                            t49821_ar = ml_isub(t49813_a, 1)
-                            l49822_th0 = (((((t49812_cell[]))(t49821_ar))(t49814_a))(l49820_mtm))(t49816_a)
-                            t49823_ar = concl(l49822_th0)
-                            t49824_tp = rand(t49823_ar)
-                            t49825_c = (t49824_tp, l48413_p_tm)
-                            t49826_c = PCons(t49825_c, NIL)
-                            t49827_c = PCons((t49816_a, l48412_n_tm), t49826_c)
-                            t49828_ar = PCons((l49820_mtm, l48411_m_tm), t49827_c)
-                            l49829_th1 = INST(t49828_ar, l49714_pth_evenl)
-                            t49818_m = EQ_MP(l49829_th1, l49822_th0)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        l49830_ntm = nothing
-                        if (((getfield((t49817_scrut), 2)) isa Application) && (((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT0"))))
-                            l49830_ntm = getfield((getfield((t49817_scrut), 2)), :arg)
-                            t49831_ar = ml_isub(t49814_a, 1)
-                            l49832_th0 = (((((t49812_cell[]))(t49813_a))(t49831_ar))(t49815_a))(l49830_ntm)
-                            t49833_ar = concl(l49832_th0)
-                            t49834_tp = rand(t49833_ar)
-                            t49835_c = (t49834_tp, l48413_p_tm)
-                            t49836_c = PCons(t49835_c, NIL)
-                            t49837_c = PCons((l49830_ntm, l48412_n_tm), t49836_c)
-                            t49838_ar = PCons((t49815_a, l48411_m_tm), t49837_c)
-                            l49839_th1 = INST(t49838_ar, l49715_pth_evenr)
-                            t49818_m = EQ_MP(l49839_th1, l49832_th0)
-                            t49819_md = true
-                        end
-                    end
-                    if !t49819_md
-                        l49840_mtm = nothing
-                        l49841_ntm = nothing
-                        if ((((getfield((t49817_scrut), 1)) isa Application) && (((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t49817_scrut), 2)) isa Application) && (((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT1")))))
-                            l49840_mtm = getfield((getfield((t49817_scrut), 1)), :arg)
-                            l49841_ntm = getfield((getfield((t49817_scrut), 2)), :arg)
-                            t49842_bl = ml_le(t49813_a, 50)
-                            t49843_br = true
-                            if !(t49842_bl)
-                                t49844_bl = ml_le(t49814_a, 50)
-                                t49845_br = true
-                                if !(t49844_bl)
-                                    t49846_ar = bn_num_of_int(t49814_a)
-                                    t49847_ar = bn_num_of_int(t49813_a)
-                                    t49848_ar = bn_num_of_int(t49813_a)
-                                    t49849_ar = bn_mul_slash(t49848_ar, t49847_ar)
-                                    t49850_bl = bn_le_slash(t49849_ar, t49846_ar)
-                                    t49851_br = true
-                                    if !(t49850_bl)
-                                        t49852_ar = bn_num_of_int(t49813_a)
-                                        t49853_ar = bn_num_of_int(t49814_a)
-                                        t49854_ar = bn_num_of_int(t49814_a)
-                                        t49855_ar = bn_mul_slash(t49854_ar, t49853_ar)
-                                        t49851_br = bn_le_slash(t49855_ar, t49852_ar)
-                                    end
-                                    t49845_br = t49851_br
+                    if (((getfield((t49817_scrut), 1)) isa Constant) && (ml_equal((getfield((getfield((t49817_scrut), 1)), :name)), "_0")))
+                        t49818_m = INST(PCons((t49816_a, l48412_n_tm), NIL), l49687_pth_0l)
+                    elseif (((getfield((t49817_scrut), 2)) isa Constant) && (ml_equal((getfield((getfield((t49817_scrut), 2)), :name)), "_0")))
+                        t49818_m = INST(PCons((t49815_a, l48411_m_tm), NIL), l49688_pth_0r)
+                    elseif (((getfield((t49817_scrut), 1)) isa Application) && ((((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49817_scrut), 1)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :arg)), :name)), "_0")))))
+                        t49818_m = INST(PCons((t49816_a, l48412_n_tm), NIL), l49694_pth_1l)
+                    elseif (((getfield((t49817_scrut), 2)) isa Application) && ((((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49817_scrut), 2)), :arg)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :arg)), :name)), "_0")))))
+                        t49818_m = INST(PCons((t49815_a, l48411_m_tm), NIL), l49695_pth_1r)
+                    elseif (((getfield((t49817_scrut), 1)) isa Application) && (((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT0"))))
+                        l49820_mtm = getfield((getfield((t49817_scrut), 1)), :arg)
+                        t49821_ar = ml_isub(t49813_a, 1)
+                        l49822_th0 = (((((t49812_cell[]))(t49821_ar))(t49814_a))(l49820_mtm))(t49816_a)
+                        t49823_ar = concl(l49822_th0)
+                        t49824_tp = rand(t49823_ar)
+                        t49825_c = (t49824_tp, l48413_p_tm)
+                        t49826_c = PCons(t49825_c, NIL)
+                        t49827_c = PCons((t49816_a, l48412_n_tm), t49826_c)
+                        t49828_ar = PCons((l49820_mtm, l48411_m_tm), t49827_c)
+                        l49829_th1 = INST(t49828_ar, l49714_pth_evenl)
+                        t49818_m = EQ_MP(l49829_th1, l49822_th0)
+                    elseif (((getfield((t49817_scrut), 2)) isa Application) && (((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT0"))))
+                        l49830_ntm = getfield((getfield((t49817_scrut), 2)), :arg)
+                        t49831_ar = ml_isub(t49814_a, 1)
+                        l49832_th0 = (((((t49812_cell[]))(t49813_a))(t49831_ar))(t49815_a))(l49830_ntm)
+                        t49833_ar = concl(l49832_th0)
+                        t49834_tp = rand(t49833_ar)
+                        t49835_c = (t49834_tp, l48413_p_tm)
+                        t49836_c = PCons(t49835_c, NIL)
+                        t49837_c = PCons((l49830_ntm, l48412_n_tm), t49836_c)
+                        t49838_ar = PCons((t49815_a, l48411_m_tm), t49837_c)
+                        l49839_th1 = INST(t49838_ar, l49715_pth_evenr)
+                        t49818_m = EQ_MP(l49839_th1, l49832_th0)
+                    elseif ((((getfield((t49817_scrut), 1)) isa Application) && (((getfield((getfield((t49817_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 1)), :fn)), :name)), "BIT1")))) && (((getfield((t49817_scrut), 2)) isa Application) && (((getfield((getfield((t49817_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49817_scrut), 2)), :fn)), :name)), "BIT1")))))
+                        l49840_mtm = getfield((getfield((t49817_scrut), 1)), :arg)
+                        l49841_ntm = getfield((getfield((t49817_scrut), 2)), :arg)
+                        t49842_bl = ml_le(t49813_a, 50)
+                        t49843_br = true
+                        if !(t49842_bl)
+                            t49844_bl = ml_le(t49814_a, 50)
+                            t49845_br = true
+                            if !(t49844_bl)
+                                t49846_ar = bn_num_of_int(t49814_a)
+                                t49847_ar = bn_num_of_int(t49813_a)
+                                t49848_ar = bn_num_of_int(t49813_a)
+                                t49849_ar = bn_mul_slash(t49848_ar, t49847_ar)
+                                t49850_bl = bn_le_slash(t49849_ar, t49846_ar)
+                                t49851_br = true
+                                if !(t49850_bl)
+                                    t49852_ar = bn_num_of_int(t49813_a)
+                                    t49853_ar = bn_num_of_int(t49814_a)
+                                    t49854_ar = bn_num_of_int(t49814_a)
+                                    t49855_ar = bn_mul_slash(t49854_ar, t49853_ar)
+                                    t49851_br = bn_le_slash(t49855_ar, t49852_ar)
                                 end
-                                t49843_br = t49845_br
+                                t49845_br = t49851_br
                             end
-                            t49856_ifr = nothing
-                            if (t49843_br)
-                                t49857_scrut = (l49840_mtm, l49841_ntm)
-                                t49858_m = nothing
-                                t49859_md = false
-                                if !t49859_md
-                                    if (((getfield((t49857_scrut), 1)) isa Application) && ((((getfield((getfield((t49857_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49857_scrut), 1)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49857_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49857_scrut), 1)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49857_scrut), 1)), :arg)), :fn)), :name)), "BIT1"))))))
-                                        l49860_th1 = (((l48725_NUM_ADC_RULE))(l48374_zero_tm))(t49815_a)
-                                        t49861_ar = concl(l49860_th1)
-                                        l49862_ptm = rand(t49861_ar)
-                                        l49863_th2 = (((((t49812_cell[]))(t49813_a))(t49814_a))(l49862_ptm))(t49816_a)
-                                        t49864_ar = concl(l49863_th2)
-                                        t49865_ar = rand(t49864_ar)
-                                        l49866_atm = (((t48493_cell[]))(t49865_ar))(t49816_a)
-                                        l49867_th3 = INST(PCons((t49815_a, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49862_ptm, l48413_p_tm), PCons((l49866_atm, l48404_a_tm), NIL)))), l49797_pth_recodel)
-                                        l49868_th4 = t6468_g(l49860_th1, l49867_th3)
-                                        t49869_ar = (((l48724_NUM_ADD_RULE))(l49866_atm))(t49816_a)
-                                        t49870_ar = t5870_g(t49869_ar)
-                                        t49871_ar = TRANS(l49863_th2, t49870_ar)
-                                        t49858_m = EQ_MP(l49868_th4, t49871_ar)
-                                        t49859_md = true
-                                    end
-                                end
-                                if !t49859_md
-                                    if (((getfield((t49857_scrut), 2)) isa Application) && ((((getfield((getfield((t49857_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49857_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49857_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49857_scrut), 2)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49857_scrut), 2)), :arg)), :fn)), :name)), "BIT1"))))))
-                                        l49872_th1 = (((l48725_NUM_ADC_RULE))(l48374_zero_tm))(t49816_a)
-                                        t49873_ar = concl(l49872_th1)
-                                        l49874_ptm = rand(t49873_ar)
-                                        l49875_th2 = (((((t49812_cell[]))(t49813_a))(t49814_a))(t49815_a))(l49874_ptm)
-                                        t49876_ar = concl(l49875_th2)
-                                        t49877_ar = rand(t49876_ar)
-                                        l49878_atm = (((t48493_cell[]))(t49877_ar))(t49815_a)
-                                        l49879_th3 = INST(PCons((t49815_a, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49874_ptm, l48413_p_tm), PCons((l49878_atm, l48404_a_tm), NIL)))), l49811_pth_recoder)
-                                        l49880_th4 = t6468_g(l49872_th1, l49879_th3)
-                                        t49881_ar = (((l48724_NUM_ADD_RULE))(l49878_atm))(t49815_a)
-                                        t49882_ar = t5870_g(t49881_ar)
-                                        t49883_ar = TRANS(l49875_th2, t49882_ar)
-                                        t49858_m = EQ_MP(l49880_th4, t49883_ar)
-                                        t49859_md = true
-                                    end
-                                end
-                                if !t49859_md
-                                    t49884_ifr = nothing
-                                    if (ml_le(t49813_a, t49814_a))
-                                        t49885_ar = ml_isub(t49813_a, 1)
-                                        l49886_th0 = (((((t49812_cell[]))(t49885_ar))(t49814_a))(l49840_mtm))(t49816_a)
-                                        t49887_ar = concl(l49886_th0)
-                                        l49888_ptm = rand(t49887_ar)
-                                        t49889_ar = INST(PCons((l49840_mtm, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49888_ptm, l48413_p_tm), NIL))), l49738_pth_oddl)
-                                        l49890_th1 = EQ_MP(t49889_ar, l49886_th0)
-                                        t49891_ar = concl(l49890_th1)
-                                        t49892_ar = rand(t49891_ar)
-                                        l49893_tm1 = ((t5817_g))(t49892_ar)
-                                        t49894_ar = (((l48724_NUM_ADD_RULE))(l49893_tm1))(t49816_a)
-                                        t49884_ifr = TRANS(l49890_th1, t49894_ar)
-                                    else
-                                        t49895_ar = ml_isub(t49814_a, 1)
-                                        l49896_th0 = (((((t49812_cell[]))(t49813_a))(t49895_ar))(t49815_a))(l49841_ntm)
-                                        t49897_ar = concl(l49896_th0)
-                                        l49898_ptm = rand(t49897_ar)
-                                        t49899_ar = INST(PCons((t49815_a, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49898_ptm, l48413_p_tm), NIL))), l49739_pth_oddr)
-                                        l49900_th1 = EQ_MP(t49899_ar, l49896_th0)
-                                        t49901_ar = concl(l49900_th1)
-                                        t49902_ar = rand(t49901_ar)
-                                        l49903_tm1 = ((t5817_g))(t49902_ar)
-                                        t49904_ar = (((l48724_NUM_ADD_RULE))(l49903_tm1))(t49815_a)
-                                        t49884_ifr = TRANS(l49900_th1, t49904_ar)
-                                    end
-                                    t49858_m = t49884_ifr
-                                    t49859_md = true
-                                end
-                                if !t49859_md
-                                    throw(Match_failure("calc_num.ml", 1055, 12))
-                                end
-                                t49856_ifr = t49858_m
-                            else
-                                l49905_mval = ((t48442_cell[]))(l49840_mtm)
-                                l49906_nval = ((t48442_cell[]))(l49841_ntm)
-                                t49907_ifr = nothing
-                                if (bn_le_slash(l49906_nval, l49905_mval))
-                                    t49908_ar = bn_sub_slash(l49905_mval, l49906_nval)
-                                    t49909_ar = ((t43244_g))(t49908_ar)
-                                    l49910_ptm = rand(t49909_ar)
-                                    l49911_th2 = (((l48724_NUM_ADD_RULE))(l49841_ntm))(l49910_ptm)
-                                    l49912_th3 = (((l48725_NUM_ADC_RULE))(l49840_mtm))(l49841_ntm)
-                                    t49913_ar = concl(l49912_th3)
-                                    l49914_atm = rand(t49913_ar)
-                                    l49915_th4 = ((l49677_NUM_SQUARE_RULE))(l49910_ptm)
-                                    t49916_ar = concl(l49915_th4)
-                                    l49917_btm = rand(t49916_ar)
-                                    l49918_th5 = ((l49677_NUM_SQUARE_RULE))(l49914_atm)
-                                    t49919_ar = concl(l49918_th5)
-                                    l49920_ctm = rand(t49919_ar)
-                                    l49921_dtm = (((t48493_cell[]))(l49920_ctm))(l49917_btm)
-                                    l49922_th6 = (((l48724_NUM_ADD_RULE))(l49917_btm))(l49921_dtm)
-                                    l49923_th1 = INST(PCons((l49914_atm, l48404_a_tm), PCons((l49917_btm, l48405_b_tm), PCons((l49920_ctm, l48406_c_tm), PCons((l49921_dtm, l48407_d_tm), PCons((l49840_mtm, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49910_ptm, l48413_p_tm), NIL))))))), l49783_pth_oo1)
-                                    t49924_ar = t476_g(t6508_g, PCons(l49911_th2, PCons(l49912_th3, PCons(l49915_th4, PCons(l49918_th5, PCons(l49922_th6, NIL))))))
-                                    t49907_ifr = (((l49681_QUICK_PROVE_HYP))(t49924_ar))(l49923_th1)
+                            t49843_br = t49845_br
+                        end
+                        t49856_ifr = nothing
+                        if (t49843_br)
+                            t49857_scrut = (l49840_mtm, l49841_ntm)
+                            if (((getfield((t49857_scrut), 1)) isa Application) && ((((getfield((getfield((t49857_scrut), 1)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49857_scrut), 1)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49857_scrut), 1)), :arg)) isa Application) && (((getfield((getfield((getfield((t49857_scrut), 1)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49857_scrut), 1)), :arg)), :fn)), :name)), "BIT1"))))))
+                                l49860_th1 = (((l48725_NUM_ADC_RULE))(l48374_zero_tm))(t49815_a)
+                                t49861_ar = concl(l49860_th1)
+                                l49862_ptm = rand(t49861_ar)
+                                l49863_th2 = (((((t49812_cell[]))(t49813_a))(t49814_a))(l49862_ptm))(t49816_a)
+                                t49864_ar = concl(l49863_th2)
+                                t49865_ar = rand(t49864_ar)
+                                l49866_atm = t48493_cell[](t49865_ar, t49816_a)
+                                l49867_th3 = INST(PCons((t49815_a, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49862_ptm, l48413_p_tm), PCons((l49866_atm, l48404_a_tm), NIL)))), l49797_pth_recodel)
+                                l49868_th4 = t6468_g(l49860_th1, l49867_th3)
+                                t49869_ar = (((l48724_NUM_ADD_RULE))(l49866_atm))(t49816_a)
+                                t49870_ar = t5870_g(t49869_ar)
+                                t49871_ar = TRANS(l49863_th2, t49870_ar)
+                                t49858_m = EQ_MP(l49868_th4, t49871_ar)
+                            elseif (((getfield((t49857_scrut), 2)) isa Application) && ((((getfield((getfield((t49857_scrut), 2)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49857_scrut), 2)), :fn)), :name)), "BIT1"))) && (((getfield((getfield((t49857_scrut), 2)), :arg)) isa Application) && (((getfield((getfield((getfield((t49857_scrut), 2)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t49857_scrut), 2)), :arg)), :fn)), :name)), "BIT1"))))))
+                                l49872_th1 = (((l48725_NUM_ADC_RULE))(l48374_zero_tm))(t49816_a)
+                                t49873_ar = concl(l49872_th1)
+                                l49874_ptm = rand(t49873_ar)
+                                l49875_th2 = (((((t49812_cell[]))(t49813_a))(t49814_a))(t49815_a))(l49874_ptm)
+                                t49876_ar = concl(l49875_th2)
+                                t49877_ar = rand(t49876_ar)
+                                l49878_atm = t48493_cell[](t49877_ar, t49815_a)
+                                l49879_th3 = INST(PCons((t49815_a, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49874_ptm, l48413_p_tm), PCons((l49878_atm, l48404_a_tm), NIL)))), l49811_pth_recoder)
+                                l49880_th4 = t6468_g(l49872_th1, l49879_th3)
+                                t49881_ar = (((l48724_NUM_ADD_RULE))(l49878_atm))(t49815_a)
+                                t49882_ar = t5870_g(t49881_ar)
+                                t49883_ar = TRANS(l49875_th2, t49882_ar)
+                                t49858_m = EQ_MP(l49880_th4, t49883_ar)
+                            elseif (true)
+                                t49884_ifr = nothing
+                                if (ml_le(t49813_a, t49814_a))
+                                    t49885_ar = ml_isub(t49813_a, 1)
+                                    l49886_th0 = (((((t49812_cell[]))(t49885_ar))(t49814_a))(l49840_mtm))(t49816_a)
+                                    t49887_ar = concl(l49886_th0)
+                                    l49888_ptm = rand(t49887_ar)
+                                    t49889_ar = INST(PCons((l49840_mtm, l48411_m_tm), PCons((t49816_a, l48412_n_tm), PCons((l49888_ptm, l48413_p_tm), NIL))), l49738_pth_oddl)
+                                    l49890_th1 = EQ_MP(t49889_ar, l49886_th0)
+                                    t49891_ar = concl(l49890_th1)
+                                    t49892_ar = rand(t49891_ar)
+                                    l49893_tm1 = ((t5817_g))(t49892_ar)
+                                    t49894_ar = (((l48724_NUM_ADD_RULE))(l49893_tm1))(t49816_a)
+                                    t49884_ifr = TRANS(l49890_th1, t49894_ar)
                                 else
-                                    t49925_ar = bn_sub_slash(l49906_nval, l49905_mval)
-                                    t49926_ar = ((t43244_g))(t49925_ar)
-                                    l49927_ptm = rand(t49926_ar)
-                                    l49928_th2 = (((l48724_NUM_ADD_RULE))(l49840_mtm))(l49927_ptm)
-                                    l49929_th3 = (((l48725_NUM_ADC_RULE))(l49841_ntm))(l49840_mtm)
-                                    t49930_ar = concl(l49929_th3)
-                                    l49931_atm = rand(t49930_ar)
-                                    l49932_th4 = ((l49677_NUM_SQUARE_RULE))(l49927_ptm)
-                                    t49933_ar = concl(l49932_th4)
-                                    l49934_btm = rand(t49933_ar)
-                                    l49935_th5 = ((l49677_NUM_SQUARE_RULE))(l49931_atm)
-                                    t49936_ar = concl(l49935_th5)
-                                    l49937_ctm = rand(t49936_ar)
-                                    l49938_dtm = (((t48493_cell[]))(l49937_ctm))(l49934_btm)
-                                    l49939_th6 = (((l48724_NUM_ADD_RULE))(l49934_btm))(l49938_dtm)
-                                    l49940_th1 = INST(PCons((l49931_atm, l48404_a_tm), PCons((l49934_btm, l48405_b_tm), PCons((l49937_ctm, l48406_c_tm), PCons((l49938_dtm, l48407_d_tm), PCons((l49840_mtm, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49927_ptm, l48413_p_tm), NIL))))))), l49785_pth_oo2)
-                                    t49941_ar = t476_g(t6508_g, PCons(l49928_th2, PCons(l49929_th3, PCons(l49932_th4, PCons(l49935_th5, PCons(l49939_th6, NIL))))))
-                                    t49907_ifr = (((l49681_QUICK_PROVE_HYP))(t49941_ar))(l49940_th1)
+                                    t49895_ar = ml_isub(t49814_a, 1)
+                                    l49896_th0 = (((((t49812_cell[]))(t49813_a))(t49895_ar))(t49815_a))(l49841_ntm)
+                                    t49897_ar = concl(l49896_th0)
+                                    l49898_ptm = rand(t49897_ar)
+                                    t49899_ar = INST(PCons((t49815_a, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49898_ptm, l48413_p_tm), NIL))), l49739_pth_oddr)
+                                    l49900_th1 = EQ_MP(t49899_ar, l49896_th0)
+                                    t49901_ar = concl(l49900_th1)
+                                    t49902_ar = rand(t49901_ar)
+                                    l49903_tm1 = ((t5817_g))(t49902_ar)
+                                    t49904_ar = (((l48724_NUM_ADD_RULE))(l49903_tm1))(t49815_a)
+                                    t49884_ifr = TRANS(l49900_th1, t49904_ar)
                                 end
-                                t49856_ifr = t49907_ifr
+                                t49858_m = t49884_ifr
+                            else
+                                throw(Match_failure("calc_num.ml", 1055, 12))
                             end
-                            t49818_m = t49856_ifr
-                            t49819_md = true
+                            t49856_ifr = t49858_m
+                        else
+                            l49905_mval = ((t48442_cell[]))(l49840_mtm)
+                            l49906_nval = ((t48442_cell[]))(l49841_ntm)
+                            t49907_ifr = nothing
+                            if (bn_le_slash(l49906_nval, l49905_mval))
+                                t49908_ar = bn_sub_slash(l49905_mval, l49906_nval)
+                                t49909_ar = ((t43244_g))(t49908_ar)
+                                l49910_ptm = rand(t49909_ar)
+                                l49911_th2 = (((l48724_NUM_ADD_RULE))(l49841_ntm))(l49910_ptm)
+                                l49912_th3 = (((l48725_NUM_ADC_RULE))(l49840_mtm))(l49841_ntm)
+                                t49913_ar = concl(l49912_th3)
+                                l49914_atm = rand(t49913_ar)
+                                l49915_th4 = ((l49677_NUM_SQUARE_RULE))(l49910_ptm)
+                                t49916_ar = concl(l49915_th4)
+                                l49917_btm = rand(t49916_ar)
+                                l49918_th5 = ((l49677_NUM_SQUARE_RULE))(l49914_atm)
+                                t49919_ar = concl(l49918_th5)
+                                l49920_ctm = rand(t49919_ar)
+                                l49921_dtm = t48493_cell[](l49920_ctm, l49917_btm)
+                                l49922_th6 = (((l48724_NUM_ADD_RULE))(l49917_btm))(l49921_dtm)
+                                l49923_th1 = INST(PCons((l49914_atm, l48404_a_tm), PCons((l49917_btm, l48405_b_tm), PCons((l49920_ctm, l48406_c_tm), PCons((l49921_dtm, l48407_d_tm), PCons((l49840_mtm, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49910_ptm, l48413_p_tm), NIL))))))), l49783_pth_oo1)
+                                t49924_ar = t476_g(t6508_g, PCons(l49911_th2, PCons(l49912_th3, PCons(l49915_th4, PCons(l49918_th5, PCons(l49922_th6, NIL))))))
+                                t49907_ifr = l49681_QUICK_PROVE_HYP(t49924_ar, l49923_th1)
+                            else
+                                t49925_ar = bn_sub_slash(l49906_nval, l49905_mval)
+                                t49926_ar = ((t43244_g))(t49925_ar)
+                                l49927_ptm = rand(t49926_ar)
+                                l49928_th2 = (((l48724_NUM_ADD_RULE))(l49840_mtm))(l49927_ptm)
+                                l49929_th3 = (((l48725_NUM_ADC_RULE))(l49841_ntm))(l49840_mtm)
+                                t49930_ar = concl(l49929_th3)
+                                l49931_atm = rand(t49930_ar)
+                                l49932_th4 = ((l49677_NUM_SQUARE_RULE))(l49927_ptm)
+                                t49933_ar = concl(l49932_th4)
+                                l49934_btm = rand(t49933_ar)
+                                l49935_th5 = ((l49677_NUM_SQUARE_RULE))(l49931_atm)
+                                t49936_ar = concl(l49935_th5)
+                                l49937_ctm = rand(t49936_ar)
+                                l49938_dtm = t48493_cell[](l49937_ctm, l49934_btm)
+                                l49939_th6 = (((l48724_NUM_ADD_RULE))(l49934_btm))(l49938_dtm)
+                                l49940_th1 = INST(PCons((l49931_atm, l48404_a_tm), PCons((l49934_btm, l48405_b_tm), PCons((l49937_ctm, l48406_c_tm), PCons((l49938_dtm, l48407_d_tm), PCons((l49840_mtm, l48411_m_tm), PCons((l49841_ntm, l48412_n_tm), PCons((l49927_ptm, l48413_p_tm), NIL))))))), l49785_pth_oo2)
+                                t49941_ar = t476_g(t6508_g, PCons(l49928_th2, PCons(l49929_th3, PCons(l49932_th4, PCons(l49935_th5, PCons(l49939_th6, NIL))))))
+                                t49907_ifr = l49681_QUICK_PROVE_HYP(t49941_ar, l49940_th1)
+                            end
+                            t49856_ifr = t49907_ifr
                         end
-                    end
-                    if !t49819_md
+                        t49818_m = t49856_ifr
+                    elseif (true)
                         t49818_m = ml_failwith("NUM_MUL_RULE")
-                        t49819_md = true
-                    end
-                    if !t49819_md
+                    else
                         throw(Match_failure("calc_num.ml", 1036, 6))
                     end
     return t49818_m
@@ -3062,45 +2433,35 @@ end
     t49943_ar = t5809_g("m EXP 2 = p <=> m * m = p")
     t49944_ar = ((t17440_g))(PCons(t43952_g, NIL))
     l49945_pth_refl = t301_g(l48429_STANDARDIZE, t49944_ar, t49943_ar)
-    l49966_NUM_MULT_CONV_ = (t49946_a) -> begin
+    l49966_NUM_MULT_CONV_ = (t49946_a::Term) -> begin
     @nospecialize t49946_a
         t49947_scrut = t49946_a
-        t49948_m = nothing
-        t49949_md = false
-        if !t49949_md
-            l49950_mtm = nothing
-            l49951_ntm = nothing
-            if (((t49947_scrut) isa Application) && (((getfield((t49947_scrut), :fn)) isa Application) && (((getfield((getfield((t49947_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49947_scrut), :fn)), :fn)), :name)), "*")))))
-                l49950_mtm = getfield((getfield((t49947_scrut), :fn)), :arg)
-                l49951_ntm = getfield((t49947_scrut), :arg)
-                t49952_ar = ml_compare(l49950_mtm, l49951_ntm)
-                t49953_ifr = nothing
-                if (ml_eq(t49952_ar, 0))
-                    l49954_th1 = ((l49677_NUM_SQUARE_RULE))(l49950_mtm)
-                    t49955_ar = concl(l49954_th1)
-                    l49956_ptm = rand(t49955_ar)
-                    t49957_ar = INST(PCons((l49950_mtm, l48411_m_tm), PCons((l49956_ptm, l48413_p_tm), NIL)), l49945_pth_refl)
-                    t49953_ifr = EQ_MP(t49957_ar, l49954_th1)
-                else
-                    t49958_lv = ((l48463_bitcounts))(l49950_mtm)
-                    l49959_w1 = getfield((t49958_lv), 1)
-                    l49960_z1 = getfield((t49958_lv), 2)
-                    t49961_lv = ((l48463_bitcounts))(l49951_ntm)
-                    l49962_w2 = getfield((t49961_lv), 1)
-                    l49963_z2 = getfield((t49961_lv), 2)
-                    t49964_ar = ml_iadd(l49962_w2, l49963_z2)
-                    t49965_ar = ml_iadd(l49959_w1, l49960_z1)
-                    t49953_ifr = (((((l49942_NUM_MUL_RULE))(t49965_ar))(t49964_ar))(l49950_mtm))(l49951_ntm)
-                end
-                t49948_m = t49953_ifr
-                t49949_md = true
+        if (((t49947_scrut) isa Application) && (((getfield((t49947_scrut), :fn)) isa Application) && (((getfield((getfield((t49947_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t49947_scrut), :fn)), :fn)), :name)), "*")))))
+            l49950_mtm = getfield((getfield((t49947_scrut), :fn)), :arg)
+            l49951_ntm = getfield((t49947_scrut), :arg)
+            t49952_ar = ml_compare(l49950_mtm, l49951_ntm)
+            t49953_ifr = nothing
+            if ((t49952_ar === 0))
+                l49954_th1 = ((l49677_NUM_SQUARE_RULE))(l49950_mtm)
+                t49955_ar = concl(l49954_th1)
+                l49956_ptm = rand(t49955_ar)
+                t49957_ar = INST(PCons((l49950_mtm, l48411_m_tm), PCons((l49956_ptm, l48413_p_tm), NIL)), l49945_pth_refl)
+                t49953_ifr = EQ_MP(t49957_ar, l49954_th1)
+            else
+                t49958_lv = ((l48463_bitcounts))(l49950_mtm)
+                l49959_w1 = getfield((t49958_lv), 1)
+                l49960_z1 = getfield((t49958_lv), 2)
+                t49961_lv = ((l48463_bitcounts))(l49951_ntm)
+                l49962_w2 = getfield((t49961_lv), 1)
+                l49963_z2 = getfield((t49961_lv), 2)
+                t49964_ar = ml_iadd(l49962_w2, l49963_z2)
+                t49965_ar = ml_iadd(l49959_w1, l49960_z1)
+                t49953_ifr = (((((l49942_NUM_MUL_RULE))(t49965_ar))(t49964_ar))(l49950_mtm))(l49951_ntm)
             end
-        end
-        if !t49949_md
+            t49948_m = t49953_ifr
+        elseif (true)
             t49948_m = ml_failwith("NUM_MULT_CONV'")
-            t49949_md = true
-        end
-        if !t49949_md
+        else
             throw(Match_failure("calc_num.ml", 1128, 6))
         end
     return t49948_m
@@ -3110,7 +2471,7 @@ end
     t49969_tp = t5809_g("SUC(_0 + m) = n <=> SUC(NUMERAL m) = NUMERAL n")
     t49970_ar = (t49969_tp, t49968_tp)
     l49971_pth = t301_g(l48429_STANDARDIZE, t9927_g, t49970_ar)
-    l49981_NUM_SUC_CONV = (t49972_a) -> begin
+    l49981_NUM_SUC_CONV = (t49972_a::Term) -> begin
     @nospecialize t49972_a
         t49973_scrut = t49972_a
         t49974_m = nothing
@@ -3141,7 +2502,7 @@ end
     t49982_ar = t5809_g("m + n = p <=> NUMERAL m + NUMERAL n = NUMERAL p")
     t49983_ar = ((t17440_g))(PCons(t43165_g, NIL))
     l49984_topthm_add = t301_g(l48429_STANDARDIZE, t49983_ar, t49982_ar)
-    l49997_NUM_ADD_CONV = (t49985_a) -> begin
+    l49997_NUM_ADD_CONV = (t49985_a::Term) -> begin
     @nospecialize t49985_a
         t49986_scrut = t49985_a
         t49987_m = nothing
@@ -3182,49 +2543,39 @@ end
     t50001_ar = t5809_g("m EXP 2 = p <=> NUMERAL m * NUMERAL m = NUMERAL p")
     t50002_ar = ((t17440_g))(PCons(t43165_g, PCons(t43952_g, NIL)))
     l50003_pth_refl = t301_g(l48429_STANDARDIZE, t50002_ar, t50001_ar)
-    l50028_NUM_MULT_CONV = (t50004_a) -> begin
+    l50028_NUM_MULT_CONV = (t50004_a::Term) -> begin
     @nospecialize t50004_a
         t50005_scrut = t50004_a
-        t50006_m = nothing
-        t50007_md = false
-        if !t50007_md
-            l50008_mtm = nothing
-            l50009_ntm = nothing
-            if (((t50005_scrut) isa Application) && ((((getfield((t50005_scrut), :fn)) isa Application) && ((((getfield((getfield((t50005_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50005_scrut), :fn)), :fn)), :name)), "*"))) && (((getfield((getfield((t50005_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50005_scrut), :arg)) isa Application) && (((getfield((getfield((t50005_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50005_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
-                l50008_mtm = getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :arg)
-                l50009_ntm = getfield((getfield((t50005_scrut), :arg)), :arg)
-                t50010_ar = ml_compare(l50008_mtm, l50009_ntm)
-                t50011_ifr = nothing
-                if (ml_eq(t50010_ar, 0))
-                    l50012_th1 = ((l49677_NUM_SQUARE_RULE))(l50008_mtm)
-                    t50013_ar = concl(l50012_th1)
-                    l50014_ptm = rand(t50013_ar)
-                    t50015_ar = INST(PCons((l50008_mtm, l48411_m_tm), PCons((l50014_ptm, l48413_p_tm), NIL)), l50003_pth_refl)
-                    t50011_ifr = EQ_MP(t50015_ar, l50012_th1)
-                else
-                    t50016_lv = ((l48463_bitcounts))(l50008_mtm)
-                    l50017_w1 = getfield((t50016_lv), 1)
-                    l50018_z1 = getfield((t50016_lv), 2)
-                    t50019_lv = ((l48463_bitcounts))(l50009_ntm)
-                    l50020_w2 = getfield((t50019_lv), 1)
-                    l50021_z2 = getfield((t50019_lv), 2)
-                    t50022_ar = ml_iadd(l50020_w2, l50021_z2)
-                    t50023_ar = ml_iadd(l50017_w1, l50018_z1)
-                    l50024_th1 = (((((l49942_NUM_MUL_RULE))(t50023_ar))(t50022_ar))(l50008_mtm))(l50009_ntm)
-                    t50025_ar = concl(l50024_th1)
-                    l50026_ptm = rand(t50025_ar)
-                    l50027_th2 = INST(PCons((l50008_mtm, l48411_m_tm), PCons((l50009_ntm, l48412_n_tm), PCons((l50026_ptm, l48413_p_tm), NIL))), l50000_topthm_mul)
-                    t50011_ifr = EQ_MP(l50027_th2, l50024_th1)
-                end
-                t50006_m = t50011_ifr
-                t50007_md = true
+        if (((t50005_scrut) isa Application) && ((((getfield((t50005_scrut), :fn)) isa Application) && ((((getfield((getfield((t50005_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50005_scrut), :fn)), :fn)), :name)), "*"))) && (((getfield((getfield((t50005_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50005_scrut), :arg)) isa Application) && (((getfield((getfield((t50005_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50005_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
+            l50008_mtm = getfield((getfield((getfield((t50005_scrut), :fn)), :arg)), :arg)
+            l50009_ntm = getfield((getfield((t50005_scrut), :arg)), :arg)
+            t50010_ar = ml_compare(l50008_mtm, l50009_ntm)
+            t50011_ifr = nothing
+            if ((t50010_ar === 0))
+                l50012_th1 = ((l49677_NUM_SQUARE_RULE))(l50008_mtm)
+                t50013_ar = concl(l50012_th1)
+                l50014_ptm = rand(t50013_ar)
+                t50015_ar = INST(PCons((l50008_mtm, l48411_m_tm), PCons((l50014_ptm, l48413_p_tm), NIL)), l50003_pth_refl)
+                t50011_ifr = EQ_MP(t50015_ar, l50012_th1)
+            else
+                t50016_lv = ((l48463_bitcounts))(l50008_mtm)
+                l50017_w1 = getfield((t50016_lv), 1)
+                l50018_z1 = getfield((t50016_lv), 2)
+                t50019_lv = ((l48463_bitcounts))(l50009_ntm)
+                l50020_w2 = getfield((t50019_lv), 1)
+                l50021_z2 = getfield((t50019_lv), 2)
+                t50022_ar = ml_iadd(l50020_w2, l50021_z2)
+                t50023_ar = ml_iadd(l50017_w1, l50018_z1)
+                l50024_th1 = (((((l49942_NUM_MUL_RULE))(t50023_ar))(t50022_ar))(l50008_mtm))(l50009_ntm)
+                t50025_ar = concl(l50024_th1)
+                l50026_ptm = rand(t50025_ar)
+                l50027_th2 = INST(PCons((l50008_mtm, l48411_m_tm), PCons((l50009_ntm, l48412_n_tm), PCons((l50026_ptm, l48413_p_tm), NIL))), l50000_topthm_mul)
+                t50011_ifr = EQ_MP(l50027_th2, l50024_th1)
             end
-        end
-        if !t50007_md
+            t50006_m = t50011_ifr
+        elseif (true)
             t50006_m = ml_failwith("NUM_MULT_CONV")
-            t50007_md = true
-        end
-        if !t50007_md
+        else
             throw(Match_failure("calc_num.ml", 1169, 6))
         end
     return t50006_m
@@ -3264,52 +2615,50 @@ end
     l50061_fth = t301_g(l48429_STANDARDIZE, t9927_g, t50060_ar)
     l50062_tconv = t11246_g(t282_g, PCons(l50057_tth, NIL))
     t50063_cell = MLRef(nothing)
-    t50063_cell[] = (t50064_a) -> begin
+    t50063_cell[] = (t50064_a::Term, t50065_a::Term) -> begin
     @nospecialize t50064_a
-        return (t50065_a) -> begin
     @nospecialize t50065_a
-            t50066_ifr = nothing
-            if (ml_eq(t50065_a, l48374_zero_tm))
-                t50066_ifr = INST(PCons((t50064_a, l48411_m_tm), NIL), l50053_pth)
+        t50066_ifr = nothing
+        if (ml_eq(t50065_a, l48374_zero_tm))
+            t50066_ifr = INST(PCons((t50064_a, l48411_m_tm), NIL), l50053_pth)
+        else
+            t50067_lv = dest_comb(t50065_a)
+            l50068_b = getfield((t50067_lv), 1)
+            l50069_r_ = getfield((t50067_lv), 2)
+            t50070_ifr = nothing
+            if (ml_eq(l50068_b, l48372_BIT0_tm))
+                l50071_th1 = t50063_cell[](t50064_a, l50069_r_)
+                t50072_ar = concl(l50071_th1)
+                l50073_tm1 = rand(t50072_ar)
+                t50074_ar = ((((t2126_g))(l48391_mul_tm))(l50073_tm1))(l50073_tm1)
+                l50075_th2 = ((l49966_NUM_MULT_CONV_))(t50074_ar)
+                t50076_ar = concl(l50075_th2)
+                l50077_tm2 = rand(t50076_ar)
+                t50078_ar = INST(PCons((t50064_a, l48411_m_tm), PCons((l50069_r_, l48412_n_tm), PCons((l50073_tm1, l48413_p_tm), PCons((l50077_tm2, l48404_a_tm), NIL)))), l50036_pth0)
+                t50079_ar = (((t6613_g))(t50078_ar))(l50071_th1)
+                t50070_ifr = (((t6613_g))(t50079_ar))(l50075_th2)
             else
-                t50067_lv = dest_comb(t50065_a)
-                l50068_b = getfield((t50067_lv), 1)
-                l50069_r_ = getfield((t50067_lv), 2)
-                t50070_ifr = nothing
-                if (ml_eq(l50068_b, l48372_BIT0_tm))
-                    l50071_th1 = (((t50063_cell[]))(t50064_a))(l50069_r_)
-                    t50072_ar = concl(l50071_th1)
-                    l50073_tm1 = rand(t50072_ar)
-                    t50074_ar = ((((t2126_g))(l48391_mul_tm))(l50073_tm1))(l50073_tm1)
-                    l50075_th2 = ((l49966_NUM_MULT_CONV_))(t50074_ar)
-                    t50076_ar = concl(l50075_th2)
-                    l50077_tm2 = rand(t50076_ar)
-                    t50078_ar = INST(PCons((t50064_a, l48411_m_tm), PCons((l50069_r_, l48412_n_tm), PCons((l50073_tm1, l48413_p_tm), PCons((l50077_tm2, l48404_a_tm), NIL)))), l50036_pth0)
-                    t50079_ar = (((t6613_g))(t50078_ar))(l50071_th1)
-                    t50070_ifr = (((t6613_g))(t50079_ar))(l50075_th2)
-                else
-                    l50080_th1 = (((t50063_cell[]))(t50064_a))(l50069_r_)
-                    t50081_ar = concl(l50080_th1)
-                    l50082_tm1 = rand(t50081_ar)
-                    t50083_ar = ((((t2126_g))(l48391_mul_tm))(l50082_tm1))(l50082_tm1)
-                    l50084_th2 = ((l49966_NUM_MULT_CONV_))(t50083_ar)
-                    t50085_ar = concl(l50084_th2)
-                    l50086_tm2 = rand(t50085_ar)
-                    t50087_ar = ((((t2126_g))(l48391_mul_tm))(t50064_a))(l50086_tm2)
-                    l50088_th3 = ((l49966_NUM_MULT_CONV_))(t50087_ar)
-                    t50089_ar = concl(l50088_th3)
-                    l50090_tm3 = rand(t50089_ar)
-                    t50091_ar = INST(PCons((t50064_a, l48411_m_tm), PCons((l50069_r_, l48412_n_tm), PCons((l50082_tm1, l48413_p_tm), PCons((l50086_tm2, l48405_b_tm), PCons((l50090_tm3, l48404_a_tm), NIL))))), l50044_pth1)
-                    t50092_ar = (((t6613_g))(t50091_ar))(l50080_th1)
-                    t50093_ar = (((t6613_g))(t50092_ar))(l50084_th2)
-                    t50070_ifr = (((t6613_g))(t50093_ar))(l50088_th3)
-                end
-                t50066_ifr = t50070_ifr
+                l50080_th1 = t50063_cell[](t50064_a, l50069_r_)
+                t50081_ar = concl(l50080_th1)
+                l50082_tm1 = rand(t50081_ar)
+                t50083_ar = ((((t2126_g))(l48391_mul_tm))(l50082_tm1))(l50082_tm1)
+                l50084_th2 = ((l49966_NUM_MULT_CONV_))(t50083_ar)
+                t50085_ar = concl(l50084_th2)
+                l50086_tm2 = rand(t50085_ar)
+                t50087_ar = ((((t2126_g))(l48391_mul_tm))(t50064_a))(l50086_tm2)
+                l50088_th3 = ((l49966_NUM_MULT_CONV_))(t50087_ar)
+                t50089_ar = concl(l50088_th3)
+                l50090_tm3 = rand(t50089_ar)
+                t50091_ar = INST(PCons((t50064_a, l48411_m_tm), PCons((l50069_r_, l48412_n_tm), PCons((l50082_tm1, l48413_p_tm), PCons((l50086_tm2, l48405_b_tm), PCons((l50090_tm3, l48404_a_tm), NIL))))), l50044_pth1)
+                t50092_ar = (((t6613_g))(t50091_ar))(l50080_th1)
+                t50093_ar = (((t6613_g))(t50092_ar))(l50084_th2)
+                t50070_ifr = (((t6613_g))(t50093_ar))(l50088_th3)
             end
+            t50066_ifr = t50070_ifr
+        end
     return t50066_ifr
 end
-end
-    l50115_NUM_EXP_CONV = (t50094_a) -> begin
+    l50115_NUM_EXP_CONV = (t50094_a::Term) -> begin
     @nospecialize t50094_a
         t50095_tryr = nothing
         try
@@ -3331,7 +2680,7 @@ end
             if (ml_not(t50107_ar))
                 t50108_ifr = ml_failwith("")
             else
-                l50109_th_ = (((t50063_cell[]))(l50104_l))(l50102_r)
+                l50109_th_ = t50063_cell[](l50104_l, l50102_r)
                 t50110_ar = concl(l50109_th_)
                 l50111_tm_ = rand(t50110_ar)
                 t50112_ar = INST(PCons((l50111_tm_, l48411_m_tm), NIL), l50061_fth)
@@ -3373,45 +2722,35 @@ end
     t50134_tp = t5809_g("NUMERAL n < NUMERAL n <=> F")
     t50135_ar = (t50134_tp, t50133_tp)
     l50136_rth = t301_g(l48429_STANDARDIZE, t9927_g, t50135_ar)
-    l50152_NUM_LT_CONV = (t50137_a) -> begin
+    l50152_NUM_LT_CONV = (t50137_a::Term) -> begin
     @nospecialize t50137_a
         t50138_scrut = t50137_a
-        t50139_m = nothing
-        t50140_md = false
-        if !t50140_md
-            l50141_mtm = nothing
-            l50142_ntm = nothing
-            if (((t50138_scrut) isa Application) && ((((getfield((t50138_scrut), :fn)) isa Application) && ((((getfield((getfield((t50138_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50138_scrut), :fn)), :fn)), :name)), "<"))) && (((getfield((getfield((t50138_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50138_scrut), :arg)) isa Application) && (((getfield((getfield((t50138_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50138_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
-                l50141_mtm = getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :arg)
-                l50142_ntm = getfield((getfield((t50138_scrut), :arg)), :arg)
-                l50143_rel = (((t48470_cell[]))(l50141_mtm))(l50142_ntm)
-                t50144_ifr = nothing
-                if (ml_eq(l50143_rel, 0))
-                    t50144_ifr = INST(PCons((l50142_ntm, l48412_n_tm), NIL), l50136_rth)
+        if (((t50138_scrut) isa Application) && ((((getfield((t50138_scrut), :fn)) isa Application) && ((((getfield((getfield((t50138_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50138_scrut), :fn)), :fn)), :name)), "<"))) && (((getfield((getfield((t50138_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50138_scrut), :arg)) isa Application) && (((getfield((getfield((t50138_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50138_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
+            l50141_mtm = getfield((getfield((getfield((t50138_scrut), :fn)), :arg)), :arg)
+            l50142_ntm = getfield((getfield((t50138_scrut), :arg)), :arg)
+            l50143_rel = t48470_cell[](l50141_mtm, l50142_ntm)
+            t50144_ifr = nothing
+            if ((l50143_rel === 0))
+                t50144_ifr = INST(PCons((l50142_ntm, l48412_n_tm), NIL), l50136_rth)
+            else
+                t50145_ifr = nothing
+                if (ml_lt(l50143_rel, 0))
+                    l50146_dtm = t48494_cell[](l50142_ntm, l50141_mtm)
+                    l50147_th = (((l48725_NUM_ADC_RULE))(l50146_dtm))(l50141_mtm)
+                    t50148_ar = INST(PCons((l50146_dtm, l48411_m_tm), PCons((l50141_mtm, l48412_n_tm), PCons((l50142_ntm, l48413_p_tm), NIL))), l50122_pth)
+                    t50145_ifr = l48441_QUICK_PROVE_HYP(l50147_th, t50148_ar)
                 else
-                    t50145_ifr = nothing
-                    if (ml_lt(l50143_rel, 0))
-                        l50146_dtm = (((t48494_cell[]))(l50142_ntm))(l50141_mtm)
-                        l50147_th = (((l48725_NUM_ADC_RULE))(l50146_dtm))(l50141_mtm)
-                        t50148_ar = INST(PCons((l50146_dtm, l48411_m_tm), PCons((l50141_mtm, l48412_n_tm), PCons((l50142_ntm, l48413_p_tm), NIL))), l50122_pth)
-                        t50145_ifr = (((l48441_QUICK_PROVE_HYP))(l50147_th))(t50148_ar)
-                    else
-                        l50149_dtm = (((t48493_cell[]))(l50141_mtm))(l50142_ntm)
-                        l50150_th = (((l48724_NUM_ADD_RULE))(l50149_dtm))(l50142_ntm)
-                        t50151_ar = INST(PCons((l50149_dtm, l48411_m_tm), PCons((l50141_mtm, l48412_n_tm), PCons((l50142_ntm, l48413_p_tm), NIL))), l50132_qth)
-                        t50145_ifr = (((l48441_QUICK_PROVE_HYP))(l50150_th))(t50151_ar)
-                    end
-                    t50144_ifr = t50145_ifr
+                    l50149_dtm = t48493_cell[](l50141_mtm, l50142_ntm)
+                    l50150_th = (((l48724_NUM_ADD_RULE))(l50149_dtm))(l50142_ntm)
+                    t50151_ar = INST(PCons((l50149_dtm, l48411_m_tm), PCons((l50141_mtm, l48412_n_tm), PCons((l50142_ntm, l48413_p_tm), NIL))), l50132_qth)
+                    t50145_ifr = l48441_QUICK_PROVE_HYP(l50150_th, t50151_ar)
                 end
-                t50139_m = t50144_ifr
-                t50140_md = true
+                t50144_ifr = t50145_ifr
             end
-        end
-        if !t50140_md
+            t50139_m = t50144_ifr
+        elseif (true)
             t50139_m = ml_failwith("NUM_LT_CONV")
-            t50140_md = true
-        end
-        if !t50140_md
+        else
             throw(Match_failure("calc_num.ml", 1243, 6))
         end
     return t50139_m
@@ -3440,45 +2779,35 @@ end
     t50174_tp = t5809_g("NUMERAL n <= NUMERAL n <=> T")
     t50175_ar = (t50174_tp, t50173_tp)
     l50176_rth = t301_g(l48429_STANDARDIZE, t9927_g, t50175_ar)
-    l50192_NUM_LE_CONV = (t50177_a) -> begin
+    l50192_NUM_LE_CONV = (t50177_a::Term) -> begin
     @nospecialize t50177_a
         t50178_scrut = t50177_a
-        t50179_m = nothing
-        t50180_md = false
-        if !t50180_md
-            l50181_mtm = nothing
-            l50182_ntm = nothing
-            if (((t50178_scrut) isa Application) && ((((getfield((t50178_scrut), :fn)) isa Application) && ((((getfield((getfield((t50178_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50178_scrut), :fn)), :fn)), :name)), "<="))) && (((getfield((getfield((t50178_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50178_scrut), :arg)) isa Application) && (((getfield((getfield((t50178_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50178_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
-                l50181_mtm = getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :arg)
-                l50182_ntm = getfield((getfield((t50178_scrut), :arg)), :arg)
-                l50183_rel = (((t48470_cell[]))(l50181_mtm))(l50182_ntm)
-                t50184_ifr = nothing
-                if (ml_eq(l50183_rel, 0))
-                    t50184_ifr = INST(PCons((l50182_ntm, l48412_n_tm), NIL), l50176_rth)
+        if (((t50178_scrut) isa Application) && ((((getfield((t50178_scrut), :fn)) isa Application) && ((((getfield((getfield((t50178_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50178_scrut), :fn)), :fn)), :name)), "<="))) && (((getfield((getfield((t50178_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50178_scrut), :arg)) isa Application) && (((getfield((getfield((t50178_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50178_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
+            l50181_mtm = getfield((getfield((getfield((t50178_scrut), :fn)), :arg)), :arg)
+            l50182_ntm = getfield((getfield((t50178_scrut), :arg)), :arg)
+            l50183_rel = t48470_cell[](l50181_mtm, l50182_ntm)
+            t50184_ifr = nothing
+            if ((l50183_rel === 0))
+                t50184_ifr = INST(PCons((l50182_ntm, l48412_n_tm), NIL), l50176_rth)
+            else
+                t50185_ifr = nothing
+                if (ml_lt(l50183_rel, 0))
+                    l50186_dtm = t48493_cell[](l50182_ntm, l50181_mtm)
+                    l50187_th = (((l48724_NUM_ADD_RULE))(l50186_dtm))(l50181_mtm)
+                    t50188_ar = INST(PCons((l50186_dtm, l48411_m_tm), PCons((l50181_mtm, l48412_n_tm), PCons((l50182_ntm, l48413_p_tm), NIL))), l50162_pth)
+                    t50185_ifr = l48441_QUICK_PROVE_HYP(l50187_th, t50188_ar)
                 else
-                    t50185_ifr = nothing
-                    if (ml_lt(l50183_rel, 0))
-                        l50186_dtm = (((t48493_cell[]))(l50182_ntm))(l50181_mtm)
-                        l50187_th = (((l48724_NUM_ADD_RULE))(l50186_dtm))(l50181_mtm)
-                        t50188_ar = INST(PCons((l50186_dtm, l48411_m_tm), PCons((l50181_mtm, l48412_n_tm), PCons((l50182_ntm, l48413_p_tm), NIL))), l50162_pth)
-                        t50185_ifr = (((l48441_QUICK_PROVE_HYP))(l50187_th))(t50188_ar)
-                    else
-                        l50189_dtm = (((t48494_cell[]))(l50181_mtm))(l50182_ntm)
-                        l50190_th = (((l48725_NUM_ADC_RULE))(l50189_dtm))(l50182_ntm)
-                        t50191_ar = INST(PCons((l50189_dtm, l48411_m_tm), PCons((l50181_mtm, l48412_n_tm), PCons((l50182_ntm, l48413_p_tm), NIL))), l50172_qth)
-                        t50185_ifr = (((l48441_QUICK_PROVE_HYP))(l50190_th))(t50191_ar)
-                    end
-                    t50184_ifr = t50185_ifr
+                    l50189_dtm = t48494_cell[](l50181_mtm, l50182_ntm)
+                    l50190_th = (((l48725_NUM_ADC_RULE))(l50189_dtm))(l50182_ntm)
+                    t50191_ar = INST(PCons((l50189_dtm, l48411_m_tm), PCons((l50181_mtm, l48412_n_tm), PCons((l50182_ntm, l48413_p_tm), NIL))), l50172_qth)
+                    t50185_ifr = l48441_QUICK_PROVE_HYP(l50190_th, t50191_ar)
                 end
-                t50179_m = t50184_ifr
-                t50180_md = true
+                t50184_ifr = t50185_ifr
             end
-        end
-        if !t50180_md
+            t50179_m = t50184_ifr
+        elseif (true)
             t50179_m = ml_failwith("NUM_LE_CONV")
-            t50180_md = true
-        end
-        if !t50180_md
+        else
             throw(Match_failure("calc_num.ml", 1272, 6))
         end
     return t50179_m
@@ -3517,45 +2846,35 @@ end
     t50224_tp = t5809_g("(NUMERAL n = NUMERAL n) <=> T")
     t50225_ar = (t50224_tp, t50223_tp)
     l50226_rth = t301_g(l48429_STANDARDIZE, t9927_g, t50225_ar)
-    l50242_NUM_EQ_CONV = (t50227_a) -> begin
+    l50242_NUM_EQ_CONV = (t50227_a::Term) -> begin
     @nospecialize t50227_a
         t50228_scrut = t50227_a
-        t50229_m = nothing
-        t50230_md = false
-        if !t50230_md
-            l50231_mtm = nothing
-            l50232_ntm = nothing
-            if (((t50228_scrut) isa Application) && ((((getfield((t50228_scrut), :fn)) isa Application) && ((((getfield((getfield((t50228_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50228_scrut), :fn)), :fn)), :name)), "="))) && (((getfield((getfield((t50228_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50228_scrut), :arg)) isa Application) && (((getfield((getfield((t50228_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50228_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
-                l50231_mtm = getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :arg)
-                l50232_ntm = getfield((getfield((t50228_scrut), :arg)), :arg)
-                l50233_rel = (((t48470_cell[]))(l50231_mtm))(l50232_ntm)
-                t50234_ifr = nothing
-                if (ml_eq(l50233_rel, 0))
-                    t50234_ifr = INST(PCons((l50232_ntm, l48412_n_tm), NIL), l50226_rth)
+        if (((t50228_scrut) isa Application) && ((((getfield((t50228_scrut), :fn)) isa Application) && ((((getfield((getfield((t50228_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50228_scrut), :fn)), :fn)), :name)), "="))) && (((getfield((getfield((t50228_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :fn)), :name)), "NUMERAL")))))) && (((getfield((t50228_scrut), :arg)) isa Application) && (((getfield((getfield((t50228_scrut), :arg)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50228_scrut), :arg)), :fn)), :name)), "NUMERAL"))))))
+            l50231_mtm = getfield((getfield((getfield((t50228_scrut), :fn)), :arg)), :arg)
+            l50232_ntm = getfield((getfield((t50228_scrut), :arg)), :arg)
+            l50233_rel = t48470_cell[](l50231_mtm, l50232_ntm)
+            t50234_ifr = nothing
+            if ((l50233_rel === 0))
+                t50234_ifr = INST(PCons((l50232_ntm, l48412_n_tm), NIL), l50226_rth)
+            else
+                t50235_ifr = nothing
+                if (ml_lt(l50233_rel, 0))
+                    l50236_dtm = t48494_cell[](l50232_ntm, l50231_mtm)
+                    l50237_th = (((l48725_NUM_ADC_RULE))(l50236_dtm))(l50231_mtm)
+                    t50238_ar = INST(PCons((l50236_dtm, l48411_m_tm), PCons((l50231_mtm, l48412_n_tm), PCons((l50232_ntm, l48413_p_tm), NIL))), l50207_pth)
+                    t50235_ifr = l48441_QUICK_PROVE_HYP(l50237_th, t50238_ar)
                 else
-                    t50235_ifr = nothing
-                    if (ml_lt(l50233_rel, 0))
-                        l50236_dtm = (((t48494_cell[]))(l50232_ntm))(l50231_mtm)
-                        l50237_th = (((l48725_NUM_ADC_RULE))(l50236_dtm))(l50231_mtm)
-                        t50238_ar = INST(PCons((l50236_dtm, l48411_m_tm), PCons((l50231_mtm, l48412_n_tm), PCons((l50232_ntm, l48413_p_tm), NIL))), l50207_pth)
-                        t50235_ifr = (((l48441_QUICK_PROVE_HYP))(l50237_th))(t50238_ar)
-                    else
-                        l50239_dtm = (((t48494_cell[]))(l50231_mtm))(l50232_ntm)
-                        l50240_th = (((l48725_NUM_ADC_RULE))(l50239_dtm))(l50232_ntm)
-                        t50241_ar = INST(PCons((l50239_dtm, l48411_m_tm), PCons((l50231_mtm, l48412_n_tm), PCons((l50232_ntm, l48413_p_tm), NIL))), l50222_qth)
-                        t50235_ifr = (((l48441_QUICK_PROVE_HYP))(l50240_th))(t50241_ar)
-                    end
-                    t50234_ifr = t50235_ifr
+                    l50239_dtm = t48494_cell[](l50231_mtm, l50232_ntm)
+                    l50240_th = (((l48725_NUM_ADC_RULE))(l50239_dtm))(l50232_ntm)
+                    t50241_ar = INST(PCons((l50239_dtm, l48411_m_tm), PCons((l50231_mtm, l48412_n_tm), PCons((l50232_ntm, l48413_p_tm), NIL))), l50222_qth)
+                    t50235_ifr = l48441_QUICK_PROVE_HYP(l50240_th, t50241_ar)
                 end
-                t50229_m = t50234_ifr
-                t50230_md = true
+                t50234_ifr = t50235_ifr
             end
-        end
-        if !t50230_md
+            t50229_m = t50234_ifr
+        elseif (true)
             t50229_m = ml_failwith("NUM_EQ_CONV")
-            t50230_md = true
-        end
-        if !t50230_md
+        else
             throw(Match_failure("calc_num.ml", 1303, 6))
         end
     return t50229_m
@@ -3604,7 +2923,7 @@ const t50262_g = let
     l50275_n = t5809_g("n:num")
     l50276_suc = t5809_g("SUC")
     l50277_pre = t5809_g("PRE")
-    (t50278_a) -> begin
+    (t50278_a::Term) -> begin
     @nospecialize t50278_a
         t50279_tryr = nothing
         try
@@ -3666,7 +2985,7 @@ const t50296_g = let
     l50311_minus = t5809_g("(-)")
     l50312_plus = t5809_g("(+)")
     l50313_le = t5809_g("(<=)")
-    (t50314_a) -> begin
+    (t50314_a::Term) -> begin
     @nospecialize t50314_a
         t50315_tryr = nothing
         try
@@ -3721,46 +3040,44 @@ const t50333_initres = let
     l50345_r = t5809_g("r:num")
     l50346_dtm = t5809_g("(DIV)")
     l50347_mtm = t5809_g("(MOD)")
-    l50377_NUM_DIVMOD_CONV = (t50348_a) -> begin
+    l50377_NUM_DIVMOD_CONV = (t50348_a, t50349_a) -> begin
     @nospecialize t50348_a
-        return (t50349_a) -> begin
     @nospecialize t50349_a
-            t50350_ifr = nothing
-            if (bn_eq_slash(t50349_a, t948_g))
-                t50351_ar = ((t43244_g))(t50348_a)
-                t50350_ifr = (((t6794_g))(t50351_ar))(l50341_pth0)
-            else
-                l50352_k = bn_quo_num(t50348_a, t50349_a)
-                l50353_l = bn_mod_num(t50348_a, t50349_a)
-                t50354_tp = ((t43244_g))(l50353_l)
-                t50355_c = (t50354_tp, l50345_r)
-                t50356_c = PCons(t50355_c, NIL)
-                t50357_tp = ((t43244_g))(l50352_k)
-                t50358_c = (t50357_tp, l50344_q)
-                t50359_c = PCons(t50358_c, t50356_c)
-                t50360_tp = ((t43244_g))(t50349_a)
-                t50361_c = (t50360_tp, l50343_n)
-                t50362_c = PCons(t50361_c, t50359_c)
-                t50363_tp = ((t43244_g))(t50348_a)
-                t50364_c = (t50363_tp, l50342_m)
-                t50365_ar = PCons(t50364_c, t50362_c)
-                l50366_th0 = INST(t50365_ar, l50337_pth)
-                t50367_ar = concl(l50366_th0)
-                t50368_ar = ((t5817_g))(t50367_ar)
-                l50369_tm0 = ((t5817_g))(t50368_ar)
-                t50370_ar = ((t5990_g))(t50253_g)
-                l50371_th1 = t5919_g(t50370_ar, t50252_g, l50369_tm0)
-                l50372_th2 = (((t6613_g))(l50366_th0))(l50371_th1)
-                t50373_ar = concl(l50372_th2)
-                l50374_tm2 = ((t5817_g))(t50373_ar)
-                t50375_ar = ((t50255_g))(l50374_tm2)
-                t50376_ar = t6484_g(t50375_ar)
-                t50350_ifr = (((t6613_g))(l50372_th2))(t50376_ar)
-            end
+        t50350_ifr = nothing
+        if (bn_eq_slash(t50349_a, t948_g))
+            t50351_ar = ((t43244_g))(t50348_a)
+            t50350_ifr = (((t6794_g))(t50351_ar))(l50341_pth0)
+        else
+            l50352_k = bn_quo_num(t50348_a, t50349_a)
+            l50353_l = bn_mod_num(t50348_a, t50349_a)
+            t50354_tp = ((t43244_g))(l50353_l)
+            t50355_c = (t50354_tp, l50345_r)
+            t50356_c = PCons(t50355_c, NIL)
+            t50357_tp = ((t43244_g))(l50352_k)
+            t50358_c = (t50357_tp, l50344_q)
+            t50359_c = PCons(t50358_c, t50356_c)
+            t50360_tp = ((t43244_g))(t50349_a)
+            t50361_c = (t50360_tp, l50343_n)
+            t50362_c = PCons(t50361_c, t50359_c)
+            t50363_tp = ((t43244_g))(t50348_a)
+            t50364_c = (t50363_tp, l50342_m)
+            t50365_ar = PCons(t50364_c, t50362_c)
+            l50366_th0 = INST(t50365_ar, l50337_pth)
+            t50367_ar = concl(l50366_th0)
+            t50368_ar = ((t5817_g))(t50367_ar)
+            l50369_tm0 = ((t5817_g))(t50368_ar)
+            t50370_ar = ((t5990_g))(t50253_g)
+            l50371_th1 = t5919_g(t50370_ar, t50252_g, l50369_tm0)
+            l50372_th2 = (((t6613_g))(l50366_th0))(l50371_th1)
+            t50373_ar = concl(l50372_th2)
+            l50374_tm2 = ((t5817_g))(t50373_ar)
+            t50375_ar = ((t50255_g))(l50374_tm2)
+            t50376_ar = t6484_g(t50375_ar)
+            t50350_ifr = (((t6613_g))(l50372_th2))(t50376_ar)
+        end
     return t50350_ifr
 end
-end
-    t50398_lv = ((t50378_a) -> begin
+    t50398_lv = ((t50378_a::Term) -> begin
     @nospecialize t50378_a
         t50379_tryr = nothing
         try
@@ -3769,7 +3086,7 @@ end
             l50383_yt = getfield((t50381_lv), 2)
             t50384_ar = ((t2188_g))(l50383_yt)
             t50385_ar = ((t2188_g))(l50382_xt)
-            t50386_ar = (((l50377_NUM_DIVMOD_CONV))(t50385_ar))(t50384_ar)
+            t50386_ar = l50377_NUM_DIVMOD_CONV(t50385_ar, t50384_ar)
             t50379_tryr = ((t6550_g))(t50386_ar)
         catch t50387_exn
             if !(t50387_exn isa MLException); rethrow(); end
@@ -3783,7 +3100,7 @@ end
             if !t50380_tryd; rethrow(); end
         end
     return t50379_tryr
-end, (t50388_a) -> begin
+end, (t50388_a::Term) -> begin
     @nospecialize t50388_a
         t50389_tryr = nothing
         try
@@ -3792,7 +3109,7 @@ end, (t50388_a) -> begin
             l50393_yt = getfield((t50391_lv), 2)
             t50394_ar = ((t2188_g))(l50393_yt)
             t50395_ar = ((t2188_g))(l50392_xt)
-            t50396_ar = (((l50377_NUM_DIVMOD_CONV))(t50395_ar))(t50394_ar)
+            t50396_ar = l50377_NUM_DIVMOD_CONV(t50395_ar, t50394_ar)
             t50389_tryr = ((t6576_g))(t50396_ar)
         catch t50397_exn
             if !(t50397_exn isa MLException); rethrow(); end
@@ -3872,7 +3189,7 @@ end
         end
     return t50432_ifr
 end
-    (t50451_a) -> begin
+    (t50451_a::Term) -> begin
     @nospecialize t50451_a
         t50452_tryr = nothing
         try
@@ -4015,7 +3332,7 @@ const t50553_g = let
 end
 # source calc_num.ml:1480:0
 const t50554_g = let
-    l50562_convlist = (((t339_g))((t50555_a) -> begin
+    l50562_convlist = (((t339_g))((t50555_a::Tuple{Term, Any}) -> begin
     @nospecialize t50555_a
         l50556_pat = getfield((t50555_a), 1)
         l50557_the_conv = getfield((t50555_a), 2)
@@ -4027,10 +3344,9 @@ const t50554_g = let
 end))(t50495_g)
     (t50563_a) -> begin
     @nospecialize t50563_a
-    return t450_g((t50564_a) -> begin
+    return t450_g((t50564_a::Tuple{Term, Int, Any}) -> begin
     @nospecialize t50564_a
-            return (t50565_a) -> begin
-    @nospecialize t50565_a
+            return (t50565_a::Nothing) -> begin
     return t42807_g(t50564_a, t50563_a)
 end
 end, l50562_convlist, nothing)
@@ -4051,7 +3367,7 @@ end
 # source calc_num.ml:1499:0
 const t50572_g = let
     l50573_SUC_tm = t5809_g("SUC")
-    (t50574_a) -> begin
+    (t50574_a::Term) -> begin
     @nospecialize t50574_a
         t50575_ar = bn_num_of_int(1)
         t50576_ar = ((t2188_g))(t50574_a)
@@ -4088,7 +3404,7 @@ const t50583_g = let
     t50598_ar = ((t6052_g))(t50597_ar)
     l50599_step_CONV = (((t5919_g))(t50598_ar))(t50595_ar)
     t50600_cell = MLRef(nothing)
-    t50600_cell[] = (t50601_a) -> begin
+    t50600_cell[] = (t50601_a::Term) -> begin
     @nospecialize t50601_a
         t50602_ar = ((t5990_g))(t50600_cell[])
         t50603_ar = (((t5919_g))(l50599_step_CONV))(t50602_ar)
@@ -4113,85 +3429,76 @@ const t50607_g = let
     t50617_tp = t5809_g("(a EXP 0) MOD n = 1 MOD n /\\\n     (a EXP (NUMERAL(BIT0 k))) MOD n =\n     ((a EXP (NUMERAL k) MOD n) EXP 2) MOD n /\\\n     (a EXP (NUMERAL(BIT1 k))) MOD n =\n     (a * ((a EXP (NUMERAL k) MOD n) EXP 2) MOD n) MOD n")
     t50618_ar = (t50617_tp, t50616_tp)
     t50619_scrut = t301_g(t6609_g, t9927_g, t50618_ar)
-    t50620_m = nothing
-    t50621_md = false
-    if !t50621_md
-        l50624_pth_0 = nothing
-        l50623_pth_even = nothing
-        l50622_pth_odd = nothing
-        if (((t50619_scrut) isa PCons) && (((getfield((t50619_scrut), :tail)) isa PCons) && (((getfield((getfield((t50619_scrut), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((t50619_scrut), :tail)), :tail)), :tail)) isa PNil))))
-            l50624_pth_0 = getfield((t50619_scrut), :head)
-            l50623_pth_even = getfield((getfield((t50619_scrut), :tail)), :head)
-            l50622_pth_odd = getfield((getfield((getfield((t50619_scrut), :tail)), :tail)), :head)
-            l50625_conv_zero = t11246_g(t282_g, PCons(t45531_g, NIL))
-            l50626_conv_0 = t11246_g(t282_g, PCons(l50624_pth_0, NIL))
-            l50627_conv_even = t11246_g(t282_g, PCons(l50623_pth_even, NIL))
-            l50628_conv_odd = t11246_g(t282_g, PCons(l50622_pth_odd, NIL))
-            t50629_cell = MLRef(nothing)
-            t50629_cell[] = (t50630_a) -> begin
+    if (((t50619_scrut) isa PCons) && (((getfield((t50619_scrut), :tail)) isa PCons) && (((getfield((getfield((t50619_scrut), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((t50619_scrut), :tail)), :tail)), :tail)) isa PNil))))
+        l50624_pth_0 = getfield((t50619_scrut), :head)
+        l50623_pth_even = getfield((getfield((t50619_scrut), :tail)), :head)
+        l50622_pth_odd = getfield((getfield((getfield((t50619_scrut), :tail)), :tail)), :head)
+        l50625_conv_zero = t11246_g(t282_g, PCons(t45531_g, NIL))
+        l50626_conv_0 = t11246_g(t282_g, PCons(l50624_pth_0, NIL))
+        l50627_conv_even = t11246_g(t282_g, PCons(l50623_pth_even, NIL))
+        l50628_conv_odd = t11246_g(t282_g, PCons(l50622_pth_odd, NIL))
+        t50629_cell = MLRef(nothing)
+        t50629_cell[] = (t50630_a::Term) -> begin
     @nospecialize t50630_a
-                t50631_ar = ((t5990_g))(t50629_cell[])
-                t50632_ar = (((t5919_g))(t50631_ar))(t50254_g)
-                t50633_ar = ((t5990_g))(t50632_ar)
-                t50634_ar = (((t5919_g))(t50633_ar))(t50402_g)
-                t50635_ar = ((t5977_g))(t50634_ar)
-                t50636_ar = (((t5919_g))(t50635_ar))(t50253_g)
-                t50637_ar = ((t5990_g))(t50636_ar)
-                t50638_ar = (((t5919_g))(l50628_conv_odd))(t50637_ar)
-                t50639_ar = (((t5919_g))(t50638_ar))(t50402_g)
-                t50640_ar = ((t5990_g))(t50629_cell[])
-                t50641_ar = (((t5919_g))(t50640_ar))(t50254_g)
-                t50642_ar = ((t5990_g))(t50641_ar)
-                t50643_ar = (((t5919_g))(l50627_conv_even))(t50642_ar)
-                t50644_ar = (((t5919_g))(t50643_ar))(t50402_g)
-                t50645_ar = (((t5919_g))(l50626_conv_0))(t50402_g)
-                t50646_ar = (((t5930_g))(t50645_ar))(t50644_ar)
+            t50631_ar = ((t5990_g))(t50629_cell[])
+            t50632_ar = (((t5919_g))(t50631_ar))(t50254_g)
+            t50633_ar = ((t5990_g))(t50632_ar)
+            t50634_ar = (((t5919_g))(t50633_ar))(t50402_g)
+            t50635_ar = ((t5977_g))(t50634_ar)
+            t50636_ar = (((t5919_g))(t50635_ar))(t50253_g)
+            t50637_ar = ((t5990_g))(t50636_ar)
+            t50638_ar = (((t5919_g))(l50628_conv_odd))(t50637_ar)
+            t50639_ar = (((t5919_g))(t50638_ar))(t50402_g)
+            t50640_ar = ((t5990_g))(t50629_cell[])
+            t50641_ar = (((t5919_g))(t50640_ar))(t50254_g)
+            t50642_ar = ((t5990_g))(t50641_ar)
+            t50643_ar = (((t5919_g))(l50627_conv_even))(t50642_ar)
+            t50644_ar = (((t5919_g))(t50643_ar))(t50402_g)
+            t50645_ar = (((t5919_g))(l50626_conv_0))(t50402_g)
+            t50646_ar = (((t5930_g))(t50645_ar))(t50644_ar)
     return t5930_g(t50646_ar, t50639_ar, t50630_a)
 end
-            t50647_ar = (((t5919_g))(l50625_conv_zero))(t50254_g)
-            l50648_fullconv = (((t5930_g))(t50647_ar))(t50629_cell[])
-            t50620_m = (t50649_a) -> begin
+        t50647_ar = (((t5919_g))(l50625_conv_zero))(t50254_g)
+        l50648_fullconv = (((t5930_g))(t50647_ar))(t50629_cell[])
+        t50620_m = (t50649_a::Term) -> begin
     @nospecialize t50649_a
-                t50650_scrut = t50649_a
-                t50651_m = nothing
-                t50652_md = false
-                if !t50652_md
-                    l50653_m = nothing
-                    l50654_k = nothing
-                    l50655_n = nothing
-                    if (((t50650_scrut) isa Application) && (((getfield((t50650_scrut), :fn)) isa Application) && ((((getfield((getfield((t50650_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50650_scrut), :fn)), :fn)), :name)), "MOD"))) && (((getfield((getfield((t50650_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :fn)), :name)), "EXP"))))))))
-                        l50653_m = getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :arg)
-                        l50654_k = getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :arg)
-                        l50655_n = getfield((t50650_scrut), :arg)
-                        t50656_bl = ((t43361_g))(l50653_m)
-                        t50657_br = false
-                        if t50656_bl
-                            t50658_bl = ((t43361_g))(l50654_k)
-                            t50659_br = false
-                            if t50658_bl
-                                t50659_br = ((t43361_g))(l50655_n)
-                            end
-                            t50657_br = t50659_br
+            t50650_scrut = t50649_a
+            t50651_m = nothing
+            t50652_md = false
+            if !t50652_md
+                l50653_m = nothing
+                l50654_k = nothing
+                l50655_n = nothing
+                if (((t50650_scrut) isa Application) && (((getfield((t50650_scrut), :fn)) isa Application) && ((((getfield((getfield((t50650_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t50650_scrut), :fn)), :fn)), :name)), "MOD"))) && (((getfield((getfield((t50650_scrut), :fn)), :arg)) isa Application) && (((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)) isa Application) && (((getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :fn)), :name)), "EXP"))))))))
+                    l50653_m = getfield((getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :fn)), :arg)
+                    l50654_k = getfield((getfield((getfield((t50650_scrut), :fn)), :arg)), :arg)
+                    l50655_n = getfield((t50650_scrut), :arg)
+                    t50656_bl = ((t43361_g))(l50653_m)
+                    t50657_br = false
+                    if t50656_bl
+                        t50658_bl = ((t43361_g))(l50654_k)
+                        t50659_br = false
+                        if t50658_bl
+                            t50659_br = ((t43361_g))(l50655_n)
                         end
-                        if (t50657_br)
-                            t50651_m = ((l50648_fullconv))(t50649_a)
-                            t50652_md = true
-                        end
+                        t50657_br = t50659_br
+                    end
+                    if (t50657_br)
+                        t50651_m = ((l50648_fullconv))(t50649_a)
+                        t50652_md = true
                     end
                 end
-                if !t50652_md
-                    t50651_m = ml_failwith("EXP_MOD_CONV")
-                    t50652_md = true
-                end
-                if !t50652_md
-                    throw(Match_failure("calc_num.ml", 1556, 4))
-                end
+            end
+            if !t50652_md
+                t50651_m = ml_failwith("EXP_MOD_CONV")
+                t50652_md = true
+            end
+            if !t50652_md
+                throw(Match_failure("calc_num.ml", 1556, 4))
+            end
     return t50651_m
 end
-            t50621_md = true
-        end
-    end
-    if !t50621_md
+    else
         throw(Match_failure("calc_num.ml", 1531, 2))
     end
     t50620_m

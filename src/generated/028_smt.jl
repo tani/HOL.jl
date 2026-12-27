@@ -80,8 +80,7 @@ end
 # source smt.ml:140:0
 # source smt.ml:148:0
 # source smt.ml:190:0
-function t37881_g(t37882_a)
-    @nospecialize t37882_a
+function t37881_g(t37882_a::Int)
     t37883_rf = ml_hashtbl_create(100)
     t37884_rf = ml_hashtbl_create(100)
     t37885_rf = ml_hashtbl_create(1000)
@@ -98,7 +97,7 @@ function t37881_g(t37882_a)
     return _R203(t37895_rf, t37882_a, t37894_rf, t37893_rf, t37892_rf, 0, MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), t37891_rf, t37890_rf, t37889_rf, t37888_rf, 0, NIL, NIL, NIL, MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), MLArray(Any[]), 0, t37887_rf, NIL, t37886_rf, NIL, t37885_rf, t37884_rf, NIL, t37883_rf, 1, false, 1, 0, 0)
 end
 # source smt.ml:212:0
-function t37896_g(t37897_a, t37898_a)
+function t37896_g(t37897_a, t37898_a::HolType)
     @nospecialize t37897_a
     @nospecialize t37898_a
     l37899_n = getfield((t37897_a), :f36)
@@ -109,17 +108,12 @@ function t37896_g(t37897_a, t37898_a)
 end
 function t37896_g(t37902_a)
     @nospecialize t37902_a
-    return (t37903_a) -> begin
-    @nospecialize t37903_a
-        return t37896_g(t37902_a, t37903_a)
-end
+    return Port._Bound2(t37896_g, t37902_a)
 end
 # source smt.ml:216:0
-function t37904_g(t37905_a, t37906_a, t37907_a, t37908_a)
+function t37904_g(t37905_a, t37906_a::Term, t37907_a::Int, t37908_a::Int)
     @nospecialize t37905_a
     @nospecialize t37906_a
-    @nospecialize t37907_a
-    @nospecialize t37908_a
     l37909_k = getfield((t37905_a), :f6)
     t37910_sv = ml_iadd(l37909_k, 1)
     setfield!(t37905_a, :f6, t37910_sv)
@@ -160,19 +154,17 @@ function t37904_g(t37905_a, t37906_a, t37907_a, t37908_a)
 end
 function t37904_g(t37933_a)
     @nospecialize t37933_a
-    return (t37934_a) -> begin
+    return (t37934_a::Term) -> begin
     @nospecialize t37934_a
-        return (t37935_a) -> begin
-    @nospecialize t37935_a
-        return (t37936_a) -> begin
-    @nospecialize t37936_a
+        return (t37935_a::Int) -> begin
+        return (t37936_a::Int) -> begin
         return t37904_g(t37933_a, t37934_a, t37935_a, t37936_a)
 end
 end
 end
 end
 # source smt.ml:236:0
-function t37937_g(t37940_a, t37941_a)
+function t37937_g(t37940_a, t37941_a::Term)
     @nospecialize t37940_a
     @nospecialize t37941_a
     t37942_tryr = nothing
@@ -195,37 +187,35 @@ function t37937_g(t37940_a, t37941_a)
     t37948_ar = ml_array_get(getfield((t37940_a), :f12), l37947_k)
     t37949_ifr = nothing
     if (ml_not(t37948_ar))
-        l37959_add = (t37950_a) -> begin
-    @nospecialize t37950_a
-            return (t37951_a) -> begin
-    @nospecialize t37951_a
-                t37952_tryr = nothing
-                try
-                    l37954_r = ml_hashtbl_find(t37950_a, t37951_a)
-                    t37955_c = ml_deref(l37954_r)
-                    t37956_ar = PCons(l37947_k, t37955_c)
-                    t37952_tryr = ml_assign!(l37954_r, t37956_ar)
-                catch t37957_exn
-                    if !(t37957_exn isa MLException); rethrow(); end
-                    t37953_tryd = false
-                    if !t37953_tryd
-                        if ((t37957_exn) isa Not_found)
-                            t37958_ar = ml_ref(PCons(l37947_k, NIL))
-                            t37952_tryr = ml_hashtbl_add(t37950_a, t37951_a, t37958_ar)
-                            t37953_tryd = true
-                        end
+        l37959_add = (t37950_a, t37951_a) -> begin
+        @nospecialize t37950_a
+        @nospecialize t37951_a
+            t37952_tryr = nothing
+            try
+                l37954_r = ml_hashtbl_find(t37950_a, t37951_a)
+                t37955_c = ml_deref(l37954_r)
+                t37956_ar = PCons(l37947_k, t37955_c)
+                t37952_tryr = ml_assign!(l37954_r, t37956_ar)
+            catch t37957_exn
+                if !(t37957_exn isa MLException); rethrow(); end
+                t37953_tryd = false
+                if !t37953_tryd
+                    if ((t37957_exn) isa Not_found)
+                        t37958_ar = ml_ref(PCons(l37947_k, NIL))
+                        t37952_tryr = ml_hashtbl_add(t37950_a, t37951_a, t37958_ar)
+                        t37953_tryd = true
                     end
-                    if !t37953_tryd; rethrow(); end
                 end
+                if !t37953_tryd; rethrow(); end
+            end
     return t37952_tryr
-end
 end
         t37960_disc = ml_array_set!(getfield((t37940_a), :f12), l37947_k, true)
         t37961_ar = ml_hashtbl_mem(getfield((t37940_a), :f16), t37941_a)
         t37962_ifr = nothing
         if (ml_not(t37961_ar))
             t37963_ar = type_of(t37941_a)
-            t37962_ifr = (((l37959_add))(getfield((t37940_a), :f13)))(t37963_ar)
+            t37962_ifr = l37959_add(getfield((t37940_a), :f13), t37963_ar)
         end
         t37964_disc = t37962_ifr
         t37965_ar = ((t1829_g))(t37941_a)
@@ -238,13 +228,13 @@ end
             if ((t37966_scrut) isa Constant)
                 l37969_s = getfield((t37966_scrut), :name)
                 if (is_comb(t37941_a))
-                    t37967_m = (((l37959_add))(getfield((t37940_a), :f14)))(l37969_s)
+                    t37967_m = l37959_add(getfield((t37940_a), :f14), l37969_s)
                     t37968_md = true
                 end
             elseif ((t37966_scrut) isa Variable)
                 l37969_s = getfield((t37966_scrut), :name)
                 if (is_comb(t37941_a))
-                    t37967_m = (((l37959_add))(getfield((t37940_a), :f14)))(l37969_s)
+                    t37967_m = l37959_add(getfield((t37940_a), :f14), l37969_s)
                     t37968_md = true
                 end
             end
@@ -263,12 +253,9 @@ end
 end
 function t37937_g(t37971_a)
     @nospecialize t37971_a
-    return (t37972_a) -> begin
-    @nospecialize t37972_a
-        return t37937_g(t37971_a, t37972_a)
+    return Port._Bound2(t37937_g, t37971_a)
 end
-end
-function t37938_g(t37973_a, t37974_a)
+function t37938_g(t37973_a, t37974_a::Term)
     @nospecialize t37973_a
     @nospecialize t37974_a
     t37975_scrut = t37974_a
@@ -281,96 +268,79 @@ function t37938_g(t37973_a, t37974_a)
             l37978_f = getfield((t37975_scrut), :fn)
             l37979_x = getfield((t37975_scrut), :arg)
             t37980_scrut = l37978_f
-            t37981_m = nothing
-            t37982_md = false
-            if !t37982_md
-                if (((t37980_scrut) isa Constant) && (ml_equal((getfield((t37980_scrut), :name)), "NUMERAL")))
-                    t37981_m = false
-                    t37982_md = true
-                end
-            end
-            if !t37982_md
+            if (((t37980_scrut) isa Constant) && (ml_equal((getfield((t37980_scrut), :name)), "NUMERAL")))
+                t37981_m = false
+            elseif (true)
                 t37981_m = true
-                t37982_md = true
-            end
-            if !t37982_md
+            else
                 throw(Match_failure("smt.ml", 252, 19))
             end
             if (t37981_m)
                 l37983_i = t37938_g(t37973_a, l37978_f)
                 t37984_scrut = l37978_f
-                t37985_m = nothing
-                t37986_md = false
-                if !t37986_md
-                    if (((t37984_scrut) isa Constant) && (ml_equal((getfield((t37984_scrut), :name)), "!")))
-                        l37987_j = t37938_g(t37973_a, l37979_x)
-                        l37988_ty = type_of(l37979_x)
-                        t37989_tryr = nothing
-                        try
-                            t37989_tryr = ml_hashtbl_find(getfield((t37973_a), :f15), l37988_ty)
-                        catch t37991_exn
-                            if !(t37991_exn isa MLException); rethrow(); end
-                            t37990_tryd = false
-                            if !t37990_tryd
-                                if ((t37991_exn) isa Not_found)
-                                    l37992_r = ml_ref(NIL)
-                                    t37993_disc = ml_hashtbl_add(getfield((t37973_a), :f15), l37988_ty, l37992_r)
-                                    t37989_tryr = l37992_r
-                                    t37990_tryd = true
-                                end
+                if (((t37984_scrut) isa Constant) && (ml_equal((getfield((t37984_scrut), :name)), "!")))
+                    l37987_j = t37938_g(t37973_a, l37979_x)
+                    l37988_ty = type_of(l37979_x)
+                    t37989_tryr = nothing
+                    try
+                        t37989_tryr = ml_hashtbl_find(getfield((t37973_a), :f15), l37988_ty)
+                    catch t37991_exn
+                        if !(t37991_exn isa MLException); rethrow(); end
+                        t37990_tryd = false
+                        if !t37990_tryd
+                            if ((t37991_exn) isa Not_found)
+                                l37992_r = ml_ref(NIL)
+                                t37993_disc = ml_hashtbl_add(getfield((t37973_a), :f15), l37988_ty, l37992_r)
+                                t37989_tryr = l37992_r
+                                t37990_tryd = true
                             end
-                            if !t37990_tryd; rethrow(); end
                         end
-                        l37994_r = t37989_tryr
-                        t37995_ar = ml_deref(l37994_r)
-                        t37996_ar = t764_g(l37987_j, t37995_ar)
-                        t37997_ifr = nothing
-                        if (ml_not(t37996_ar))
-                            t37998_c = ml_deref(l37994_r)
-                            t37999_ar = PCons(l37987_j, t37998_c)
-                            t37997_ifr = ml_assign!(l37994_r, t37999_ar)
-                        end
-                        t38000_disc = t37997_ifr
-                        t37985_m = l37987_j
-                        t37986_md = true
-                    elseif (((t37984_scrut) isa Constant) && (ml_equal((getfield((t37984_scrut), :name)), "?")))
-                        l37987_j = t37938_g(t37973_a, l37979_x)
-                        l37988_ty = type_of(l37979_x)
-                        t38001_tryr = nothing
-                        try
-                            t38001_tryr = ml_hashtbl_find(getfield((t37973_a), :f15), l37988_ty)
-                        catch t38003_exn
-                            if !(t38003_exn isa MLException); rethrow(); end
-                            t38002_tryd = false
-                            if !t38002_tryd
-                                if ((t38003_exn) isa Not_found)
-                                    l37992_r = ml_ref(NIL)
-                                    t38004_disc = ml_hashtbl_add(getfield((t37973_a), :f15), l37988_ty, l37992_r)
-                                    t38001_tryr = l37992_r
-                                    t38002_tryd = true
-                                end
-                            end
-                            if !t38002_tryd; rethrow(); end
-                        end
-                        l37994_r = t38001_tryr
-                        t38005_ar = ml_deref(l37994_r)
-                        t38006_ar = t764_g(l37987_j, t38005_ar)
-                        t38007_ifr = nothing
-                        if (ml_not(t38006_ar))
-                            t38008_c = ml_deref(l37994_r)
-                            t38009_ar = PCons(l37987_j, t38008_c)
-                            t38007_ifr = ml_assign!(l37994_r, t38009_ar)
-                        end
-                        t38010_disc = t38007_ifr
-                        t37985_m = l37987_j
-                        t37986_md = true
+                        if !t37990_tryd; rethrow(); end
                     end
-                end
-                if !t37986_md
+                    l37994_r = t37989_tryr
+                    t37995_ar = ml_deref(l37994_r)
+                    t37996_ar = t764_g(l37987_j, t37995_ar)
+                    t37997_ifr = nothing
+                    if (ml_not(t37996_ar))
+                        t37998_c = ml_deref(l37994_r)
+                        t37999_ar = PCons(l37987_j, t37998_c)
+                        t37997_ifr = ml_assign!(l37994_r, t37999_ar)
+                    end
+                    t38000_disc = t37997_ifr
+                    t37985_m = l37987_j
+                elseif (((t37984_scrut) isa Constant) && (ml_equal((getfield((t37984_scrut), :name)), "?")))
+                    l37987_j = t37938_g(t37973_a, l37979_x)
+                    l37988_ty = type_of(l37979_x)
+                    t38001_tryr = nothing
+                    try
+                        t38001_tryr = ml_hashtbl_find(getfield((t37973_a), :f15), l37988_ty)
+                    catch t38003_exn
+                        if !(t38003_exn isa MLException); rethrow(); end
+                        t38002_tryd = false
+                        if !t38002_tryd
+                            if ((t38003_exn) isa Not_found)
+                                l37992_r = ml_ref(NIL)
+                                t38004_disc = ml_hashtbl_add(getfield((t37973_a), :f15), l37988_ty, l37992_r)
+                                t38001_tryr = l37992_r
+                                t38002_tryd = true
+                            end
+                        end
+                        if !t38002_tryd; rethrow(); end
+                    end
+                    l37994_r = t38001_tryr
+                    t38005_ar = ml_deref(l37994_r)
+                    t38006_ar = t764_g(l37987_j, t38005_ar)
+                    t38007_ifr = nothing
+                    if (ml_not(t38006_ar))
+                        t38008_c = ml_deref(l37994_r)
+                        t38009_ar = PCons(l37987_j, t38008_c)
+                        t38007_ifr = ml_assign!(l37994_r, t38009_ar)
+                    end
+                    t38010_disc = t38007_ifr
+                    t37985_m = l37987_j
+                elseif (true)
                     t37985_m = t37937_g(t37973_a, l37979_x)
-                    t37986_md = true
-                end
-                if !t37986_md
+                else
                     throw(Match_failure("smt.ml", 255, 14))
                 end
                 l38011_j = t37985_m
@@ -390,34 +360,21 @@ function t37938_g(t37973_a, t37974_a)
                             if t38018_bl
                                 t38020_ar = ((t1829_g))(l37978_f)
                                 t38021_scrut = ml_fst(t38020_ar)
-                                t38022_m = nothing
-                                t38023_md = false
-                                if !t38023_md
-                                    if (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "/\\")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "\\/")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "==>")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "~")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "=")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "COND")))
-                                        t38022_m = false
-                                        t38023_md = true
-                                    end
-                                end
-                                if !t38023_md
+                                if (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "/\\")))
+                                    t38022_m = false
+                                elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "\\/")))
+                                    t38022_m = false
+                                elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "==>")))
+                                    t38022_m = false
+                                elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "~")))
+                                    t38022_m = false
+                                elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "=")))
+                                    t38022_m = false
+                                elseif (((t38021_scrut) isa Constant) && (ml_equal((getfield((t38021_scrut), :name)), "COND")))
+                                    t38022_m = false
+                                elseif (true)
                                     t38022_m = true
-                                    t38023_md = true
-                                end
-                                if !t38023_md
+                                else
                                     throw(Match_failure("smt.ml", 268, 10))
                                 end
                                 t38019_br = t38022_m
@@ -473,108 +430,77 @@ function t37938_g(t37973_a, t37974_a)
 end
 function t37938_g(t38035_a)
     @nospecialize t38035_a
-    return (t38036_a) -> begin
-    @nospecialize t38036_a
-        return t37938_g(t38035_a, t38036_a)
+    return Port._Bound2(t37938_g, t38035_a)
 end
-end
-function t37939_g(t38037_a, t38038_a, t38039_a)
+function t37939_g(t38037_a, t38038_a::PList, t38039_a::Term)
     @nospecialize t38037_a
     @nospecialize t38038_a
     @nospecialize t38039_a
     t38040_scrut = t38039_a
-    t38041_m = nothing
-    t38042_md = false
-    if !t38042_md
-        if ((t38040_scrut) isa Variable)
-            t38041_m = t764_g(t38039_a, t38038_a)
-            t38042_md = true
-        end
-    end
-    if !t38042_md
-        if ((t38040_scrut) isa Constant)
-            t38041_m = false
-            t38042_md = true
-        end
-    end
-    if !t38042_md
-        l38043_v = nothing
-        l38044_b = nothing
-        if ((t38040_scrut) isa Abstraction)
-            l38043_v = getfield((t38040_scrut), :binder)
-            l38044_b = getfield((t38040_scrut), :body)
-            t38045_ifr = nothing
-            if (t37939_g(t38037_a, PCons(l38043_v, t38038_a), l38044_b))
-                t38045_ifr = t620_g((t38046_a) -> begin
+    if ((t38040_scrut) isa Variable)
+        t38041_m = t764_g(t38039_a, t38038_a)
+    elseif ((t38040_scrut) isa Constant)
+        t38041_m = false
+    elseif ((t38040_scrut) isa Abstraction)
+        l38043_v = getfield((t38040_scrut), :binder)
+        l38044_b = getfield((t38040_scrut), :body)
+        t38045_ifr = nothing
+        if (t37939_g(t38037_a, PCons(l38043_v, t38038_a), l38044_b))
+            t38045_ifr = t620_g((t38046_a::Term) -> begin
     @nospecialize t38046_a
     return vfree_in(t38046_a, t38039_a)
 end, t38038_a)
-            else
-                t38047_ar = t37937_g(t38037_a, l38044_b)
-                t38048_disc = ml_ignore(t38047_ar)
-                t38045_ifr = false
-            end
-            t38041_m = t38045_ifr
-            t38042_md = true
+        else
+            t38047_ar = t37937_g(t38037_a, l38044_b)
+            t38048_disc = ml_ignore(t38047_ar)
+            t38045_ifr = false
         end
-    end
-    if !t38042_md
-        l38049_f = nothing
-        l38050_x = nothing
-        if ((t38040_scrut) isa Application)
-            l38049_f = getfield((t38040_scrut), :fn)
-            l38050_x = getfield((t38040_scrut), :arg)
-            l38051_hf = t37939_g(t38037_a, t38038_a, l38049_f)
-            l38052_hx = t37939_g(t38037_a, t38038_a, l38050_x)
-            t38053_bl = l38051_hf
-            t38054_br = false
-            if t38053_bl
-                t38054_br = ml_not(l38052_hx)
-            end
-            t38055_ifr = nothing
-            if (t38054_br)
-                t38056_ar = t37937_g(t38037_a, l38050_x)
-                t38055_ifr = ml_ignore(t38056_ar)
-            else
-                t38057_bl = l38052_hx
-                t38058_br = false
-                if t38057_bl
-                    t38058_br = ml_not(l38051_hf)
-                end
-                t38059_ifr = nothing
-                if (t38058_br)
-                    t38060_ar = t37938_g(t38037_a, l38049_f)
-                    t38059_ifr = ml_ignore(t38060_ar)
-                end
-                t38055_ifr = t38059_ifr
-            end
-            t38061_disc = t38055_ifr
-            t38062_bl = l38051_hf
-            t38063_br = true
-            if !(t38062_bl)
-                t38063_br = l38052_hx
-            end
-            t38041_m = t38063_br
-            t38042_md = true
+        t38041_m = t38045_ifr
+    elseif ((t38040_scrut) isa Application)
+        l38049_f = getfield((t38040_scrut), :fn)
+        l38050_x = getfield((t38040_scrut), :arg)
+        l38051_hf = t37939_g(t38037_a, t38038_a, l38049_f)
+        l38052_hx = t37939_g(t38037_a, t38038_a, l38050_x)
+        t38053_bl = l38051_hf
+        t38054_br = false
+        if t38053_bl
+            t38054_br = ml_not(l38052_hx)
         end
-    end
-    if !t38042_md
+        t38055_ifr = nothing
+        if (t38054_br)
+            t38056_ar = t37937_g(t38037_a, l38050_x)
+            t38055_ifr = ml_ignore(t38056_ar)
+        else
+            t38057_bl = l38052_hx
+            t38058_br = false
+            if t38057_bl
+                t38058_br = ml_not(l38051_hf)
+            end
+            t38059_ifr = nothing
+            if (t38058_br)
+                t38060_ar = t37938_g(t38037_a, l38049_f)
+                t38059_ifr = ml_ignore(t38060_ar)
+            end
+            t38055_ifr = t38059_ifr
+        end
+        t38061_disc = t38055_ifr
+        t38062_bl = l38051_hf
+        t38063_br = true
+        if !(t38062_bl)
+            t38063_br = l38052_hx
+        end
+        t38041_m = t38063_br
+    else
         throw(Match_failure("smt.ml", 288, 2))
     end
     return t38041_m
 end
 function t37939_g(t38064_a)
     @nospecialize t38064_a
-    return (t38065_a) -> begin
-    @nospecialize t38065_a
-        return (t38066_a) -> begin
-    @nospecialize t38066_a
-        return t37939_g(t38064_a, t38065_a, t38066_a)
-end
-end
+    return Port._Bound3(t37939_g, t38064_a)
 end
 # source smt.ml:306:0
-function t38067_g(t38068_a, t38069_a)
+function t38067_g(t38068_a, t38069_a::Term)
     @nospecialize t38068_a
     @nospecialize t38069_a
     t38070_tryr = nothing
@@ -595,19 +521,11 @@ function t38067_g(t38068_a, t38069_a)
                         l38076_f = getfield((t38073_scrut), :fn)
                         l38077_x = getfield((t38073_scrut), :arg)
                         t38078_scrut = l38076_f
-                        t38079_m = nothing
-                        t38080_md = false
-                        if !t38080_md
-                            if (((t38078_scrut) isa Constant) && (ml_equal((getfield((t38078_scrut), :name)), "NUMERAL")))
-                                t38079_m = false
-                                t38080_md = true
-                            end
-                        end
-                        if !t38080_md
+                        if (((t38078_scrut) isa Constant) && (ml_equal((getfield((t38078_scrut), :name)), "NUMERAL")))
+                            t38079_m = false
+                        elseif (true)
                             t38079_m = true
-                            t38080_md = true
-                        end
-                        if !t38080_md
+                        else
                             throw(Match_failure("smt.ml", 310, 17))
                         end
                         if (t38079_m)
@@ -639,28 +557,18 @@ function t38067_g(t38068_a, t38069_a)
 end
 function t38067_g(t38087_a)
     @nospecialize t38087_a
-    return (t38088_a) -> begin
-    @nospecialize t38088_a
-        return t38067_g(t38087_a, t38088_a)
-end
+    return Port._Bound2(t38067_g, t38087_a)
 end
 # source smt.ml:316:0
-function t38089_g(t38090_a, t38091_a)
+function t38089_g(t38090_a, t38091_a::Term)
     @nospecialize t38090_a
     @nospecialize t38091_a
     t38092_scrut = t38091_a
-    t38093_m = nothing
-    t38094_md = false
-    if !t38094_md
-        l38095_t = nothing
-        if (((t38092_scrut) isa Application) && (((getfield((t38092_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38092_scrut), :fn)), :name)), "~"))))
-            l38095_t = getfield((t38092_scrut), :arg)
-            t38096_ar = t38089_g(t38090_a, l38095_t)
-            t38093_m = ml_ilxor(t38096_ar, 1)
-            t38094_md = true
-        end
-    end
-    if !t38094_md
+    if (((t38092_scrut) isa Application) && (((getfield((t38092_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38092_scrut), :fn)), :name)), "~"))))
+        l38095_t = getfield((t38092_scrut), :arg)
+        t38096_ar = t38089_g(t38090_a, l38095_t)
+        t38093_m = ml_ilxor(t38096_ar, 1)
+    elseif (true)
         t38097_ar = t38067_g(t38090_a, t38091_a)
         l38098_v = ml_array_get(getfield((t38090_a), :f10), t38097_ar)
         t38099_ifr = nothing
@@ -670,37 +578,25 @@ function t38089_g(t38090_a, t38091_a)
             t38099_ifr = ml_imul(2, l38098_v)
         end
         t38093_m = t38099_ifr
-        t38094_md = true
-    end
-    if !t38094_md
+    else
         throw(Match_failure("smt.ml", 317, 2))
     end
     return t38093_m
 end
 function t38089_g(t38100_a)
     @nospecialize t38100_a
-    return (t38101_a) -> begin
-    @nospecialize t38101_a
-        return t38089_g(t38100_a, t38101_a)
-end
+    return Port._Bound2(t38089_g, t38100_a)
 end
 # source smt.ml:328:0
-function t38102_g(t38103_a, t38104_a)
+function t38102_g(t38103_a, t38104_a::Term)
     @nospecialize t38103_a
     @nospecialize t38104_a
     t38105_scrut = t38104_a
-    t38106_m = nothing
-    t38107_md = false
-    if !t38107_md
-        l38108_t = nothing
-        if (((t38105_scrut) isa Application) && (((getfield((t38105_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38105_scrut), :fn)), :name)), "~"))))
-            l38108_t = getfield((t38105_scrut), :arg)
-            t38109_ar = t38102_g(t38103_a, l38108_t)
-            t38106_m = ml_ilxor(t38109_ar, 1)
-            t38107_md = true
-        end
-    end
-    if !t38107_md
+    if (((t38105_scrut) isa Application) && (((getfield((t38105_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38105_scrut), :fn)), :name)), "~"))))
+        l38108_t = getfield((t38105_scrut), :arg)
+        t38109_ar = t38102_g(t38103_a, l38108_t)
+        t38106_m = ml_ilxor(t38109_ar, 1)
+    elseif (true)
         l38110_i = t37937_g(t38103_a, t38104_a)
         t38111_ar = ml_array_get(getfield((t38103_a), :f10), l38110_i)
         t38112_ifr = nothing
@@ -729,33 +625,26 @@ function t38102_g(t38103_a, t38104_a)
             t38112_ifr = ml_imul(2, l38114_v)
         end
         t38106_m = t38112_ifr
-        t38107_md = true
-    end
-    if !t38107_md
+    else
         throw(Match_failure("smt.ml", 329, 2))
     end
     return t38106_m
 end
 function t38102_g(t38129_a)
     @nospecialize t38129_a
-    return (t38130_a) -> begin
-    @nospecialize t38130_a
-        return t38102_g(t38129_a, t38130_a)
-end
+    return Port._Bound2(t38102_g, t38129_a)
 end
 # source smt.ml:350:0
 const t38131_g = let
     l38132_f = t5809_g("F")
     (t38133_a) -> begin
     @nospecialize t38133_a
-        return (t38134_a) -> begin
+        return (t38134_a::PList) -> begin
     @nospecialize t38134_a
-            return (t38135_a) -> begin
-    @nospecialize t38135_a
+            return (t38135_a::Theorem) -> begin
                 l38136_guards = (((t339_g))(t38133_a))(t38134_a)
                 t38137_ar = ((t36926_g))(t38135_a)
-    return (((t339_g))((t38138_a) -> begin
-    @nospecialize t38138_a
+    return (((t339_g))((t38138_a::Theorem) -> begin
                     l38139_tm = concl(t38138_a)
                     t38140_ifr = nothing
                     if (ml_eq(l38139_tm, l38132_f))
@@ -772,12 +661,11 @@ end
 end
 end
 # source smt.ml:359:0
-function t38143_g(t38144_a)
+function t38143_g(t38144_a::Tuple{PList, PList, Any})
     @nospecialize t38144_a
     l38145_guards = getfield((t38144_a), 1)
     l38146_disjs = getfield((t38144_a), 2)
-    t38148_ar = (((t339_g))((t38147_a) -> begin
-    @nospecialize t38147_a
+    t38148_ar = (((t339_g))((t38147_a::Int) -> begin
     return ml_ilxor(t38147_a, 1)
 end))(l38145_guards)
     t38149_ar = ml_append_list(t38148_ar, l38146_disjs)
@@ -788,15 +676,13 @@ const t38150_g = let
     l38151_f = t5809_g("F")
     (t38152_a) -> begin
     @nospecialize t38152_a
-        return (t38153_a) -> begin
+        return (t38153_a::PList) -> begin
     @nospecialize t38153_a
-            return (t38154_a) -> begin
-    @nospecialize t38154_a
-                return (t38155_a) -> begin
-    @nospecialize t38155_a
+            return (t38154_a::Bool) -> begin
+                return (t38155_a::Theorem) -> begin
                     t38156_ar = ((t38102_g))(t38152_a)
                     t38157_ar = ((((t38131_g))(t38156_ar))(t38153_a))(t38155_a)
-    return ml_list_iter((t38158_a) -> begin
+    return ml_list_iter((t38158_a::Tuple{PList, PList, Theorem}) -> begin
     @nospecialize t38158_a
                         l38162_c = t38158_a
                         l38159_guards = getfield((t38158_a), 1)
@@ -808,7 +694,7 @@ const t38150_g = let
                         if (ml_not(t38164_ar))
                             t38166_disc = ml_hashtbl_add(getfield((t38152_a), :f26), l38163_key, nothing)
                             t38167_ifr = nothing
-                            if (ml_neq(l38160_disjs, NIL))
+                            if ((l38160_disjs !== NIL))
                                 t38168_sv = t36975_g(getfield((t38152_a), :f24), getfield((t38152_a), :f25), (NIL, NIL))
                                 setfield!(t38152_a, :f24, t38168_sv)
                                 t38169_disc = nothing
@@ -848,15 +734,14 @@ end
 end
 end
 # source smt.ml:389:0
-function t38181_g(t38182_a, t38183_a)
+function t38181_g(t38182_a, t38183_a::Theorem)
     @nospecialize t38182_a
-    @nospecialize t38183_a
     t38184_tryr = nothing
     try
         t38186_ar = hyp(t38183_a)
         t38187_ar = ((t38089_g))(t38182_a)
         t38188_ar = ((((t38131_g))(t38187_ar))(t38186_ar))(t38183_a)
-        t38184_tryr = t620_g((t38189_a) -> begin
+        t38184_tryr = t620_g((t38189_a::Tuple{PList, PList, Theorem}) -> begin
     @nospecialize t38189_a
             t38190_ar = t38143_g(t38189_a)
             t38191_ar = ml_hashtbl_mem(getfield((t38182_a), :f26), t38190_ar)
@@ -877,23 +762,18 @@ end, t38188_ar)
 end
 function t38181_g(t38193_a)
     @nospecialize t38193_a
-    return (t38194_a) -> begin
-    @nospecialize t38194_a
-        return t38181_g(t38193_a, t38194_a)
-end
+    return Port._Bound2(t38181_g, t38193_a)
 end
 # source smt.ml:404:0
 function t38195_g(t38196_a)
     @nospecialize t38196_a
     l38197_s = getfield((t38196_a), :f1)
     l38198_rel = ml_array_make(getfield((l38197_s), :f1), false)
-    l38201_holds = (t38199_a) -> begin
-    @nospecialize t38199_a
+    l38201_holds = (t38199_a::Int) -> begin
         t38200_ar = ml_array_get(getfield((l38197_s), :f3), t38199_a)
-    return ml_eq(t38200_ar, 1)
+    return (t38200_ar === 1)
 end
-    l38204_tl = (t38202_a) -> begin
-    @nospecialize t38202_a
+    l38204_tl = (t38202_a::Int) -> begin
         t38203_ifr = nothing
         if (((l38201_holds))(t38202_a))
             t38203_ifr = t38202_a
@@ -904,131 +784,94 @@ end
 end
     t38205_cell = MLRef(nothing)
     t38206_cell = MLRef(nothing)
-    t38205_cell[] = (t38207_a) -> begin
-    @nospecialize t38207_a
+    t38205_cell[] = (t38207_a::Int) -> begin
         l38208_v = ml_ilsr(t38207_a, 1)
         t38209_ar = ml_array_get(l38198_rel, l38208_v)
         t38210_ifr = nothing
         if (ml_not(t38209_ar))
             t38211_disc = ml_array_set!(l38198_rel, l38208_v, true)
             t38212_ar = ml_iland(t38207_a, 1)
-            l38213_pos = ml_eq(t38212_ar, 0)
+            l38213_pos = (t38212_ar === 0)
             t38214_tp = ml_array_get(getfield((t38196_a), :f23), l38208_v)
             t38215_tp = ml_array_get(getfield((t38196_a), :f22), l38208_v)
             t38216_scrut = (t38215_tp, t38214_tp)
-            t38217_m = nothing
-            t38218_md = false
-            if !t38218_md
-                l38220_a = nothing
-                l38219_b = nothing
-                if ((ml_equal((getfield((t38216_scrut), 1)), 1)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
-                    l38220_a = getfield((getfield((t38216_scrut), 2)), :head)
-                    l38219_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
-                    t38221_ifr = nothing
-                    if (l38213_pos)
-                        t38222_disc = ((t38205_cell[]))(l38220_a)
-                        t38221_ifr = ((t38205_cell[]))(l38219_b)
-                    else
-                        t38223_c = ml_ilxor(l38219_b, 1)
-                        t38224_c = PCons(t38223_c, NIL)
-                        t38225_c = ml_ilxor(l38220_a, 1)
-                        t38226_ar = PCons(t38225_c, t38224_c)
-                        t38221_ifr = ((t38206_cell[]))(t38226_ar)
-                    end
-                    t38217_m = t38221_ifr
-                    t38218_md = true
+            if ((ml_equal((getfield((t38216_scrut), 1)), 1)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
+                l38220_a = getfield((getfield((t38216_scrut), 2)), :head)
+                l38219_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
+                t38221_ifr = nothing
+                if (l38213_pos)
+                    t38222_disc = ((t38205_cell[]))(l38220_a)
+                    t38221_ifr = ((t38205_cell[]))(l38219_b)
+                else
+                    t38223_c = ml_ilxor(l38219_b, 1)
+                    t38224_c = PCons(t38223_c, NIL)
+                    t38225_c = ml_ilxor(l38220_a, 1)
+                    t38226_ar = PCons(t38225_c, t38224_c)
+                    t38221_ifr = ((t38206_cell[]))(t38226_ar)
                 end
-            end
-            if !t38218_md
-                l38228_a = nothing
-                l38227_b = nothing
-                if ((ml_equal((getfield((t38216_scrut), 1)), 2)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
-                    l38228_a = getfield((getfield((t38216_scrut), 2)), :head)
-                    l38227_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
-                    t38229_ifr = nothing
-                    if (l38213_pos)
-                        t38229_ifr = ((t38206_cell[]))(PCons(l38228_a, PCons(l38227_b, NIL)))
-                    else
-                        t38230_ar = ml_ilxor(l38228_a, 1)
-                        t38231_disc = ((t38205_cell[]))(t38230_ar)
-                        t38232_ar = ml_ilxor(l38227_b, 1)
-                        t38229_ifr = ((t38205_cell[]))(t38232_ar)
-                    end
-                    t38217_m = t38229_ifr
-                    t38218_md = true
+                t38217_m = t38221_ifr
+            elseif ((ml_equal((getfield((t38216_scrut), 1)), 2)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
+                l38228_a = getfield((getfield((t38216_scrut), 2)), :head)
+                l38227_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
+                t38229_ifr = nothing
+                if (l38213_pos)
+                    t38229_ifr = ((t38206_cell[]))(PCons(l38228_a, PCons(l38227_b, NIL)))
+                else
+                    t38230_ar = ml_ilxor(l38228_a, 1)
+                    t38231_disc = ((t38205_cell[]))(t38230_ar)
+                    t38232_ar = ml_ilxor(l38227_b, 1)
+                    t38229_ifr = ((t38205_cell[]))(t38232_ar)
                 end
-            end
-            if !t38218_md
-                l38234_a = nothing
-                l38233_b = nothing
-                if ((ml_equal((getfield((t38216_scrut), 1)), 3)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
-                    l38234_a = getfield((getfield((t38216_scrut), 2)), :head)
-                    l38233_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
-                    t38235_ifr = nothing
-                    if (l38213_pos)
-                        t38236_c = ml_ilxor(l38234_a, 1)
-                        t38237_ar = PCons(t38236_c, PCons(l38233_b, NIL))
-                        t38235_ifr = ((t38206_cell[]))(t38237_ar)
-                    else
-                        t38238_disc = ((t38205_cell[]))(l38234_a)
-                        t38239_ar = ml_ilxor(l38233_b, 1)
-                        t38235_ifr = ((t38205_cell[]))(t38239_ar)
-                    end
-                    t38217_m = t38235_ifr
-                    t38218_md = true
+                t38217_m = t38229_ifr
+            elseif ((ml_equal((getfield((t38216_scrut), 1)), 3)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
+                l38234_a = getfield((getfield((t38216_scrut), 2)), :head)
+                l38233_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
+                t38235_ifr = nothing
+                if (l38213_pos)
+                    t38236_c = ml_ilxor(l38234_a, 1)
+                    t38237_ar = PCons(t38236_c, PCons(l38233_b, NIL))
+                    t38235_ifr = ((t38206_cell[]))(t38237_ar)
+                else
+                    t38238_disc = ((t38205_cell[]))(l38234_a)
+                    t38239_ar = ml_ilxor(l38233_b, 1)
+                    t38235_ifr = ((t38205_cell[]))(t38239_ar)
                 end
-            end
-            if !t38218_md
-                l38241_a = nothing
-                l38240_b = nothing
-                if ((ml_equal((getfield((t38216_scrut), 1)), 4)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
-                    l38241_a = getfield((getfield((t38216_scrut), 2)), :head)
-                    l38240_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
-                    t38242_ar = ((l38204_tl))(l38241_a)
-                    t38243_disc = ((t38205_cell[]))(t38242_ar)
-                    t38244_ar = ((l38204_tl))(l38240_b)
-                    t38217_m = ((t38205_cell[]))(t38244_ar)
-                    t38218_md = true
+                t38217_m = t38235_ifr
+            elseif ((ml_equal((getfield((t38216_scrut), 1)), 4)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && ((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PNil))))
+                l38241_a = getfield((getfield((t38216_scrut), 2)), :head)
+                l38240_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
+                t38242_ar = ((l38204_tl))(l38241_a)
+                t38243_disc = ((t38205_cell[]))(t38242_ar)
+                t38244_ar = ((l38204_tl))(l38240_b)
+                t38217_m = ((t38205_cell[]))(t38244_ar)
+            elseif ((ml_equal((getfield((t38216_scrut), 1)), 5)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && (((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)), :tail)) isa PNil)))))
+                l38247_a = getfield((getfield((t38216_scrut), 2)), :head)
+                l38246_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
+                l38245_c = getfield((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)), :head)
+                t38248_ar = ((l38204_tl))(l38245_c)
+                t38249_disc = ((t38205_cell[]))(t38248_ar)
+                t38250_ifr = nothing
+                if (((l38201_holds))(l38245_c))
+                    t38250_ifr = l38247_a
+                else
+                    t38250_ifr = l38246_b
                 end
-            end
-            if !t38218_md
-                l38247_a = nothing
-                l38246_b = nothing
-                l38245_c = nothing
-                if ((ml_equal((getfield((t38216_scrut), 1)), 5)) && (((getfield((t38216_scrut), 2)) isa PCons) && (((getfield((getfield((t38216_scrut), 2)), :tail)) isa PCons) && (((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)) isa PCons) && ((getfield((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)), :tail)) isa PNil)))))
-                    l38247_a = getfield((getfield((t38216_scrut), 2)), :head)
-                    l38246_b = getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :head)
-                    l38245_c = getfield((getfield((getfield((getfield((t38216_scrut), 2)), :tail)), :tail)), :head)
-                    t38248_ar = ((l38204_tl))(l38245_c)
-                    t38249_disc = ((t38205_cell[]))(t38248_ar)
-                    t38250_ifr = nothing
-                    if (((l38201_holds))(l38245_c))
-                        t38250_ifr = l38247_a
-                    else
-                        t38250_ifr = l38246_b
-                    end
-                    t38251_ar = t38250_ifr
-                    t38252_ar = ((l38204_tl))(t38251_ar)
-                    t38217_m = ((t38205_cell[]))(t38252_ar)
-                    t38218_md = true
-                end
-            end
-            if !t38218_md
+                t38251_ar = t38250_ifr
+                t38252_ar = ((l38204_tl))(t38251_ar)
+                t38217_m = ((t38205_cell[]))(t38252_ar)
+            elseif (true)
                 t38217_m = nothing
-                t38218_md = true
-            end
-            if !t38218_md
+            else
                 throw(Match_failure("smt.ml", 414, 6))
             end
             t38210_ifr = t38217_m
         end
     return t38210_ifr
 end
-    t38206_cell[] = (t38253_a) -> begin
+    t38206_cell[] = (t38253_a::PList) -> begin
     @nospecialize t38253_a
         l38254_ts = t640_g(l38201_holds, t38253_a)
-        t38257_ar = t620_g((t38255_a) -> begin
-    @nospecialize t38255_a
+        t38257_ar = t620_g((t38255_a::Int) -> begin
             t38256_ar = ml_ilsr(t38255_a, 1)
     return ml_array_get(l38198_rel, t38256_ar)
 end, l38254_ts)
@@ -1039,8 +882,7 @@ end, l38254_ts)
         end
     return t38258_ifr
 end
-    t38262_disc = ml_list_iter((t38260_a) -> begin
-    @nospecialize t38260_a
+    t38262_disc = ml_list_iter((t38260_a::Int) -> begin
         t38261_ar = ((l38204_tl))(t38260_a)
     return ((t38205_cell[]))(t38261_ar)
 end, getfield((t38196_a), :f19))
@@ -1054,8 +896,7 @@ end, getfield((t38196_a), :f19))
             t38268_lv = ml_array_get(getfield((t38196_a), :f24), l38267_i)
             l38269_guards = getfield((t38268_lv), 1)
             l38270_disjs = getfield((t38268_lv), 2)
-            t38275_bl = t592_g((t38271_a) -> begin
-    @nospecialize t38271_a
+            t38275_bl = t592_g((t38271_a::Int) -> begin
                 t38272_bl = ((l38201_holds))(t38271_a)
                 t38273_br = false
                 if t38272_bl
@@ -1066,8 +907,7 @@ end, getfield((t38196_a), :f19))
 end, l38269_guards)
             t38276_br = false
             if t38275_bl
-                t38281_ar = t620_g((t38277_a) -> begin
-    @nospecialize t38277_a
+                t38281_ar = t620_g((t38277_a::Int) -> begin
                     t38278_bl = ((l38201_holds))(t38277_a)
                     t38279_br = false
                     if t38278_bl
@@ -1124,35 +964,26 @@ const t38302_g = let
     l38310_pth_nf = ((t14044_g))(t38309_ar)
     (t38311_a) -> begin
     @nospecialize t38311_a
-        return (t38312_a) -> begin
+        return (t38312_a::PList) -> begin
     @nospecialize t38312_a
             l38313_s = getfield((t38311_a), :f1)
             l38314_tt = t37937_g(t38311_a, l38303_t)
             l38315_ff = t37937_g(t38311_a, l38304_f)
             t38316_cell = MLRef(nothing)
-            t38316_cell[] = (t38317_a) -> begin
-    @nospecialize t38317_a
-                return (t38318_a) -> begin
+            t38316_cell[] = (t38317_a::Int) -> begin
+                return (t38318_a::PList) -> begin
     @nospecialize t38318_a
                     t38319_ifr = nothing
                     if (t764_g(t38317_a, t38318_a))
                         t38319_ifr = t38318_a
                     else
                         t38320_scrut = ml_array_get(getfield((t38311_a), :f7), t38317_a)
-                        t38321_m = nothing
-                        t38322_md = false
-                        if !t38322_md
-                            if (((t38320_scrut) isa Application) && (((getfield((t38320_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38320_scrut), :fn)), :name)), "~"))))
-                                t38323_ar = ml_array_get(getfield((t38311_a), :f9), t38317_a)
-                                t38321_m = (((t38316_cell[]))(t38323_ar))(PCons(t38317_a, t38318_a))
-                                t38322_md = true
-                            end
-                        end
-                        if !t38322_md
+                        if (((t38320_scrut) isa Application) && (((getfield((t38320_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38320_scrut), :fn)), :name)), "~"))))
+                            t38323_ar = ml_array_get(getfield((t38311_a), :f9), t38317_a)
+                            t38321_m = (((t38316_cell[]))(t38323_ar))(PCons(t38317_a, t38318_a))
+                        elseif (true)
                             t38321_m = PCons(t38317_a, t38318_a)
-                            t38322_md = true
-                        end
-                        if !t38322_md
+                        else
                             throw(Match_failure("smt.ml", 471, 6))
                         end
                         t38319_ifr = t38321_m
@@ -1161,8 +992,7 @@ const t38302_g = let
 end
 end
             l38324_bargs = t450_g(t38316_cell[], getfield((t38311_a), :f18), NIL)
-            l38327_negs = t620_g((t38325_a) -> begin
-    @nospecialize t38325_a
+            l38327_negs = t620_g((t38325_a::Int) -> begin
                 t38326_ar = ml_array_get(getfield((t38311_a), :f7), t38325_a)
     return t2153_g(t38326_ar)
 end, l38324_bargs)
@@ -1180,14 +1010,13 @@ end, l38324_bargs)
                 t38330_ifr = -1
             end
             l38331_tnf = t38330_ifr
-            l38336_sides = (t38332_a) -> begin
-    @nospecialize t38332_a
+            l38336_sides = (t38332_a::Int) -> begin
                 t38333_tp = ml_array_get(getfield((t38311_a), :f9), t38332_a)
                 t38334_ar = ml_array_get(getfield((t38311_a), :f8), t38332_a)
                 t38335_tp = ml_array_get(getfield((t38311_a), :f9), t38334_ar)
     return (t38335_tp, t38333_tp)
 end
-            t38347_ar = (((t339_g))((t38337_a) -> begin
+            t38347_ar = (((t339_g))((t38337_a::Tuple{Int, Bool}) -> begin
     @nospecialize t38337_a
                 l38338_v = getfield((t38337_a), 1)
                 l38339_b = getfield((t38337_a), 2)
@@ -1217,8 +1046,7 @@ end))(t38312_a)
             l38349_atoms = ml_array_of_list(t38312_a)
             l38350_n = getfield((t38311_a), :f6)
             l38351_active = ml_array_make(l38350_n, false)
-            l38353_uf = ml_array_init_ml(l38350_n, (t38352_a) -> begin
-    @nospecialize t38352_a
+            l38353_uf = ml_array_init_ml(l38350_n, (t38352_a::Int) -> begin
     return t38352_a
 end)
             l38354_size = ml_array_make(l38350_n, 1)
@@ -1227,11 +1055,10 @@ end)
             l38357_parent = ml_array_make(l38350_n, -1)
             l38358_label = ml_array_make(l38350_n, -1)
             t38359_cell = MLRef(nothing)
-            t38359_cell[] = (t38360_a) -> begin
-    @nospecialize t38360_a
+            t38359_cell[] = (t38360_a::Int) -> begin
                 l38361_j = ml_array_get(l38353_uf, t38360_a)
                 t38362_ifr = nothing
-                if (ml_eq(l38361_j, t38360_a))
+                if ((l38361_j === t38360_a))
                     t38362_ifr = t38360_a
                 else
                     l38363_k = ((t38359_cell[]))(l38361_j)
@@ -1241,8 +1068,7 @@ end)
     return t38362_ifr
 end
             t38365_cell = MLRef(nothing)
-            t38365_cell[] = (t38366_a) -> begin
-    @nospecialize t38366_a
+            t38365_cell[] = (t38366_a::Int) -> begin
                 t38367_ar = ml_array_get(l38351_active, t38366_a)
                 t38368_ifr = nothing
                 if (ml_not(t38367_ar))
@@ -1266,123 +1092,100 @@ end
     return t38368_ifr
 end
             t38381_cell = MLRef(nothing)
-            t38381_cell[] = (t38382_a) -> begin
-    @nospecialize t38382_a
-                return (t38383_a) -> begin
-    @nospecialize t38383_a
-                    return (t38384_a) -> begin
-    @nospecialize t38384_a
-                        l38385_i_ = ml_array_get(l38357_parent, t38382_a)
-                        l38386_l_ = ml_array_get(l38358_label, t38382_a)
-                        t38387_disc = ml_array_set!(l38357_parent, t38382_a, t38383_a)
-                        t38388_disc = ml_array_set!(l38358_label, t38382_a, t38384_a)
-                        t38389_ifr = nothing
-                        if (ml_ge(l38385_i_, 0))
-                            t38389_ifr = ((((t38381_cell[]))(l38385_i_))(t38382_a))(l38386_l_)
-                        end
+            t38381_cell[] = (t38382_a::Int, t38383_a::Int, t38384_a::Int) -> begin
+                l38385_i_ = ml_array_get(l38357_parent, t38382_a)
+                l38386_l_ = ml_array_get(l38358_label, t38382_a)
+                t38387_disc = ml_array_set!(l38357_parent, t38382_a, t38383_a)
+                t38388_disc = ml_array_set!(l38358_label, t38382_a, t38384_a)
+                t38389_ifr = nothing
+                if (ml_ge(l38385_i_, 0))
+                    t38389_ifr = t38381_cell[](l38385_i_, t38382_a, l38386_l_)
+                end
     return t38389_ifr
 end
-end
-end
             t38390_cell = MLRef(nothing)
-            t38390_cell[] = (t38391_a) -> begin
+            t38390_cell[] = (t38391_a::PList) -> begin
     @nospecialize t38391_a
                 t38392_scrut = t38391_a
-                t38393_m = nothing
-                t38394_md = false
-                if !t38394_md
-                    if ((t38392_scrut) isa PNil)
-                        t38393_m = nothing
-                        t38394_md = true
-                    end
-                end
-                if !t38394_md
-                    l38396_a = nothing
-                    l38397_b = nothing
-                    l38398_l = nothing
-                    l38395_rest = nothing
-                    if ((t38392_scrut) isa PCons)
-                        l38396_a = getfield((getfield((t38392_scrut), :head)), 1)
-                        l38397_b = getfield((getfield((t38392_scrut), :head)), 2)
-                        l38398_l = getfield((getfield((t38392_scrut), :head)), 3)
-                        l38395_rest = getfield((t38392_scrut), :tail)
-                        l38399_ra = ((t38359_cell[]))(l38396_a)
-                        l38400_rb = ((t38359_cell[]))(l38397_b)
-                        t38401_ifr = nothing
-                        if (ml_eq(l38399_ra, l38400_rb))
-                            t38401_ifr = ((t38390_cell[]))(l38395_rest)
+                if ((t38392_scrut) isa PNil)
+                    t38393_m = nothing
+                elseif ((t38392_scrut) isa PCons)
+                    l38396_a = getfield((getfield((t38392_scrut), :head)), 1)
+                    l38397_b = getfield((getfield((t38392_scrut), :head)), 2)
+                    l38398_l = getfield((getfield((t38392_scrut), :head)), 3)
+                    l38395_rest = getfield((t38392_scrut), :tail)
+                    l38399_ra = ((t38359_cell[]))(l38396_a)
+                    l38400_rb = ((t38359_cell[]))(l38397_b)
+                    t38401_ifr = nothing
+                    if ((l38399_ra === l38400_rb))
+                        t38401_ifr = ((t38390_cell[]))(l38395_rest)
+                    else
+                        t38402_ar = ml_array_get(l38354_size, l38400_rb)
+                        t38403_ar = ml_array_get(l38354_size, l38399_ra)
+                        t38404_ifr = nothing
+                        if (ml_le(t38403_ar, t38402_ar))
+                            t38404_ifr = (l38399_ra, l38400_rb)
                         else
-                            t38402_ar = ml_array_get(l38354_size, l38400_rb)
-                            t38403_ar = ml_array_get(l38354_size, l38399_ra)
-                            t38404_ifr = nothing
-                            if (ml_le(t38403_ar, t38402_ar))
-                                t38404_ifr = (l38399_ra, l38400_rb)
-                            else
-                                t38404_ifr = (l38400_rb, l38399_ra)
-                            end
-                            t38405_lv = t38404_ifr
-                            l38406_ra = getfield((t38405_lv), 1)
-                            l38407_rb = getfield((t38405_lv), 2)
-                            t38408_disc = ((((t38381_cell[]))(l38396_a))(l38397_b))(l38398_l)
-                            t38409_disc = ml_array_set!(l38353_uf, l38406_ra, l38407_rb)
-                            t38410_ar = ml_array_get(l38354_size, l38406_ra)
-                            t38411_ar = ml_array_get(l38354_size, l38407_rb)
-                            t38412_ar = ml_iadd(t38411_ar, t38410_ar)
-                            t38413_disc = ml_array_set!(l38354_size, l38407_rb, t38412_ar)
-                            t38414_ar = ml_array_get(l38355_uses, l38406_ra)
-                            l38430_more = t450_g((t38415_a) -> begin
-    @nospecialize t38415_a
-                                return (t38416_a) -> begin
+                            t38404_ifr = (l38400_rb, l38399_ra)
+                        end
+                        t38405_lv = t38404_ifr
+                        l38406_ra = getfield((t38405_lv), 1)
+                        l38407_rb = getfield((t38405_lv), 2)
+                        t38408_disc = t38381_cell[](l38396_a, l38397_b, l38398_l)
+                        t38409_disc = ml_array_set!(l38353_uf, l38406_ra, l38407_rb)
+                        t38410_ar = ml_array_get(l38354_size, l38406_ra)
+                        t38411_ar = ml_array_get(l38354_size, l38407_rb)
+                        t38412_ar = ml_iadd(t38411_ar, t38410_ar)
+                        t38413_disc = ml_array_set!(l38354_size, l38407_rb, t38412_ar)
+                        t38414_ar = ml_array_get(l38355_uses, l38406_ra)
+                        l38430_more = t450_g((t38415_a::Int) -> begin
+                            return (t38416_a::PList) -> begin
     @nospecialize t38416_a
-                                    t38417_ar = ml_array_get(getfield((t38311_a), :f9), t38415_a)
-                                    t38418_tp = ((t38359_cell[]))(t38417_ar)
-                                    t38419_ar = ml_array_get(getfield((t38311_a), :f8), t38415_a)
-                                    t38420_tp = ((t38359_cell[]))(t38419_ar)
-                                    l38421_key = (t38420_tp, t38418_tp)
-                                    t38422_tryr = nothing
-                                    try
-                                        l38424_q = ml_hashtbl_find(l38356_sigs, l38421_key)
-                                        t38425_ar = ((t38359_cell[]))(t38415_a)
-                                        t38426_ar = ((t38359_cell[]))(l38424_q)
-                                        t38427_ifr = nothing
-                                        if (ml_eq(t38426_ar, t38425_ar))
-                                            t38427_ifr = t38416_a
-                                        else
-                                            t38427_ifr = PCons((t38415_a, l38424_q, -1), t38416_a)
-                                        end
-                                        t38422_tryr = t38427_ifr
-                                    catch t38428_exn
-                                        if !(t38428_exn isa MLException); rethrow(); end
-                                        t38423_tryd = false
-                                        if !t38423_tryd
-                                            if ((t38428_exn) isa Not_found)
-                                                t38429_disc = ml_hashtbl_add(l38356_sigs, l38421_key, t38415_a)
-                                                t38422_tryr = t38416_a
-                                                t38423_tryd = true
-                                            end
-                                        end
-                                        if !t38423_tryd; rethrow(); end
+                                t38417_ar = ml_array_get(getfield((t38311_a), :f9), t38415_a)
+                                t38418_tp = ((t38359_cell[]))(t38417_ar)
+                                t38419_ar = ml_array_get(getfield((t38311_a), :f8), t38415_a)
+                                t38420_tp = ((t38359_cell[]))(t38419_ar)
+                                l38421_key = (t38420_tp, t38418_tp)
+                                t38422_tryr = nothing
+                                try
+                                    l38424_q = ml_hashtbl_find(l38356_sigs, l38421_key)
+                                    t38425_ar = ((t38359_cell[]))(t38415_a)
+                                    t38426_ar = ((t38359_cell[]))(l38424_q)
+                                    t38427_ifr = nothing
+                                    if ((t38426_ar === t38425_ar))
+                                        t38427_ifr = t38416_a
+                                    else
+                                        t38427_ifr = PCons((t38415_a, l38424_q, -1), t38416_a)
                                     end
+                                    t38422_tryr = t38427_ifr
+                                catch t38428_exn
+                                    if !(t38428_exn isa MLException); rethrow(); end
+                                    t38423_tryd = false
+                                    if !t38423_tryd
+                                        if ((t38428_exn) isa Not_found)
+                                            t38429_disc = ml_hashtbl_add(l38356_sigs, l38421_key, t38415_a)
+                                            t38422_tryr = t38416_a
+                                            t38423_tryd = true
+                                        end
+                                    end
+                                    if !t38423_tryd; rethrow(); end
+                                end
     return t38422_tryr
 end
 end, t38414_ar, l38395_rest)
-                            t38431_ar = ml_array_get(l38355_uses, l38407_rb)
-                            t38432_ar = ml_array_get(l38355_uses, l38406_ra)
-                            t38433_ar = ml_list_rev_append(t38432_ar, t38431_ar)
-                            t38434_disc = ml_array_set!(l38355_uses, l38407_rb, t38433_ar)
-                            t38401_ifr = ((t38390_cell[]))(l38430_more)
-                        end
-                        t38393_m = t38401_ifr
-                        t38394_md = true
+                        t38431_ar = ml_array_get(l38355_uses, l38407_rb)
+                        t38432_ar = ml_array_get(l38355_uses, l38406_ra)
+                        t38433_ar = ml_list_rev_append(t38432_ar, t38431_ar)
+                        t38434_disc = ml_array_set!(l38355_uses, l38407_rb, t38433_ar)
+                        t38401_ifr = ((t38390_cell[]))(l38430_more)
                     end
-                end
-                if !t38394_md
+                    t38393_m = t38401_ifr
+                else
                     throw(Match_failure("smt.ml", 506, 6))
                 end
     return t38393_m
 end
-            l38443_is_diseq = (t38435_a) -> begin
-    @nospecialize t38435_a
+            l38443_is_diseq = (t38435_a::Int) -> begin
                 t38436_ar = ml_array_get(l38349_atoms, t38435_a)
                 t38437_ar = ml_snd(t38436_ar)
                 t38438_bl = ml_not(t38437_ar)
@@ -1397,7 +1200,7 @@ end
 end
             t38444_disc = ((t38365_cell[]))(l38314_tt)
             t38445_disc = ((t38365_cell[]))(l38315_ff)
-            t38450_disc = ml_array_iter((t38446_a) -> begin
+            t38450_disc = ml_array_iter((t38446_a::Tuple{Int, Int}) -> begin
     @nospecialize t38446_a
                 l38447_a = getfield((t38446_a), 1)
                 l38448_b = getfield((t38446_a), 2)
@@ -1405,11 +1208,11 @@ end
     return ((t38365_cell[]))(l38448_b)
 end, l38348_ends)
             t38451_ifr = nothing
-            if (ml_eq(l38324_bargs, NIL))
+            if ((l38324_bargs === NIL))
                 t38451_ifr = MLArray(Any[])
             else
                 t38452_ar = ml_array_to_list(l38349_atoms)
-                t38468_ar = t669_g((t38453_a) -> begin
+                t38468_ar = t669_g((t38453_a::Tuple{Int, Bool}) -> begin
     @nospecialize t38453_a
                     l38454_v = getfield((t38453_a), 1)
                     l38455_b = getfield((t38453_a), 2)
@@ -1453,20 +1256,19 @@ end, t38452_ar)
                 t38451_ifr = ml_array_of_list(t38471_ar)
             end
             l38472_extras = t38451_ifr
-            t38477_disc = ml_array_iter((t38473_a) -> begin
+            t38477_disc = ml_array_iter((t38473_a::Tuple{Int, Int, Theorem}) -> begin
     @nospecialize t38473_a
                 l38474_a = getfield((t38473_a), 1)
                 l38475_b = getfield((t38473_a), 2)
                 t38476_disc = ((t38365_cell[]))(l38474_a)
     return ((t38365_cell[]))(l38475_b)
 end, l38472_extras)
-            t38486_disc = ml_array_iteri((t38478_a) -> begin
-    @nospecialize t38478_a
-                return (t38479_a) -> begin
+            t38486_disc = ml_array_iteri((t38478_a::Int) -> begin
+                return (t38479_a::Tuple{Int, Int}) -> begin
     @nospecialize t38479_a
                     l38480_a = getfield((t38479_a), 1)
                     l38481_b = getfield((t38479_a), 2)
-                    t38482_bl = ml_neq(l38480_a, l38481_b)
+                    t38482_bl = (l38480_a !== l38481_b)
                     t38483_br = false
                     if t38482_bl
                         t38484_ar = ((l38443_is_diseq))(t38478_a)
@@ -1479,9 +1281,8 @@ end, l38472_extras)
     return t38485_ifr
 end
 end, l38348_ends)
-            t38494_disc = ml_array_iteri((t38487_a) -> begin
-    @nospecialize t38487_a
-                return (t38488_a) -> begin
+            t38494_disc = ml_array_iteri((t38487_a::Int) -> begin
+                return (t38488_a::Tuple{Int, Int, Theorem}) -> begin
     @nospecialize t38488_a
                     l38489_a = getfield((t38488_a), 1)
                     l38490_b = getfield((t38488_a), 2)
@@ -1495,193 +1296,165 @@ end, l38472_extras)
             t38496_cell = MLRef(nothing)
             t38497_cell = MLRef(nothing)
             t38498_cell = MLRef(nothing)
-            t38496_cell[] = (t38499_a) -> begin
-    @nospecialize t38499_a
-                return (t38500_a) -> begin
-    @nospecialize t38500_a
-                    t38501_cell = MLRef(nothing)
-                    t38501_cell[] = (t38502_a) -> begin
-    @nospecialize t38502_a
-                        return (t38503_a) -> begin
-    @nospecialize t38503_a
-                            t38504_ifr = nothing
-                            if (ml_lt(t38502_a, 0))
-                                t38504_ifr = t38503_a
-                            else
-                                t38505_ar = ml_array_get(l38357_parent, t38502_a)
-                                t38504_ifr = (((t38501_cell[]))(t38505_ar))(PCons(t38502_a, t38503_a))
-                            end
+            t38496_cell[] = (t38499_a::Int, t38500_a::Int) -> begin
+                t38501_cell = MLRef(nothing)
+                t38501_cell[] = (t38502_a::Int, t38503_a::PList) -> begin
+                @nospecialize t38503_a
+                    t38504_ifr = nothing
+                    if (ml_lt(t38502_a, 0))
+                        t38504_ifr = t38503_a
+                    else
+                        t38505_ar = ml_array_get(l38357_parent, t38502_a)
+                        t38504_ifr = t38501_cell[](t38505_ar, PCons(t38502_a, t38503_a))
+                    end
     return t38504_ifr
 end
-end
-                    t38506_cell = MLRef(nothing)
-                    t38506_cell[] = (t38507_a) -> begin
-    @nospecialize t38507_a
-                        return (t38508_a) -> begin
-    @nospecialize t38508_a
-                            return (t38509_a) -> begin
-    @nospecialize t38509_a
-                                t38510_scrut = (t38507_a, t38508_a)
-                                t38511_m = nothing
-                                t38512_md = false
-                                if !t38512_md
-                                    l38514_h1 = nothing
-                                    l38513_t1 = nothing
-                                    l38516_h2 = nothing
-                                    l38515_t2 = nothing
-                                    if (((getfield((t38510_scrut), 1)) isa PCons) && ((getfield((t38510_scrut), 2)) isa PCons))
-                                        l38514_h1 = getfield((getfield((t38510_scrut), 1)), :head)
-                                        l38513_t1 = getfield((getfield((t38510_scrut), 1)), :tail)
-                                        l38516_h2 = getfield((getfield((t38510_scrut), 2)), :head)
-                                        l38515_t2 = getfield((getfield((t38510_scrut), 2)), :tail)
-                                        if (ml_eq(l38514_h1, l38516_h2))
-                                            t38511_m = ((((t38506_cell[]))(l38513_t1))(l38515_t2))(l38514_h1)
-                                            t38512_md = true
-                                        end
-                                    end
-                                end
-                                if !t38512_md
-                                    t38511_m = t38509_a
-                                    t38512_md = true
-                                end
-                                if !t38512_md
-                                    throw(Match_failure("smt.ml", 552, 8))
-                                end
+                t38506_cell = MLRef(nothing)
+                t38506_cell[] = (t38507_a::PList, t38508_a::PList, t38509_a) -> begin
+                @nospecialize t38507_a
+                @nospecialize t38508_a
+                @nospecialize t38509_a
+                    t38510_scrut = (t38507_a, t38508_a)
+                    t38511_m = nothing
+                    t38512_md = false
+                    if !t38512_md
+                        l38514_h1 = nothing
+                        l38513_t1 = nothing
+                        l38516_h2 = nothing
+                        l38515_t2 = nothing
+                        if (((getfield((t38510_scrut), 1)) isa PCons) && ((getfield((t38510_scrut), 2)) isa PCons))
+                            l38514_h1 = getfield((getfield((t38510_scrut), 1)), :head)
+                            l38513_t1 = getfield((getfield((t38510_scrut), 1)), :tail)
+                            l38516_h2 = getfield((getfield((t38510_scrut), 2)), :head)
+                            l38515_t2 = getfield((getfield((t38510_scrut), 2)), :tail)
+                            if (ml_eq(l38514_h1, l38516_h2))
+                                t38511_m = t38506_cell[](l38513_t1, l38515_t2, l38514_h1)
+                                t38512_md = true
+                            end
+                        end
+                    end
+                    if !t38512_md
+                        t38511_m = t38509_a
+                        t38512_md = true
+                    end
+                    if !t38512_md
+                        throw(Match_failure("smt.ml", 552, 8))
+                    end
     return t38511_m
 end
-end
-end
-                    t38517_ar = (((t38501_cell[]))(t38500_a))(NIL)
-                    t38518_ar = (((t38501_cell[]))(t38499_a))(NIL)
-                    l38519_c = ((((t38506_cell[]))(t38518_ar))(t38517_ar))(-1)
-                    t38520_ifr = nothing
-                    if (ml_lt(l38519_c, 0))
-                        t38520_ifr = ml_failwith("smt_cc: chain")
-                    else
-                        t38521_cell = MLRef(nothing)
-                        t38521_cell[] = (t38522_a) -> begin
-    @nospecialize t38522_a
-                            t38523_ifr = nothing
-                            if (ml_eq(t38522_a, l38519_c))
-                                t38523_ifr = NIL
-                            else
-                                t38524_ar = ml_array_get(l38357_parent, t38522_a)
-                                t38525_c = ((t38521_cell[]))(t38524_ar)
-                                t38526_c = ((t38498_cell[]))(t38522_a)
-                                t38523_ifr = PCons(t38526_c, t38525_c)
-                            end
+                t38517_ar = t38501_cell[](t38500_a, NIL)
+                t38518_ar = t38501_cell[](t38499_a, NIL)
+                l38519_c = t38506_cell[](t38518_ar, t38517_ar, -1)
+                t38520_ifr = nothing
+                if (ml_lt(l38519_c, 0))
+                    t38520_ifr = ml_failwith("smt_cc: chain")
+                else
+                    t38521_cell = MLRef(nothing)
+                    t38521_cell[] = (t38522_a::Int) -> begin
+                        t38523_ifr = nothing
+                        if ((t38522_a === l38519_c))
+                            t38523_ifr = NIL
+                        else
+                            t38524_ar = ml_array_get(l38357_parent, t38522_a)
+                            t38525_c = ((t38521_cell[]))(t38524_ar)
+                            t38526_c = ((t38498_cell[]))(t38522_a)
+                            t38523_ifr = PCons(t38526_c, t38525_c)
+                        end
     return t38523_ifr
 end
-                        t38527_ar = ((t38521_cell[]))(t38500_a)
-                        t38528_ar = (((t339_g))(t5870_g))(t38527_ar)
-                        t38529_ar = ((t374_g))(t38528_ar)
-                        t38530_ar = ((t38521_cell[]))(t38499_a)
-                        t38520_ifr = ml_append_list(t38530_ar, t38529_ar)
-                    end
+                    t38527_ar = ((t38521_cell[]))(t38500_a)
+                    t38528_ar = (((t339_g))(t5870_g))(t38527_ar)
+                    t38529_ar = ((t374_g))(t38528_ar)
+                    t38530_ar = ((t38521_cell[]))(t38499_a)
+                    t38520_ifr = ml_append_list(t38530_ar, t38529_ar)
+                end
     return t38520_ifr
 end
-end
-            t38497_cell[] = (t38531_a) -> begin
-    @nospecialize t38531_a
-                return (t38532_a) -> begin
-    @nospecialize t38532_a
-                    t38533_ifr = nothing
-                    if (ml_eq(t38531_a, t38532_a))
-                        t38534_ar = ml_array_get(getfield((t38311_a), :f7), t38531_a)
-                        t38533_ifr = REFL(t38534_ar)
-                    else
-                        t38535_ar = (((t38496_cell[]))(t38531_a))(t38532_a)
-                        t38533_ifr = t476_g(ml_curried(TRANS, 2), t38535_ar)
-                    end
+            t38497_cell[] = (t38531_a::Int, t38532_a::Int) -> begin
+                t38533_ifr = nothing
+                if ((t38531_a === t38532_a))
+                    t38534_ar = ml_array_get(getfield((t38311_a), :f7), t38531_a)
+                    t38533_ifr = REFL(t38534_ar)
+                else
+                    t38535_ar = t38496_cell[](t38531_a, t38532_a)
+                    t38533_ifr = t476_g(ml_curried(TRANS, 2), t38535_ar)
+                end
     return t38533_ifr
 end
-end
-            t38498_cell[] = (t38536_a) -> begin
-    @nospecialize t38536_a
+            t38498_cell[] = (t38536_a::Int) -> begin
                 t38537_scrut = ml_array_get(l38495_memo, t38536_a)
-                t38538_m = nothing
-                t38539_md = false
-                if !t38539_md
-                    l38540_th = nothing
-                    if ((t38537_scrut) isa Some)
-                        l38540_th = getfield((t38537_scrut), :value)
-                        t38538_m = l38540_th
-                        t38539_md = true
-                    end
-                end
-                if !t38539_md
-                    if ((t38537_scrut) === nothing)
-                        l38541_j = ml_array_get(l38357_parent, t38536_a)
-                        l38542_l = ml_array_get(l38358_label, t38536_a)
-                        t38543_ifr = nothing
-                        if (ml_lt(l38542_l, -1))
-                            t38544_ar = ml_isub(-2, l38542_l)
-                            t38545_lv = ml_array_get(l38472_extras, t38544_ar)
-                            l38546_a = getfield((t38545_lv), 1)
-                            l38547_th = getfield((t38545_lv), 3)
-                            t38548_ifr = nothing
-                            if (ml_eq(l38546_a, t38536_a))
-                                t38548_ifr = l38547_th
-                            else
-                                t38548_ifr = t5870_g(l38547_th)
-                            end
-                            t38543_ifr = t38548_ifr
+                if ((t38537_scrut) isa Some)
+                    l38540_th = getfield((t38537_scrut), :value)
+                    t38538_m = l38540_th
+                elseif ((t38537_scrut) === nothing)
+                    l38541_j = ml_array_get(l38357_parent, t38536_a)
+                    l38542_l = ml_array_get(l38358_label, t38536_a)
+                    t38543_ifr = nothing
+                    if (ml_lt(l38542_l, -1))
+                        t38544_ar = ml_isub(-2, l38542_l)
+                        t38545_lv = ml_array_get(l38472_extras, t38544_ar)
+                        l38546_a = getfield((t38545_lv), 1)
+                        l38547_th = getfield((t38545_lv), 3)
+                        t38548_ifr = nothing
+                        if ((l38546_a === t38536_a))
+                            t38548_ifr = l38547_th
                         else
-                            t38549_ifr = nothing
-                            if (ml_lt(l38542_l, 0))
-                                t38550_ar = ml_array_get(getfield((t38311_a), :f9), l38541_j)
-                                t38551_ar = ml_array_get(getfield((t38311_a), :f9), t38536_a)
-                                t38552_tp = (((t38497_cell[]))(t38551_ar))(t38550_ar)
-                                t38553_ar = ml_array_get(getfield((t38311_a), :f8), l38541_j)
-                                t38554_ar = ml_array_get(getfield((t38311_a), :f8), t38536_a)
-                                t38555_tp = (((t38497_cell[]))(t38554_ar))(t38553_ar)
-                                t38556_ar = (t38555_tp, t38552_tp)
-                                t38549_ifr = MK_COMB(t38556_ar)
-                            else
-                                t38557_lv = ml_array_get(l38349_atoms, l38542_l)
-                                l38558_v = getfield((t38557_lv), 1)
-                                l38559_b = getfield((t38557_lv), 2)
-                                l38560_tm = ml_array_get(getfield((l38313_s), :f2), l38558_v)
-                                t38561_ifr = nothing
-                                if (ml_not(l38559_b))
-                                    t38562_ar = ((t7168_g))(l38560_tm)
-                                    t38563_ar = ASSUME(t38562_ar)
-                                    t38561_ifr = ((t7204_g))(t38563_ar)
-                                else
-                                    t38564_ifr = nothing
-                                    if (is_eq(l38560_tm))
-                                        t38564_ifr = ASSUME(l38560_tm)
-                                    else
-                                        t38565_ar = ASSUME(l38560_tm)
-                                        t38564_ifr = ((t6490_g))(t38565_ar)
-                                    end
-                                    t38561_ifr = t38564_ifr
-                                end
-                                l38566_th = t38561_ifr
-                                t38567_ar = ml_array_get(l38348_ends, l38542_l)
-                                t38568_ar = ml_fst(t38567_ar)
-                                t38569_ifr = nothing
-                                if (ml_eq(t38568_ar, t38536_a))
-                                    t38569_ifr = l38566_th
-                                else
-                                    t38569_ifr = t5870_g(l38566_th)
-                                end
-                                t38549_ifr = t38569_ifr
-                            end
-                            t38543_ifr = t38549_ifr
+                            t38548_ifr = t5870_g(l38547_th)
                         end
-                        l38570_th = t38543_ifr
-                        t38571_disc = ml_array_set!(l38495_memo, t38536_a, Some(l38570_th))
-                        t38538_m = l38570_th
-                        t38539_md = true
+                        t38543_ifr = t38548_ifr
+                    else
+                        t38549_ifr = nothing
+                        if (ml_lt(l38542_l, 0))
+                            t38550_ar = ml_array_get(getfield((t38311_a), :f9), l38541_j)
+                            t38551_ar = ml_array_get(getfield((t38311_a), :f9), t38536_a)
+                            t38552_tp = t38497_cell[](t38551_ar, t38550_ar)
+                            t38553_ar = ml_array_get(getfield((t38311_a), :f8), l38541_j)
+                            t38554_ar = ml_array_get(getfield((t38311_a), :f8), t38536_a)
+                            t38555_tp = t38497_cell[](t38554_ar, t38553_ar)
+                            t38556_ar = (t38555_tp, t38552_tp)
+                            t38549_ifr = MK_COMB(t38556_ar)
+                        else
+                            t38557_lv = ml_array_get(l38349_atoms, l38542_l)
+                            l38558_v = getfield((t38557_lv), 1)
+                            l38559_b = getfield((t38557_lv), 2)
+                            l38560_tm = ml_array_get(getfield((l38313_s), :f2), l38558_v)
+                            t38561_ifr = nothing
+                            if (ml_not(l38559_b))
+                                t38562_ar = ((t7168_g))(l38560_tm)
+                                t38563_ar = ASSUME(t38562_ar)
+                                t38561_ifr = ((t7204_g))(t38563_ar)
+                            else
+                                t38564_ifr = nothing
+                                if (is_eq(l38560_tm))
+                                    t38564_ifr = ASSUME(l38560_tm)
+                                else
+                                    t38565_ar = ASSUME(l38560_tm)
+                                    t38564_ifr = ((t6490_g))(t38565_ar)
+                                end
+                                t38561_ifr = t38564_ifr
+                            end
+                            l38566_th = t38561_ifr
+                            t38567_ar = ml_array_get(l38348_ends, l38542_l)
+                            t38568_ar = ml_fst(t38567_ar)
+                            t38569_ifr = nothing
+                            if ((t38568_ar === t38536_a))
+                                t38569_ifr = l38566_th
+                            else
+                                t38569_ifr = t5870_g(l38566_th)
+                            end
+                            t38549_ifr = t38569_ifr
+                        end
+                        t38543_ifr = t38549_ifr
                     end
-                end
-                if !t38539_md
+                    l38570_th = t38543_ifr
+                    t38571_disc = ml_array_set!(l38495_memo, t38536_a, Some(l38570_th))
+                    t38538_m = l38570_th
+                else
                     throw(Match_failure("smt.ml", 562, 6))
                 end
     return t38538_m
 end
-            l38577_lookup = (t38572_a) -> begin
+            l38577_lookup = (t38572_a::Term) -> begin
     @nospecialize t38572_a
                 l38573_i = t38067_g(t38311_a, t38572_a)
                 t38574_bl = ml_lt(l38573_i, l38350_n)
@@ -1697,7 +1470,7 @@ end
                 end
     return t38576_ifr
 end
-            l38584_rep = (t38578_a) -> begin
+            l38584_rep = (t38578_a::Term) -> begin
     @nospecialize t38578_a
                 t38579_tryr = nothing
                 try
@@ -1717,9 +1490,9 @@ end
                 end
     return t38579_tryr
 end
-            l38595_prove_eq = (t38585_a) -> begin
+            l38595_prove_eq = (t38585_a::Term) -> begin
     @nospecialize t38585_a
-                return (t38586_a) -> begin
+                return (t38586_a::Term) -> begin
     @nospecialize t38586_a
                     t38587_tryr = nothing
                     try
@@ -1728,8 +1501,8 @@ end
                         t38591_ar = ((t38359_cell[]))(l38590_b)
                         t38592_ar = ((t38359_cell[]))(l38589_a)
                         t38593_ifr = nothing
-                        if (ml_eq(t38592_ar, t38591_ar))
-                            t38593_ifr = (((t38497_cell[]))(l38589_a))(l38590_b)
+                        if ((t38592_ar === t38591_ar))
+                            t38593_ifr = t38497_cell[](l38589_a, l38590_b)
                         else
                             t38593_ifr = ml_failwith("smt_cc: prove_eq")
                         end
@@ -1749,19 +1522,18 @@ end
 end
 end
             t38596_ar = t918_g(getfield((t38311_a), :f18))
-            l38607_open_bools = t669_g((t38597_a) -> begin
-    @nospecialize t38597_a
+            l38607_open_bools = t669_g((t38597_a::Int) -> begin
                 t38598_bl = ml_array_get(l38351_active, t38597_a)
                 t38599_br = false
                 if t38598_bl
                     t38600_ar = ((t38359_cell[]))(l38314_tt)
                     t38601_ar = ((t38359_cell[]))(t38597_a)
-                    t38602_bl = ml_neq(t38601_ar, t38600_ar)
+                    t38602_bl = (t38601_ar !== t38600_ar)
                     t38603_br = false
                     if t38602_bl
                         t38604_ar = ((t38359_cell[]))(l38315_ff)
                         t38605_ar = ((t38359_cell[]))(t38597_a)
-                        t38603_br = ml_neq(t38605_ar, t38604_ar)
+                        t38603_br = (t38605_ar !== t38604_ar)
                     end
                     t38599_br = t38603_br
                 end
@@ -1776,14 +1548,13 @@ end, t38596_ar)
             t38608_ar = ((t38359_cell[]))(l38315_ff)
             t38609_ar = ((t38359_cell[]))(l38314_tt)
             t38610_ifr = nothing
-            if (ml_eq(t38609_ar, t38608_ar))
-                t38611_ar = (((t38497_cell[]))(l38314_tt))(l38315_ff)
+            if ((t38609_ar === t38608_ar))
+                t38611_ar = t38497_cell[](l38314_tt, l38315_ff)
                 t38612_c = EQ_MP(t38611_ar, t6480_g)
                 t38610_ifr = PCons(t38612_c, NIL)
             else
                 t38613_cell = MLRef(nothing)
-                t38613_cell[] = (t38614_a) -> begin
-    @nospecialize t38614_a
+                t38613_cell[] = (t38614_a::Int) -> begin
                     t38615_ar = ml_array_length(l38348_ends)
                     t38616_ifr = nothing
                     if (ml_ge(t38614_a, t38615_ar))
@@ -1803,12 +1574,12 @@ end, t38596_ar)
                             t38627_ar = ((t38359_cell[]))(l38626_b)
                             t38628_ar = ((t38359_cell[]))(l38625_a)
                             t38629_ifr = nothing
-                            if (ml_neq(t38628_ar, t38627_ar))
+                            if ((t38628_ar !== t38627_ar))
                                 t38630_ar = ml_iadd(t38614_a, 1)
                                 t38629_ifr = ((t38613_cell[]))(t38630_ar)
                             else
                                 t38631_ifr = nothing
-                                if (ml_eq(l38625_a, l38626_b))
+                                if ((l38625_a === l38626_b))
                                     t38632_ar = ((t5817_g))(l38620_tm)
                                     t38633_ar = REFL(t38632_ar)
                                     t38634_ar = ((t7168_g))(l38620_tm)
@@ -1817,11 +1588,11 @@ end, t38596_ar)
                                     t38637_c = EQ_MP(t38636_ar, t38633_ar)
                                     t38631_ifr = PCons(t38637_c, NIL)
                                 else
-                                    l38638_ths = (((t38496_cell[]))(l38625_a))(l38626_b)
+                                    l38638_ths = t38496_cell[](l38625_a, l38626_b)
                                     l38639_th1 = t325_g(l38638_ths)
                                     t38640_ar = t332_g(l38638_ths)
                                     t38641_ifr = nothing
-                                    if (ml_eq(t38640_ar, NIL))
+                                    if ((t38640_ar === NIL))
                                         t38641_ifr = PCons(l38639_th1, NIL)
                                     else
                                         t38641_ifr = NIL
@@ -1829,9 +1600,8 @@ end, t38596_ar)
                                     t38642_tp = t38641_ifr
                                     t38643_ar = (l38639_th1, t38642_tp)
                                     t38644_ar = t332_g(l38638_ths)
-                                    t38652_ar = t463_g((t38645_a) -> begin
-    @nospecialize t38645_a
-                                        return (t38646_a) -> begin
+                                    t38652_ar = t463_g((t38645_a::Theorem) -> begin
+                                        return (t38646_a::Tuple{Theorem, PList}) -> begin
     @nospecialize t38646_a
                                             l38647_prev = getfield((t38646_a), 1)
                                             l38648_acc = getfield((t38646_a), 2)
@@ -1875,8 +1645,7 @@ end
                 return l38656_c
             end)
             l38666_classes = t38655_lazy
-            l38671_find_ = (t38667_a) -> begin
-    @nospecialize t38667_a
+            l38671_find_ = (t38667_a::Int) -> begin
                 t38668_bl = ml_lt(t38667_a, l38350_n)
                 t38669_br = false
                 if t38668_bl
@@ -1890,8 +1659,7 @@ end
                 end
     return t38670_ifr
 end
-            l38678_members = (t38672_a) -> begin
-    @nospecialize t38672_a
+            l38678_members = (t38672_a::Int) -> begin
                 t38673_bl = ml_lt(t38672_a, l38350_n)
                 t38674_br = false
                 if t38673_bl
@@ -1942,7 +1710,7 @@ const t38679_g = let
     l38706_p = t5809_g("p:bool")
     (t38707_a) -> begin
     @nospecialize t38707_a
-        return (t38708_a) -> begin
+        return (t38708_a::Term) -> begin
     @nospecialize t38708_a
             t38709_ifr = nothing
             if (((t2147_g))(t38708_a))
@@ -1986,7 +1754,7 @@ end
 # source smt.ml:665:0
 const t38734_g = let
     t38735_cell = MLRef(nothing)
-    t38735_cell[] = (t38736_a) -> begin
+    t38735_cell[] = (t38736_a::Term) -> begin
     @nospecialize t38736_a
         t38737_ar = ((t6052_g))(t38735_cell[])
         t38738_ar = t5964_g(t38737_ar)
@@ -1995,7 +1763,7 @@ const t38734_g = let
 end
     (t38740_a) -> begin
     @nospecialize t38740_a
-        return (t38741_a) -> begin
+        return (t38741_a::Term) -> begin
     @nospecialize t38741_a
             t38742_ifr = nothing
             if (t2153_g(t38741_a))
@@ -2016,52 +1784,31 @@ end
 end
 end
 # source smt.ml:689:0
-function t38751_g(t38752_a, t38753_a)
+function t38751_g(t38752_a::PList, t38753_a::Term)
     @nospecialize t38752_a
     @nospecialize t38753_a
     t38754_scrut = t38753_a
-    t38755_m = nothing
-    t38756_md = false
-    if !t38756_md
-        l38757_v = nothing
-        l38758_p = nothing
-        if (((t38754_scrut) isa Application) && ((((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "!"))) && ((getfield((t38754_scrut), :arg)) isa Abstraction)))
-            l38757_v = getfield((getfield((t38754_scrut), :arg)), :binder)
-            l38758_p = getfield((getfield((t38754_scrut), :arg)), :body)
-            t38755_m = t38751_g(PCons(l38757_v, t38752_a), l38758_p)
-            t38756_md = true
-        elseif (((t38754_scrut) isa Application) && ((((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "?"))) && ((getfield((t38754_scrut), :arg)) isa Abstraction)))
-            l38757_v = getfield((getfield((t38754_scrut), :arg)), :binder)
-            l38758_p = getfield((getfield((t38754_scrut), :arg)), :body)
-            t38755_m = t38751_g(PCons(l38757_v, t38752_a), l38758_p)
-            t38756_md = true
-        end
-    end
-    if !t38756_md
-        l38759_p = nothing
-        if (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "~"))))
-            l38759_p = getfield((t38754_scrut), :arg)
-            t38755_m = t38751_g(t38752_a, l38759_p)
-            t38756_md = true
-        end
-    end
-    if !t38756_md
-        l38760_p = nothing
-        if (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "/\\")))))
-            l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
-            t38755_m = t38751_g(t38752_a, l38760_p)
-            t38756_md = true
-        elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "\\/")))))
-            l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
-            t38755_m = t38751_g(t38752_a, l38760_p)
-            t38756_md = true
-        elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "==>")))))
-            l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
-            t38755_m = t38751_g(t38752_a, l38760_p)
-            t38756_md = true
-        end
-    end
-    if !t38756_md
+    if (((t38754_scrut) isa Application) && ((((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "!"))) && ((getfield((t38754_scrut), :arg)) isa Abstraction)))
+        l38757_v = getfield((getfield((t38754_scrut), :arg)), :binder)
+        l38758_p = getfield((getfield((t38754_scrut), :arg)), :body)
+        t38755_m = t38751_g(PCons(l38757_v, t38752_a), l38758_p)
+    elseif (((t38754_scrut) isa Application) && ((((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "?"))) && ((getfield((t38754_scrut), :arg)) isa Abstraction)))
+        l38757_v = getfield((getfield((t38754_scrut), :arg)), :binder)
+        l38758_p = getfield((getfield((t38754_scrut), :arg)), :body)
+        t38755_m = t38751_g(PCons(l38757_v, t38752_a), l38758_p)
+    elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38754_scrut), :fn)), :name)), "~"))))
+        l38759_p = getfield((t38754_scrut), :arg)
+        t38755_m = t38751_g(t38752_a, l38759_p)
+    elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "/\\")))))
+        l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
+        t38755_m = t38751_g(t38752_a, l38760_p)
+    elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "\\/")))))
+        l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
+        t38755_m = t38751_g(t38752_a, l38760_p)
+    elseif (((t38754_scrut) isa Application) && (((getfield((t38754_scrut), :fn)) isa Application) && (((getfield((getfield((t38754_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38754_scrut), :fn)), :fn)), :name)), "==>")))))
+        l38760_p = getfield((getfield((t38754_scrut), :fn)), :arg)
+        t38755_m = t38751_g(t38752_a, l38760_p)
+    elseif (true)
         t38761_ar = ((t1829_g))(t38753_a)
         t38762_scrut = ml_fst(t38761_ar)
         t38763_m = nothing
@@ -2095,19 +1842,14 @@ function t38751_g(t38752_a, t38753_a)
             throw(Match_failure("smt.ml", 694, 9))
         end
         t38755_m = t38763_m
-        t38756_md = true
-    end
-    if !t38756_md
+    else
         throw(Match_failure("smt.ml", 690, 2))
     end
     return t38755_m
 end
-function t38751_g(t38769_a)
+function t38751_g(t38769_a::PList)
     @nospecialize t38769_a
-    return (t38770_a) -> begin
-    @nospecialize t38770_a
-        return t38751_g(t38769_a, t38770_a)
-end
+    return Port._Bound2(t38751_g, t38769_a)
 end
 # source smt.ml:699:0
 const t38771_g = let
@@ -2129,20 +1871,19 @@ const t38771_g = let
     l38787_pth_neg = ((t14044_g))(t38786_ar)
     (t38788_a) -> begin
     @nospecialize t38788_a
-        return (t38789_a) -> begin
+        return (t38789_a::PList) -> begin
     @nospecialize t38789_a
-            return (t38790_a) -> begin
-    @nospecialize t38790_a
+            return (t38790_a::Theorem) -> begin
                 l38791_rules = ml_ref(NIL)
                 l38792_sks = ml_ref(NIL)
-                l38832_skolem = (t38793_a) -> begin
+                l38832_skolem = (t38793_a::PList) -> begin
     @nospecialize t38793_a
-                    return (t38794_a) -> begin
+                    return (t38794_a::Term) -> begin
     @nospecialize t38794_a
                         t38795_lv = ((t2148_g))(t38794_a)
                         l38796_y = getfield((t38795_lv), 1)
                         l38797_q = getfield((t38795_lv), 2)
-                        l38799_xs = t640_g((t38798_a) -> begin
+                        l38799_xs = t640_g((t38798_a::Term) -> begin
     @nospecialize t38798_a
     return vfree_in(t38798_a, t38794_a)
 end, t38793_a)
@@ -2182,182 +1923,177 @@ end, t38793_a)
 end
 end
                 t38833_cell = MLRef(nothing)
-                t38833_cell[] = (t38834_a) -> begin
-    @nospecialize t38834_a
-                    return (t38835_a) -> begin
-    @nospecialize t38835_a
-                        return (t38836_a) -> begin
-    @nospecialize t38836_a
-                            t38837_scrut = t38836_a
-                            t38838_m = nothing
-                            t38839_md = false
-                            if !t38839_md
-                                l38840_p = nothing
-                                if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "~"))))
-                                    l38840_p = getfield((t38837_scrut), :arg)
-                                    t38841_ar = ml_ineg(t38834_a)
-                                    t38838_m = ((((t38833_cell[]))(t38841_ar))(t38835_a))(l38840_p)
-                                    t38839_md = true
-                                end
+                t38833_cell[] = (t38834_a::Int, t38835_a::PList, t38836_a::Term) -> begin
+                @nospecialize t38835_a
+                @nospecialize t38836_a
+                    t38837_scrut = t38836_a
+                    t38838_m = nothing
+                    t38839_md = false
+                    if !t38839_md
+                        l38840_p = nothing
+                        if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "~"))))
+                            l38840_p = getfield((t38837_scrut), :arg)
+                            t38841_ar = ml_ineg(t38834_a)
+                            t38838_m = t38833_cell[](t38841_ar, t38835_a, l38840_p)
+                            t38839_md = true
+                        end
+                    end
+                    if !t38839_md
+                        l38842_p = nothing
+                        l38843_q = nothing
+                        if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "/\\")))))
+                            l38842_p = getfield((getfield((t38837_scrut), :fn)), :arg)
+                            l38843_q = getfield((t38837_scrut), :arg)
+                            t38844_disc = t38833_cell[](t38834_a, t38835_a, l38842_p)
+                            t38838_m = t38833_cell[](t38834_a, t38835_a, l38843_q)
+                            t38839_md = true
+                        elseif (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "\\/")))))
+                            l38842_p = getfield((getfield((t38837_scrut), :fn)), :arg)
+                            l38843_q = getfield((t38837_scrut), :arg)
+                            t38845_disc = t38833_cell[](t38834_a, t38835_a, l38842_p)
+                            t38838_m = t38833_cell[](t38834_a, t38835_a, l38843_q)
+                            t38839_md = true
+                        end
+                    end
+                    if !t38839_md
+                        l38846_p = nothing
+                        l38847_q = nothing
+                        if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "==>")))))
+                            l38846_p = getfield((getfield((t38837_scrut), :fn)), :arg)
+                            l38847_q = getfield((t38837_scrut), :arg)
+                            t38848_ar = ml_ineg(t38834_a)
+                            t38849_disc = t38833_cell[](t38848_ar, t38835_a, l38846_p)
+                            t38838_m = t38833_cell[](t38834_a, t38835_a, l38847_q)
+                            t38839_md = true
+                        end
+                    end
+                    if !t38839_md
+                        l38850_p = nothing
+                        l38851_q = nothing
+                        if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "=")))))
+                            l38850_p = getfield((getfield((t38837_scrut), :fn)), :arg)
+                            l38851_q = getfield((t38837_scrut), :arg)
+                            t38852_ar = type_of(l38850_p)
+                            if (ml_eq(t38852_ar, bool_ty))
+                                t38853_disc = t38833_cell[](0, t38835_a, l38850_p)
+                                t38838_m = t38833_cell[](0, t38835_a, l38851_q)
+                                t38839_md = true
                             end
-                            if !t38839_md
-                                l38842_p = nothing
-                                l38843_q = nothing
-                                if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "/\\")))))
-                                    l38842_p = getfield((getfield((t38837_scrut), :fn)), :arg)
-                                    l38843_q = getfield((t38837_scrut), :arg)
-                                    t38844_disc = ((((t38833_cell[]))(t38834_a))(t38835_a))(l38842_p)
-                                    t38838_m = ((((t38833_cell[]))(t38834_a))(t38835_a))(l38843_q)
-                                    t38839_md = true
-                                elseif (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "\\/")))))
-                                    l38842_p = getfield((getfield((t38837_scrut), :fn)), :arg)
-                                    l38843_q = getfield((t38837_scrut), :arg)
-                                    t38845_disc = ((((t38833_cell[]))(t38834_a))(t38835_a))(l38842_p)
-                                    t38838_m = ((((t38833_cell[]))(t38834_a))(t38835_a))(l38843_q)
-                                    t38839_md = true
-                                end
+                        end
+                    end
+                    if !t38839_md
+                        l38854_c = nothing
+                        l38855_x = nothing
+                        l38856_p = nothing
+                        if (((t38837_scrut) isa Application) && ((((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "!"))) && ((getfield((t38837_scrut), :arg)) isa Abstraction)))
+                            l38854_c = getfield((getfield((t38837_scrut), :fn)), :name)
+                            l38855_x = getfield((getfield((t38837_scrut), :arg)), :binder)
+                            l38856_p = getfield((getfield((t38837_scrut), :arg)), :body)
+                            t38857_ifr = nothing
+                            if (ml_eq(l38854_c, "!"))
+                                t38857_ifr = 1
+                            else
+                                t38857_ifr = -1
                             end
-                            if !t38839_md
-                                l38846_p = nothing
-                                l38847_q = nothing
-                                if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "==>")))))
-                                    l38846_p = getfield((getfield((t38837_scrut), :fn)), :arg)
-                                    l38847_q = getfield((t38837_scrut), :arg)
-                                    t38848_ar = ml_ineg(t38834_a)
-                                    t38849_disc = ((((t38833_cell[]))(t38848_ar))(t38835_a))(l38846_p)
-                                    t38838_m = ((((t38833_cell[]))(t38834_a))(t38835_a))(l38847_q)
-                                    t38839_md = true
-                                end
+                            l38858_d = t38857_ifr
+                            t38859_ar = ml_ineg(l38858_d)
+                            t38860_ifr = nothing
+                            if ((t38834_a !== t38859_ar))
+                                t38861_ar = t783_g(PCons(l38855_x, NIL), t38835_a)
+                                t38860_ifr = t38833_cell[](l38858_d, t38861_ar, l38856_p)
                             end
-                            if !t38839_md
-                                l38850_p = nothing
-                                l38851_q = nothing
-                                if (((t38837_scrut) isa Application) && (((getfield((t38837_scrut), :fn)) isa Application) && (((getfield((getfield((t38837_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t38837_scrut), :fn)), :fn)), :name)), "=")))))
-                                    l38850_p = getfield((getfield((t38837_scrut), :fn)), :arg)
-                                    l38851_q = getfield((t38837_scrut), :arg)
-                                    t38852_ar = type_of(l38850_p)
-                                    if (ml_eq(t38852_ar, bool_ty))
-                                        t38853_disc = ((((t38833_cell[]))(0))(t38835_a))(l38850_p)
-                                        t38838_m = ((((t38833_cell[]))(0))(t38835_a))(l38851_q)
-                                        t38839_md = true
-                                    end
+                            t38862_disc = t38860_ifr
+                            t38863_ifr = nothing
+                            if ((t38834_a !== l38858_d))
+                                t38864_ifr = nothing
+                                if (ml_eq(l38854_c, "?"))
+                                    t38864_ifr = (((l38832_skolem))(t38835_a))(t38836_a)
+                                else
+                                    t38865_ar = t11246_g(t282_g, PCons(l38787_pth_neg, NIL))
+                                    t38866_ar = ((l38832_skolem))(t38835_a)
+                                    t38867_ar = ((t5977_g))(t38866_ar)
+                                    t38868_ar = t11246_g(t282_g, PCons(l38785_pth_all, NIL))
+                                    t38869_ar = (((t5919_g))(t38868_ar))(t38867_ar)
+                                    t38864_ifr = t5919_g(t38869_ar, t38865_ar, t38836_a)
                                 end
-                            end
-                            if !t38839_md
-                                l38854_c = nothing
-                                l38855_x = nothing
-                                l38856_p = nothing
-                                if (((t38837_scrut) isa Application) && ((((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "!"))) && ((getfield((t38837_scrut), :arg)) isa Abstraction)))
-                                    l38854_c = getfield((getfield((t38837_scrut), :fn)), :name)
-                                    l38855_x = getfield((getfield((t38837_scrut), :arg)), :binder)
-                                    l38856_p = getfield((getfield((t38837_scrut), :arg)), :body)
-                                    t38857_ifr = nothing
-                                    if (ml_eq(l38854_c, "!"))
-                                        t38857_ifr = 1
-                                    else
-                                        t38857_ifr = -1
-                                    end
-                                    l38858_d = t38857_ifr
-                                    t38859_ar = ml_ineg(l38858_d)
-                                    t38860_ifr = nothing
-                                    if (ml_neq(t38834_a, t38859_ar))
-                                        t38861_ar = t783_g(PCons(l38855_x, NIL), t38835_a)
-                                        t38860_ifr = ((((t38833_cell[]))(l38858_d))(t38861_ar))(l38856_p)
-                                    end
-                                    t38862_disc = t38860_ifr
-                                    t38863_ifr = nothing
-                                    if (ml_neq(t38834_a, l38858_d))
-                                        t38864_ifr = nothing
-                                        if (ml_eq(l38854_c, "?"))
-                                            t38864_ifr = (((l38832_skolem))(t38835_a))(t38836_a)
-                                        else
-                                            t38865_ar = t11246_g(t282_g, PCons(l38787_pth_neg, NIL))
-                                            t38866_ar = ((l38832_skolem))(t38835_a)
-                                            t38867_ar = ((t5977_g))(t38866_ar)
-                                            t38868_ar = t11246_g(t282_g, PCons(l38785_pth_all, NIL))
-                                            t38869_ar = (((t5919_g))(t38868_ar))(t38867_ar)
-                                            t38864_ifr = t5919_g(t38869_ar, t38865_ar, t38836_a)
-                                        end
-                                        l38870_eq = t38864_ifr
-                                        l38872_xs = t640_g((t38871_a) -> begin
+                                l38870_eq = t38864_ifr
+                                l38872_xs = t640_g((t38871_a::Term) -> begin
     @nospecialize t38871_a
     return vfree_in(t38871_a, t38836_a)
 end, t38835_a)
-                                        t38873_c = ml_deref(l38791_rules)
-                                        t38874_tp = t38751_g(l38872_xs, t38836_a)
-                                        t38875_c = (t38874_tp, (l38872_xs, l38870_eq))
-                                        t38876_ar = PCons(t38875_c, t38873_c)
-                                        t38877_disc = ml_assign!(l38791_rules, t38876_ar)
-                                        t38878_ar = concl(l38870_eq)
-                                        t38879_ar = rand(t38878_ar)
-                                        t38880_ar = ml_ineg(l38858_d)
-                                        t38863_ifr = ((((t38833_cell[]))(t38880_ar))(t38835_a))(t38879_ar)
-                                    end
-                                    t38838_m = t38863_ifr
-                                    t38839_md = true
-                                elseif (((t38837_scrut) isa Application) && ((((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "?"))) && ((getfield((t38837_scrut), :arg)) isa Abstraction)))
-                                    l38854_c = getfield((getfield((t38837_scrut), :fn)), :name)
-                                    l38855_x = getfield((getfield((t38837_scrut), :arg)), :binder)
-                                    l38856_p = getfield((getfield((t38837_scrut), :arg)), :body)
-                                    t38881_ifr = nothing
-                                    if (ml_eq(l38854_c, "!"))
-                                        t38881_ifr = 1
-                                    else
-                                        t38881_ifr = -1
-                                    end
-                                    l38858_d = t38881_ifr
-                                    t38882_ar = ml_ineg(l38858_d)
-                                    t38883_ifr = nothing
-                                    if (ml_neq(t38834_a, t38882_ar))
-                                        t38884_ar = t783_g(PCons(l38855_x, NIL), t38835_a)
-                                        t38883_ifr = ((((t38833_cell[]))(l38858_d))(t38884_ar))(l38856_p)
-                                    end
-                                    t38885_disc = t38883_ifr
-                                    t38886_ifr = nothing
-                                    if (ml_neq(t38834_a, l38858_d))
-                                        t38887_ifr = nothing
-                                        if (ml_eq(l38854_c, "?"))
-                                            t38887_ifr = (((l38832_skolem))(t38835_a))(t38836_a)
-                                        else
-                                            t38888_ar = t11246_g(t282_g, PCons(l38787_pth_neg, NIL))
-                                            t38889_ar = ((l38832_skolem))(t38835_a)
-                                            t38890_ar = ((t5977_g))(t38889_ar)
-                                            t38891_ar = t11246_g(t282_g, PCons(l38785_pth_all, NIL))
-                                            t38892_ar = (((t5919_g))(t38891_ar))(t38890_ar)
-                                            t38887_ifr = t5919_g(t38892_ar, t38888_ar, t38836_a)
-                                        end
-                                        l38870_eq = t38887_ifr
-                                        l38872_xs = t640_g((t38893_a) -> begin
+                                t38873_c = ml_deref(l38791_rules)
+                                t38874_tp = t38751_g(l38872_xs, t38836_a)
+                                t38875_c = (t38874_tp, (l38872_xs, l38870_eq))
+                                t38876_ar = PCons(t38875_c, t38873_c)
+                                t38877_disc = ml_assign!(l38791_rules, t38876_ar)
+                                t38878_ar = concl(l38870_eq)
+                                t38879_ar = rand(t38878_ar)
+                                t38880_ar = ml_ineg(l38858_d)
+                                t38863_ifr = t38833_cell[](t38880_ar, t38835_a, t38879_ar)
+                            end
+                            t38838_m = t38863_ifr
+                            t38839_md = true
+                        elseif (((t38837_scrut) isa Application) && ((((getfield((t38837_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t38837_scrut), :fn)), :name)), "?"))) && ((getfield((t38837_scrut), :arg)) isa Abstraction)))
+                            l38854_c = getfield((getfield((t38837_scrut), :fn)), :name)
+                            l38855_x = getfield((getfield((t38837_scrut), :arg)), :binder)
+                            l38856_p = getfield((getfield((t38837_scrut), :arg)), :body)
+                            t38881_ifr = nothing
+                            if (ml_eq(l38854_c, "!"))
+                                t38881_ifr = 1
+                            else
+                                t38881_ifr = -1
+                            end
+                            l38858_d = t38881_ifr
+                            t38882_ar = ml_ineg(l38858_d)
+                            t38883_ifr = nothing
+                            if ((t38834_a !== t38882_ar))
+                                t38884_ar = t783_g(PCons(l38855_x, NIL), t38835_a)
+                                t38883_ifr = t38833_cell[](l38858_d, t38884_ar, l38856_p)
+                            end
+                            t38885_disc = t38883_ifr
+                            t38886_ifr = nothing
+                            if ((t38834_a !== l38858_d))
+                                t38887_ifr = nothing
+                                if (ml_eq(l38854_c, "?"))
+                                    t38887_ifr = (((l38832_skolem))(t38835_a))(t38836_a)
+                                else
+                                    t38888_ar = t11246_g(t282_g, PCons(l38787_pth_neg, NIL))
+                                    t38889_ar = ((l38832_skolem))(t38835_a)
+                                    t38890_ar = ((t5977_g))(t38889_ar)
+                                    t38891_ar = t11246_g(t282_g, PCons(l38785_pth_all, NIL))
+                                    t38892_ar = (((t5919_g))(t38891_ar))(t38890_ar)
+                                    t38887_ifr = t5919_g(t38892_ar, t38888_ar, t38836_a)
+                                end
+                                l38870_eq = t38887_ifr
+                                l38872_xs = t640_g((t38893_a::Term) -> begin
     @nospecialize t38893_a
     return vfree_in(t38893_a, t38836_a)
 end, t38835_a)
-                                        t38894_c = ml_deref(l38791_rules)
-                                        t38895_tp = t38751_g(l38872_xs, t38836_a)
-                                        t38896_c = (t38895_tp, (l38872_xs, l38870_eq))
-                                        t38897_ar = PCons(t38896_c, t38894_c)
-                                        t38898_disc = ml_assign!(l38791_rules, t38897_ar)
-                                        t38899_ar = concl(l38870_eq)
-                                        t38900_ar = rand(t38899_ar)
-                                        t38901_ar = ml_ineg(l38858_d)
-                                        t38886_ifr = ((((t38833_cell[]))(t38901_ar))(t38835_a))(t38900_ar)
-                                    end
-                                    t38838_m = t38886_ifr
-                                    t38839_md = true
-                                end
+                                t38894_c = ml_deref(l38791_rules)
+                                t38895_tp = t38751_g(l38872_xs, t38836_a)
+                                t38896_c = (t38895_tp, (l38872_xs, l38870_eq))
+                                t38897_ar = PCons(t38896_c, t38894_c)
+                                t38898_disc = ml_assign!(l38791_rules, t38897_ar)
+                                t38899_ar = concl(l38870_eq)
+                                t38900_ar = rand(t38899_ar)
+                                t38901_ar = ml_ineg(l38858_d)
+                                t38886_ifr = t38833_cell[](t38901_ar, t38835_a, t38900_ar)
                             end
-                            if !t38839_md
-                                t38838_m = nothing
-                                t38839_md = true
-                            end
-                            if !t38839_md
-                                throw(Match_failure("smt.ml", 725, 6))
-                            end
+                            t38838_m = t38886_ifr
+                            t38839_md = true
+                        end
+                    end
+                    if !t38839_md
+                        t38838_m = nothing
+                        t38839_md = true
+                    end
+                    if !t38839_md
+                        throw(Match_failure("smt.ml", 725, 6))
+                    end
     return t38838_m
 end
-end
-end
                 t38902_ar = concl(t38790_a)
-                t38903_disc = ((((t38833_cell[]))(1))(t38789_a))(t38902_ar)
+                t38903_disc = t38833_cell[](1, t38789_a, t38902_ar)
                 t38904_tp = ml_deref(l38792_sks)
                 t38905_tp = ml_deref(l38791_rules)
     return (t38905_tp, t38904_tp)
@@ -2368,100 +2104,73 @@ end
 # source smt.ml:758:0
 const t38906_g = let
     l38907_logical = PCons("/\\", PCons("\\/", PCons("==>", PCons("~", PCons("!", PCons("?", PCons("?!", NIL)))))))
-    (t38908_a) -> begin
+    (t38908_a::PList) -> begin
     @nospecialize t38908_a
-        return (t38909_a) -> begin
+        return (t38909_a::Term) -> begin
     @nospecialize t38909_a
             t38910_cell = MLRef(nothing)
-            t38910_cell[] = (t38911_a) -> begin
+            t38910_cell[] = (t38911_a::PList) -> begin
     @nospecialize t38911_a
-                return (t38912_a) -> begin
+                return (t38912_a::Term) -> begin
     @nospecialize t38912_a
-                    return (t38913_a) -> begin
+                    return (t38913_a::PList) -> begin
     @nospecialize t38913_a
                         t38914_scrut = t38912_a
-                        t38915_m = nothing
-                        t38916_md = false
-                        if !t38916_md
-                            l38917_v = nothing
-                            l38918_b = nothing
-                            if ((t38914_scrut) isa Abstraction)
-                                l38917_v = getfield((t38914_scrut), :binder)
-                                l38918_b = getfield((t38914_scrut), :body)
-                                t38915_m = ((((t38910_cell[]))(PCons(l38917_v, t38911_a)))(l38918_b))(t38913_a)
-                                t38916_md = true
+                        if ((t38914_scrut) isa Abstraction)
+                            l38917_v = getfield((t38914_scrut), :binder)
+                            l38918_b = getfield((t38914_scrut), :body)
+                            t38915_m = ((((t38910_cell[]))(PCons(l38917_v, t38911_a)))(l38918_b))(t38913_a)
+                        elseif ((t38914_scrut) isa Application)
+                            t38919_lv = ((t1829_g))(t38912_a)
+                            l38920_h = getfield((t38919_lv), 1)
+                            l38921_args = getfield((t38919_lv), 2)
+                            t38922_ar = ((t38910_cell[]))(t38911_a)
+                            l38923_acc_ = t450_g(t38922_ar, PCons(l38920_h, l38921_args), t38913_a)
+                            t38924_scrut = l38920_h
+                            if ((t38924_scrut) isa Constant)
+                                l38927_c = getfield((t38924_scrut), :name)
+                                t38928_ar = t764_g(l38927_c, l38907_logical)
+                                t38925_m = ml_not(t38928_ar)
+                            elseif ((t38924_scrut) isa Variable)
+                                t38929_ar = t764_g(l38920_h, t38911_a)
+                                t38925_m = ml_not(t38929_ar)
+                            elseif (true)
+                                t38925_m = false
+                            else
+                                throw(Match_failure("smt.ml", 767, 13))
                             end
-                        end
-                        if !t38916_md
-                            if ((t38914_scrut) isa Application)
-                                t38919_lv = ((t1829_g))(t38912_a)
-                                l38920_h = getfield((t38919_lv), 1)
-                                l38921_args = getfield((t38919_lv), 2)
-                                t38922_ar = ((t38910_cell[]))(t38911_a)
-                                l38923_acc_ = t450_g(t38922_ar, PCons(l38920_h, l38921_args), t38913_a)
-                                t38924_scrut = l38920_h
-                                t38925_m = nothing
-                                t38926_md = false
-                                if !t38926_md
-                                    l38927_c = nothing
-                                    if ((t38924_scrut) isa Constant)
-                                        l38927_c = getfield((t38924_scrut), :name)
-                                        t38928_ar = t764_g(l38927_c, l38907_logical)
-                                        t38925_m = ml_not(t38928_ar)
-                                        t38926_md = true
-                                    end
-                                end
-                                if !t38926_md
-                                    if ((t38924_scrut) isa Variable)
-                                        t38929_ar = t764_g(l38920_h, t38911_a)
-                                        t38925_m = ml_not(t38929_ar)
-                                        t38926_md = true
-                                    end
-                                end
-                                if !t38926_md
-                                    t38925_m = false
-                                    t38926_md = true
-                                end
-                                if !t38926_md
-                                    throw(Match_failure("smt.ml", 767, 13))
-                                end
-                                t38930_bl = t38925_m
-                                t38931_br = false
-                                if t38930_bl
-                                    t38932_bl = ml_eq(t38908_a, NIL)
-                                    t38933_br = true
-                                    if !(t38932_bl)
-                                        t38933_br = t620_g((t38934_a) -> begin
+                            t38930_bl = t38925_m
+                            t38931_br = false
+                            if t38930_bl
+                                t38932_bl = (t38908_a === NIL)
+                                t38933_br = true
+                                if !(t38932_bl)
+                                    t38933_br = t620_g((t38934_a::Term) -> begin
     @nospecialize t38934_a
     return vfree_in(t38934_a, t38912_a)
 end, t38908_a)
-                                    end
-                                    t38935_bl = t38933_br
-                                    t38936_br = false
-                                    if t38935_bl
-                                        t38938_ar = t620_g((t38937_a) -> begin
+                                end
+                                t38935_bl = t38933_br
+                                t38936_br = false
+                                if t38935_bl
+                                    t38938_ar = t620_g((t38937_a::Term) -> begin
     @nospecialize t38937_a
     return vfree_in(t38937_a, t38912_a)
 end, t38911_a)
-                                        t38936_br = ml_not(t38938_ar)
-                                    end
-                                    t38931_br = t38936_br
+                                    t38936_br = ml_not(t38938_ar)
                                 end
-                                t38939_ifr = nothing
-                                if (t38931_br)
-                                    t38939_ifr = t777_g(t38912_a, l38923_acc_)
-                                else
-                                    t38939_ifr = l38923_acc_
-                                end
-                                t38915_m = t38939_ifr
-                                t38916_md = true
+                                t38931_br = t38936_br
                             end
-                        end
-                        if !t38916_md
+                            t38939_ifr = nothing
+                            if (t38931_br)
+                                t38939_ifr = t777_g(t38912_a, l38923_acc_)
+                            else
+                                t38939_ifr = l38923_acc_
+                            end
+                            t38915_m = t38939_ifr
+                        elseif (true)
                             t38915_m = t38913_a
-                            t38916_md = true
-                        end
-                        if !t38916_md
+                        else
                             throw(Match_failure("smt.ml", 762, 6))
                         end
     return t38915_m
@@ -2473,68 +2182,48 @@ end
 end
 end
 # source smt.ml:783:0
-function t38940_g(t38941_a, t38942_a)
+function t38940_g(t38941_a::Term, t38942_a::Term)
     @nospecialize t38941_a
     @nospecialize t38942_a
     t38943_scrut = t38942_a
-    t38944_m = nothing
-    t38945_md = false
-    if !t38945_md
-        l38946_f = nothing
-        l38947_x = nothing
-        if ((t38943_scrut) isa Application)
-            l38946_f = getfield((t38943_scrut), :fn)
-            l38947_x = getfield((t38943_scrut), :arg)
-            t38948_bl = ml_neq(l38947_x, t38941_a)
-            t38949_br = false
-            if t38948_bl
-                t38950_bl = t38940_g(t38941_a, l38947_x)
-                t38951_br = false
-                if t38950_bl
-                    t38952_bl = ml_eq(l38946_f, t38941_a)
-                    t38953_br = true
-                    if !(t38952_bl)
-                        t38953_br = t38940_g(t38941_a, l38946_f)
-                    end
-                    t38951_br = t38953_br
+    if ((t38943_scrut) isa Application)
+        l38946_f = getfield((t38943_scrut), :fn)
+        l38947_x = getfield((t38943_scrut), :arg)
+        t38948_bl = ml_neq(l38947_x, t38941_a)
+        t38949_br = false
+        if t38948_bl
+            t38950_bl = t38940_g(t38941_a, l38947_x)
+            t38951_br = false
+            if t38950_bl
+                t38952_bl = ml_eq(l38946_f, t38941_a)
+                t38953_br = true
+                if !(t38952_bl)
+                    t38953_br = t38940_g(t38941_a, l38946_f)
                 end
-                t38949_br = t38951_br
+                t38951_br = t38953_br
             end
-            t38944_m = t38949_br
-            t38945_md = true
+            t38949_br = t38951_br
         end
-    end
-    if !t38945_md
-        l38954_b = nothing
-        if ((t38943_scrut) isa Abstraction)
-            l38954_b = getfield((t38943_scrut), :body)
-            t38944_m = t38940_g(t38941_a, l38954_b)
-            t38945_md = true
-        end
-    end
-    if !t38945_md
+        t38944_m = t38949_br
+    elseif ((t38943_scrut) isa Abstraction)
+        l38954_b = getfield((t38943_scrut), :body)
+        t38944_m = t38940_g(t38941_a, l38954_b)
+    elseif (true)
         t38944_m = true
-        t38945_md = true
-    end
-    if !t38945_md
+    else
         throw(Match_failure("smt.ml", 784, 2))
     end
     return t38944_m
 end
-function t38940_g(t38955_a)
+function t38940_g(t38955_a::Term)
     @nospecialize t38955_a
-    return (t38956_a) -> begin
-    @nospecialize t38956_a
-        return t38940_g(t38955_a, t38956_a)
-end
+    return Port._Bound2(t38940_g, t38955_a)
 end
 # source smt.ml:789:0
-function t38957_g(t38958_a, t38959_a, t38960_a)
-    @nospecialize t38958_a
-    @nospecialize t38959_a
+function t38957_g(t38958_a::Bool, t38959_a::Theorem, t38960_a::PList)
     @nospecialize t38960_a
     t38961_rf = ml_not(t38958_a)
-    t38967_rf = t640_g((t38962_a) -> begin
+    t38967_rf = t640_g((t38962_a::Term) -> begin
     @nospecialize t38962_a
         t38963_ar = type_of(t38962_a)
         t38964_bl = t416_g(t1772_g, t38963_ar)
@@ -2549,15 +2238,8 @@ end, t38960_a)
     t38969_rf = (((t38906_g))(t38960_a))(t38968_ar)
     return _R202(t38960_a, t38959_a, t38969_rf, t38967_rf, t38958_a, t38961_rf)
 end
-function t38957_g(t38970_a)
-    @nospecialize t38970_a
-    return (t38971_a) -> begin
-    @nospecialize t38971_a
-        return (t38972_a) -> begin
-    @nospecialize t38972_a
-        return t38957_g(t38970_a, t38971_a, t38972_a)
-end
-end
+function t38957_g(t38970_a::Bool)
+    return Port._Bound3(t38957_g, t38970_a)
 end
 # source smt.ml:811:0
 const t38973_g = let
@@ -2569,152 +2251,143 @@ const t38974_g = let
 end
 # source smt.ml:815:0
 const t38975_g = let
-    l38978_head = (t38976_a) -> begin
+    l38978_head = (t38976_a::Term) -> begin
     @nospecialize t38976_a
         t38977_ar = ((t1829_g))(t38976_a)
     return ml_fst(t38977_ar)
 end
-    l38995_singles = (t38979_a) -> begin
+    l38995_singles = (t38979_a::PList, t38980_a::PList) -> begin
     @nospecialize t38979_a
-        return (t38980_a) -> begin
     @nospecialize t38980_a
-            l38987_l = t640_g((t38981_a) -> begin
+        l38987_l = t640_g((t38981_a::Term) -> begin
     @nospecialize t38981_a
-                t38982_ar = ((l38978_head))(t38981_a)
-                t38983_ar = t764_g(t38982_ar, t38980_a)
-                t38984_bl = ml_not(t38983_ar)
-                t38985_br = false
-                if t38984_bl
-                    t38986_ar = frees(t38981_a)
-                    t38985_br = t803_g(t38980_a, t38986_ar)
-                end
+            t38982_ar = ((l38978_head))(t38981_a)
+            t38983_ar = t764_g(t38982_ar, t38980_a)
+            t38984_bl = ml_not(t38983_ar)
+            t38985_br = false
+            if t38984_bl
+                t38986_ar = frees(t38981_a)
+                t38985_br = t803_g(t38980_a, t38986_ar)
+            end
     return t38985_br
 end, t38979_a)
-            t38993_ar = t640_g((t38988_a) -> begin
+        t38993_ar = t640_g((t38988_a::Term) -> begin
     @nospecialize t38988_a
-                t38992_ar = t620_g((t38989_a) -> begin
+            t38992_ar = t620_g((t38989_a::Term) -> begin
     @nospecialize t38989_a
-                    t38990_bl = ml_neq(t38989_a, t38988_a)
-                    t38991_br = false
-                    if t38990_bl
-                        t38991_br = t2027_g(t38989_a, t38988_a)
-                    end
+                t38990_bl = ml_neq(t38989_a, t38988_a)
+                t38991_br = false
+                if t38990_bl
+                    t38991_br = t2027_g(t38989_a, t38988_a)
+                end
     return t38991_br
 end, l38987_l)
     return ml_not(t38992_ar)
 end, l38987_l)
-    return (((t339_g))((t38994_a) -> begin
+    return (((t339_g))((t38994_a::Term) -> begin
     @nospecialize t38994_a
     return PCons(t38994_a, NIL)
 end))(t38993_ar)
 end
-end
-    l39028_several = (t38996_a) -> begin
+    l39028_several = (t38996_a::PList, t38997_a::PList) -> begin
     @nospecialize t38996_a
-        return (t38997_a) -> begin
     @nospecialize t38997_a
-            t38998_cell = MLRef(nothing)
-            t38998_cell[] = (t38999_a) -> begin
-    @nospecialize t38999_a
-                return (t39000_a) -> begin
-    @nospecialize t39000_a
-                    l39006_score = (t39001_a) -> begin
+        t38998_cell = MLRef(nothing)
+        t38998_cell[] = (t38999_a::PList, t39000_a::PList) -> begin
+        @nospecialize t38999_a
+        @nospecialize t39000_a
+            l39006_score = (t39001_a::Term) -> begin
     @nospecialize t39001_a
-                        t39002_ar = ((l38978_head))(t39001_a)
-                        t39003_ifr = nothing
-                        if (t764_g(t39002_ar, t38999_a))
-                            t39003_ifr = 0
-                        else
-                            t39004_ar = frees(t39001_a)
-                            t39005_ar = t790_g(t39004_ar, t38999_a)
-                            t39003_ifr = ((t632_g))(t39005_ar)
-                        end
+                t39002_ar = ((l38978_head))(t39001_a)
+                t39003_ifr = nothing
+                if (t764_g(t39002_ar, t38999_a))
+                    t39003_ifr = 0
+                else
+                    t39004_ar = frees(t39001_a)
+                    t39005_ar = t790_g(t39004_ar, t38999_a)
+                    t39003_ifr = ((t632_g))(t39005_ar)
+                end
     return t39003_ifr
 end
-                    t39007_bl = ml_eq(t38999_a, NIL)
-                    t39008_br = true
-                    if !(t39007_bl)
-                        t39008_br = ml_eq(t38996_a, NIL)
-                    end
-                    t39009_ifr = nothing
-                    if (t39008_br)
-                        t39010_tp = ((t374_g))(t39000_a)
-                        t39009_ifr = (t39010_tp, t38999_a)
-                    else
-                        t39011_ar = t325_g(t38996_a)
-                        l39017_best = t450_g((t39012_a) -> begin
+            t39007_bl = (t38999_a === NIL)
+            t39008_br = true
+            if !(t39007_bl)
+                t39008_br = (t38996_a === NIL)
+            end
+            t39009_ifr = nothing
+            if (t39008_br)
+                t39010_tp = ((t374_g))(t39000_a)
+                t39009_ifr = (t39010_tp, t38999_a)
+            else
+                t39011_ar = t325_g(t38996_a)
+                l39017_best = t450_g((t39012_a::Term) -> begin
     @nospecialize t39012_a
-                            return (t39013_a) -> begin
+                    return (t39013_a::Term) -> begin
     @nospecialize t39013_a
-                                t39014_ar = ((l39006_score))(t39013_a)
-                                t39015_ar = ((l39006_score))(t39012_a)
-                                t39016_ifr = nothing
-                                if (ml_gt(t39015_ar, t39014_ar))
-                                    t39016_ifr = t39012_a
-                                else
-                                    t39016_ifr = t39013_a
-                                end
+                        t39014_ar = ((l39006_score))(t39013_a)
+                        t39015_ar = ((l39006_score))(t39012_a)
+                        t39016_ifr = nothing
+                        if (ml_gt(t39015_ar, t39014_ar))
+                            t39016_ifr = t39012_a
+                        else
+                            t39016_ifr = t39013_a
+                        end
     return t39016_ifr
 end
 end, t38996_a, t39011_ar)
-                        t39018_ar = ((l39006_score))(l39017_best)
-                        t39019_ifr = nothing
-                        if (ml_eq(t39018_ar, 0))
-                            t39020_tp = ((t374_g))(t39000_a)
-                            t39019_ifr = (t39020_tp, t38999_a)
-                        else
-                            t39021_ar = frees(l39017_best)
-                            t39022_ar = t796_g(t38999_a, t39021_ar)
-                            t39019_ifr = (((t38998_cell[]))(t39022_ar))(PCons(l39017_best, t39000_a))
-                        end
-                        t39009_ifr = t39019_ifr
-                    end
+                t39018_ar = ((l39006_score))(l39017_best)
+                t39019_ifr = nothing
+                if ((t39018_ar === 0))
+                    t39020_tp = ((t374_g))(t39000_a)
+                    t39019_ifr = (t39020_tp, t38999_a)
+                else
+                    t39021_ar = frees(l39017_best)
+                    t39022_ar = t796_g(t38999_a, t39021_ar)
+                    t39019_ifr = t38998_cell[](t39022_ar, PCons(l39017_best, t39000_a))
+                end
+                t39009_ifr = t39019_ifr
+            end
     return t39009_ifr
 end
-end
-            t39023_lv = (((t38998_cell[]))(t38997_a))(NIL)
-            l39024_ps = getfield((t39023_lv), 1)
-            l39025_left = getfield((t39023_lv), 2)
-            t39026_ifr = nothing
-            if (ml_eq(l39024_ps, NIL))
-                t39026_ifr = NIL
-            else
-                t39026_ifr = PCons(l39024_ps, NIL)
-            end
-            t39027_tp = t39026_ifr
+        t39023_lv = t38998_cell[](t38997_a, NIL)
+        l39024_ps = getfield((t39023_lv), 1)
+        l39025_left = getfield((t39023_lv), 2)
+        t39026_ifr = nothing
+        if ((l39024_ps === NIL))
+            t39026_ifr = NIL
+        else
+            t39026_ifr = PCons(l39024_ps, NIL)
+        end
+        t39027_tp = t39026_ifr
     return (t39027_tp, l39025_left)
 end
-end
-    (t39029_a) -> begin
-    @nospecialize t39029_a
-        return (t39030_a) -> begin
+    (t39029_a::Bool) -> begin
+        return (t39030_a::PList) -> begin
     @nospecialize t39030_a
-            return (t39031_a) -> begin
+            return (t39031_a::PList) -> begin
     @nospecialize t39031_a
-                l39037_matches = (t39032_a) -> begin
-    @nospecialize t39032_a
-                    return (t39033_a) -> begin
-    @nospecialize t39033_a
-                        t39034_ar = frees(t39032_a)
-                        t39035_ar = t796_g(t39034_ar, t39031_a)
-                        t39036_ar = (((t7544_g))(t39035_ar))(t39032_a)
+                l39037_matches = (t39032_a::Term, t39033_a::Term) -> begin
+                @nospecialize t39032_a
+                @nospecialize t39033_a
+                    t39034_ar = frees(t39032_a)
+                    t39035_ar = t796_g(t39034_ar, t39031_a)
+                    t39036_ar = (((t7544_g))(t39035_ar))(t39032_a)
     return t416_g(t39036_ar, t39033_a)
 end
-end
-                l39043_grows = (t39038_a) -> begin
+                l39043_grows = (t39038_a::Term) -> begin
     @nospecialize t39038_a
-    return t620_g((t39039_a) -> begin
+    return t620_g((t39039_a::Term) -> begin
     @nospecialize t39039_a
-                        t39040_bl = (((l39037_matches))(t39038_a))(t39039_a)
+                        t39040_bl = l39037_matches(t39038_a, t39039_a)
                         t39041_br = false
                         if t39040_bl
-                            t39042_ar = (((l39037_matches))(t39039_a))(t39038_a)
+                            t39042_ar = l39037_matches(t39039_a, t39038_a)
                             t39041_br = ml_not(t39042_ar)
                         end
     return t39041_br
 end, t39030_a)
 end
-                l39053_plain = t640_g((t39044_a) -> begin
+                l39053_plain = t640_g((t39044_a::Term) -> begin
     @nospecialize t39044_a
                     t39045_scrut = ((l38978_head))(t39044_a)
                     t39046_m = nothing
@@ -2751,76 +2424,54 @@ end
                     end
     return t39046_m
 end, t39030_a)
-                t39054_scrut = (((l38995_singles))(l39053_plain))(t39031_a)
-                t39055_m = nothing
-                t39056_md = false
-                if !t39056_md
-                    l39057_ts = nothing
-                    if ((t39054_scrut) isa PCons)
-                        l39057_ts = t39054_scrut
-                        t39055_m = l39057_ts
-                        t39056_md = true
-                    end
-                end
-                if !t39056_md
-                    if ((t39054_scrut) isa PNil)
-                        t39058_ar = (((t301_g))(ml_not))(l39043_grows)
-                        l39059_rest = t640_g(t39058_ar, t39030_a)
-                        t39060_scrut = (((l38995_singles))(l39059_rest))(t39031_a)
-                        t39061_m = nothing
-                        t39062_md = false
-                        if !t39062_md
-                            l39063_ts = nothing
-                            if ((t39060_scrut) isa PCons)
-                                l39063_ts = t39060_scrut
-                                t39061_m = l39063_ts
-                                t39062_md = true
+                t39054_scrut = l38995_singles(l39053_plain, t39031_a)
+                if ((t39054_scrut) isa PCons)
+                    l39057_ts = t39054_scrut
+                    t39055_m = l39057_ts
+                elseif ((t39054_scrut) isa PNil)
+                    t39058_ar = (((t301_g))(ml_not))(l39043_grows)
+                    l39059_rest = t640_g(t39058_ar, t39030_a)
+                    t39060_scrut = l38995_singles(l39059_rest, t39031_a)
+                    if ((t39060_scrut) isa PCons)
+                        l39063_ts = t39060_scrut
+                        t39061_m = l39063_ts
+                    elseif ((t39060_scrut) isa PNil)
+                        t39064_lv = l39028_several(l39053_plain, t39031_a)
+                        l39065_ts = getfield((t39064_lv), 1)
+                        l39066_left = getfield((t39064_lv), 2)
+                        t39067_bl = (l39065_ts !== NIL)
+                        t39068_br = false
+                        if t39067_bl
+                            t39068_br = (l39066_left === NIL)
+                        end
+                        t39069_ifr = nothing
+                        if (t39068_br)
+                            t39069_ifr = l39065_ts
+                        else
+                            t39070_lv = l39028_several(l39059_rest, t39031_a)
+                            l39071_ts_ = getfield((t39070_lv), 1)
+                            l39072_left_ = getfield((t39070_lv), 2)
+                            t39073_bl = (l39065_ts === NIL)
+                            t39074_br = true
+                            if !(t39073_bl)
+                                t39075_ar = ((t632_g))(l39066_left)
+                                t39076_ar = ((t632_g))(l39072_left_)
+                                t39074_br = ml_lt(t39076_ar, t39075_ar)
                             end
-                        end
-                        if !t39062_md
-                            if ((t39060_scrut) isa PNil)
-                                t39064_lv = (((l39028_several))(l39053_plain))(t39031_a)
-                                l39065_ts = getfield((t39064_lv), 1)
-                                l39066_left = getfield((t39064_lv), 2)
-                                t39067_bl = ml_neq(l39065_ts, NIL)
-                                t39068_br = false
-                                if t39067_bl
-                                    t39068_br = ml_eq(l39066_left, NIL)
-                                end
-                                t39069_ifr = nothing
-                                if (t39068_br)
-                                    t39069_ifr = l39065_ts
-                                else
-                                    t39070_lv = (((l39028_several))(l39059_rest))(t39031_a)
-                                    l39071_ts_ = getfield((t39070_lv), 1)
-                                    l39072_left_ = getfield((t39070_lv), 2)
-                                    t39073_bl = ml_eq(l39065_ts, NIL)
-                                    t39074_br = true
-                                    if !(t39073_bl)
-                                        t39075_ar = ((t632_g))(l39066_left)
-                                        t39076_ar = ((t632_g))(l39072_left_)
-                                        t39074_br = ml_lt(t39076_ar, t39075_ar)
-                                    end
-                                    t39077_ifr = nothing
-                                    if (t39074_br)
-                                        t39077_ifr = l39071_ts_
-                                    else
-                                        t39077_ifr = l39065_ts
-                                    end
-                                    t39069_ifr = t39077_ifr
-                                end
-                                t39061_m = t39069_ifr
-                                t39062_md = true
+                            t39077_ifr = nothing
+                            if (t39074_br)
+                                t39077_ifr = l39071_ts_
+                            else
+                                t39077_ifr = l39065_ts
                             end
+                            t39069_ifr = t39077_ifr
                         end
-                        if !t39062_md
-                            throw(Match_failure("smt.ml", 847, 8))
-                        end
-                        t39055_m = t39061_m
-                        t39056_md = true
+                        t39061_m = t39069_ifr
+                    else
+                        throw(Match_failure("smt.ml", 847, 8))
                     end
-                end
-                if !t39056_md
+                    t39055_m = t39061_m
+                else
                     throw(Match_failure("smt.ml", 843, 4))
                 end
     return t39055_m
@@ -2832,7 +2483,7 @@ end
 const t39078_g = let
     l39079_t = t5809_g("T")
     l39080_f = t5809_g("F")
-    ml_ref(PCons((t39081_a) -> begin
+    ml_ref(PCons((t39081_a::Term) -> begin
     @nospecialize t39081_a
         t39082_bl = ml_eq(t39081_a, l39079_t)
         t39083_br = true
@@ -2843,7 +2494,7 @@ const t39078_g = let
 end, NIL))
 end
 # source smt.ml:879:0
-function t39084_g(t39085_a)
+function t39084_g(t39085_a::Term)
     @nospecialize t39085_a
     t39086_ar = ml_deref(t39078_g)
     return t620_g((t39087_a) -> begin
@@ -2864,7 +2515,7 @@ const t39090_g = let
     ml_ref(NIL)
 end
 # source smt.ml:885:0
-function t39091_g(t39092_a)
+function t39091_g(t39092_a::Term)
     @nospecialize t39092_a
     t39093_bl = is_abs(t39092_a)
     t39094_br = true
@@ -2877,35 +2528,26 @@ function t39091_g(t39092_a)
     if t39096_bl
         t39098_ar = ((t1829_g))(t39092_a)
         t39099_scrut = ml_fst(t39098_ar)
-        t39100_m = nothing
-        t39101_md = false
-        if !t39101_md
-            l39102_c = nothing
-            if ((t39099_scrut) isa Constant)
-                l39102_c = getfield((t39099_scrut), :name)
-                t39103_ar = ml_deref(t39089_g)
-                t39104_bl = t764_g(l39102_c, t39103_ar)
-                t39105_br = true
-                if !(t39104_bl)
-                    t39106_ar = ml_deref(t39090_g)
-                    t39107_bl = t764_g(l39102_c, t39106_ar)
-                    t39108_br = false
-                    if t39107_bl
-                        t39109_ar = type_of(t39092_a)
-                        t39108_br = t416_g(t1772_g, t39109_ar)
-                    end
-                    t39105_br = t39108_br
+        if ((t39099_scrut) isa Constant)
+            l39102_c = getfield((t39099_scrut), :name)
+            t39103_ar = ml_deref(t39089_g)
+            t39104_bl = t764_g(l39102_c, t39103_ar)
+            t39105_br = true
+            if !(t39104_bl)
+                t39106_ar = ml_deref(t39090_g)
+                t39107_bl = t764_g(l39102_c, t39106_ar)
+                t39108_br = false
+                if t39107_bl
+                    t39109_ar = type_of(t39092_a)
+                    t39108_br = t416_g(t1772_g, t39109_ar)
                 end
-                t39110_ar = t39105_br
-                t39100_m = ml_not(t39110_ar)
-                t39101_md = true
+                t39105_br = t39108_br
             end
-        end
-        if !t39101_md
+            t39110_ar = t39105_br
+            t39100_m = ml_not(t39110_ar)
+        elseif (true)
             t39100_m = true
-            t39101_md = true
-        end
-        if !t39101_md
+        else
             throw(Match_failure("smt.ml", 887, 2))
         end
         t39097_br = t39100_m
@@ -2915,37 +2557,28 @@ end
 # source smt.ml:892:0
 const t39111_g = let
     t39112_cell = MLRef(nothing)
-    t39112_cell[] = (t39113_a) -> begin
+    t39112_cell[] = (t39113_a::Term) -> begin
     @nospecialize t39113_a
         t39114_lv = ((t1829_g))(t39113_a)
         l39115_h = getfield((t39114_lv), 1)
         l39116_args = getfield((t39114_lv), 2)
         t39117_scrut = l39115_h
-        t39118_m = nothing
-        t39119_md = false
-        if !t39119_md
-            l39120_c = nothing
-            if ((t39117_scrut) isa Constant)
-                l39120_c = getfield((t39117_scrut), :name)
-                t39121_ar = ml_deref(t39089_g)
-                t39122_ar = t777_g(l39120_c, t39121_ar)
-                t39118_m = ml_assign!(t39089_g, t39122_ar)
-                t39119_md = true
-            end
-        end
-        if !t39119_md
+        if ((t39117_scrut) isa Constant)
+            l39120_c = getfield((t39117_scrut), :name)
+            t39121_ar = ml_deref(t39089_g)
+            t39122_ar = t777_g(l39120_c, t39121_ar)
+            t39118_m = ml_assign!(t39089_g, t39122_ar)
+        elseif (true)
             t39118_m = nothing
-            t39119_md = true
-        end
-        if !t39119_md
+        else
             throw(Match_failure("smt.ml", 895, 4))
         end
         t39123_disc = t39118_m
     return ml_list_iter(t39112_cell[], l39116_args)
 end
-    (t39124_a) -> begin
+    (t39124_a::PList) -> begin
     @nospecialize t39124_a
-    return ml_list_iter((t39125_a) -> begin
+    return ml_list_iter((t39125_a::Tuple{Term, Any}) -> begin
     @nospecialize t39125_a
             l39126_pat = getfield((t39125_a), 1)
             l39127_conv = getfield((t39125_a), 2)
@@ -2953,23 +2586,14 @@ end
             l39129_h = getfield((t39128_lv), 1)
             l39130_args = getfield((t39128_lv), 2)
             t39131_scrut = l39129_h
-            t39132_m = nothing
-            t39133_md = false
-            if !t39133_md
-                l39134_c = nothing
-                if ((t39131_scrut) isa Constant)
-                    l39134_c = getfield((t39131_scrut), :name)
-                    t39135_ar = ml_deref(t39090_g)
-                    t39136_ar = t777_g(l39134_c, t39135_ar)
-                    t39132_m = ml_assign!(t39090_g, t39136_ar)
-                    t39133_md = true
-                end
-            end
-            if !t39133_md
+            if ((t39131_scrut) isa Constant)
+                l39134_c = getfield((t39131_scrut), :name)
+                t39135_ar = ml_deref(t39090_g)
+                t39136_ar = t777_g(l39134_c, t39135_ar)
+                t39132_m = ml_assign!(t39090_g, t39136_ar)
+            elseif (true)
                 t39132_m = nothing
-                t39133_md = true
-            end
-            if !t39133_md
+            else
                 throw(Match_failure("smt.ml", 902, 6))
             end
             t39137_disc = t39132_m
@@ -2981,12 +2605,11 @@ end, t39124_a)
 end
 end
 # source smt.ml:908:0
-function t39141_g(t39142_a)
+function t39141_g(t39142_a::PList)
     @nospecialize t39142_a
     t39143_ar = ((t10394_g))(false)
     t39144_ar = t450_g(t39143_ar, t39142_a, NIL)
-    t39149_ar = (((t339_g))((t39145_a) -> begin
-    @nospecialize t39145_a
+    t39149_ar = (((t339_g))((t39145_a::Theorem) -> begin
         t39146_tp = ((t10225_g))(t39145_a)
         t39147_ar = concl(t39145_a)
         t39148_tp = ((t5817_g))(t39147_ar)
@@ -2995,17 +2618,17 @@ end))(t39144_ar)
     return ((t39111_g))(t39149_ar)
 end
 # source smt.ml:913:0
-function t39150_g(t39151_a, t39152_a)
+function t39150_g(t39151_a, t39152_a::PList)
     @nospecialize t39151_a
     @nospecialize t39152_a
     t39153_c = ml_deref(t39078_g)
     t39154_ar = PCons(t39151_a, t39153_c)
     t39155_disc = ml_assign!(t39078_g, t39154_ar)
-    t39167_ar = (((t339_g))((t39156_a) -> begin
+    t39167_ar = (((t339_g))((t39156_a::Tuple{Term, Any}) -> begin
     @nospecialize t39156_a
         l39157_pat = getfield((t39156_a), 1)
         l39158_conv = getfield((t39156_a), 2)
-    return (l39157_pat, (t39159_a) -> begin
+    return (l39157_pat, (t39159_a::Term) -> begin
     @nospecialize t39159_a
             t39160_ar = ((t1829_g))(t39159_a)
             t39161_ar = ml_snd(t39160_ar)
@@ -3040,10 +2663,7 @@ end))(t39152_a)
 end
 function t39150_g(t39168_a)
     @nospecialize t39168_a
-    return (t39169_a) -> begin
-    @nospecialize t39169_a
-        return t39150_g(t39168_a, t39169_a)
-end
+    return Port._Bound2(t39150_g, t39168_a)
 end
 # source smt.ml:921:0
 const t39170_evalres = let
@@ -3059,7 +2679,7 @@ const t39175_evalres = let
     nothing
 end
 # source smt.ml:925:0
-function t39177_g(t39178_a)
+function t39177_g(t39178_a::Term)
     @nospecialize t39178_a
     t39179_ar = ml_deref(t39088_g)
     t39180_ar = ((t10454_g))(t39179_ar)
@@ -3068,95 +2688,68 @@ end
 # source smt.ml:927:0
 const t39181_g = let
     t39182_cell = MLRef(nothing)
-    t39182_cell[] = (t39183_a) -> begin
+    t39182_cell[] = (t39183_a::PList) -> begin
     @nospecialize t39183_a
-        return (t39184_a) -> begin
+        return (t39184_a::Term) -> begin
     @nospecialize t39184_a
             t39185_ifr = nothing
             if (t764_g(t39184_a, t39183_a))
                 t39185_ifr = REFL(t39184_a)
             else
                 t39186_scrut = t39184_a
-                t39187_m = nothing
-                t39188_md = false
-                if !t39188_md
-                    l39189_f = nothing
-                    l39190_x = nothing
-                    if ((t39186_scrut) isa Application)
-                        l39189_f = getfield((t39186_scrut), :fn)
-                        l39190_x = getfield((t39186_scrut), :arg)
-                        t39191_tryr = nothing
+                if ((t39186_scrut) isa Application)
+                    l39189_f = getfield((t39186_scrut), :fn)
+                    l39190_x = getfield((t39186_scrut), :arg)
+                    t39191_tryr = nothing
+                    try
+                        t39193_c = (((t39182_cell[]))(t39183_a))(l39189_f)
+                        t39191_tryr = Some(t39193_c)
+                    catch t39194_exn
+                        if !(t39194_exn isa MLException); rethrow(); end
+                        t39192_tryd = false
+                        if !t39192_tryd
+                            if ((t39194_exn) isa HolError)
+                                t39191_tryr = nothing
+                                t39192_tryd = true
+                            end
+                        end
+                        if !t39192_tryd; rethrow(); end
+                    end
+                    t39195_scrut = t39191_tryr
+                    if ((t39195_scrut) isa Some)
+                        l39198_th = getfield((t39195_scrut), :value)
+                        t39199_tryr = nothing
                         try
-                            t39193_c = (((t39182_cell[]))(t39183_a))(l39189_f)
-                            t39191_tryr = Some(t39193_c)
-                        catch t39194_exn
-                            if !(t39194_exn isa MLException); rethrow(); end
-                            t39192_tryd = false
-                            if !t39192_tryd
-                                if ((t39194_exn) isa HolError)
-                                    t39191_tryr = nothing
-                                    t39192_tryd = true
+                            t39199_tryr = (((t39182_cell[]))(t39183_a))(l39190_x)
+                        catch t39201_exn
+                            if !(t39201_exn isa MLException); rethrow(); end
+                            t39200_tryd = false
+                            if !t39200_tryd
+                                if ((t39201_exn) isa HolError)
+                                    t39199_tryr = REFL(l39190_x)
+                                    t39200_tryd = true
                                 end
                             end
-                            if !t39192_tryd; rethrow(); end
+                            if !t39200_tryd; rethrow(); end
                         end
-                        t39195_scrut = t39191_tryr
-                        t39196_m = nothing
-                        t39197_md = false
-                        if !t39197_md
-                            l39198_th = nothing
-                            if ((t39195_scrut) isa Some)
-                                l39198_th = getfield((t39195_scrut), :value)
-                                t39199_tryr = nothing
-                                try
-                                    t39199_tryr = (((t39182_cell[]))(t39183_a))(l39190_x)
-                                catch t39201_exn
-                                    if !(t39201_exn isa MLException); rethrow(); end
-                                    t39200_tryd = false
-                                    if !t39200_tryd
-                                        if ((t39201_exn) isa HolError)
-                                            t39199_tryr = REFL(l39190_x)
-                                            t39200_tryd = true
-                                        end
-                                    end
-                                    if !t39200_tryd; rethrow(); end
-                                end
-                                t39202_tp = t39199_tryr
-                                t39203_ar = (l39198_th, t39202_tp)
-                                t39196_m = MK_COMB(t39203_ar)
-                                t39197_md = true
-                            end
-                        end
-                        if !t39197_md
-                            if ((t39195_scrut) === nothing)
-                                t39204_ar = (((t39182_cell[]))(t39183_a))(l39190_x)
-                                t39196_m = (((t5853_g))(l39189_f))(t39204_ar)
-                                t39197_md = true
-                            end
-                        end
-                        if !t39197_md
-                            throw(Match_failure("smt.ml", 934, 10))
-                        end
-                        t39187_m = t39196_m
-                        t39188_md = true
+                        t39202_tp = t39199_tryr
+                        t39203_ar = (l39198_th, t39202_tp)
+                        t39196_m = MK_COMB(t39203_ar)
+                    elseif ((t39195_scrut) === nothing)
+                        t39204_ar = (((t39182_cell[]))(t39183_a))(l39190_x)
+                        t39196_m = (((t5853_g))(l39189_f))(t39204_ar)
+                    else
+                        throw(Match_failure("smt.ml", 934, 10))
                     end
-                end
-                if !t39188_md
-                    l39205_v = nothing
-                    l39206_b = nothing
-                    if ((t39186_scrut) isa Abstraction)
-                        l39205_v = getfield((t39186_scrut), :binder)
-                        l39206_b = getfield((t39186_scrut), :body)
-                        t39207_ar = (((t39182_cell[]))(t39183_a))(l39206_b)
-                        t39187_m = ABS(l39205_v, t39207_ar)
-                        t39188_md = true
-                    end
-                end
-                if !t39188_md
+                    t39187_m = t39196_m
+                elseif ((t39186_scrut) isa Abstraction)
+                    l39205_v = getfield((t39186_scrut), :binder)
+                    l39206_b = getfield((t39186_scrut), :body)
+                    t39207_ar = (((t39182_cell[]))(t39183_a))(l39206_b)
+                    t39187_m = ABS(l39205_v, t39207_ar)
+                elseif (true)
                     t39187_m = t266_g(nothing)
-                    t39188_md = true
-                end
-                if !t39188_md
+                else
                     throw(Match_failure("smt.ml", 932, 6))
                 end
                 l39208_th = t39187_m
@@ -3171,7 +2764,7 @@ const t39181_g = let
     return t39185_ifr
 end
 end
-    (t39215_a) -> begin
+    (t39215_a::PList) -> begin
     @nospecialize t39215_a
         t39216_ar = ((t39182_cell[]))(t39215_a)
     return t5964_g(t39216_ar)
@@ -3186,7 +2779,7 @@ const t39217_g = let
     t39222_cell = MLRef(nothing)
     t39222_cell[] = (t39223_a) -> begin
     @nospecialize t39223_a
-        return (t39224_a) -> begin
+        return (t39224_a::Term) -> begin
     @nospecialize t39224_a
             t39225_ar = ((t39222_cell[]))(t39223_a)
             t39226_ar = ((t6052_g))(t39225_ar)
@@ -3196,285 +2789,241 @@ end
 end
     t39228_cell = MLRef(nothing)
     t39229_cell = MLRef(nothing)
-    t39228_cell[] = (t39230_a) -> begin
+    t39228_cell[] = (t39230_a::Term) -> begin
     @nospecialize t39230_a
         t39231_scrut = t39230_a
-        t39232_m = nothing
-        t39233_md = false
-        if !t39233_md
-            if (((t39231_scrut) isa Application) && ((((getfield((t39231_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39231_scrut), :fn)), :name)), "!"))) && ((getfield((t39231_scrut), :arg)) isa Abstraction)))
-                t39232_m = t6052_g(t39228_cell[], t39230_a)
-                t39233_md = true
-            end
-        end
-        if !t39233_md
-            if (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Application) && (((getfield((getfield((t39231_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39231_scrut), :fn)), :fn)), :name)), "==>")))))
-                t39234_ar = ((t39222_cell[]))(l39218_pos_conv)
-                t39235_ar = ((t5977_g))(t39229_cell[])
-                t39236_ar = (((t5991_g))(t39235_ar))(t39228_cell[])
-                t39232_m = t5919_g(t39236_ar, t39234_ar, t39230_a)
-                t39233_md = true
-            end
-        end
-        if !t39233_md
-            if (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Application) && (((getfield((getfield((t39231_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39231_scrut), :fn)), :fn)), :name)), "\\/")))))
-                t39237_ar = ((t39222_cell[]))(l39218_pos_conv)
-                t39238_ar = ((t6067_g))(t39228_cell[])
-                t39232_m = t5919_g(t39238_ar, t39237_ar, t39230_a)
-                t39233_md = true
-            end
-        end
-        if !t39233_md
-            if (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39231_scrut), :fn)), :name)), "~"))))
-                t39239_ar = ((t39222_cell[]))(l39218_pos_conv)
-                t39240_ar = ((t5977_g))(t39229_cell[])
-                t39232_m = t5919_g(t39240_ar, t39239_ar, t39230_a)
-                t39233_md = true
-            end
-        end
-        if !t39233_md
+        if (((t39231_scrut) isa Application) && ((((getfield((t39231_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39231_scrut), :fn)), :name)), "!"))) && ((getfield((t39231_scrut), :arg)) isa Abstraction)))
+            t39232_m = t6052_g(t39228_cell[], t39230_a)
+        elseif (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Application) && (((getfield((getfield((t39231_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39231_scrut), :fn)), :fn)), :name)), "==>")))))
+            t39234_ar = ((t39222_cell[]))(l39218_pos_conv)
+            t39235_ar = ((t5977_g))(t39229_cell[])
+            t39236_ar = (((t5991_g))(t39235_ar))(t39228_cell[])
+            t39232_m = t5919_g(t39236_ar, t39234_ar, t39230_a)
+        elseif (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Application) && (((getfield((getfield((t39231_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39231_scrut), :fn)), :fn)), :name)), "\\/")))))
+            t39237_ar = ((t39222_cell[]))(l39218_pos_conv)
+            t39238_ar = ((t6067_g))(t39228_cell[])
+            t39232_m = t5919_g(t39238_ar, t39237_ar, t39230_a)
+        elseif (((t39231_scrut) isa Application) && (((getfield((t39231_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39231_scrut), :fn)), :name)), "~"))))
+            t39239_ar = ((t39222_cell[]))(l39218_pos_conv)
+            t39240_ar = ((t5977_g))(t39229_cell[])
+            t39232_m = t5919_g(t39240_ar, t39239_ar, t39230_a)
+        elseif (true)
             t39232_m = REFL(t39230_a)
-            t39233_md = true
-        end
-        if !t39233_md
+        else
             throw(Match_failure("smt.ml", 967, 4))
         end
     return t39232_m
 end
-    t39229_cell[] = (t39241_a) -> begin
+    t39229_cell[] = (t39241_a::Term) -> begin
     @nospecialize t39241_a
         t39242_scrut = t39241_a
-        t39243_m = nothing
-        t39244_md = false
-        if !t39244_md
-            if (((t39242_scrut) isa Application) && ((((getfield((t39242_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39242_scrut), :fn)), :name)), "?"))) && ((getfield((t39242_scrut), :arg)) isa Abstraction)))
-                t39243_m = t6052_g(t39229_cell[], t39241_a)
-                t39244_md = true
-            end
-        end
-        if !t39244_md
-            if (((t39242_scrut) isa Application) && (((getfield((t39242_scrut), :fn)) isa Application) && (((getfield((getfield((t39242_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39242_scrut), :fn)), :fn)), :name)), "/\\")))))
-                t39245_ar = ((t39222_cell[]))(l39219_neg_conv)
-                t39246_ar = ((t6067_g))(t39229_cell[])
-                t39243_m = t5919_g(t39246_ar, t39245_ar, t39241_a)
-                t39244_md = true
-            end
-        end
-        if !t39244_md
-            if (((t39242_scrut) isa Application) && (((getfield((t39242_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39242_scrut), :fn)), :name)), "~"))))
-                t39247_ar = ((t39222_cell[]))(l39219_neg_conv)
-                t39248_ar = ((t5977_g))(t39228_cell[])
-                t39243_m = t5919_g(t39248_ar, t39247_ar, t39241_a)
-                t39244_md = true
-            end
-        end
-        if !t39244_md
+        if (((t39242_scrut) isa Application) && ((((getfield((t39242_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39242_scrut), :fn)), :name)), "?"))) && ((getfield((t39242_scrut), :arg)) isa Abstraction)))
+            t39243_m = t6052_g(t39229_cell[], t39241_a)
+        elseif (((t39242_scrut) isa Application) && (((getfield((t39242_scrut), :fn)) isa Application) && (((getfield((getfield((t39242_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39242_scrut), :fn)), :fn)), :name)), "/\\")))))
+            t39245_ar = ((t39222_cell[]))(l39219_neg_conv)
+            t39246_ar = ((t6067_g))(t39229_cell[])
+            t39243_m = t5919_g(t39246_ar, t39245_ar, t39241_a)
+        elseif (((t39242_scrut) isa Application) && (((getfield((t39242_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39242_scrut), :fn)), :name)), "~"))))
+            t39247_ar = ((t39222_cell[]))(l39219_neg_conv)
+            t39248_ar = ((t5977_g))(t39228_cell[])
+            t39243_m = t5919_g(t39248_ar, t39247_ar, t39241_a)
+        elseif (true)
             t39243_m = REFL(t39241_a)
-            t39244_md = true
-        end
-        if !t39244_md
+        else
             throw(Match_failure("smt.ml", 976, 4))
         end
     return t39243_m
 end
     t39249_cell = MLRef(nothing)
-    t39249_cell[] = (t39250_a) -> begin
-    @nospecialize t39250_a
-        return (t39251_a) -> begin
+    t39249_cell[] = (t39250_a::Bool, t39251_a::PList, t39252_a::Term) -> begin
     @nospecialize t39251_a
-            return (t39252_a) -> begin
     @nospecialize t39252_a
-                t39253_scrut = t39252_a
-                t39254_m = nothing
-                t39255_md = false
-                if !t39255_md
-                    l39256_p = nothing
-                    if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "~"))))
-                        l39256_p = getfield((t39253_scrut), :arg)
-                        t39257_ar = ml_not(t39250_a)
-                        t39254_m = ((((t39249_cell[]))(t39257_ar))(t39251_a))(l39256_p)
-                        t39255_md = true
+        t39253_scrut = t39252_a
+        t39254_m = nothing
+        t39255_md = false
+        if !t39255_md
+            l39256_p = nothing
+            if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "~"))))
+                l39256_p = getfield((t39253_scrut), :arg)
+                t39257_ar = ml_not(t39250_a)
+                t39254_m = t39249_cell[](t39257_ar, t39251_a, l39256_p)
+                t39255_md = true
+            end
+        end
+        if !t39255_md
+            l39258_p = nothing
+            l39259_q = nothing
+            if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "==>")))))
+                l39258_p = getfield((getfield((t39253_scrut), :fn)), :arg)
+                l39259_q = getfield((t39253_scrut), :arg)
+                if (t39250_a)
+                    t39260_bl = t39249_cell[](false, t39251_a, l39258_p)
+                    t39261_br = true
+                    if !(t39260_bl)
+                        t39261_br = t39249_cell[](true, t39251_a, l39259_q)
                     end
-                end
-                if !t39255_md
-                    l39258_p = nothing
-                    l39259_q = nothing
-                    if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "==>")))))
-                        l39258_p = getfield((getfield((t39253_scrut), :fn)), :arg)
-                        l39259_q = getfield((t39253_scrut), :arg)
-                        if (t39250_a)
-                            t39260_bl = ((((t39249_cell[]))(false))(t39251_a))(l39258_p)
-                            t39261_br = true
-                            if !(t39260_bl)
-                                t39261_br = ((((t39249_cell[]))(true))(t39251_a))(l39259_q)
-                            end
-                            t39254_m = t39261_br
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    l39262_p = nothing
-                    l39263_q = nothing
-                    if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "\\/")))))
-                        l39262_p = getfield((getfield((t39253_scrut), :fn)), :arg)
-                        l39263_q = getfield((t39253_scrut), :arg)
-                        if (t39250_a)
-                            t39264_bl = ((((t39249_cell[]))(true))(t39251_a))(l39262_p)
-                            t39265_br = true
-                            if !(t39264_bl)
-                                t39265_br = ((((t39249_cell[]))(true))(t39251_a))(l39263_q)
-                            end
-                            t39254_m = t39265_br
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    l39266_p = nothing
-                    l39267_q = nothing
-                    if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "/\\")))))
-                        l39266_p = getfield((getfield((t39253_scrut), :fn)), :arg)
-                        l39267_q = getfield((t39253_scrut), :arg)
-                        if (ml_not(t39250_a))
-                            t39268_bl = ((((t39249_cell[]))(false))(t39251_a))(l39266_p)
-                            t39269_br = true
-                            if !(t39268_bl)
-                                t39269_br = ((((t39249_cell[]))(false))(t39251_a))(l39267_q)
-                            end
-                            t39254_m = t39269_br
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    l39270_x = nothing
-                    l39271_p = nothing
-                    if (((t39253_scrut) isa Application) && ((((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "!"))) && ((getfield((t39253_scrut), :arg)) isa Abstraction)))
-                        l39270_x = getfield((getfield((t39253_scrut), :arg)), :binder)
-                        l39271_p = getfield((getfield((t39253_scrut), :arg)), :body)
-                        if (t39250_a)
-                            t39254_m = ((((t39249_cell[]))(t39250_a))(PCons(l39270_x, t39251_a)))(l39271_p)
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    l39272_x = nothing
-                    l39273_p = nothing
-                    if (((t39253_scrut) isa Application) && ((((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "?"))) && ((getfield((t39253_scrut), :arg)) isa Abstraction)))
-                        l39272_x = getfield((getfield((t39253_scrut), :arg)), :binder)
-                        l39273_p = getfield((getfield((t39253_scrut), :arg)), :body)
-                        if (ml_not(t39250_a))
-                            t39254_m = ((((t39249_cell[]))(t39250_a))(PCons(l39272_x, t39251_a)))(l39273_p)
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    l39274_l = nothing
-                    l39275_r = nothing
-                    if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "=")))))
-                        l39274_l = getfield((getfield((t39253_scrut), :fn)), :arg)
-                        l39275_r = getfield((t39253_scrut), :arg)
-                        if (ml_not(t39250_a))
-                            t39276_bl = t764_g(l39274_l, t39251_a)
-                            t39277_br = false
-                            if t39276_bl
-                                t39278_ar = vfree_in(l39274_l, l39275_r)
-                                t39277_br = ml_not(t39278_ar)
-                            end
-                            t39279_bl = t39277_br
-                            t39280_br = true
-                            if !(t39279_bl)
-                                t39281_bl = t764_g(l39275_r, t39251_a)
-                                t39282_br = false
-                                if t39281_bl
-                                    t39283_ar = vfree_in(l39275_r, l39274_l)
-                                    t39282_br = ml_not(t39283_ar)
-                                end
-                                t39280_br = t39282_br
-                            end
-                            t39254_m = t39280_br
-                            t39255_md = true
-                        end
-                    end
-                end
-                if !t39255_md
-                    t39254_m = false
+                    t39254_m = t39261_br
                     t39255_md = true
                 end
-                if !t39255_md
-                    throw(Match_failure("smt.ml", 985, 4))
+            end
+        end
+        if !t39255_md
+            l39262_p = nothing
+            l39263_q = nothing
+            if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "\\/")))))
+                l39262_p = getfield((getfield((t39253_scrut), :fn)), :arg)
+                l39263_q = getfield((t39253_scrut), :arg)
+                if (t39250_a)
+                    t39264_bl = t39249_cell[](true, t39251_a, l39262_p)
+                    t39265_br = true
+                    if !(t39264_bl)
+                        t39265_br = t39249_cell[](true, t39251_a, l39263_q)
+                    end
+                    t39254_m = t39265_br
+                    t39255_md = true
                 end
+            end
+        end
+        if !t39255_md
+            l39266_p = nothing
+            l39267_q = nothing
+            if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "/\\")))))
+                l39266_p = getfield((getfield((t39253_scrut), :fn)), :arg)
+                l39267_q = getfield((t39253_scrut), :arg)
+                if (ml_not(t39250_a))
+                    t39268_bl = t39249_cell[](false, t39251_a, l39266_p)
+                    t39269_br = true
+                    if !(t39268_bl)
+                        t39269_br = t39249_cell[](false, t39251_a, l39267_q)
+                    end
+                    t39254_m = t39269_br
+                    t39255_md = true
+                end
+            end
+        end
+        if !t39255_md
+            l39270_x = nothing
+            l39271_p = nothing
+            if (((t39253_scrut) isa Application) && ((((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "!"))) && ((getfield((t39253_scrut), :arg)) isa Abstraction)))
+                l39270_x = getfield((getfield((t39253_scrut), :arg)), :binder)
+                l39271_p = getfield((getfield((t39253_scrut), :arg)), :body)
+                if (t39250_a)
+                    t39254_m = t39249_cell[](t39250_a, PCons(l39270_x, t39251_a), l39271_p)
+                    t39255_md = true
+                end
+            end
+        end
+        if !t39255_md
+            l39272_x = nothing
+            l39273_p = nothing
+            if (((t39253_scrut) isa Application) && ((((getfield((t39253_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39253_scrut), :fn)), :name)), "?"))) && ((getfield((t39253_scrut), :arg)) isa Abstraction)))
+                l39272_x = getfield((getfield((t39253_scrut), :arg)), :binder)
+                l39273_p = getfield((getfield((t39253_scrut), :arg)), :body)
+                if (ml_not(t39250_a))
+                    t39254_m = t39249_cell[](t39250_a, PCons(l39272_x, t39251_a), l39273_p)
+                    t39255_md = true
+                end
+            end
+        end
+        if !t39255_md
+            l39274_l = nothing
+            l39275_r = nothing
+            if (((t39253_scrut) isa Application) && (((getfield((t39253_scrut), :fn)) isa Application) && (((getfield((getfield((t39253_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39253_scrut), :fn)), :fn)), :name)), "=")))))
+                l39274_l = getfield((getfield((t39253_scrut), :fn)), :arg)
+                l39275_r = getfield((t39253_scrut), :arg)
+                if (ml_not(t39250_a))
+                    t39276_bl = t764_g(l39274_l, t39251_a)
+                    t39277_br = false
+                    if t39276_bl
+                        t39278_ar = vfree_in(l39274_l, l39275_r)
+                        t39277_br = ml_not(t39278_ar)
+                    end
+                    t39279_bl = t39277_br
+                    t39280_br = true
+                    if !(t39279_bl)
+                        t39281_bl = t764_g(l39275_r, t39251_a)
+                        t39282_br = false
+                        if t39281_bl
+                            t39283_ar = vfree_in(l39275_r, l39274_l)
+                            t39282_br = ml_not(t39283_ar)
+                        end
+                        t39280_br = t39282_br
+                    end
+                    t39254_m = t39280_br
+                    t39255_md = true
+                end
+            end
+        end
+        if !t39255_md
+            t39254_m = false
+            t39255_md = true
+        end
+        if !t39255_md
+            throw(Match_failure("smt.ml", 985, 4))
+        end
     return t39254_m
 end
-end
-end
     t39284_cell = MLRef(nothing)
-    t39284_cell[] = (t39285_a) -> begin
+    t39284_cell[] = (t39285_a::PList, t39286_a::Term) -> begin
     @nospecialize t39285_a
-        return (t39286_a) -> begin
     @nospecialize t39286_a
-            t39287_scrut = t39286_a
-            t39288_m = nothing
-            t39289_md = false
-            if !t39289_md
-                l39290_p = nothing
-                l39291_q = nothing
-                if (((t39287_scrut) isa Application) && (((getfield((t39287_scrut), :fn)) isa Application) && (((getfield((getfield((t39287_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39287_scrut), :fn)), :fn)), :name)), "/\\")))))
-                    l39290_p = getfield((getfield((t39287_scrut), :fn)), :arg)
-                    l39291_q = getfield((t39287_scrut), :arg)
-                    t39292_bl = (((t39284_cell[]))(t39285_a))(l39290_p)
-                    t39293_br = true
-                    if !(t39292_bl)
-                        t39293_br = (((t39284_cell[]))(t39285_a))(l39291_q)
+        t39287_scrut = t39286_a
+        t39288_m = nothing
+        t39289_md = false
+        if !t39289_md
+            l39290_p = nothing
+            l39291_q = nothing
+            if (((t39287_scrut) isa Application) && (((getfield((t39287_scrut), :fn)) isa Application) && (((getfield((getfield((t39287_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39287_scrut), :fn)), :fn)), :name)), "/\\")))))
+                l39290_p = getfield((getfield((t39287_scrut), :fn)), :arg)
+                l39291_q = getfield((t39287_scrut), :arg)
+                t39292_bl = t39284_cell[](t39285_a, l39290_p)
+                t39293_br = true
+                if !(t39292_bl)
+                    t39293_br = t39284_cell[](t39285_a, l39291_q)
+                end
+                t39288_m = t39293_br
+                t39289_md = true
+            end
+        end
+        if !t39289_md
+            l39294_p = nothing
+            l39295_q = nothing
+            if (((t39287_scrut) isa Application) && (((getfield((t39287_scrut), :fn)) isa Application) && (((getfield((getfield((t39287_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39287_scrut), :fn)), :fn)), :name)), "=")))))
+                l39294_p = getfield((getfield((t39287_scrut), :fn)), :arg)
+                l39295_q = getfield((t39287_scrut), :arg)
+                t39296_ar = type_of(l39294_p)
+                if (ml_eq(t39296_ar, bool_ty))
+                    t39297_bl = t39249_cell[](false, t39285_a, l39294_p)
+                    t39298_br = true
+                    if !(t39297_bl)
+                        t39299_bl = t39249_cell[](true, t39285_a, l39295_q)
+                        t39300_br = true
+                        if !(t39299_bl)
+                            t39301_bl = t39249_cell[](false, t39285_a, l39295_q)
+                            t39302_br = true
+                            if !(t39301_bl)
+                                t39302_br = t39249_cell[](true, t39285_a, l39294_p)
+                            end
+                            t39300_br = t39302_br
+                        end
+                        t39298_br = t39300_br
                     end
-                    t39288_m = t39293_br
+                    t39288_m = t39298_br
                     t39289_md = true
                 end
             end
-            if !t39289_md
-                l39294_p = nothing
-                l39295_q = nothing
-                if (((t39287_scrut) isa Application) && (((getfield((t39287_scrut), :fn)) isa Application) && (((getfield((getfield((t39287_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39287_scrut), :fn)), :fn)), :name)), "=")))))
-                    l39294_p = getfield((getfield((t39287_scrut), :fn)), :arg)
-                    l39295_q = getfield((t39287_scrut), :arg)
-                    t39296_ar = type_of(l39294_p)
-                    if (ml_eq(t39296_ar, bool_ty))
-                        t39297_bl = ((((t39249_cell[]))(false))(t39285_a))(l39294_p)
-                        t39298_br = true
-                        if !(t39297_bl)
-                            t39299_bl = ((((t39249_cell[]))(true))(t39285_a))(l39295_q)
-                            t39300_br = true
-                            if !(t39299_bl)
-                                t39301_bl = ((((t39249_cell[]))(false))(t39285_a))(l39295_q)
-                                t39302_br = true
-                                if !(t39301_bl)
-                                    t39302_br = ((((t39249_cell[]))(true))(t39285_a))(l39294_p)
-                                end
-                                t39300_br = t39302_br
-                            end
-                            t39298_br = t39300_br
-                        end
-                        t39288_m = t39298_br
-                        t39289_md = true
-                    end
-                end
-            end
-            if !t39289_md
-                t39288_m = ((((t39249_cell[]))(true))(t39285_a))(t39286_a)
-                t39289_md = true
-            end
-            if !t39289_md
-                throw(Match_failure("smt.ml", 999, 4))
-            end
+        end
+        if !t39289_md
+            t39288_m = t39249_cell[](true, t39285_a, t39286_a)
+            t39289_md = true
+        end
+        if !t39289_md
+            throw(Match_failure("smt.ml", 999, 4))
+        end
     return t39288_m
 end
-end
     t39303_cell = MLRef(nothing)
-    t39303_cell[] = (t39304_a) -> begin
-    @nospecialize t39304_a
+    t39303_cell[] = (t39304_a::Theorem) -> begin
         l39305_tm = concl(t39304_a)
         t39306_ifr = nothing
         if (((t2139_g))(l39305_tm))
@@ -3498,100 +3047,83 @@ end
     return t39306_ifr
 end
     t39315_cell = MLRef(nothing)
-    t39315_cell[] = (t39316_a) -> begin
+    t39315_cell[] = (t39316_a::PList, t39317_a::Theorem) -> begin
     @nospecialize t39316_a
-        return (t39317_a) -> begin
-    @nospecialize t39317_a
-            t39318_tryr = nothing
-            try
-                t39320_ar = concl(t39317_a)
-                t39321_ar = ((t36844_g))(t39320_ar)
-                t39335_c = t695_g((t39322_a) -> begin
+        t39318_tryr = nothing
+        try
+            t39320_ar = concl(t39317_a)
+            t39321_ar = ((t36844_g))(t39320_ar)
+            t39335_c = t695_g((t39322_a::Term) -> begin
     @nospecialize t39322_a
-                    t39323_ar = t2161_g(t39322_a)
-                    t39324_lv = dest_eq(t39323_ar)
-                    l39325_a = getfield((t39324_lv), 1)
-                    l39326_b = getfield((t39324_lv), 2)
-                    t39327_bl = t764_g(l39325_a, t39316_a)
-                    t39328_br = false
-                    if t39327_bl
-                        t39329_ar = vfree_in(l39325_a, l39326_b)
-                        t39328_br = ml_not(t39329_ar)
+                t39323_ar = t2161_g(t39322_a)
+                t39324_lv = dest_eq(t39323_ar)
+                l39325_a = getfield((t39324_lv), 1)
+                l39326_b = getfield((t39324_lv), 2)
+                t39327_bl = t764_g(l39325_a, t39316_a)
+                t39328_br = false
+                if t39327_bl
+                    t39329_ar = vfree_in(l39325_a, l39326_b)
+                    t39328_br = ml_not(t39329_ar)
+                end
+                t39330_ifr = nothing
+                if (t39328_br)
+                    t39330_ifr = (l39325_a, l39326_b)
+                else
+                    t39331_bl = t764_g(l39326_b, t39316_a)
+                    t39332_br = false
+                    if t39331_bl
+                        t39333_ar = vfree_in(l39326_b, l39325_a)
+                        t39332_br = ml_not(t39333_ar)
                     end
-                    t39330_ifr = nothing
-                    if (t39328_br)
-                        t39330_ifr = (l39325_a, l39326_b)
+                    t39334_ifr = nothing
+                    if (t39332_br)
+                        t39334_ifr = (l39326_b, l39325_a)
                     else
-                        t39331_bl = t764_g(l39326_b, t39316_a)
-                        t39332_br = false
-                        if t39331_bl
-                            t39333_ar = vfree_in(l39326_b, l39325_a)
-                            t39332_br = ml_not(t39333_ar)
-                        end
-                        t39334_ifr = nothing
-                        if (t39332_br)
-                            t39334_ifr = (l39326_b, l39325_a)
-                        else
-                            t39334_ifr = t266_g(nothing)
-                        end
-                        t39330_ifr = t39334_ifr
+                        t39334_ifr = t266_g(nothing)
                     end
+                    t39330_ifr = t39334_ifr
+                end
     return t39330_ifr
 end, t39321_ar)
-                t39318_tryr = Some(t39335_c)
-            catch t39336_exn
-                if !(t39336_exn isa MLException); rethrow(); end
-                t39319_tryd = false
-                if !t39319_tryd
-                    if ((t39336_exn) isa HolError)
-                        t39318_tryr = nothing
-                        t39319_tryd = true
-                    end
-                end
-                if !t39319_tryd; rethrow(); end
-            end
-            t39337_scrut = t39318_tryr
-            t39338_m = nothing
-            t39339_md = false
-            if !t39339_md
-                l39340_x = nothing
-                l39341_t = nothing
-                if ((t39337_scrut) isa Some)
-                    l39340_x = getfield((getfield((t39337_scrut), :value)), 1)
-                    l39341_t = getfield((getfield((t39337_scrut), :value)), 2)
-                    t39342_ar = INST(PCons((l39341_t, l39340_x), NIL), t39317_a)
-                    t39343_ar = t796_g(t39316_a, PCons(l39340_x, NIL))
-                    t39338_m = (((t39315_cell[]))(t39343_ar))(t39342_ar)
-                    t39339_md = true
+            t39318_tryr = Some(t39335_c)
+        catch t39336_exn
+            if !(t39336_exn isa MLException); rethrow(); end
+            t39319_tryd = false
+            if !t39319_tryd
+                if ((t39336_exn) isa HolError)
+                    t39318_tryr = nothing
+                    t39319_tryd = true
                 end
             end
-            if !t39339_md
-                if ((t39337_scrut) === nothing)
-                    t39338_m = (t39316_a, t39317_a)
-                    t39339_md = true
-                end
-            end
-            if !t39339_md
-                throw(Match_failure("smt.ml", 1010, 4))
-            end
+            if !t39319_tryd; rethrow(); end
+        end
+        t39337_scrut = t39318_tryr
+        if ((t39337_scrut) isa Some)
+            l39340_x = getfield((getfield((t39337_scrut), :value)), 1)
+            l39341_t = getfield((getfield((t39337_scrut), :value)), 2)
+            t39342_ar = INST(PCons((l39341_t, l39340_x), NIL), t39317_a)
+            t39343_ar = t796_g(t39316_a, PCons(l39340_x, NIL))
+            t39338_m = t39315_cell[](t39343_ar, t39342_ar)
+        elseif ((t39337_scrut) === nothing)
+            t39338_m = (t39316_a, t39317_a)
+        else
+            throw(Match_failure("smt.ml", 1010, 4))
+        end
     return t39338_m
-end
 end
     (t39344_a) -> begin
     @nospecialize t39344_a
-        return (t39345_a) -> begin
+        return (t39345_a::PList) -> begin
     @nospecialize t39345_a
-            return (t39346_a) -> begin
-    @nospecialize t39346_a
+            return (t39346_a::Theorem) -> begin
                 t39347_ar = concl(t39346_a)
-                t39348_ar = (((t39284_cell[]))(t39345_a))(t39347_ar)
+                t39348_ar = t39284_cell[](t39345_a, t39347_ar)
                 t39349_ifr = nothing
                 if (ml_not(t39348_ar))
                     t39349_ifr = NIL
                 else
                     t39350_ar = ((t39303_cell[]))(t39346_a)
-                    t39349_ifr = t669_g((t39351_a) -> begin
-    @nospecialize t39351_a
+                    t39349_ifr = t669_g((t39351_a::Theorem) -> begin
                         l39352_th1 = t6333_g(t39228_cell[], t39351_a)
                         t39353_ar = concl(l39352_th1)
                         t39354_ar = ((t2146_g))(t39353_ar)
@@ -3600,7 +3132,7 @@ end
                         l39357_ys = (((t339_g))(t39356_ar))(t39355_ar)
                         t39358_ar = t6823_g(l39357_ys, l39352_th1)
                         t39359_ar = ml_append_list(t39345_a, l39357_ys)
-                        t39360_lv = (((t39315_cell[]))(t39359_ar))(t39358_ar)
+                        t39360_lv = t39315_cell[](t39359_ar, t39358_ar)
                         l39361_vs_ = getfield((t39360_lv), 1)
                         l39362_th2 = getfield((t39360_lv), 2)
                         t39363_ar = ((t632_g))(l39357_ys)
@@ -3608,7 +3140,7 @@ end
                         t39365_ar = ml_iadd(t39364_ar, t39363_ar)
                         t39366_ar = ((t632_g))(l39361_vs_)
                         t39367_ifr = nothing
-                        if (ml_eq(t39366_ar, t39365_ar))
+                        if ((t39366_ar === t39365_ar))
                             t39367_ifr = t266_g(nothing)
                         else
                             t39368_ar = (((t5919_g))(l39220_refl_conv))(t39177_g)
@@ -3618,7 +3150,7 @@ end
                             if (ml_eq(t39370_ar, l39221_t_tm))
                                 t39371_ifr = t266_g(nothing)
                             else
-                                t39374_ar = t640_g((t39372_a) -> begin
+                                t39374_ar = t640_g((t39372_a::Term) -> begin
     @nospecialize t39372_a
                                     t39373_ar = concl(l39369_th3)
     return vfree_in(t39372_a, t39373_ar)
@@ -3636,12 +3168,11 @@ end
 end
 end
 # source smt.ml:1041:0
-function t39375_g(t39376_a, t39377_a, t39378_a, t39379_a)
+function t39375_g(t39376_a, t39377_a::PList, t39378_a::Int, t39379_a::Term)
     @nospecialize t39376_a
     @nospecialize t39377_a
-    @nospecialize t39378_a
     @nospecialize t39379_a
-    l39383_grows = (t39380_a) -> begin
+    l39383_grows = (t39380_a::HolType) -> begin
     @nospecialize t39380_a
         t39381_ar = t764_g(t39380_a, getfield((t39376_a), :f27))
         t39382_ifr = nothing
@@ -3652,134 +3183,91 @@ function t39375_g(t39376_a, t39377_a, t39378_a, t39379_a)
     return t39382_ifr
 end
     t39384_scrut = t39379_a
-    t39385_m = nothing
-    t39386_md = false
-    if !t39386_md
-        l39387_a = nothing
-        if (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "~"))))
-            l39387_a = getfield((t39384_scrut), :arg)
-            t39388_ar = ml_ineg(t39378_a)
-            t39385_m = t39375_g(t39376_a, t39377_a, t39388_ar, l39387_a)
-            t39386_md = true
+    if (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "~"))))
+        l39387_a = getfield((t39384_scrut), :arg)
+        t39388_ar = ml_ineg(t39378_a)
+        t39385_m = t39375_g(t39376_a, t39377_a, t39388_ar, l39387_a)
+    elseif (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "/\\")))))
+        l39389_a = getfield((getfield((t39384_scrut), :fn)), :arg)
+        l39390_b = getfield((t39384_scrut), :arg)
+        t39391_disc = t39375_g(t39376_a, t39377_a, t39378_a, l39389_a)
+        t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39390_b)
+    elseif (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "\\/")))))
+        l39389_a = getfield((getfield((t39384_scrut), :fn)), :arg)
+        l39390_b = getfield((t39384_scrut), :arg)
+        t39392_disc = t39375_g(t39376_a, t39377_a, t39378_a, l39389_a)
+        t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39390_b)
+    elseif (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "==>")))))
+        l39393_a = getfield((getfield((t39384_scrut), :fn)), :arg)
+        l39394_b = getfield((t39384_scrut), :arg)
+        t39395_ar = ml_ineg(t39378_a)
+        t39396_disc = t39375_g(t39376_a, t39377_a, t39395_ar, l39393_a)
+        t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39394_b)
+    elseif (((t39384_scrut) isa Application) && ((((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "!"))) && ((getfield((t39384_scrut), :arg)) isa Abstraction)))
+        l39397_q = getfield((getfield((t39384_scrut), :fn)), :name)
+        l39398_x = getfield((getfield((t39384_scrut), :arg)), :binder)
+        l39399_b = getfield((getfield((t39384_scrut), :arg)), :body)
+        t39400_ifr = nothing
+        if (ml_eq(l39397_q, "!"))
+            t39400_ifr = ml_le(t39378_a, 0)
+        else
+            t39400_ifr = ml_ge(t39378_a, 0)
         end
-    end
-    if !t39386_md
-        l39389_a = nothing
-        l39390_b = nothing
-        if (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "/\\")))))
-            l39389_a = getfield((getfield((t39384_scrut), :fn)), :arg)
-            l39390_b = getfield((t39384_scrut), :arg)
-            t39391_disc = t39375_g(t39376_a, t39377_a, t39378_a, l39389_a)
-            t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39390_b)
-            t39386_md = true
-        elseif (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "\\/")))))
-            l39389_a = getfield((getfield((t39384_scrut), :fn)), :arg)
-            l39390_b = getfield((t39384_scrut), :arg)
-            t39392_disc = t39375_g(t39376_a, t39377_a, t39378_a, l39389_a)
-            t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39390_b)
-            t39386_md = true
+        t39401_ifr = nothing
+        if (t39400_ifr)
+            t39402_ar = type_of(l39398_x)
+            t39401_ifr = ((l39383_grows))(t39402_ar)
         end
-    end
-    if !t39386_md
-        l39393_a = nothing
-        l39394_b = nothing
-        if (((t39384_scrut) isa Application) && (((getfield((t39384_scrut), :fn)) isa Application) && (((getfield((getfield((t39384_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t39384_scrut), :fn)), :fn)), :name)), "==>")))))
-            l39393_a = getfield((getfield((t39384_scrut), :fn)), :arg)
-            l39394_b = getfield((t39384_scrut), :arg)
-            t39395_ar = ml_ineg(t39378_a)
-            t39396_disc = t39375_g(t39376_a, t39377_a, t39395_ar, l39393_a)
-            t39385_m = t39375_g(t39376_a, t39377_a, t39378_a, l39394_b)
-            t39386_md = true
+        t39403_disc = t39401_ifr
+        t39385_m = t39375_g(t39376_a, PCons(l39398_x, t39377_a), t39378_a, l39399_b)
+    elseif (((t39384_scrut) isa Application) && ((((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "?"))) && ((getfield((t39384_scrut), :arg)) isa Abstraction)))
+        l39397_q = getfield((getfield((t39384_scrut), :fn)), :name)
+        l39398_x = getfield((getfield((t39384_scrut), :arg)), :binder)
+        l39399_b = getfield((getfield((t39384_scrut), :arg)), :body)
+        t39404_ifr = nothing
+        if (ml_eq(l39397_q, "!"))
+            t39404_ifr = ml_le(t39378_a, 0)
+        else
+            t39404_ifr = ml_ge(t39378_a, 0)
         end
-    end
-    if !t39386_md
-        l39397_q = nothing
-        l39398_x = nothing
-        l39399_b = nothing
-        if (((t39384_scrut) isa Application) && ((((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "!"))) && ((getfield((t39384_scrut), :arg)) isa Abstraction)))
-            l39397_q = getfield((getfield((t39384_scrut), :fn)), :name)
-            l39398_x = getfield((getfield((t39384_scrut), :arg)), :binder)
-            l39399_b = getfield((getfield((t39384_scrut), :arg)), :body)
-            t39400_ifr = nothing
-            if (ml_eq(l39397_q, "!"))
-                t39400_ifr = ml_le(t39378_a, 0)
-            else
-                t39400_ifr = ml_ge(t39378_a, 0)
-            end
-            t39401_ifr = nothing
-            if (t39400_ifr)
-                t39402_ar = type_of(l39398_x)
-                t39401_ifr = ((l39383_grows))(t39402_ar)
-            end
-            t39403_disc = t39401_ifr
-            t39385_m = t39375_g(t39376_a, PCons(l39398_x, t39377_a), t39378_a, l39399_b)
-            t39386_md = true
-        elseif (((t39384_scrut) isa Application) && ((((getfield((t39384_scrut), :fn)) isa Constant) && (ml_equal((getfield((getfield((t39384_scrut), :fn)), :name)), "?"))) && ((getfield((t39384_scrut), :arg)) isa Abstraction)))
-            l39397_q = getfield((getfield((t39384_scrut), :fn)), :name)
-            l39398_x = getfield((getfield((t39384_scrut), :arg)), :binder)
-            l39399_b = getfield((getfield((t39384_scrut), :arg)), :body)
-            t39404_ifr = nothing
-            if (ml_eq(l39397_q, "!"))
-                t39404_ifr = ml_le(t39378_a, 0)
-            else
-                t39404_ifr = ml_ge(t39378_a, 0)
-            end
-            t39405_ifr = nothing
-            if (t39404_ifr)
-                t39406_ar = type_of(l39398_x)
-                t39405_ifr = ((l39383_grows))(t39406_ar)
-            end
-            t39407_disc = t39405_ifr
-            t39385_m = t39375_g(t39376_a, PCons(l39398_x, t39377_a), t39378_a, l39399_b)
-            t39386_md = true
+        t39405_ifr = nothing
+        if (t39404_ifr)
+            t39406_ar = type_of(l39398_x)
+            t39405_ifr = ((l39383_grows))(t39406_ar)
         end
-    end
-    if !t39386_md
-        l39408_x = nothing
-        l39409_b = nothing
-        if ((t39384_scrut) isa Abstraction)
-            l39408_x = getfield((t39384_scrut), :binder)
-            l39409_b = getfield((t39384_scrut), :body)
-            t39385_m = t39375_g(t39376_a, PCons(l39408_x, t39377_a), 0, l39409_b)
-            t39386_md = true
-        end
-    end
-    if !t39386_md
-        l39410_f = nothing
-        l39411_x = nothing
-        if ((t39384_scrut) isa Application)
-            l39410_f = getfield((t39384_scrut), :fn)
-            l39411_x = getfield((t39384_scrut), :arg)
-            t39413_ifr = nothing
-            if (t620_g((t39412_a) -> begin
+        t39407_disc = t39405_ifr
+        t39385_m = t39375_g(t39376_a, PCons(l39398_x, t39377_a), t39378_a, l39399_b)
+    elseif ((t39384_scrut) isa Abstraction)
+        l39408_x = getfield((t39384_scrut), :binder)
+        l39409_b = getfield((t39384_scrut), :body)
+        t39385_m = t39375_g(t39376_a, PCons(l39408_x, t39377_a), 0, l39409_b)
+    elseif ((t39384_scrut) isa Application)
+        l39410_f = getfield((t39384_scrut), :fn)
+        l39411_x = getfield((t39384_scrut), :arg)
+        t39413_ifr = nothing
+        if (t620_g((t39412_a::Term) -> begin
     @nospecialize t39412_a
     return vfree_in(t39412_a, t39379_a)
 end, t39377_a))
-                t39414_ar = type_of(t39379_a)
-                t39413_ifr = ((l39383_grows))(t39414_ar)
-            end
-            t39415_disc = t39413_ifr
-            t39416_disc = t39375_g(t39376_a, t39377_a, 0, l39410_f)
-            t39385_m = t39375_g(t39376_a, t39377_a, 0, l39411_x)
-            t39386_md = true
+            t39414_ar = type_of(t39379_a)
+            t39413_ifr = ((l39383_grows))(t39414_ar)
         end
-    end
-    if !t39386_md
+        t39415_disc = t39413_ifr
+        t39416_disc = t39375_g(t39376_a, t39377_a, 0, l39410_f)
+        t39385_m = t39375_g(t39376_a, t39377_a, 0, l39411_x)
+    elseif (true)
         t39385_m = nothing
-        t39386_md = true
-    end
-    if !t39386_md
+    else
         throw(Match_failure("smt.ml", 1044, 2))
     end
     return t39385_m
 end
 function t39375_g(t39417_a)
     @nospecialize t39417_a
-    return (t39418_a) -> begin
+    return (t39418_a::PList) -> begin
     @nospecialize t39418_a
-        return (t39419_a) -> begin
-    @nospecialize t39419_a
-        return (t39420_a) -> begin
+        return (t39419_a::Int) -> begin
+        return (t39420_a::Term) -> begin
     @nospecialize t39420_a
         return t39375_g(t39417_a, t39418_a, t39419_a, t39420_a)
 end
@@ -3794,14 +3282,14 @@ const t39421_g = let
         return (t39424_a) -> begin
     @nospecialize t39424_a
             t39425_ar = concl(getfield((t39424_a), :f2))
-            t39436_ar = (((t2061_g))((t39426_a) -> begin
+            t39436_ar = (((t2061_g))((t39426_a::Term) -> begin
     @nospecialize t39426_a
                 t39427_bl = is_const(t39426_a)
                 t39428_br = false
                 if t39427_bl
                     t39429_ar = type_of(t39426_a)
                     t39430_ar = tyvars(t39429_ar)
-                    t39431_bl = ml_neq(t39430_ar, NIL)
+                    t39431_bl = (t39430_ar !== NIL)
                     t39432_br = false
                     if t39431_bl
                         t39433_ar = dest_const(t39426_a)
@@ -3814,18 +3302,17 @@ const t39421_g = let
     return t39428_br
 end))(t39425_ar)
             t39437_ar = t918_g(t39436_ar)
-    return t450_g((t39438_a) -> begin
+    return t450_g((t39438_a::Term) -> begin
     @nospecialize t39438_a
-                return (t39439_a) -> begin
+                return (t39439_a::PList) -> begin
     @nospecialize t39439_a
                     t39440_lv = dest_const(t39438_a)
                     l39441_name = getfield((t39440_lv), 1)
                     l39442_ty = getfield((t39440_lv), 2)
-                    l39451_occs = ml_hashtbl_fold((t39443_a) -> begin
+                    l39451_occs = ml_hashtbl_fold((t39443_a::Term) -> begin
     @nospecialize t39443_a
-                        return (t39444_a) -> begin
-    @nospecialize t39444_a
-                            return (t39445_a) -> begin
+                        return (t39444_a::Int) -> begin
+                            return (t39445_a::PList) -> begin
     @nospecialize t39445_a
                                 t39446_scrut = t39443_a
                                 t39447_m = nothing
@@ -3853,16 +3340,16 @@ end))(t39425_ar)
 end
 end
 end, getfield((t39423_a), :f3), NIL)
-                    t39454_ar = (((t339_g))((t39452_a) -> begin
+                    t39454_ar = (((t339_g))((t39452_a::PList) -> begin
     @nospecialize t39452_a
-    return t669_g((t39453_a) -> begin
+    return t669_g((t39453_a::HolType) -> begin
     @nospecialize t39453_a
     return t1961_g(l39442_ty, t39453_a, t39452_a)
 end, l39451_occs)
 end))(t39439_a)
                     t39455_ar = t708_g(t39454_ar)
                     l39456_seeds_ = t918_g(t39455_ar)
-                    t39457_bl = ml_eq(l39456_seeds_, NIL)
+                    t39457_bl = (l39456_seeds_ === NIL)
                     t39458_br = true
                     if !(t39457_bl)
                         t39459_ar = ((t632_g))(l39456_seeds_)
@@ -3881,7 +3368,7 @@ end
 end
 end
 # source smt.ml:1086:0
-function t39461_g(t39462_a)
+function t39461_g(t39462_a::Term)
     @nospecialize t39462_a
     t39463_scrut = t39462_a
     t39464_m = nothing
@@ -3933,21 +3420,19 @@ const t39479_g = let
     l39482_logical = PCons("/\\", PCons("\\/", PCons("==>", PCons("~", PCons("!", PCons("?", PCons("?!", PCons("COND", NIL))))))))
     (t39483_a) -> begin
     @nospecialize t39483_a
-        return (t39484_a) -> begin
+        return (t39484_a::Tuple{Any, Any}) -> begin
     @nospecialize t39484_a
             l39485_find = getfield((t39484_a), 1)
             l39486_members = getfield((t39484_a), 2)
             return (t39487_a) -> begin
     @nospecialize t39487_a
-                return (t39488_a) -> begin
-    @nospecialize t39488_a
-                    return (t39489_a) -> begin
-    @nospecialize t39489_a
+                return (t39488_a::Bool) -> begin
+                    return (t39489_a::Int) -> begin
                         return (t39490_a) -> begin
     @nospecialize t39490_a
                             return (t39491_a) -> begin
     @nospecialize t39491_a
-                                l39497_fixed = (t39492_a) -> begin
+                                l39497_fixed = (t39492_a::Term) -> begin
     @nospecialize t39492_a
                                     l39493_ty = type_of(t39492_a)
                                     t39494_bl = ml_eq(l39493_ty, bool_ty)
@@ -3958,15 +3443,13 @@ const t39479_g = let
                                     end
     return t39495_br
 end
-                                l39507_first = (t39498_a) -> begin
-    @nospecialize t39498_a
+                                l39507_first = (t39498_a::Int) -> begin
                                     t39499_ar = ml_array_get(getfield((t39483_a), :f11), t39498_a)
-                                    t39500_bl = ml_eq(t39499_ar, 0)
+                                    t39500_bl = (t39499_ar === 0)
                                     t39501_br = false
                                     if t39500_bl
                                         t39502_ar = ((l39486_members))(t39498_a)
-                                        t39501_br = t592_g((t39503_a) -> begin
-    @nospecialize t39503_a
+                                        t39501_br = t592_g((t39503_a::Int) -> begin
                                             t39504_ar = ml_array_get(getfield((t39483_a), :f11), t39503_a)
                                             t39505_bl = ml_gt(t39504_ar, 0)
                                             t39506_br = true
@@ -3978,194 +3461,161 @@ end, t39502_ar)
                                     end
     return t39501_br
 end
-                                l39551_operators = (t39508_a) -> begin
-    @nospecialize t39508_a
-                                    return (t39509_a) -> begin
-    @nospecialize t39509_a
-                                        t39510_scrut = t39508_a
-                                        t39511_m = nothing
-                                        t39512_md = false
-                                        if !t39512_md
-                                            if (((t39510_scrut) isa TypeApplication) && (ml_equal((getfield((t39510_scrut), :name)), "fun")))
-                                                t39511_m = ml_hashtbl_fold((t39513_a) -> begin
+                                l39551_operators = (t39508_a::HolType, t39509_a::PList) -> begin
+                                @nospecialize t39508_a
+                                @nospecialize t39509_a
+                                    t39510_scrut = t39508_a
+                                    if (((t39510_scrut) isa TypeApplication) && (ml_equal((getfield((t39510_scrut), :name)), "fun")))
+                                        t39511_m = ml_hashtbl_fold((t39513_a::Term) -> begin
     @nospecialize t39513_a
-                                                    return (t39514_a) -> begin
-    @nospecialize t39514_a
-                                                        return (t39515_a) -> begin
+                                            return (t39514_a::Int) -> begin
+                                                return (t39515_a::PList) -> begin
     @nospecialize t39515_a
-                                                            t39516_bl = ml_array_get(getfield((t39483_a), :f12), t39514_a)
-                                                            t39517_br = true
-                                                            if !(t39516_bl)
-                                                                t39518_ar = ml_array_get(getfield((t39483_a), :f11), t39514_a)
-                                                                t39517_br = ml_gt(t39518_ar, 0)
-                                                            end
-                                                            t39519_ifr = nothing
-                                                            if (t39517_br)
-                                                                t39519_ifr = t39515_a
-                                                            else
-                                                                t39520_scrut = t39513_a
-                                                                t39521_m = nothing
-                                                                t39522_md = false
-                                                                if !t39522_md
-                                                                    l39523_c = nothing
-                                                                    if ((t39520_scrut) isa Constant)
-                                                                        l39523_c = getfield((t39520_scrut), :name)
-                                                                        t39524_bl = t764_g(l39523_c, l39482_logical)
-                                                                        t39525_br = true
-                                                                        if !(t39524_bl)
-                                                                            t39526_bl = ml_eq(l39523_c, "=")
-                                                                            t39527_br = true
-                                                                            if !(t39526_bl)
-                                                                                t39528_bl = ml_eq(l39523_c, "@")
-                                                                                t39529_br = true
-                                                                                if !(t39528_bl)
-                                                                                    t39530_ar = ml_deref(t38973_g)
-                                                                                    t39529_br = t764_g(l39523_c, t39530_ar)
-                                                                                end
-                                                                                t39527_br = t39529_br
-                                                                            end
-                                                                            t39525_br = t39527_br
+                                                    t39516_bl = ml_array_get(getfield((t39483_a), :f12), t39514_a)
+                                                    t39517_br = true
+                                                    if !(t39516_bl)
+                                                        t39518_ar = ml_array_get(getfield((t39483_a), :f11), t39514_a)
+                                                        t39517_br = ml_gt(t39518_ar, 0)
+                                                    end
+                                                    t39519_ifr = nothing
+                                                    if (t39517_br)
+                                                        t39519_ifr = t39515_a
+                                                    else
+                                                        t39520_scrut = t39513_a
+                                                        t39521_m = nothing
+                                                        t39522_md = false
+                                                        if !t39522_md
+                                                            l39523_c = nothing
+                                                            if ((t39520_scrut) isa Constant)
+                                                                l39523_c = getfield((t39520_scrut), :name)
+                                                                t39524_bl = t764_g(l39523_c, l39482_logical)
+                                                                t39525_br = true
+                                                                if !(t39524_bl)
+                                                                    t39526_bl = ml_eq(l39523_c, "=")
+                                                                    t39527_br = true
+                                                                    if !(t39526_bl)
+                                                                        t39528_bl = ml_eq(l39523_c, "@")
+                                                                        t39529_br = true
+                                                                        if !(t39528_bl)
+                                                                            t39530_ar = ml_deref(t38973_g)
+                                                                            t39529_br = t764_g(l39523_c, t39530_ar)
                                                                         end
-                                                                        if (t39525_br)
-                                                                            t39521_m = t39515_a
-                                                                            t39522_md = true
-                                                                        end
+                                                                        t39527_br = t39529_br
                                                                     end
+                                                                    t39525_br = t39527_br
                                                                 end
-                                                                if !t39522_md
-                                                                    l39531_ty_ = nothing
-                                                                    l39531_ty_ = nothing
-                                                                    if ((t39520_scrut) isa Constant)
-                                                                        l39531_ty_ = getfield((t39520_scrut), :ty)
-                                                                        t39532_ifr = nothing
-                                                                        if (getfield((t39490_a), :f5))
-                                                                            t39533_tryr = nothing
-                                                                            try
-                                                                                t39535_c = t1961_g(t39508_a, l39531_ty_, t39509_a)
-                                                                                t39533_tryr = Some(t39535_c)
-                                                                            catch t39536_exn
-                                                                                if !(t39536_exn isa MLException); rethrow(); end
-                                                                                t39534_tryd = false
-                                                                                if !t39534_tryd
-                                                                                    if ((t39536_exn) isa HolError)
-                                                                                        t39533_tryr = nothing
-                                                                                        t39534_tryd = true
-                                                                                    end
-                                                                                end
-                                                                                if !t39534_tryd; rethrow(); end
-                                                                            end
-                                                                            t39537_scrut = t39533_tryr
-                                                                            t39538_m = nothing
-                                                                            t39539_md = false
-                                                                            if !t39539_md
-                                                                                l39540_tyin_ = nothing
-                                                                                if ((t39537_scrut) isa Some)
-                                                                                    l39540_tyin_ = getfield((t39537_scrut), :value)
-                                                                                    t39538_m = PCons((t39514_a, l39540_tyin_), t39515_a)
-                                                                                    t39539_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39539_md
-                                                                                if ((t39537_scrut) === nothing)
-                                                                                    t39538_m = t39515_a
-                                                                                    t39539_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39539_md
-                                                                                throw(Match_failure("smt.ml", 1148, 18))
-                                                                            end
-                                                                            t39532_ifr = t39538_m
-                                                                        else
-                                                                            t39541_ifr = nothing
-                                                                            if (ml_eq(l39531_ty_, t39508_a))
-                                                                                t39541_ifr = PCons((t39514_a, t39509_a), t39515_a)
-                                                                            else
-                                                                                t39541_ifr = t39515_a
-                                                                            end
-                                                                            t39532_ifr = t39541_ifr
-                                                                        end
-                                                                        t39521_m = t39532_ifr
-                                                                        t39522_md = true
-                                                                    elseif ((t39520_scrut) isa Variable)
-                                                                        l39531_ty_ = getfield((t39520_scrut), :ty)
-                                                                        t39542_ifr = nothing
-                                                                        if (getfield((t39490_a), :f5))
-                                                                            t39543_tryr = nothing
-                                                                            try
-                                                                                t39545_c = t1961_g(t39508_a, l39531_ty_, t39509_a)
-                                                                                t39543_tryr = Some(t39545_c)
-                                                                            catch t39546_exn
-                                                                                if !(t39546_exn isa MLException); rethrow(); end
-                                                                                t39544_tryd = false
-                                                                                if !t39544_tryd
-                                                                                    if ((t39546_exn) isa HolError)
-                                                                                        t39543_tryr = nothing
-                                                                                        t39544_tryd = true
-                                                                                    end
-                                                                                end
-                                                                                if !t39544_tryd; rethrow(); end
-                                                                            end
-                                                                            t39547_scrut = t39543_tryr
-                                                                            t39548_m = nothing
-                                                                            t39549_md = false
-                                                                            if !t39549_md
-                                                                                l39540_tyin_ = nothing
-                                                                                if ((t39547_scrut) isa Some)
-                                                                                    l39540_tyin_ = getfield((t39547_scrut), :value)
-                                                                                    t39548_m = PCons((t39514_a, l39540_tyin_), t39515_a)
-                                                                                    t39549_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39549_md
-                                                                                if ((t39547_scrut) === nothing)
-                                                                                    t39548_m = t39515_a
-                                                                                    t39549_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39549_md
-                                                                                throw(Match_failure("smt.ml", 1148, 18))
-                                                                            end
-                                                                            t39542_ifr = t39548_m
-                                                                        else
-                                                                            t39550_ifr = nothing
-                                                                            if (ml_eq(l39531_ty_, t39508_a))
-                                                                                t39550_ifr = PCons((t39514_a, t39509_a), t39515_a)
-                                                                            else
-                                                                                t39550_ifr = t39515_a
-                                                                            end
-                                                                            t39542_ifr = t39550_ifr
-                                                                        end
-                                                                        t39521_m = t39542_ifr
-                                                                        t39522_md = true
-                                                                    end
-                                                                end
-                                                                if !t39522_md
+                                                                if (t39525_br)
                                                                     t39521_m = t39515_a
                                                                     t39522_md = true
                                                                 end
-                                                                if !t39522_md
-                                                                    throw(Match_failure("smt.ml", 1143, 12))
-                                                                end
-                                                                t39519_ifr = t39521_m
                                                             end
+                                                        end
+                                                        if !t39522_md
+                                                            l39531_ty_ = nothing
+                                                            l39531_ty_ = nothing
+                                                            if ((t39520_scrut) isa Constant)
+                                                                l39531_ty_ = getfield((t39520_scrut), :ty)
+                                                                t39532_ifr = nothing
+                                                                if (getfield((t39490_a), :f5))
+                                                                    t39533_tryr = nothing
+                                                                    try
+                                                                        t39535_c = t1961_g(t39508_a, l39531_ty_, t39509_a)
+                                                                        t39533_tryr = Some(t39535_c)
+                                                                    catch t39536_exn
+                                                                        if !(t39536_exn isa MLException); rethrow(); end
+                                                                        t39534_tryd = false
+                                                                        if !t39534_tryd
+                                                                            if ((t39536_exn) isa HolError)
+                                                                                t39533_tryr = nothing
+                                                                                t39534_tryd = true
+                                                                            end
+                                                                        end
+                                                                        if !t39534_tryd; rethrow(); end
+                                                                    end
+                                                                    t39537_scrut = t39533_tryr
+                                                                    if ((t39537_scrut) isa Some)
+                                                                        l39540_tyin_ = getfield((t39537_scrut), :value)
+                                                                        t39538_m = PCons((t39514_a, l39540_tyin_), t39515_a)
+                                                                    elseif ((t39537_scrut) === nothing)
+                                                                        t39538_m = t39515_a
+                                                                    else
+                                                                        throw(Match_failure("smt.ml", 1148, 18))
+                                                                    end
+                                                                    t39532_ifr = t39538_m
+                                                                else
+                                                                    t39541_ifr = nothing
+                                                                    if (ml_eq(l39531_ty_, t39508_a))
+                                                                        t39541_ifr = PCons((t39514_a, t39509_a), t39515_a)
+                                                                    else
+                                                                        t39541_ifr = t39515_a
+                                                                    end
+                                                                    t39532_ifr = t39541_ifr
+                                                                end
+                                                                t39521_m = t39532_ifr
+                                                                t39522_md = true
+                                                            elseif ((t39520_scrut) isa Variable)
+                                                                l39531_ty_ = getfield((t39520_scrut), :ty)
+                                                                t39542_ifr = nothing
+                                                                if (getfield((t39490_a), :f5))
+                                                                    t39543_tryr = nothing
+                                                                    try
+                                                                        t39545_c = t1961_g(t39508_a, l39531_ty_, t39509_a)
+                                                                        t39543_tryr = Some(t39545_c)
+                                                                    catch t39546_exn
+                                                                        if !(t39546_exn isa MLException); rethrow(); end
+                                                                        t39544_tryd = false
+                                                                        if !t39544_tryd
+                                                                            if ((t39546_exn) isa HolError)
+                                                                                t39543_tryr = nothing
+                                                                                t39544_tryd = true
+                                                                            end
+                                                                        end
+                                                                        if !t39544_tryd; rethrow(); end
+                                                                    end
+                                                                    t39547_scrut = t39543_tryr
+                                                                    if ((t39547_scrut) isa Some)
+                                                                        l39540_tyin_ = getfield((t39547_scrut), :value)
+                                                                        t39548_m = PCons((t39514_a, l39540_tyin_), t39515_a)
+                                                                    elseif ((t39547_scrut) === nothing)
+                                                                        t39548_m = t39515_a
+                                                                    else
+                                                                        throw(Match_failure("smt.ml", 1148, 18))
+                                                                    end
+                                                                    t39542_ifr = t39548_m
+                                                                else
+                                                                    t39550_ifr = nothing
+                                                                    if (ml_eq(l39531_ty_, t39508_a))
+                                                                        t39550_ifr = PCons((t39514_a, t39509_a), t39515_a)
+                                                                    else
+                                                                        t39550_ifr = t39515_a
+                                                                    end
+                                                                    t39542_ifr = t39550_ifr
+                                                                end
+                                                                t39521_m = t39542_ifr
+                                                                t39522_md = true
+                                                            end
+                                                        end
+                                                        if !t39522_md
+                                                            t39521_m = t39515_a
+                                                            t39522_md = true
+                                                        end
+                                                        if !t39522_md
+                                                            throw(Match_failure("smt.ml", 1143, 12))
+                                                        end
+                                                        t39519_ifr = t39521_m
+                                                    end
     return t39519_ifr
 end
 end
 end, getfield((t39483_a), :f3), NIL)
-                                                t39512_md = true
-                                            end
-                                        end
-                                        if !t39512_md
-                                            t39511_m = NIL
-                                            t39512_md = true
-                                        end
-                                        if !t39512_md
-                                            throw(Match_failure("smt.ml", 1139, 6))
-                                        end
+                                    elseif (true)
+                                        t39511_m = NIL
+                                    else
+                                        throw(Match_failure("smt.ml", 1139, 6))
+                                    end
     return t39511_m
 end
-end
-                                l39564_bodies = (t39552_a) -> begin
+                                l39564_bodies = (t39552_a::Term) -> begin
     @nospecialize t39552_a
                                     t39553_bl = t39488_a
                                     t39554_br = false
@@ -4174,17 +3624,16 @@ end
                                     end
                                     t39555_ifr = nothing
                                     if (t39554_br)
-                                        t39555_ifr = ml_hashtbl_fold((t39556_a) -> begin
+                                        t39555_ifr = ml_hashtbl_fold((t39556_a::HolType) -> begin
     @nospecialize t39556_a
                                             return (t39557_a) -> begin
     @nospecialize t39557_a
-                                                return (t39558_a) -> begin
+                                                return (t39558_a::PList) -> begin
     @nospecialize t39558_a
                                                     t39559_ar = ml_deref(t39557_a)
-                                                    t39562_tp = t640_g((t39560_a) -> begin
-    @nospecialize t39560_a
+                                                    t39562_tp = t640_g((t39560_a::Int) -> begin
                                                         t39561_ar = ml_array_get(getfield((t39483_a), :f11), t39560_a)
-    return ml_eq(t39561_ar, 0)
+    return (t39561_ar === 0)
 end, t39559_ar)
                                                     t39563_c = (t39556_a, t39562_tp)
     return PCons(t39563_c, t39558_a)
@@ -4196,7 +3645,7 @@ end, getfield((t39483_a), :f15), NIL)
                                     end
     return t39555_ifr
 end
-                                l39608_all_of = (t39565_a) -> begin
+                                l39608_all_of = (t39565_a::Term) -> begin
     @nospecialize t39565_a
                                     l39566_ty = type_of(t39565_a)
                                     t39567_ifr = nothing
@@ -4245,17 +3694,17 @@ end
                                         end
                                         t39583_ifr = nothing
                                         if (t39582_br)
-                                            t39584_ar = (((l39551_operators))(l39566_ty))(NIL)
+                                            t39584_ar = l39551_operators(l39566_ty, NIL)
                                             t39583_ifr = (((t339_g))(ml_fst))(t39584_ar)
                                         else
                                             t39583_ifr = NIL
                                         end
                                         t39585_ar = t39583_ifr
                                         l39586_ops = ml_append_list(t39585_ar, t39580_ar)
-                                        t39587_bl = ml_eq(l39575_l, NIL)
+                                        t39587_bl = (l39575_l === NIL)
                                         t39588_br = false
                                         if t39587_bl
-                                            t39589_bl = ml_eq(l39586_ops, NIL)
+                                            t39589_bl = (l39586_ops === NIL)
                                             t39590_br = false
                                             if t39589_bl
                                                 t39591_bl = ((l39497_fixed))(t39565_a)
@@ -4282,7 +3731,7 @@ end
                                                     t39598_ar = t640_g(l39507_first, l39575_l)
                                                     l39599_l_ = ml_append_list(t39598_ar, l39586_ops)
                                                     t39600_ifr = nothing
-                                                    if (ml_eq(l39599_l_, NIL))
+                                                    if ((l39599_l_ === NIL))
                                                         t39601_ar = t37896_g(t39483_a, l39566_ty)
                                                         t39602_c = t37937_g(t39483_a, t39601_ar)
                                                         t39600_ifr = PCons(t39602_c, NIL)
@@ -4291,8 +3740,7 @@ end
                                                     end
                                                     t39597_ifr = t39600_ifr
                                                 else
-                                                    t39597_ifr = t640_g((t39603_a) -> begin
-    @nospecialize t39603_a
+                                                    t39597_ifr = t640_g((t39603_a::Int) -> begin
                                                         t39604_ar = ml_array_get(getfield((t39483_a), :f11), t39603_a)
                                                         t39605_bl = ml_lt(t39604_ar, getfield((t39483_a), :f34))
                                                         t39606_br = true
@@ -4312,165 +3760,138 @@ end, l39575_l)
                                     end
     return t39567_ifr
 end
-                                l39668_candidates = (t39609_a) -> begin
-    @nospecialize t39609_a
-                                    return (t39610_a) -> begin
-    @nospecialize t39610_a
-                                        t39611_ifr = nothing
-                                        if (ml_not(getfield((t39490_a), :f5)))
-                                            t39612_ar = ((l39608_all_of))(t39609_a)
-                                            t39611_ifr = (((t339_g))((t39613_a) -> begin
-    @nospecialize t39613_a
+                                l39668_candidates = (t39609_a::Term, t39610_a::PList) -> begin
+                                @nospecialize t39609_a
+                                @nospecialize t39610_a
+                                    t39611_ifr = nothing
+                                    if (ml_not(getfield((t39490_a), :f5)))
+                                        t39612_ar = ((l39608_all_of))(t39609_a)
+                                        t39611_ifr = (((t339_g))((t39613_a::Int) -> begin
     return (t39613_a, t39610_a)
 end))(t39612_ar)
-                                        else
-                                            l39614_ty = type_of(t39609_a)
-                                            t39615_ar = ((l39564_bodies))(t39609_a)
-                                            t39628_ar = (((t339_g))((t39616_a) -> begin
+                                    else
+                                        l39614_ty = type_of(t39609_a)
+                                        t39615_ar = ((l39564_bodies))(t39609_a)
+                                        t39628_ar = (((t339_g))((t39616_a::Tuple{HolType, PList}) -> begin
     @nospecialize t39616_a
-                                                l39617_ty_ = getfield((t39616_a), 1)
-                                                l39618_l = getfield((t39616_a), 2)
-                                                t39619_tryr = nothing
-                                                try
-                                                    t39621_c = t1961_g(l39614_ty, l39617_ty_, t39610_a)
-                                                    t39619_tryr = Some(t39621_c)
-                                                catch t39622_exn
-                                                    if !(t39622_exn isa MLException); rethrow(); end
-                                                    t39620_tryd = false
-                                                    if !t39620_tryd
-                                                        if ((t39622_exn) isa HolError)
-                                                            t39619_tryr = nothing
-                                                            t39620_tryd = true
-                                                        end
+                                            l39617_ty_ = getfield((t39616_a), 1)
+                                            l39618_l = getfield((t39616_a), 2)
+                                            t39619_tryr = nothing
+                                            try
+                                                t39621_c = t1961_g(l39614_ty, l39617_ty_, t39610_a)
+                                                t39619_tryr = Some(t39621_c)
+                                            catch t39622_exn
+                                                if !(t39622_exn isa MLException); rethrow(); end
+                                                t39620_tryd = false
+                                                if !t39620_tryd
+                                                    if ((t39622_exn) isa HolError)
+                                                        t39619_tryr = nothing
+                                                        t39620_tryd = true
                                                     end
-                                                    if !t39620_tryd; rethrow(); end
                                                 end
-                                                t39623_scrut = t39619_tryr
-                                                t39624_m = nothing
-                                                t39625_md = false
-                                                if !t39625_md
-                                                    l39626_tyin_ = nothing
-                                                    if ((t39623_scrut) isa Some)
-                                                        l39626_tyin_ = getfield((t39623_scrut), :value)
-                                                        t39624_m = (((t339_g))((t39627_a) -> begin
-    @nospecialize t39627_a
+                                                if !t39620_tryd; rethrow(); end
+                                            end
+                                            t39623_scrut = t39619_tryr
+                                            if ((t39623_scrut) isa Some)
+                                                l39626_tyin_ = getfield((t39623_scrut), :value)
+                                                t39624_m = (((t339_g))((t39627_a::Int) -> begin
     return (t39627_a, l39626_tyin_)
 end))(l39618_l)
-                                                        t39625_md = true
-                                                    end
-                                                end
-                                                if !t39625_md
-                                                    if ((t39623_scrut) === nothing)
-                                                        t39624_m = NIL
-                                                        t39625_md = true
-                                                    end
-                                                end
-                                                if !t39625_md
-                                                    throw(Match_failure("smt.ml", 1193, 9))
-                                                end
+                                            elseif ((t39623_scrut) === nothing)
+                                                t39624_m = NIL
+                                            else
+                                                throw(Match_failure("smt.ml", 1193, 9))
+                                            end
     return t39624_m
 end))(t39615_ar)
-                                            t39629_ar = t708_g(t39628_ar)
-                                            t39630_ar = (((l39551_operators))(l39614_ty))(t39610_a)
-                                            t39631_ar = ml_append_list(t39630_ar, t39629_ar)
-                                            t39647_ar = ml_hashtbl_fold((t39632_a) -> begin
+                                        t39629_ar = t708_g(t39628_ar)
+                                        t39630_ar = l39551_operators(l39614_ty, t39610_a)
+                                        t39631_ar = ml_append_list(t39630_ar, t39629_ar)
+                                        t39647_ar = ml_hashtbl_fold((t39632_a::HolType) -> begin
     @nospecialize t39632_a
-                                                return (t39633_a) -> begin
+                                            return (t39633_a) -> begin
     @nospecialize t39633_a
-                                                    return (t39634_a) -> begin
+                                                return (t39634_a::PList) -> begin
     @nospecialize t39634_a
-                                                        t39635_tryr = nothing
-                                                        try
-                                                            t39637_c = t1961_g(l39614_ty, t39632_a, t39610_a)
-                                                            t39635_tryr = Some(t39637_c)
-                                                        catch t39638_exn
-                                                            if !(t39638_exn isa MLException); rethrow(); end
-                                                            t39636_tryd = false
-                                                            if !t39636_tryd
-                                                                if ((t39638_exn) isa HolError)
-                                                                    t39635_tryr = nothing
-                                                                    t39636_tryd = true
-                                                                end
+                                                    t39635_tryr = nothing
+                                                    try
+                                                        t39637_c = t1961_g(l39614_ty, t39632_a, t39610_a)
+                                                        t39635_tryr = Some(t39637_c)
+                                                    catch t39638_exn
+                                                        if !(t39638_exn isa MLException); rethrow(); end
+                                                        t39636_tryd = false
+                                                        if !t39636_tryd
+                                                            if ((t39638_exn) isa HolError)
+                                                                t39635_tryr = nothing
+                                                                t39636_tryd = true
                                                             end
-                                                            if !t39636_tryd; rethrow(); end
                                                         end
-                                                        t39639_scrut = t39635_tryr
-                                                        t39640_m = nothing
-                                                        t39641_md = false
-                                                        if !t39641_md
-                                                            l39642_tyin_ = nothing
-                                                            if ((t39639_scrut) isa Some)
-                                                                l39642_tyin_ = getfield((t39639_scrut), :value)
-                                                                t39643_ar = ml_deref(t39633_a)
-                                                                t39640_m = t450_g((t39644_a) -> begin
-    @nospecialize t39644_a
-                                                                    return (t39645_a) -> begin
+                                                        if !t39636_tryd; rethrow(); end
+                                                    end
+                                                    t39639_scrut = t39635_tryr
+                                                    if ((t39639_scrut) isa Some)
+                                                        l39642_tyin_ = getfield((t39639_scrut), :value)
+                                                        t39643_ar = ml_deref(t39633_a)
+                                                        t39640_m = t450_g((t39644_a::Int) -> begin
+                                                            return (t39645_a::PList) -> begin
     @nospecialize t39645_a
-                                                                        t39646_ifr = nothing
-                                                                        if (((l39507_first))(t39644_a))
-                                                                            t39646_ifr = PCons((t39644_a, l39642_tyin_), t39645_a)
-                                                                        else
-                                                                            t39646_ifr = t39645_a
-                                                                        end
+                                                                t39646_ifr = nothing
+                                                                if (((l39507_first))(t39644_a))
+                                                                    t39646_ifr = PCons((t39644_a, l39642_tyin_), t39645_a)
+                                                                else
+                                                                    t39646_ifr = t39645_a
+                                                                end
     return t39646_ifr
 end
 end, t39643_ar, t39634_a)
-                                                                t39641_md = true
-                                                            end
-                                                        end
-                                                        if !t39641_md
-                                                            if ((t39639_scrut) === nothing)
-                                                                t39640_m = t39634_a
-                                                                t39641_md = true
-                                                            end
-                                                        end
-                                                        if !t39641_md
-                                                            throw(Match_failure("smt.ml", 1187, 10))
-                                                        end
+                                                    elseif ((t39639_scrut) === nothing)
+                                                        t39640_m = t39634_a
+                                                    else
+                                                        throw(Match_failure("smt.ml", 1187, 10))
+                                                    end
     return t39640_m
 end
 end
 end, getfield((t39483_a), :f13), NIL)
-                                            t39654_ar = t889_g((t39648_a) -> begin
+                                        t39654_ar = t889_g((t39648_a::Tuple{Int, PList}) -> begin
     @nospecialize t39648_a
-                                                l39649_i = getfield((t39648_a), 1)
-                                                return (t39650_a) -> begin
+                                            l39649_i = getfield((t39648_a), 1)
+                                            return (t39650_a::Tuple{Int, PList}) -> begin
     @nospecialize t39650_a
-                                                    l39651_j = getfield((t39650_a), 1)
-                                                    t39652_ar = ml_array_get(getfield((t39483_a), :f11), l39651_j)
-                                                    t39653_ar = ml_array_get(getfield((t39483_a), :f11), l39649_i)
+                                                l39651_j = getfield((t39650_a), 1)
+                                                t39652_ar = ml_array_get(getfield((t39483_a), :f11), l39651_j)
+                                                t39653_ar = ml_array_get(getfield((t39483_a), :f11), l39649_i)
     return ml_le(t39653_ar, t39652_ar)
 end
 end, t39647_ar)
-                                            l39655_l = ml_append_list(t39654_ar, t39631_ar)
-                                            t39656_bl = ml_neq(l39655_l, NIL)
-                                            t39657_br = true
-                                            if !(t39656_bl)
-                                                t39658_ar = tyvars(l39614_ty)
-                                                t39657_br = t620_g((t39659_a) -> begin
+                                        l39655_l = ml_append_list(t39654_ar, t39631_ar)
+                                        t39656_bl = (l39655_l !== NIL)
+                                        t39657_br = true
+                                        if !(t39656_bl)
+                                            t39658_ar = tyvars(l39614_ty)
+                                            t39657_br = t620_g((t39659_a::HolType) -> begin
     @nospecialize t39659_a
-                                                    t39662_ar = t620_g((t39660_a) -> begin
+                                                t39662_ar = t620_g((t39660_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t39660_a
-                                                        l39661_tv_ = getfield((t39660_a), 2)
+                                                    l39661_tv_ = getfield((t39660_a), 2)
     return ml_eq(l39661_tv_, t39659_a)
 end, t39610_a)
     return ml_not(t39662_ar)
 end, t39658_ar)
-                                            end
-                                            t39663_ifr = nothing
-                                            if (t39657_br)
-                                                t39663_ifr = l39655_l
-                                            else
-                                                t39664_ar = type_subst(t39610_a, l39614_ty)
-                                                t39665_ar = t37896_g(t39483_a, t39664_ar)
-                                                t39666_tp = t37937_g(t39483_a, t39665_ar)
-                                                t39667_c = (t39666_tp, t39610_a)
-                                                t39663_ifr = PCons(t39667_c, NIL)
-                                            end
-                                            t39611_ifr = t39663_ifr
                                         end
+                                        t39663_ifr = nothing
+                                        if (t39657_br)
+                                            t39663_ifr = l39655_l
+                                        else
+                                            t39664_ar = type_subst(t39610_a, l39614_ty)
+                                            t39665_ar = t37896_g(t39483_a, t39664_ar)
+                                            t39666_tp = t37937_g(t39483_a, t39665_ar)
+                                            t39667_c = (t39666_tp, t39610_a)
+                                            t39663_ifr = PCons(t39667_c, NIL)
+                                        end
+                                        t39611_ifr = t39663_ifr
+                                    end
     return t39611_ifr
-end
 end
                                 t39669_ifr = nothing
                                 if (getfield((t39490_a), :f5))
@@ -4498,72 +3919,63 @@ end
                                         if ((t39677_exn) isa Not_found)
                                             t39678_ar = concl(getfield((t39490_a), :f2))
                                             t39679_ar = ((t36844_g))(t39678_ar)
-                                            l39683_lits = (((t339_g))((t39680_a) -> begin
+                                            l39683_lits = (((t339_g))((t39680_a::Term) -> begin
     @nospecialize t39680_a
-                                                t39682_tp = t640_g((t39681_a) -> begin
+                                                t39682_tp = t640_g((t39681_a::Term) -> begin
     @nospecialize t39681_a
     return vfree_in(t39681_a, t39680_a)
 end, getfield((t39490_a), :f1))
     return (t39680_a, t39682_tp)
 end))(t39679_ar)
-                                            l39688_negs = t669_g((t39684_a) -> begin
+                                            l39688_negs = t669_g((t39684_a::Tuple{Term, PList}) -> begin
     @nospecialize t39684_a
                                                 l39685_l = getfield((t39684_a), 1)
                                                 l39686_vs = getfield((t39684_a), 2)
                                                 t39687_ifr = nothing
-                                                if (ml_eq(l39686_vs, NIL))
+                                                if ((l39686_vs === NIL))
                                                     t39687_ifr = t266_g(nothing)
                                                 else
                                                     t39687_ifr = t2161_g(l39685_l)
                                                 end
     return t39687_ifr
 end, l39683_lits)
-                                            l39705_usable = (t39689_a) -> begin
+                                            l39705_usable = (t39689_a::Term) -> begin
     @nospecialize t39689_a
                                                 t39690_bl = t764_g(t39689_a, getfield((t39490_a), :f3))
                                                 t39691_br = false
                                                 if t39690_bl
                                                     t39692_ar = ((t1829_g))(t39689_a)
                                                     t39693_scrut = ml_fst(t39692_ar)
-                                                    t39694_m = nothing
-                                                    t39695_md = false
-                                                    if !t39695_md
-                                                        l39696_c = nothing
-                                                        if ((t39693_scrut) isa Constant)
-                                                            l39696_c = getfield((t39693_scrut), :name)
-                                                            t39697_bl = t764_g(l39696_c, l39482_logical)
-                                                            t39698_br = true
-                                                            if !(t39697_bl)
-                                                                t39699_bl = ml_eq(l39696_c, "=")
-                                                                t39700_br = true
-                                                                if !(t39699_bl)
-                                                                    t39701_bl = ml_not(getfield((t39490_a), :f6))
-                                                                    t39702_br = false
-                                                                    if t39701_bl
-                                                                        t39703_ar = ml_deref(t38973_g)
-                                                                        t39702_br = t764_g(l39696_c, t39703_ar)
-                                                                    end
-                                                                    t39700_br = t39702_br
+                                                    if ((t39693_scrut) isa Constant)
+                                                        l39696_c = getfield((t39693_scrut), :name)
+                                                        t39697_bl = t764_g(l39696_c, l39482_logical)
+                                                        t39698_br = true
+                                                        if !(t39697_bl)
+                                                            t39699_bl = ml_eq(l39696_c, "=")
+                                                            t39700_br = true
+                                                            if !(t39699_bl)
+                                                                t39701_bl = ml_not(getfield((t39490_a), :f6))
+                                                                t39702_br = false
+                                                                if t39701_bl
+                                                                    t39703_ar = ml_deref(t38973_g)
+                                                                    t39702_br = t764_g(l39696_c, t39703_ar)
                                                                 end
-                                                                t39698_br = t39700_br
+                                                                t39700_br = t39702_br
                                                             end
-                                                            t39704_ar = t39698_br
-                                                            t39694_m = ml_not(t39704_ar)
-                                                            t39695_md = true
+                                                            t39698_br = t39700_br
                                                         end
-                                                    end
-                                                    if !t39695_md
+                                                        t39704_ar = t39698_br
+                                                        t39694_m = ml_not(t39704_ar)
+                                                    elseif (true)
                                                         t39694_m = true
-                                                        t39695_md = true
-                                                    end
-                                                    if !t39695_md
+                                                    else
                                                         throw(Match_failure("smt.ml", 1222, 8))
                                                     end
                                                     t39691_br = t39694_m
                                                 end
     return t39691_br
 end
-                                            l39711_equation = (t39706_a) -> begin
+                                            l39711_equation = (t39706_a::Term) -> begin
     @nospecialize t39706_a
                                                 t39707_bl = is_eq(t39706_a)
                                                 t39708_br = false
@@ -4576,9 +3988,9 @@ end
 end
                                             l39712_hyps = t640_g(l39705_usable, l39688_negs)
                                             l39713_eqs = t640_g(l39711_equation, l39688_negs)
-                                            l39716_hfix = t640_g((t39714_a) -> begin
+                                            l39716_hfix = t640_g((t39714_a::Term) -> begin
     @nospecialize t39714_a
-    return t620_g((t39715_a) -> begin
+    return t620_g((t39715_a::Term) -> begin
     @nospecialize t39715_a
     return vfree_in(t39715_a, t39714_a)
 end, l39670_fixedvs)
@@ -4592,12 +4004,12 @@ end, l39712_hyps)
                                                 else
                                                     t39720_ar = concl(getfield((t39490_a), :f2))
                                                     t39721_ar = t39461_g(t39720_ar)
-                                                    t39736_ar = t669_g((t39722_a) -> begin
+                                                    t39736_ar = t669_g((t39722_a::PList) -> begin
     @nospecialize t39722_a
-                                                        l39726_negs = t669_g((t39723_a) -> begin
+                                                        l39726_negs = t669_g((t39723_a::Term) -> begin
     @nospecialize t39723_a
                                                             t39725_ifr = nothing
-                                                            if (t620_g((t39724_a) -> begin
+                                                            if (t620_g((t39724_a::Term) -> begin
     @nospecialize t39724_a
     return vfree_in(t39724_a, t39723_a)
 end, getfield((t39490_a), :f1)))
@@ -4607,7 +4019,7 @@ end, getfield((t39490_a), :f1)))
                                                             end
     return t39725_ifr
 end, t39722_a)
-                                                        l39734_hs = t640_g((t39727_a) -> begin
+                                                        l39734_hs = t640_g((t39727_a::Term) -> begin
     @nospecialize t39727_a
                                                             t39728_bl = t764_g(t39727_a, l39712_hyps)
                                                             t39729_br = true
@@ -4627,7 +4039,7 @@ end, t39722_a)
     return t39729_br
 end, l39726_negs)
                                                         t39735_ifr = nothing
-                                                        if (ml_eq(l39734_hs, NIL))
+                                                        if ((l39734_hs === NIL))
                                                             t39735_ifr = t266_g(nothing)
                                                         else
                                                             t39735_ifr = l39734_hs
@@ -4638,7 +4050,7 @@ end, t39721_ar)
                                                 end
                                                 t39718_ifr = t39719_ifr
                                             else
-                                                t39737_bl = ml_eq(l39717_need, NIL)
+                                                t39737_bl = (l39717_need === NIL)
                                                 t39738_br = false
                                                 if t39737_bl
                                                     t39738_br = ml_not(getfield((t39490_a), :f5))
@@ -4649,7 +4061,7 @@ end, t39721_ar)
                                                 else
                                                     t39740_ar = ml_not(getfield((t39490_a), :f6))
                                                     l39741_ts = ((((t38975_g))(t39740_ar))(getfield((t39490_a), :f3)))(l39717_need)
-                                                    t39742_bl = ml_eq(l39741_ts, NIL)
+                                                    t39742_bl = (l39741_ts === NIL)
                                                     t39743_br = false
                                                     if t39742_bl
                                                         t39743_br = ml_not(getfield((t39490_a), :f5))
@@ -4663,7 +4075,7 @@ end, t39721_ar)
                                                     t39739_ifr = t39744_ifr
                                                 end
                                                 t39745_ar = t39739_ifr
-                                                t39718_ifr = (((t339_g))((t39746_a) -> begin
+                                                t39718_ifr = (((t339_g))((t39746_a::PList) -> begin
     @nospecialize t39746_a
     return ml_append_list(l39716_hfix, t39746_a)
 end))(t39745_ar)
@@ -4686,133 +4098,131 @@ end))(t39745_ar)
                                     return type_vars_in_term(t39755_ar)
                                 end)
                                 l39756_tyvs = t39754_lazy
-                                l39819_finish = (t39757_a) -> begin
-    @nospecialize t39757_a
-                                    l39758_env = getfield((t39757_a), 1)
-                                    l39759_tyin = getfield((t39757_a), 2)
-                                    return (t39760_a) -> begin
-    @nospecialize t39760_a
-                                        t39764_ar = t640_g((t39761_a) -> begin
+                                l39819_finish = (t39757_a::Tuple{PList, PList}, t39758_a::PList) -> begin
+                                @nospecialize t39757_a
+                                @nospecialize t39758_a
+                                    l39759_env = getfield((t39757_a), 1)
+                                    l39760_tyin = getfield((t39757_a), 2)
+                                    t39764_ar = t640_g((t39761_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t39761_a
-                                            l39762_ty = getfield((t39761_a), 1)
-                                            l39763_ty_ = getfield((t39761_a), 2)
+                                        l39762_ty = getfield((t39761_a), 1)
+                                        l39763_ty_ = getfield((t39761_a), 2)
     return ml_neq(l39762_ty, l39763_ty_)
-end, l39759_tyin)
-                                        l39765_tyin_ = t918_g(t39764_ar)
-                                        t39770_tp = (((t339_g))((t39766_a) -> begin
+end, l39760_tyin)
+                                    l39765_tyin_ = t918_g(t39764_ar)
+                                    t39770_tp = (((t339_g))((t39766_a::Term) -> begin
     @nospecialize t39766_a
-                                            t39767_tryr = nothing
-                                            try
-                                                t39767_tryr = t816_g(t39766_a, l39758_env)
-                                            catch t39769_exn
-                                                if !(t39769_exn isa MLException); rethrow(); end
-                                                t39768_tryd = false
-                                                if !t39768_tryd
-                                                    if ((t39769_exn) isa HolError)
-                                                        t39767_tryr = -1
-                                                        t39768_tryd = true
-                                                    end
+                                        t39767_tryr = nothing
+                                        try
+                                            t39767_tryr = t816_g(t39766_a, l39759_env)
+                                        catch t39769_exn
+                                            if !(t39769_exn isa MLException); rethrow(); end
+                                            t39768_tryd = false
+                                            if !t39768_tryd
+                                                if ((t39769_exn) isa HolError)
+                                                    t39767_tryr = -1
+                                                    t39768_tryd = true
                                                 end
-                                                if !t39768_tryd; rethrow(); end
                                             end
+                                            if !t39768_tryd; rethrow(); end
+                                        end
     return t39767_tryr
 end))(getfield((t39490_a), :f1))
-                                        l39771_key = (t39489_a, t39770_tp, l39765_tyin_)
-                                        t39772_disc = ml_decr(l39753_budget)
-                                        t39773_ar = ml_hashtbl_mem(getfield((t39483_a), :f30), l39771_key)
-                                        t39774_ifr = nothing
-                                        if (ml_not(t39773_ar))
-                                            t39775_bl = ml_eq(l39765_tyin_, NIL)
-                                            t39776_br = false
-                                            if t39775_bl
-                                                t39776_br = ml_not(getfield((t39490_a), :f5))
-                                            end
-                                            t39777_bl = t39776_br
-                                            t39778_br = true
-                                            if !(t39777_bl)
-                                                t39779_bl = getfield((t39490_a), :f5)
-                                                t39780_br = false
-                                                if t39779_bl
-                                                    t39781_ar = (((t339_g))(ml_snd))(l39759_tyin)
-                                                    t39782_ar = ml_force(l39756_tyvs)
-                                                    l39783_tvs = t796_g(t39782_ar, t39781_ar)
-                                                    t39784_bl = ml_eq(l39783_tvs, NIL)
-                                                    t39785_br = true
-                                                    if !(t39784_bl)
-                                                        t39789_ar = ml_hashtbl_fold((t39786_a) -> begin
+                                    l39771_key = (t39489_a, t39770_tp, l39765_tyin_)
+                                    t39772_disc = ml_decr(l39753_budget)
+                                    t39773_ar = ml_hashtbl_mem(getfield((t39483_a), :f30), l39771_key)
+                                    t39774_ifr = nothing
+                                    if (ml_not(t39773_ar))
+                                        t39775_bl = (l39765_tyin_ === NIL)
+                                        t39776_br = false
+                                        if t39775_bl
+                                            t39776_br = ml_not(getfield((t39490_a), :f5))
+                                        end
+                                        t39777_bl = t39776_br
+                                        t39778_br = true
+                                        if !(t39777_bl)
+                                            t39779_bl = getfield((t39490_a), :f5)
+                                            t39780_br = false
+                                            if t39779_bl
+                                                t39781_ar = (((t339_g))(ml_snd))(l39760_tyin)
+                                                t39782_ar = ml_force(l39756_tyvs)
+                                                l39783_tvs = t796_g(t39782_ar, t39781_ar)
+                                                t39784_bl = (l39783_tvs === NIL)
+                                                t39785_br = true
+                                                if !(t39784_bl)
+                                                    t39789_ar = ml_hashtbl_fold((t39786_a::HolType) -> begin
     @nospecialize t39786_a
-                                                            return (t39787_a) -> begin
+                                                        return (t39787_a) -> begin
     @nospecialize t39787_a
-                                                                t39788_ar = tyvars(t39786_a)
+                                                            t39788_ar = tyvars(t39786_a)
     return ((t783_g))(t39788_ar)
 end
 end, getfield((t39483_a), :f13), NIL)
-                                                        t39785_br = t803_g(l39783_tvs, t39789_ar)
-                                                    end
-                                                    t39780_br = t39785_br
+                                                    t39785_br = t803_g(l39783_tvs, t39789_ar)
                                                 end
-                                                t39778_br = t39780_br
+                                                t39780_br = t39785_br
                                             end
-                                            t39790_ifr = nothing
-                                            if (t39778_br)
-                                                l39796_sub = (((t339_g))((t39791_a) -> begin
+                                            t39778_br = t39780_br
+                                        end
+                                        t39790_ifr = nothing
+                                        if (t39778_br)
+                                            l39796_sub = (((t339_g))((t39791_a::Tuple{Term, Int}) -> begin
     @nospecialize t39791_a
-                                                    l39792_v = getfield((t39791_a), 1)
-                                                    l39793_i = getfield((t39791_a), 2)
-                                                    t39794_tp = inst(l39765_tyin_, l39792_v)
-                                                    t39795_tp = ml_array_get(getfield((t39483_a), :f7), l39793_i)
+                                                l39792_v = getfield((t39791_a), 1)
+                                                l39793_i = getfield((t39791_a), 2)
+                                                t39794_tp = inst(l39765_tyin_, l39792_v)
+                                                t39795_tp = ml_array_get(getfield((t39483_a), :f7), l39793_i)
     return (t39795_tp, t39794_tp)
-end))(l39758_env)
-                                                t39797_ar = concl(getfield((t39490_a), :f2))
-                                                t39798_ar = inst(l39765_tyin_, t39797_ar)
-                                                t39799_ar = vsubst(l39796_sub, t39798_ar)
-                                                t39800_ar = ((t39487_a))(t39799_ar)
-                                                t39801_ifr = nothing
-                                                if (ml_neq(t39800_ar, 1))
-                                                    t39802_disc = ml_hashtbl_add(getfield((t39483_a), :f30), l39771_key, nothing)
-                                                    l39803_th = (((t7437_g))((NIL, l39796_sub, l39765_tyin_)))(getfield((t39490_a), :f2))
-                                                    t39804_ar = (((t339_g))(ml_fst))(l39796_sub)
-                                                    t39805_ar = (((t301_g))(ml_not))(t39091_g)
-                                                    l39806_tms = t640_g(t39805_ar, t39804_ar)
-                                                    t39807_ifr = nothing
-                                                    if (ml_eq(l39806_tms, NIL))
-                                                        t39807_ifr = l39803_th
-                                                    else
-                                                        t39808_ar = ((t39181_g))(l39806_tms)
-                                                        l39809_th_ = t6333_g(t39808_ar, l39803_th)
-                                                        t39810_ar = concl(l39803_th)
-                                                        t39811_ar = (((t2061_g))(t39084_g))(t39810_ar)
-                                                        t39812_ar = concl(l39809_th_)
-                                                        t39813_ar = (((t2061_g))(t39084_g))(t39812_ar)
-                                                        t39814_ar = t796_g(t39813_ar, t39811_ar)
-                                                        t39816_disc = ml_list_iter((t39815_a) -> begin
+end))(l39759_env)
+                                            t39797_ar = concl(getfield((t39490_a), :f2))
+                                            t39798_ar = inst(l39765_tyin_, t39797_ar)
+                                            t39799_ar = vsubst(l39796_sub, t39798_ar)
+                                            t39800_ar = ((t39487_a))(t39799_ar)
+                                            t39801_ifr = nothing
+                                            if ((t39800_ar !== 1))
+                                                t39802_disc = ml_hashtbl_add(getfield((t39483_a), :f30), l39771_key, nothing)
+                                                l39803_th = (((t7437_g))((NIL, l39796_sub, l39765_tyin_)))(getfield((t39490_a), :f2))
+                                                t39804_ar = (((t339_g))(ml_fst))(l39796_sub)
+                                                t39805_ar = (((t301_g))(ml_not))(t39091_g)
+                                                l39806_tms = t640_g(t39805_ar, t39804_ar)
+                                                t39807_ifr = nothing
+                                                if ((l39806_tms === NIL))
+                                                    t39807_ifr = l39803_th
+                                                else
+                                                    t39808_ar = ((t39181_g))(l39806_tms)
+                                                    l39809_th_ = t6333_g(t39808_ar, l39803_th)
+                                                    t39810_ar = concl(l39803_th)
+                                                    t39811_ar = (((t2061_g))(t39084_g))(t39810_ar)
+                                                    t39812_ar = concl(l39809_th_)
+                                                    t39813_ar = (((t2061_g))(t39084_g))(t39812_ar)
+                                                    t39814_ar = t796_g(t39813_ar, t39811_ar)
+                                                    t39816_disc = ml_list_iter((t39815_a::Term) -> begin
     @nospecialize t39815_a
     return ml_hashtbl_replace(getfield((t39483_a), :f16), t39815_a, nothing)
 end, t39814_ar)
-                                                        t39807_ifr = l39809_th_
-                                                    end
-                                                    t39817_ar = t39807_ifr
-                                                    t39818_ar = t450_g(ml_curried(ml_max, 2), t39760_a, 0)
-                                                    t39801_ifr = (((t39491_a))(t39818_ar))(t39817_ar)
+                                                    t39807_ifr = l39809_th_
                                                 end
-                                                t39790_ifr = t39801_ifr
+                                                t39817_ar = t39807_ifr
+                                                t39818_ar = t450_g(ml_curried(ml_max, 2), t39758_a, 0)
+                                                t39801_ifr = (((t39491_a))(t39818_ar))(t39817_ar)
                                             end
-                                            t39774_ifr = t39790_ifr
+                                            t39790_ifr = t39801_ifr
                                         end
+                                        t39774_ifr = t39790_ifr
+                                    end
     return t39774_ifr
 end
-end
-                                l39847_dead = (t39820_a) -> begin
+                                l39847_dead = (t39820_a::Tuple{PList, PList}) -> begin
     @nospecialize t39820_a
                                     l39821_env = getfield((t39820_a), 1)
                                     l39822_tyin = getfield((t39820_a), 2)
-                                    l39826_tyin_ = t640_g((t39823_a) -> begin
+                                    l39826_tyin_ = t640_g((t39823_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t39823_a
                                         l39824_ty = getfield((t39823_a), 1)
                                         l39825_ty_ = getfield((t39823_a), 2)
     return ml_neq(l39824_ty, l39825_ty_)
 end, l39822_tyin)
-                                    t39827_bl = ml_eq(l39826_tyin_, NIL)
+                                    t39827_bl = (l39826_tyin_ === NIL)
                                     t39828_br = true
                                     if !(t39827_bl)
                                         t39828_br = getfield((t39490_a), :f5)
@@ -4820,7 +4230,7 @@ end, l39822_tyin)
                                     t39829_bl = t39828_br
                                     t39830_br = false
                                     if t39829_bl
-                                        l39836_sub = (((t339_g))((t39831_a) -> begin
+                                        l39836_sub = (((t339_g))((t39831_a::Tuple{Term, Int}) -> begin
     @nospecialize t39831_a
                                             l39832_v = getfield((t39831_a), 1)
                                             l39833_i = getfield((t39831_a), 2)
@@ -4828,11 +4238,11 @@ end, l39822_tyin)
                                             t39835_tp = ml_array_get(getfield((t39483_a), :f7), l39833_i)
     return (t39835_tp, t39834_tp)
 end))(l39821_env)
-                                        t39830_br = t620_g((t39837_a) -> begin
+                                        t39830_br = t620_g((t39837_a::Tuple{Term, PList}) -> begin
     @nospecialize t39837_a
                                             l39838_l = getfield((t39837_a), 1)
                                             l39839_vs = getfield((t39837_a), 2)
-                                            t39842_bl = t592_g((t39840_a) -> begin
+                                            t39842_bl = t592_g((t39840_a::Term) -> begin
     @nospecialize t39840_a
                                                 t39841_ar = ((t816_g))(t39840_a)
     return t416_g(t39841_ar, l39821_env)
@@ -4842,7 +4252,7 @@ end, l39839_vs)
                                                 t39844_ar = inst(l39826_tyin_, l39838_l)
                                                 t39845_ar = vsubst(l39836_sub, t39844_ar)
                                                 t39846_ar = ((t39487_a))(t39845_ar)
-                                                t39843_br = ml_eq(t39846_ar, 1)
+                                                t39843_br = (t39846_ar === 1)
                                             end
     return t39843_br
 end, l39750_lits)
@@ -4850,883 +4260,771 @@ end, l39750_lits)
     return t39830_br
 end
                                 t39848_cell = MLRef(nothing)
-                                t39848_cell[] = (t39849_a) -> begin
-    @nospecialize t39849_a
-                                    return (t39850_a) -> begin
-    @nospecialize t39850_a
-                                        l39853_e = t39850_a
-                                        l39851_env = getfield((t39850_a), 1)
-                                        l39852_tyin = getfield((t39850_a), 2)
-                                        return (t39854_a) -> begin
-    @nospecialize t39854_a
-                                            t39855_scrut = t39849_a
-                                            t39856_m = nothing
-                                            t39857_md = false
-                                            if !t39857_md
-                                                if ((t39855_scrut) isa PNil)
-                                                    t39856_m = (((l39819_finish))(l39853_e))(t39854_a)
-                                                    t39857_md = true
-                                                end
-                                            end
-                                            if !t39857_md
-                                                l39859_v = nothing
-                                                l39858_rest = nothing
-                                                if ((t39855_scrut) isa PCons)
-                                                    l39859_v = getfield((t39855_scrut), :head)
-                                                    l39858_rest = getfield((t39855_scrut), :tail)
-                                                    t39860_ar = (((l39668_candidates))(l39859_v))(l39852_tyin)
-                                                    t39856_m = ml_list_iter((t39861_a) -> begin
+                                t39848_cell[] = (t39849_a::PList, t39850_a::Tuple{PList, PList}, t39851_a::PList) -> begin
+                                @nospecialize t39849_a
+                                @nospecialize t39850_a
+                                @nospecialize t39851_a
+                                    l39854_e = t39850_a
+                                    l39852_env = getfield((t39850_a), 1)
+                                    l39853_tyin = getfield((t39850_a), 2)
+                                    t39855_scrut = t39849_a
+                                    if ((t39855_scrut) isa PNil)
+                                        t39856_m = l39819_finish(l39854_e, t39851_a)
+                                    elseif ((t39855_scrut) isa PCons)
+                                        l39859_v = getfield((t39855_scrut), :head)
+                                        l39858_rest = getfield((t39855_scrut), :tail)
+                                        t39860_ar = l39668_candidates(l39859_v, l39853_tyin)
+                                        t39856_m = ml_list_iter((t39861_a::Tuple{Int, PList}) -> begin
     @nospecialize t39861_a
-                                                        l39862_i = getfield((t39861_a), 1)
-                                                        l39863_tyin_ = getfield((t39861_a), 2)
-                                                        t39864_bl = ml_not(t39488_a)
-                                                        t39865_br = true
-                                                        if !(t39864_bl)
-                                                            t39866_ar = ml_deref(l39753_budget)
-                                                            t39865_br = ml_gt(t39866_ar, 0)
+                                            l39862_i = getfield((t39861_a), 1)
+                                            l39863_tyin_ = getfield((t39861_a), 2)
+                                            t39864_bl = ml_not(t39488_a)
+                                            t39865_br = true
+                                            if !(t39864_bl)
+                                                t39866_ar = ml_deref(l39753_budget)
+                                                t39865_br = ml_gt(t39866_ar, 0)
+                                            end
+                                            t39867_ifr = nothing
+                                            if (t39865_br)
+                                                l39868_e_ = (PCons((l39859_v, l39862_i), l39852_env), l39863_tyin_)
+                                                t39869_bl = (l39858_rest === NIL)
+                                                t39870_br = false
+                                                if t39869_bl
+                                                    t39870_br = ml_not(t39488_a)
+                                                end
+                                                t39871_bl = t39870_br
+                                                t39872_br = true
+                                                if !(t39871_bl)
+                                                    t39873_ar = ((l39847_dead))(l39868_e_)
+                                                    t39872_br = ml_not(t39873_ar)
+                                                end
+                                                t39874_ifr = nothing
+                                                if (t39872_br)
+                                                    l39875_g = ml_array_get(getfield((t39483_a), :f11), l39862_i)
+                                                    t39876_bl = ((l39497_fixed))(l39859_v)
+                                                    t39877_br = false
+                                                    if t39876_bl
+                                                        t39878_bl = ml_not(getfield((t39490_a), :f5))
+                                                        t39879_br = false
+                                                        if t39878_bl
+                                                            t39880_bl = t39488_a
+                                                            t39881_br = false
+                                                            if t39880_bl
+                                                                t39881_br = t764_g(l39859_v, getfield((t39490_a), :f4))
+                                                            end
+                                                            t39882_ar = t39881_br
+                                                            t39879_br = ml_not(t39882_ar)
                                                         end
-                                                        t39867_ifr = nothing
-                                                        if (t39865_br)
-                                                            l39868_e_ = (PCons((l39859_v, l39862_i), l39851_env), l39863_tyin_)
-                                                            t39869_bl = ml_eq(l39858_rest, NIL)
-                                                            t39870_br = false
-                                                            if t39869_bl
-                                                                t39870_br = ml_not(t39488_a)
-                                                            end
-                                                            t39871_bl = t39870_br
-                                                            t39872_br = true
-                                                            if !(t39871_bl)
-                                                                t39873_ar = ((l39847_dead))(l39868_e_)
-                                                                t39872_br = ml_not(t39873_ar)
-                                                            end
-                                                            t39874_ifr = nothing
-                                                            if (t39872_br)
-                                                                l39875_g = ml_array_get(getfield((t39483_a), :f11), l39862_i)
-                                                                t39876_bl = ((l39497_fixed))(l39859_v)
-                                                                t39877_br = false
-                                                                if t39876_bl
-                                                                    t39878_bl = ml_not(getfield((t39490_a), :f5))
-                                                                    t39879_br = false
-                                                                    if t39878_bl
-                                                                        t39880_bl = t39488_a
-                                                                        t39881_br = false
-                                                                        if t39880_bl
-                                                                            t39881_br = t764_g(l39859_v, getfield((t39490_a), :f4))
-                                                                        end
-                                                                        t39882_ar = t39881_br
-                                                                        t39879_br = ml_not(t39882_ar)
-                                                                    end
-                                                                    t39877_br = t39879_br
-                                                                end
-                                                                t39883_ifr = nothing
-                                                                if (t39877_br)
-                                                                    t39883_ifr = l39875_g
-                                                                else
-                                                                    t39883_ifr = ml_iadd(l39875_g, 1)
-                                                                end
-                                                                t39884_c = t39883_ifr
-                                                                t39885_ar = PCons(t39884_c, t39854_a)
-                                                                t39874_ifr = ((((t39848_cell[]))(l39858_rest))(l39868_e_))(t39885_ar)
-                                                            end
-                                                            t39867_ifr = t39874_ifr
-                                                        end
+                                                        t39877_br = t39879_br
+                                                    end
+                                                    t39883_ifr = nothing
+                                                    if (t39877_br)
+                                                        t39883_ifr = l39875_g
+                                                    else
+                                                        t39883_ifr = ml_iadd(l39875_g, 1)
+                                                    end
+                                                    t39884_c = t39883_ifr
+                                                    t39885_ar = PCons(t39884_c, t39851_a)
+                                                    t39874_ifr = t39848_cell[](l39858_rest, l39868_e_, t39885_ar)
+                                                end
+                                                t39867_ifr = t39874_ifr
+                                            end
     return t39867_ifr
 end, t39860_ar)
-                                                    t39857_md = true
-                                                end
-                                            end
-                                            if !t39857_md
-                                                throw(Match_failure("smt.ml", 1298, 6))
-                                            end
+                                    else
+                                        throw(Match_failure("smt.ml", 1298, 6))
+                                    end
     return t39856_m
-end
-end
 end
                                 t39886_cell = MLRef(nothing)
                                 t39887_cell = MLRef(nothing)
-                                t39886_cell[] = (t39888_a) -> begin
-    @nospecialize t39888_a
-                                    return (t39889_a) -> begin
-    @nospecialize t39889_a
-                                        return (t39890_a) -> begin
-    @nospecialize t39890_a
-                                            l39893_e = t39890_a
-                                            l39891_env = getfield((t39890_a), 1)
-                                            l39892_tyin = getfield((t39890_a), 2)
-                                            return (t39894_a) -> begin
-    @nospecialize t39894_a
-                                                t39895_scrut = t39888_a
-                                                t39896_m = nothing
-                                                t39897_md = false
-                                                if !t39897_md
-                                                    l39898_ty = nothing
-                                                    if ((t39895_scrut) isa Variable)
-                                                        l39898_ty = getfield((t39895_scrut), :ty)
-                                                        if (t764_g(t39888_a, getfield((t39490_a), :f1)))
-                                                            t39899_tryr = nothing
+                                t39886_cell[] = (t39888_a::Term, t39889_a::Int, t39890_a::Tuple{PList, PList}, t39891_a) -> begin
+                                @nospecialize t39888_a
+                                @nospecialize t39890_a
+                                @nospecialize t39891_a
+                                    l39894_e = t39890_a
+                                    l39892_env = getfield((t39890_a), 1)
+                                    l39893_tyin = getfield((t39890_a), 2)
+                                    t39895_scrut = t39888_a
+                                    t39896_m = nothing
+                                    t39897_md = false
+                                    if !t39897_md
+                                        l39898_ty = nothing
+                                        if ((t39895_scrut) isa Variable)
+                                            l39898_ty = getfield((t39895_scrut), :ty)
+                                            if (t764_g(t39888_a, getfield((t39490_a), :f1)))
+                                                t39899_tryr = nothing
+                                                try
+                                                    t39901_ar = ((l39485_find))(t39889_a)
+                                                    t39902_ar = t816_g(t39888_a, l39892_env)
+                                                    t39903_ar = ((l39485_find))(t39902_ar)
+                                                    t39904_ifr = nothing
+                                                    if ((t39903_ar === t39901_ar))
+                                                        t39904_ifr = ((t39891_a))(l39894_e)
+                                                    end
+                                                    t39899_tryr = t39904_ifr
+                                                catch t39905_exn
+                                                    if !(t39905_exn isa MLException); rethrow(); end
+                                                    t39900_tryd = false
+                                                    if !t39900_tryd
+                                                        if ((t39905_exn) isa HolError)
+                                                            t39906_tryr = nothing
                                                             try
-                                                                t39901_ar = ((l39485_find))(t39889_a)
-                                                                t39902_ar = t816_g(t39888_a, l39891_env)
-                                                                t39903_ar = ((l39485_find))(t39902_ar)
-                                                                t39904_ifr = nothing
-                                                                if (ml_eq(t39903_ar, t39901_ar))
-                                                                    t39904_ifr = ((t39894_a))(l39893_e)
-                                                                end
-                                                                t39899_tryr = t39904_ifr
-                                                            catch t39905_exn
-                                                                if !(t39905_exn isa MLException); rethrow(); end
-                                                                t39900_tryd = false
-                                                                if !t39900_tryd
-                                                                    if ((t39905_exn) isa HolError)
+                                                                t39908_ar = ml_array_get(getfield((t39483_a), :f7), t39889_a)
+                                                                t39909_ar = type_of(t39908_ar)
+                                                                t39910_c = t1961_g(l39898_ty, t39909_ar, l39893_tyin)
+                                                                t39906_tryr = Some(t39910_c)
+                                                            catch t39911_exn
+                                                                if !(t39911_exn isa MLException); rethrow(); end
+                                                                t39907_tryd = false
+                                                                if !t39907_tryd
+                                                                    if ((t39911_exn) isa HolError)
                                                                         t39906_tryr = nothing
-                                                                        try
-                                                                            t39908_ar = ml_array_get(getfield((t39483_a), :f7), t39889_a)
-                                                                            t39909_ar = type_of(t39908_ar)
-                                                                            t39910_c = t1961_g(l39898_ty, t39909_ar, l39892_tyin)
-                                                                            t39906_tryr = Some(t39910_c)
-                                                                        catch t39911_exn
-                                                                            if !(t39911_exn isa MLException); rethrow(); end
-                                                                            t39907_tryd = false
-                                                                            if !t39907_tryd
-                                                                                if ((t39911_exn) isa HolError)
-                                                                                    t39906_tryr = nothing
-                                                                                    t39907_tryd = true
-                                                                                end
-                                                                            end
-                                                                            if !t39907_tryd; rethrow(); end
-                                                                        end
-                                                                        t39912_scrut = t39906_tryr
-                                                                        t39913_m = nothing
-                                                                        t39914_md = false
-                                                                        if !t39914_md
-                                                                            l39915_tyin_ = nothing
-                                                                            if ((t39912_scrut) isa Some)
-                                                                                l39915_tyin_ = getfield((t39912_scrut), :value)
-                                                                                t39916_tryr = nothing
-                                                                                try
-                                                                                    t39918_ar = ((l39486_members))(t39889_a)
-                                                                                    t39916_tryr = ml_list_find((t39919_a) -> begin
-    @nospecialize t39919_a
-                                                                                        l39920_tm = ml_array_get(getfield((t39483_a), :f7), t39919_a)
-                                                                                        t39921_ar = t39084_g(l39920_tm)
+                                                                        t39907_tryd = true
+                                                                    end
+                                                                end
+                                                                if !t39907_tryd; rethrow(); end
+                                                            end
+                                                            t39912_scrut = t39906_tryr
+                                                            if ((t39912_scrut) isa Some)
+                                                                l39915_tyin_ = getfield((t39912_scrut), :value)
+                                                                t39916_tryr = nothing
+                                                                try
+                                                                    t39918_ar = ((l39486_members))(t39889_a)
+                                                                    t39916_tryr = ml_list_find((t39919_a::Int) -> begin
+                                                                        l39920_tm = ml_array_get(getfield((t39483_a), :f7), t39919_a)
+                                                                        t39921_ar = t39084_g(l39920_tm)
     return ml_not(t39921_ar)
 end, t39918_ar)
-                                                                                catch t39922_exn
-                                                                                    if !(t39922_exn isa MLException); rethrow(); end
-                                                                                    t39917_tryd = false
-                                                                                    if !t39917_tryd
-                                                                                        if ((t39922_exn) isa Not_found)
-                                                                                            t39916_tryr = t39889_a
-                                                                                            t39917_tryd = true
-                                                                                        end
-                                                                                    end
-                                                                                    if !t39917_tryd; rethrow(); end
-                                                                                end
-                                                                                l39923_i_ = t39916_tryr
-                                                                                t39913_m = ((t39894_a))((PCons((t39888_a, l39923_i_), l39891_env), l39915_tyin_))
-                                                                                t39914_md = true
-                                                                            end
+                                                                catch t39922_exn
+                                                                    if !(t39922_exn isa MLException); rethrow(); end
+                                                                    t39917_tryd = false
+                                                                    if !t39917_tryd
+                                                                        if ((t39922_exn) isa Not_found)
+                                                                            t39916_tryr = t39889_a
+                                                                            t39917_tryd = true
                                                                         end
-                                                                        if !t39914_md
-                                                                            if ((t39912_scrut) === nothing)
-                                                                                t39913_m = nothing
-                                                                                t39914_md = true
-                                                                            end
-                                                                        end
-                                                                        if !t39914_md
-                                                                            throw(Match_failure("smt.ml", 1321, 11))
-                                                                        end
-                                                                        t39899_tryr = t39913_m
-                                                                        t39900_tryd = true
                                                                     end
+                                                                    if !t39917_tryd; rethrow(); end
                                                                 end
-                                                                if !t39900_tryd; rethrow(); end
+                                                                l39923_i_ = t39916_tryr
+                                                                t39913_m = ((t39891_a))((PCons((t39888_a, l39923_i_), l39892_env), l39915_tyin_))
+                                                            elseif ((t39912_scrut) === nothing)
+                                                                t39913_m = nothing
+                                                            else
+                                                                throw(Match_failure("smt.ml", 1321, 11))
                                                             end
-                                                            t39896_m = t39899_tryr
-                                                            t39897_md = true
+                                                            t39899_tryr = t39913_m
+                                                            t39900_tryd = true
                                                         end
                                                     end
+                                                    if !t39900_tryd; rethrow(); end
                                                 end
-                                                if !t39897_md
-                                                    l39924_pf = nothing
-                                                    l39925_px = nothing
-                                                    if ((t39895_scrut) isa Application)
-                                                        l39924_pf = getfield((t39895_scrut), :fn)
-                                                        l39925_px = getfield((t39895_scrut), :arg)
-                                                        t39926_scrut = l39924_pf
-                                                        t39927_m = nothing
-                                                        t39928_md = false
-                                                        if !t39928_md
-                                                            if (((t39926_scrut) isa Constant) && (ml_equal((getfield((t39926_scrut), :name)), "NUMERAL")))
-                                                                t39927_m = false
-                                                                t39928_md = true
-                                                            end
+                                                t39896_m = t39899_tryr
+                                                t39897_md = true
+                                            end
+                                        end
+                                    end
+                                    if !t39897_md
+                                        l39924_pf = nothing
+                                        l39925_px = nothing
+                                        if ((t39895_scrut) isa Application)
+                                            l39924_pf = getfield((t39895_scrut), :fn)
+                                            l39925_px = getfield((t39895_scrut), :arg)
+                                            t39926_scrut = l39924_pf
+                                            if (((t39926_scrut) isa Constant) && (ml_equal((getfield((t39926_scrut), :name)), "NUMERAL")))
+                                                t39927_m = false
+                                            elseif (true)
+                                                t39927_m = true
+                                            else
+                                                throw(Match_failure("smt.ml", 1332, 13))
+                                            end
+                                            if (t39927_m)
+                                                l39929_seen = ml_ref(NIL)
+                                                t39930_ar = ((l39486_members))(t39889_a)
+                                                t39896_m = ml_list_iter((t39931_a::Int) -> begin
+                                                    l39932_j1 = ml_array_get(getfield((t39483_a), :f8), t39931_a)
+                                                    t39933_ifr = nothing
+                                                    if (ml_ge(l39932_j1, 0))
+                                                        t39934_ar = ml_array_get(getfield((t39483_a), :f9), t39931_a)
+                                                        t39935_tp = ((l39485_find))(t39934_ar)
+                                                        t39936_tp = ((l39485_find))(l39932_j1)
+                                                        l39937_key = (t39936_tp, t39935_tp)
+                                                        t39938_ar = ml_deref(l39929_seen)
+                                                        t39939_ar = t764_g(l39937_key, t39938_ar)
+                                                        t39940_ifr = nothing
+                                                        if (ml_not(t39939_ar))
+                                                            t39941_c = ml_deref(l39929_seen)
+                                                            t39942_ar = PCons(l39937_key, t39941_c)
+                                                            t39943_disc = ml_assign!(l39929_seen, t39942_ar)
+                                                            t39940_ifr = t39887_cell[](t39888_a, t39931_a, l39894_e, t39891_a)
                                                         end
-                                                        if !t39928_md
-                                                            t39927_m = true
-                                                            t39928_md = true
-                                                        end
-                                                        if !t39928_md
-                                                            throw(Match_failure("smt.ml", 1332, 13))
-                                                        end
-                                                        if (t39927_m)
-                                                            l39929_seen = ml_ref(NIL)
-                                                            t39930_ar = ((l39486_members))(t39889_a)
-                                                            t39896_m = ml_list_iter((t39931_a) -> begin
-    @nospecialize t39931_a
-                                                                l39932_j1 = ml_array_get(getfield((t39483_a), :f8), t39931_a)
-                                                                t39933_ifr = nothing
-                                                                if (ml_ge(l39932_j1, 0))
-                                                                    t39934_ar = ml_array_get(getfield((t39483_a), :f9), t39931_a)
-                                                                    t39935_tp = ((l39485_find))(t39934_ar)
-                                                                    t39936_tp = ((l39485_find))(l39932_j1)
-                                                                    l39937_key = (t39936_tp, t39935_tp)
-                                                                    t39938_ar = ml_deref(l39929_seen)
-                                                                    t39939_ar = t764_g(l39937_key, t39938_ar)
-                                                                    t39940_ifr = nothing
-                                                                    if (ml_not(t39939_ar))
-                                                                        t39941_c = ml_deref(l39929_seen)
-                                                                        t39942_ar = PCons(l39937_key, t39941_c)
-                                                                        t39943_disc = ml_assign!(l39929_seen, t39942_ar)
-                                                                        t39940_ifr = (((((t39887_cell[]))(t39888_a))(t39931_a))(l39893_e))(t39894_a)
-                                                                    end
-                                                                    t39933_ifr = t39940_ifr
-                                                                end
+                                                        t39933_ifr = t39940_ifr
+                                                    end
     return t39933_ifr
 end, t39930_ar)
-                                                            t39897_md = true
-                                                        end
-                                                    end
-                                                end
-                                                if !t39897_md
-                                                    l39944_c = nothing
-                                                    l39945_ty = nothing
-                                                    if ((t39895_scrut) isa Constant)
-                                                        l39944_c = getfield((t39895_scrut), :name)
-                                                        l39945_ty = getfield((t39895_scrut), :ty)
-                                                        if (getfield((t39490_a), :f5))
-                                                            t39946_ar = ((l39486_members))(t39889_a)
-                                                            t39896_m = ml_list_iter((t39947_a) -> begin
-    @nospecialize t39947_a
-                                                                t39948_scrut = ml_array_get(getfield((t39483_a), :f7), t39947_a)
-                                                                t39949_m = nothing
-                                                                t39950_md = false
-                                                                if !t39950_md
-                                                                    l39951_c_ = nothing
-                                                                    l39952_ty_ = nothing
-                                                                    if ((t39948_scrut) isa Constant)
-                                                                        l39951_c_ = getfield((t39948_scrut), :name)
-                                                                        l39952_ty_ = getfield((t39948_scrut), :ty)
-                                                                        if (ml_eq(l39951_c_, l39944_c))
+                                                t39897_md = true
+                                            end
+                                        end
+                                    end
+                                    if !t39897_md
+                                        l39944_c = nothing
+                                        l39945_ty = nothing
+                                        if ((t39895_scrut) isa Constant)
+                                            l39944_c = getfield((t39895_scrut), :name)
+                                            l39945_ty = getfield((t39895_scrut), :ty)
+                                            if (getfield((t39490_a), :f5))
+                                                t39946_ar = ((l39486_members))(t39889_a)
+                                                t39896_m = ml_list_iter((t39947_a::Int) -> begin
+                                                    t39948_scrut = ml_array_get(getfield((t39483_a), :f7), t39947_a)
+                                                    t39949_m = nothing
+                                                    t39950_md = false
+                                                    if !t39950_md
+                                                        l39951_c_ = nothing
+                                                        l39952_ty_ = nothing
+                                                        if ((t39948_scrut) isa Constant)
+                                                            l39951_c_ = getfield((t39948_scrut), :name)
+                                                            l39952_ty_ = getfield((t39948_scrut), :ty)
+                                                            if (ml_eq(l39951_c_, l39944_c))
+                                                                t39953_tryr = nothing
+                                                                try
+                                                                    t39955_c = t1961_g(l39945_ty, l39952_ty_, l39893_tyin)
+                                                                    t39953_tryr = Some(t39955_c)
+                                                                catch t39956_exn
+                                                                    if !(t39956_exn isa MLException); rethrow(); end
+                                                                    t39954_tryd = false
+                                                                    if !t39954_tryd
+                                                                        if ((t39956_exn) isa HolError)
                                                                             t39953_tryr = nothing
-                                                                            try
-                                                                                t39955_c = t1961_g(l39945_ty, l39952_ty_, l39892_tyin)
-                                                                                t39953_tryr = Some(t39955_c)
-                                                                            catch t39956_exn
-                                                                                if !(t39956_exn isa MLException); rethrow(); end
-                                                                                t39954_tryd = false
-                                                                                if !t39954_tryd
-                                                                                    if ((t39956_exn) isa HolError)
-                                                                                        t39953_tryr = nothing
-                                                                                        t39954_tryd = true
-                                                                                    end
-                                                                                end
-                                                                                if !t39954_tryd; rethrow(); end
-                                                                            end
-                                                                            t39957_scrut = t39953_tryr
-                                                                            t39958_m = nothing
-                                                                            t39959_md = false
-                                                                            if !t39959_md
-                                                                                l39960_tyin_ = nothing
-                                                                                if ((t39957_scrut) isa Some)
-                                                                                    l39960_tyin_ = getfield((t39957_scrut), :value)
-                                                                                    t39958_m = ((t39894_a))((l39891_env, l39960_tyin_))
-                                                                                    t39959_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39959_md
-                                                                                if ((t39957_scrut) === nothing)
-                                                                                    t39958_m = nothing
-                                                                                    t39959_md = true
-                                                                                end
-                                                                            end
-                                                                            if !t39959_md
-                                                                                throw(Match_failure("smt.ml", 1344, 16))
-                                                                            end
-                                                                            t39949_m = t39958_m
-                                                                            t39950_md = true
+                                                                            t39954_tryd = true
                                                                         end
                                                                     end
+                                                                    if !t39954_tryd; rethrow(); end
                                                                 end
-                                                                if !t39950_md
-                                                                    t39949_m = nothing
-                                                                    t39950_md = true
+                                                                t39957_scrut = t39953_tryr
+                                                                if ((t39957_scrut) isa Some)
+                                                                    l39960_tyin_ = getfield((t39957_scrut), :value)
+                                                                    t39958_m = ((t39891_a))((l39892_env, l39960_tyin_))
+                                                                elseif ((t39957_scrut) === nothing)
+                                                                    t39958_m = nothing
+                                                                else
+                                                                    throw(Match_failure("smt.ml", 1344, 16))
                                                                 end
-                                                                if !t39950_md
-                                                                    throw(Match_failure("smt.ml", 1342, 12))
-                                                                end
+                                                                t39949_m = t39958_m
+                                                                t39950_md = true
+                                                            end
+                                                        end
+                                                    end
+                                                    if !t39950_md
+                                                        t39949_m = nothing
+                                                        t39950_md = true
+                                                    end
+                                                    if !t39950_md
+                                                        throw(Match_failure("smt.ml", 1342, 12))
+                                                    end
     return t39949_m
 end, t39946_ar)
-                                                            t39897_md = true
-                                                        end
-                                                    end
-                                                end
-                                                if !t39897_md
+                                                t39897_md = true
+                                            end
+                                        end
+                                    end
+                                    if !t39897_md
+                                        t39961_tryr = nothing
+                                        try
+                                            t39963_c = t38067_g(t39483_a, t39888_a)
+                                            t39961_tryr = Some(t39963_c)
+                                        catch t39964_exn
+                                            if !(t39964_exn isa MLException); rethrow(); end
+                                            t39962_tryd = false
+                                            if !t39962_tryd
+                                                if ((t39964_exn) isa Not_found)
                                                     t39961_tryr = nothing
-                                                    try
-                                                        t39963_c = t38067_g(t39483_a, t39888_a)
-                                                        t39961_tryr = Some(t39963_c)
-                                                    catch t39964_exn
-                                                        if !(t39964_exn isa MLException); rethrow(); end
-                                                        t39962_tryd = false
-                                                        if !t39962_tryd
-                                                            if ((t39964_exn) isa Not_found)
-                                                                t39961_tryr = nothing
-                                                                t39962_tryd = true
-                                                            end
-                                                        end
-                                                        if !t39962_tryd; rethrow(); end
-                                                    end
-                                                    t39965_scrut = t39961_tryr
-                                                    t39966_m = nothing
-                                                    t39967_md = false
-                                                    if !t39967_md
-                                                        l39968_j = nothing
-                                                        if ((t39965_scrut) isa Some)
-                                                            l39968_j = getfield((t39965_scrut), :value)
-                                                            t39969_ar = ((l39485_find))(t39889_a)
-                                                            t39970_ar = ((l39485_find))(l39968_j)
-                                                            t39971_ifr = nothing
-                                                            if (ml_eq(t39970_ar, t39969_ar))
-                                                                t39971_ifr = ((t39894_a))(l39893_e)
-                                                            end
-                                                            t39966_m = t39971_ifr
-                                                            t39967_md = true
-                                                        end
-                                                    end
-                                                    if !t39967_md
-                                                        if ((t39965_scrut) === nothing)
-                                                            t39966_m = nothing
-                                                            t39967_md = true
-                                                        end
-                                                    end
-                                                    if !t39967_md
-                                                        throw(Match_failure("smt.ml", 1350, 10))
-                                                    end
-                                                    t39896_m = t39966_m
-                                                    t39897_md = true
+                                                    t39962_tryd = true
                                                 end
-                                                if !t39897_md
-                                                    throw(Match_failure("smt.ml", 1318, 6))
-                                                end
+                                            end
+                                            if !t39962_tryd; rethrow(); end
+                                        end
+                                        t39965_scrut = t39961_tryr
+                                        if ((t39965_scrut) isa Some)
+                                            l39968_j = getfield((t39965_scrut), :value)
+                                            t39969_ar = ((l39485_find))(t39889_a)
+                                            t39970_ar = ((l39485_find))(l39968_j)
+                                            t39971_ifr = nothing
+                                            if ((t39970_ar === t39969_ar))
+                                                t39971_ifr = ((t39891_a))(l39894_e)
+                                            end
+                                            t39966_m = t39971_ifr
+                                        elseif ((t39965_scrut) === nothing)
+                                            t39966_m = nothing
+                                        else
+                                            throw(Match_failure("smt.ml", 1350, 10))
+                                        end
+                                        t39896_m = t39966_m
+                                        t39897_md = true
+                                    end
+                                    if !t39897_md
+                                        throw(Match_failure("smt.ml", 1318, 6))
+                                    end
     return t39896_m
 end
-end
-end
-end
-                                t39887_cell[] = (t39972_a) -> begin
-    @nospecialize t39972_a
-                                    return (t39973_a) -> begin
-    @nospecialize t39973_a
-                                        return (t39974_a) -> begin
-    @nospecialize t39974_a
-                                            return (t39975_a) -> begin
-    @nospecialize t39975_a
-                                                l39976_j1 = ml_array_get(getfield((t39483_a), :f8), t39973_a)
-                                                t39977_ifr = nothing
-                                                if (ml_ge(l39976_j1, 0))
-                                                    t39978_scrut = t39972_a
-                                                    t39979_m = nothing
-                                                    t39980_md = false
-                                                    if !t39980_md
-                                                        l39982_op = nothing
-                                                        l39981_c = nothing
-                                                        l39983_pa = nothing
-                                                        l39984_pb = nothing
-                                                        if (((t39978_scrut) isa Application) && (((getfield((t39978_scrut), :fn)) isa Application) && ((getfield((getfield((t39978_scrut), :fn)), :fn)) isa Constant)))
-                                                            l39982_op = getfield((getfield((t39978_scrut), :fn)), :fn)
-                                                            l39981_c = getfield((getfield((getfield((t39978_scrut), :fn)), :fn)), :name)
-                                                            l39983_pa = getfield((getfield((t39978_scrut), :fn)), :arg)
-                                                            l39984_pb = getfield((t39978_scrut), :arg)
-                                                            t39985_ar = ml_deref(t38974_g)
-                                                            t39986_bl = t764_g(l39981_c, t39985_ar)
-                                                            t39987_br = false
-                                                            if t39986_bl
-                                                                t39988_ar = ml_array_get(getfield((t39483_a), :f8), l39976_j1)
-                                                                t39987_br = ml_ge(t39988_ar, 0)
-                                                            end
-                                                            if (t39987_br)
-                                                                l39989_x = ml_array_get(getfield((t39483_a), :f9), l39976_j1)
-                                                                l39990_y = ml_array_get(getfield((t39483_a), :f9), t39973_a)
-                                                                t39995_ar = ml_array_get(getfield((t39483_a), :f8), l39976_j1)
-                                                                t39979_m = (((((t39886_cell[]))(l39982_op))(t39995_ar))(t39974_a))((t39991_a) -> begin
-    @nospecialize t39991_a
-                                                                    t39993_disc = (((((t39886_cell[]))(l39983_pa))(l39989_x))(t39991_a))((t39992_a) -> begin
-    @nospecialize t39992_a
-    return (((((t39886_cell[]))(l39984_pb))(l39990_y))(t39992_a))(t39975_a)
-end)
-    return (((((t39886_cell[]))(l39983_pa))(l39990_y))(t39991_a))((t39994_a) -> begin
-    @nospecialize t39994_a
-    return (((((t39886_cell[]))(l39984_pb))(l39989_x))(t39994_a))(t39975_a)
-end)
-end)
-                                                                t39980_md = true
-                                                            end
-                                                        end
-                                                    end
-                                                    if !t39980_md
-                                                        t39999_ar = rator(t39972_a)
-                                                        t39979_m = (((((t39886_cell[]))(t39999_ar))(l39976_j1))(t39974_a))((t39996_a) -> begin
-    @nospecialize t39996_a
-                                                            t39997_ar = ml_array_get(getfield((t39483_a), :f9), t39973_a)
-                                                            t39998_ar = rand(t39972_a)
-    return (((((t39886_cell[]))(t39998_ar))(t39997_ar))(t39996_a))(t39975_a)
-end)
-                                                        t39980_md = true
-                                                    end
-                                                    if !t39980_md
-                                                        throw(Match_failure("smt.ml", 1358, 8))
-                                                    end
-                                                    t39977_ifr = t39979_m
+                                t39887_cell[] = (t39972_a::Term, t39973_a::Int, t39974_a::Tuple{PList, PList}, t39975_a) -> begin
+                                @nospecialize t39972_a
+                                @nospecialize t39974_a
+                                @nospecialize t39975_a
+                                    l39976_j1 = ml_array_get(getfield((t39483_a), :f8), t39973_a)
+                                    t39977_ifr = nothing
+                                    if (ml_ge(l39976_j1, 0))
+                                        t39978_scrut = t39972_a
+                                        t39979_m = nothing
+                                        t39980_md = false
+                                        if !t39980_md
+                                            l39982_op = nothing
+                                            l39981_c = nothing
+                                            l39983_pa = nothing
+                                            l39984_pb = nothing
+                                            if (((t39978_scrut) isa Application) && (((getfield((t39978_scrut), :fn)) isa Application) && ((getfield((getfield((t39978_scrut), :fn)), :fn)) isa Constant)))
+                                                l39982_op = getfield((getfield((t39978_scrut), :fn)), :fn)
+                                                l39981_c = getfield((getfield((getfield((t39978_scrut), :fn)), :fn)), :name)
+                                                l39983_pa = getfield((getfield((t39978_scrut), :fn)), :arg)
+                                                l39984_pb = getfield((t39978_scrut), :arg)
+                                                t39985_ar = ml_deref(t38974_g)
+                                                t39986_bl = t764_g(l39981_c, t39985_ar)
+                                                t39987_br = false
+                                                if t39986_bl
+                                                    t39988_ar = ml_array_get(getfield((t39483_a), :f8), l39976_j1)
+                                                    t39987_br = ml_ge(t39988_ar, 0)
                                                 end
+                                                if (t39987_br)
+                                                    l39989_x = ml_array_get(getfield((t39483_a), :f9), l39976_j1)
+                                                    l39990_y = ml_array_get(getfield((t39483_a), :f9), t39973_a)
+                                                    t39995_ar = ml_array_get(getfield((t39483_a), :f8), l39976_j1)
+                                                    t39979_m = t39886_cell[](l39982_op, t39995_ar, t39974_a, (t39991_a::Tuple{PList, PList}) -> begin
+    @nospecialize t39991_a
+                                                        t39993_disc = t39886_cell[](l39983_pa, l39989_x, t39991_a, (t39992_a::Tuple{PList, PList}) -> begin
+    @nospecialize t39992_a
+    return t39886_cell[](l39984_pb, l39990_y, t39992_a, t39975_a)
+end)
+    return t39886_cell[](l39983_pa, l39990_y, t39991_a, (t39994_a::Tuple{PList, PList}) -> begin
+    @nospecialize t39994_a
+    return t39886_cell[](l39984_pb, l39989_x, t39994_a, t39975_a)
+end)
+end)
+                                                    t39980_md = true
+                                                end
+                                            end
+                                        end
+                                        if !t39980_md
+                                            t39999_ar = rator(t39972_a)
+                                            t39979_m = t39886_cell[](t39999_ar, l39976_j1, t39974_a, (t39996_a::Tuple{PList, PList}) -> begin
+    @nospecialize t39996_a
+                                                t39997_ar = ml_array_get(getfield((t39483_a), :f9), t39973_a)
+                                                t39998_ar = rand(t39972_a)
+    return t39886_cell[](t39998_ar, t39997_ar, t39996_a, t39975_a)
+end)
+                                            t39980_md = true
+                                        end
+                                        if !t39980_md
+                                            throw(Match_failure("smt.ml", 1358, 8))
+                                        end
+                                        t39977_ifr = t39979_m
+                                    end
     return t39977_ifr
 end
-end
-end
-end
                                 t40000_cell = MLRef(nothing)
-                                t40000_cell[] = (t40001_a) -> begin
-    @nospecialize t40001_a
-                                    return (t40002_a) -> begin
-    @nospecialize t40002_a
-                                        l40004_e = t40002_a
-                                        l40003_env = getfield((t40002_a), 1)
-                                        return (t40005_a) -> begin
-    @nospecialize t40005_a
-                                            t40006_bl = ml_neq(t40001_a, NIL)
-                                            t40007_br = true
-                                            if !(t40006_bl)
-                                                t40008_bl = getfield((t39490_a), :f5)
-                                                t40009_br = false
-                                                if t40008_bl
-                                                    t40009_br = ml_not(t39488_a)
-                                                end
-                                                t40007_br = t40009_br
-                                            end
-                                            t40010_ifr = nothing
-                                            if (t40007_br)
-                                                t40010_ifr = NIL
-                                            else
-                                                t40010_ifr = t640_g((t40011_a) -> begin
+                                t40000_cell[] = (t40001_a::PList, t40002_a::Tuple{PList, PList}, t40003_a::PList) -> begin
+                                @nospecialize t40001_a
+                                @nospecialize t40002_a
+                                @nospecialize t40003_a
+                                    l40005_e = t40002_a
+                                    l40004_env = getfield((t40002_a), 1)
+                                    t40006_bl = (t40001_a !== NIL)
+                                    t40007_br = true
+                                    if !(t40006_bl)
+                                        t40008_bl = getfield((t39490_a), :f5)
+                                        t40009_br = false
+                                        if t40008_bl
+                                            t40009_br = ml_not(t39488_a)
+                                        end
+                                        t40007_br = t40009_br
+                                    end
+                                    t40010_ifr = nothing
+                                    if (t40007_br)
+                                        t40010_ifr = NIL
+                                    else
+                                        t40010_ifr = t640_g((t40011_a::Term) -> begin
     @nospecialize t40011_a
-                                                    t40012_ar = ((t816_g))(t40011_a)
-                                                    t40013_ar = t416_g(t40012_ar, l40003_env)
+                                            t40012_ar = ((t816_g))(t40011_a)
+                                            t40013_ar = t416_g(t40012_ar, l40004_env)
     return ml_not(t40013_ar)
 end, getfield((t39490_a), :f1))
-                                            end
-                                            l40014_vs = t40010_ifr
-                                            t40015_bl = ml_eq(t40001_a, NIL)
-                                            t40016_br = false
-                                            if t40015_bl
-                                                t40017_bl = ml_eq(l40014_vs, NIL)
-                                                t40018_br = false
-                                                if t40017_bl
-                                                    t40018_br = ml_not(t39488_a)
+                                    end
+                                    l40014_vs = t40010_ifr
+                                    t40015_bl = (t40001_a === NIL)
+                                    t40016_br = false
+                                    if t40015_bl
+                                        t40017_bl = (l40014_vs === NIL)
+                                        t40018_br = false
+                                        if t40017_bl
+                                            t40018_br = ml_not(t39488_a)
+                                        end
+                                        t40016_br = t40018_br
+                                    end
+                                    t40019_ifr = nothing
+                                    if (t40016_br)
+                                        t40019_ifr = l39819_finish(l40005_e, t40003_a)
+                                    else
+                                        t40020_ifr = nothing
+                                        if (((l39847_dead))(l40005_e))
+                                            t40020_ifr = nothing
+                                        else
+                                            t40021_scrut = t40001_a
+                                            t40022_m = nothing
+                                            t40023_md = false
+                                            if !t40023_md
+                                                if ((t40021_scrut) isa PNil)
+                                                    t40022_m = t39848_cell[](l40014_vs, l40005_e, t40003_a)
+                                                    t40023_md = true
                                                 end
-                                                t40016_br = t40018_br
                                             end
-                                            t40019_ifr = nothing
-                                            if (t40016_br)
-                                                t40019_ifr = (((l39819_finish))(l40004_e))(t40005_a)
-                                            else
-                                                t40020_ifr = nothing
-                                                if (((l39847_dead))(l40004_e))
-                                                    t40020_ifr = nothing
-                                                else
-                                                    t40021_scrut = t40001_a
-                                                    t40022_m = nothing
-                                                    t40023_md = false
-                                                    if !t40023_md
-                                                        if ((t40021_scrut) isa PNil)
-                                                            t40022_m = ((((t39848_cell[]))(l40014_vs))(l40004_e))(t40005_a)
-                                                            t40023_md = true
-                                                        end
+                                            if !t40023_md
+                                                l40025_p = nothing
+                                                l40024_rest = nothing
+                                                if ((t40021_scrut) isa PCons)
+                                                    l40025_p = getfield((t40021_scrut), :head)
+                                                    l40024_rest = getfield((t40021_scrut), :tail)
+                                                    t40026_bl = t39488_a
+                                                    t40027_br = false
+                                                    if t40026_bl
+                                                        t40027_br = is_eq(l40025_p)
                                                     end
-                                                    if !t40023_md
-                                                        l40025_p = nothing
-                                                        l40024_rest = nothing
-                                                        if ((t40021_scrut) isa PCons)
-                                                            l40025_p = getfield((t40021_scrut), :head)
-                                                            l40024_rest = getfield((t40021_scrut), :tail)
-                                                            t40026_bl = t39488_a
-                                                            t40027_br = false
-                                                            if t40026_bl
-                                                                t40027_br = is_eq(l40025_p)
-                                                            end
-                                                            if (t40027_br)
-                                                                l40033_next = (t40028_a) -> begin
-    @nospecialize t40028_a
-                                                                    return (t40029_a) -> begin
+                                                    if (t40027_br)
+                                                        l40033_next = (t40028_a::Int) -> begin
+                                                            return (t40029_a::Tuple{PList, PList}) -> begin
     @nospecialize t40029_a
-                                                                        t40030_ar = ml_array_get(getfield((t39483_a), :f11), t40028_a)
-                                                                        t40031_c = ml_iadd(t40030_ar, 1)
-                                                                        t40032_ar = PCons(t40031_c, t40005_a)
-    return ((((t40000_cell[]))(l40024_rest))(t40029_a))(t40032_ar)
+                                                                t40030_ar = ml_array_get(getfield((t39483_a), :f11), t40028_a)
+                                                                t40031_c = ml_iadd(t40030_ar, 1)
+                                                                t40032_ar = PCons(t40031_c, t40003_a)
+    return t40000_cell[](l40024_rest, t40029_a, t40032_ar)
 end
 end
-                                                                l40102_side = (t40034_a) -> begin
-    @nospecialize t40034_a
-                                                                    return (t40035_a) -> begin
-    @nospecialize t40035_a
-                                                                        l40037_avs = t640_g((t40036_a) -> begin
+                                                        l40102_side = (t40034_a::Term, t40035_a::Term) -> begin
+                                                        @nospecialize t40034_a
+                                                        @nospecialize t40035_a
+                                                            l40037_avs = t640_g((t40036_a::Term) -> begin
     @nospecialize t40036_a
     return vfree_in(t40036_a, t40034_a)
 end, getfield((t39490_a), :f1))
-                                                                        t40038_ifr = nothing
-                                                                        if (ml_eq(l40037_avs, NIL))
+                                                            t40038_ifr = nothing
+                                                            if ((l40037_avs === NIL))
+                                                                t40039_tryr = nothing
+                                                                try
+                                                                    l40041_i = t38067_g(t39483_a, t40034_a)
+                                                                    t40042_ar = ((l40033_next))(l40041_i)
+                                                                    t40039_tryr = t39886_cell[](t40035_a, l40041_i, l40005_e, t40042_ar)
+                                                                catch t40043_exn
+                                                                    if !(t40043_exn isa MLException); rethrow(); end
+                                                                    t40040_tryd = false
+                                                                    if !t40040_tryd
+                                                                        if ((t40043_exn) isa Not_found)
                                                                             t40039_tryr = nothing
-                                                                            try
-                                                                                l40041_i = t38067_g(t39483_a, t40034_a)
-                                                                                t40042_ar = ((l40033_next))(l40041_i)
-                                                                                t40039_tryr = (((((t39886_cell[]))(t40035_a))(l40041_i))(l40004_e))(t40042_ar)
-                                                                            catch t40043_exn
-                                                                                if !(t40043_exn isa MLException); rethrow(); end
-                                                                                t40040_tryd = false
-                                                                                if !t40040_tryd
-                                                                                    if ((t40043_exn) isa Not_found)
-                                                                                        t40039_tryr = nothing
-                                                                                        t40040_tryd = true
-                                                                                    end
-                                                                                end
-                                                                                if !t40040_tryd; rethrow(); end
-                                                                            end
-                                                                            t40038_ifr = t40039_tryr
-                                                                        else
-                                                                            t40046_bl = t592_g((t40044_a) -> begin
+                                                                            t40040_tryd = true
+                                                                        end
+                                                                    end
+                                                                    if !t40040_tryd; rethrow(); end
+                                                                end
+                                                                t40038_ifr = t40039_tryr
+                                                            else
+                                                                t40046_bl = t592_g((t40044_a::Term) -> begin
     @nospecialize t40044_a
-                                                                                t40045_ar = ((t816_g))(t40044_a)
-    return t416_g(t40045_ar, l40003_env)
+                                                                    t40045_ar = ((t816_g))(t40044_a)
+    return t416_g(t40045_ar, l40004_env)
 end, l40037_avs)
-                                                                            t40047_br = false
-                                                                            if t40046_bl
-                                                                                t40048_bl = t764_g(t40035_a, getfield((t39490_a), :f1))
-                                                                                t40049_br = false
-                                                                                if t40048_bl
-                                                                                    t40050_ar = ((t816_g))(t40035_a)
-                                                                                    t40051_ar = t416_g(t40050_ar, l40003_env)
-                                                                                    t40049_br = ml_not(t40051_ar)
-                                                                                end
-                                                                                t40047_br = t40049_br
-                                                                            end
-                                                                            t40052_ifr = nothing
-                                                                            if (t40047_br)
-                                                                                t40053_ar = ml_snd(l40004_e)
-                                                                                l40057_tyin_ = t640_g((t40054_a) -> begin
+                                                                t40047_br = false
+                                                                if t40046_bl
+                                                                    t40048_bl = t764_g(t40035_a, getfield((t39490_a), :f1))
+                                                                    t40049_br = false
+                                                                    if t40048_bl
+                                                                        t40050_ar = ((t816_g))(t40035_a)
+                                                                        t40051_ar = t416_g(t40050_ar, l40004_env)
+                                                                        t40049_br = ml_not(t40051_ar)
+                                                                    end
+                                                                    t40047_br = t40049_br
+                                                                end
+                                                                t40052_ifr = nothing
+                                                                if (t40047_br)
+                                                                    t40053_ar = ml_snd(l40005_e)
+                                                                    l40057_tyin_ = t640_g((t40054_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t40054_a
-                                                                                    l40055_ty = getfield((t40054_a), 1)
-                                                                                    l40056_ty_ = getfield((t40054_a), 2)
+                                                                        l40055_ty = getfield((t40054_a), 1)
+                                                                        l40056_ty_ = getfield((t40054_a), 2)
     return ml_neq(l40055_ty, l40056_ty_)
 end, t40053_ar)
-                                                                                l40063_sub = (((t339_g))((t40058_a) -> begin
+                                                                    l40063_sub = (((t339_g))((t40058_a::Tuple{Term, Int}) -> begin
     @nospecialize t40058_a
-                                                                                    l40059_v = getfield((t40058_a), 1)
-                                                                                    l40060_i = getfield((t40058_a), 2)
-                                                                                    t40061_tp = inst(l40057_tyin_, l40059_v)
-                                                                                    t40062_tp = ml_array_get(getfield((t39483_a), :f7), l40060_i)
+                                                                        l40059_v = getfield((t40058_a), 1)
+                                                                        l40060_i = getfield((t40058_a), 2)
+                                                                        t40061_tp = inst(l40057_tyin_, l40059_v)
+                                                                        t40062_tp = ml_array_get(getfield((t39483_a), :f7), l40060_i)
     return (t40062_tp, t40061_tp)
-end))(l40003_env)
-                                                                                t40064_ar = inst(l40057_tyin_, t40034_a)
-                                                                                l40065_tm = vsubst(l40063_sub, t40064_ar)
-                                                                                l40066_g = getfield((t39483_a), :f17)
-                                                                                setfield!(t39483_a, :f17, 1)
-                                                                                t40067_disc = nothing
-                                                                                l40068_i = t37937_g(t39483_a, l40065_tm)
-                                                                                setfield!(t39483_a, :f17, l40066_g)
-                                                                                t40069_disc = nothing
-                                                                                t40070_ar = ((l40033_next))(l40068_i)
-                                                                                t40052_ifr = (((((t39886_cell[]))(t40035_a))(l40068_i))(l40004_e))(t40070_ar)
-                                                                            else
-                                                                                t40071_ifr = nothing
-                                                                                if (is_comb(t40034_a))
-                                                                                    t40072_ar = ((t1829_g))(t40034_a)
-                                                                                    t40073_scrut = ml_fst(t40072_ar)
-                                                                                    t40074_m = nothing
-                                                                                    t40075_md = false
-                                                                                    if !t40075_md
-                                                                                        l40077_h = nothing
-                                                                                        l40076_name = nothing
-                                                                                        l40076_name = nothing
-                                                                                        if ((t40073_scrut) isa Constant)
-                                                                                            l40077_h = t40073_scrut
-                                                                                            l40076_name = getfield((t40073_scrut), :name)
-                                                                                            t40078_ar = t764_g(l40077_h, getfield((t39490_a), :f1))
-                                                                                            if (ml_not(t40078_ar))
-                                                                                                t40079_tryr = nothing
-                                                                                                try
-                                                                                                    t40081_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40076_name)
-                                                                                                    t40079_tryr = ml_deref(t40081_ar)
-                                                                                                catch t40082_exn
-                                                                                                    if !(t40082_exn isa MLException); rethrow(); end
-                                                                                                    t40080_tryd = false
-                                                                                                    if !t40080_tryd
-                                                                                                        if ((t40082_exn) isa Not_found)
-                                                                                                            t40079_tryr = NIL
-                                                                                                            t40080_tryd = true
-                                                                                                        end
-                                                                                                    end
-                                                                                                    if !t40080_tryd; rethrow(); end
-                                                                                                end
-                                                                                                t40083_ar = t40079_tryr
-                                                                                                t40074_m = ml_list_iter((t40084_a) -> begin
-    @nospecialize t40084_a
-                                                                                                    t40085_ar = ml_deref(t37878_g)
-                                                                                                    t40086_ar = ml_array_get(getfield((t39483_a), :f11), t40084_a)
-                                                                                                    t40087_ifr = nothing
-                                                                                                    if (ml_lt(t40086_ar, t40085_ar))
-                                                                                                        t40087_ifr = (((((t39887_cell[]))(t40034_a))(t40084_a))(l40004_e))((t40088_a) -> begin
-    @nospecialize t40088_a
-                                                                                                            t40089_ar = ((l40033_next))(t40084_a)
-    return (((((t39886_cell[]))(t40035_a))(t40084_a))(t40088_a))(t40089_ar)
-end)
-                                                                                                    end
-    return t40087_ifr
-end, t40083_ar)
-                                                                                                t40075_md = true
-                                                                                            end
-                                                                                        elseif ((t40073_scrut) isa Variable)
-                                                                                            l40077_h = t40073_scrut
-                                                                                            l40076_name = getfield((t40073_scrut), :name)
-                                                                                            t40090_ar = t764_g(l40077_h, getfield((t39490_a), :f1))
-                                                                                            if (ml_not(t40090_ar))
-                                                                                                t40091_tryr = nothing
-                                                                                                try
-                                                                                                    t40093_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40076_name)
-                                                                                                    t40091_tryr = ml_deref(t40093_ar)
-                                                                                                catch t40094_exn
-                                                                                                    if !(t40094_exn isa MLException); rethrow(); end
-                                                                                                    t40092_tryd = false
-                                                                                                    if !t40092_tryd
-                                                                                                        if ((t40094_exn) isa Not_found)
-                                                                                                            t40091_tryr = NIL
-                                                                                                            t40092_tryd = true
-                                                                                                        end
-                                                                                                    end
-                                                                                                    if !t40092_tryd; rethrow(); end
-                                                                                                end
-                                                                                                t40095_ar = t40091_tryr
-                                                                                                t40074_m = ml_list_iter((t40096_a) -> begin
-    @nospecialize t40096_a
-                                                                                                    t40097_ar = ml_deref(t37878_g)
-                                                                                                    t40098_ar = ml_array_get(getfield((t39483_a), :f11), t40096_a)
-                                                                                                    t40099_ifr = nothing
-                                                                                                    if (ml_lt(t40098_ar, t40097_ar))
-                                                                                                        t40099_ifr = (((((t39887_cell[]))(t40034_a))(t40096_a))(l40004_e))((t40100_a) -> begin
-    @nospecialize t40100_a
-                                                                                                            t40101_ar = ((l40033_next))(t40096_a)
-    return (((((t39886_cell[]))(t40035_a))(t40096_a))(t40100_a))(t40101_ar)
-end)
-                                                                                                    end
-    return t40099_ifr
-end, t40095_ar)
-                                                                                                t40075_md = true
+end))(l40004_env)
+                                                                    t40064_ar = inst(l40057_tyin_, t40034_a)
+                                                                    l40065_tm = vsubst(l40063_sub, t40064_ar)
+                                                                    l40066_g = getfield((t39483_a), :f17)
+                                                                    setfield!(t39483_a, :f17, 1)
+                                                                    t40067_disc = nothing
+                                                                    l40068_i = t37937_g(t39483_a, l40065_tm)
+                                                                    setfield!(t39483_a, :f17, l40066_g)
+                                                                    t40069_disc = nothing
+                                                                    t40070_ar = ((l40033_next))(l40068_i)
+                                                                    t40052_ifr = t39886_cell[](t40035_a, l40068_i, l40005_e, t40070_ar)
+                                                                else
+                                                                    t40071_ifr = nothing
+                                                                    if (is_comb(t40034_a))
+                                                                        t40072_ar = ((t1829_g))(t40034_a)
+                                                                        t40073_scrut = ml_fst(t40072_ar)
+                                                                        t40074_m = nothing
+                                                                        t40075_md = false
+                                                                        if !t40075_md
+                                                                            l40077_h = nothing
+                                                                            l40076_name = nothing
+                                                                            l40076_name = nothing
+                                                                            if ((t40073_scrut) isa Constant)
+                                                                                l40077_h = t40073_scrut
+                                                                                l40076_name = getfield((t40073_scrut), :name)
+                                                                                t40078_ar = t764_g(l40077_h, getfield((t39490_a), :f1))
+                                                                                if (ml_not(t40078_ar))
+                                                                                    t40079_tryr = nothing
+                                                                                    try
+                                                                                        t40081_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40076_name)
+                                                                                        t40079_tryr = ml_deref(t40081_ar)
+                                                                                    catch t40082_exn
+                                                                                        if !(t40082_exn isa MLException); rethrow(); end
+                                                                                        t40080_tryd = false
+                                                                                        if !t40080_tryd
+                                                                                            if ((t40082_exn) isa Not_found)
+                                                                                                t40079_tryr = NIL
+                                                                                                t40080_tryd = true
                                                                                             end
                                                                                         end
+                                                                                        if !t40080_tryd; rethrow(); end
                                                                                     end
-                                                                                    if !t40075_md
-                                                                                        t40074_m = nothing
-                                                                                        t40075_md = true
-                                                                                    end
-                                                                                    if !t40075_md
-                                                                                        throw(Match_failure("smt.ml", 1401, 14))
-                                                                                    end
-                                                                                    t40071_ifr = t40074_m
+                                                                                    t40083_ar = t40079_tryr
+                                                                                    t40074_m = ml_list_iter((t40084_a::Int) -> begin
+                                                                                        t40085_ar = ml_deref(t37878_g)
+                                                                                        t40086_ar = ml_array_get(getfield((t39483_a), :f11), t40084_a)
+                                                                                        t40087_ifr = nothing
+                                                                                        if (ml_lt(t40086_ar, t40085_ar))
+                                                                                            t40087_ifr = t39887_cell[](t40034_a, t40084_a, l40005_e, (t40088_a::Tuple{PList, PList}) -> begin
+    @nospecialize t40088_a
+                                                                                                t40089_ar = ((l40033_next))(t40084_a)
+    return t39886_cell[](t40035_a, t40084_a, t40088_a, t40089_ar)
+end)
+                                                                                        end
+    return t40087_ifr
+end, t40083_ar)
+                                                                                    t40075_md = true
                                                                                 end
-                                                                                t40052_ifr = t40071_ifr
+                                                                            elseif ((t40073_scrut) isa Variable)
+                                                                                l40077_h = t40073_scrut
+                                                                                l40076_name = getfield((t40073_scrut), :name)
+                                                                                t40090_ar = t764_g(l40077_h, getfield((t39490_a), :f1))
+                                                                                if (ml_not(t40090_ar))
+                                                                                    t40091_tryr = nothing
+                                                                                    try
+                                                                                        t40093_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40076_name)
+                                                                                        t40091_tryr = ml_deref(t40093_ar)
+                                                                                    catch t40094_exn
+                                                                                        if !(t40094_exn isa MLException); rethrow(); end
+                                                                                        t40092_tryd = false
+                                                                                        if !t40092_tryd
+                                                                                            if ((t40094_exn) isa Not_found)
+                                                                                                t40091_tryr = NIL
+                                                                                                t40092_tryd = true
+                                                                                            end
+                                                                                        end
+                                                                                        if !t40092_tryd; rethrow(); end
+                                                                                    end
+                                                                                    t40095_ar = t40091_tryr
+                                                                                    t40074_m = ml_list_iter((t40096_a::Int) -> begin
+                                                                                        t40097_ar = ml_deref(t37878_g)
+                                                                                        t40098_ar = ml_array_get(getfield((t39483_a), :f11), t40096_a)
+                                                                                        t40099_ifr = nothing
+                                                                                        if (ml_lt(t40098_ar, t40097_ar))
+                                                                                            t40099_ifr = t39887_cell[](t40034_a, t40096_a, l40005_e, (t40100_a::Tuple{PList, PList}) -> begin
+    @nospecialize t40100_a
+                                                                                                t40101_ar = ((l40033_next))(t40096_a)
+    return t39886_cell[](t40035_a, t40096_a, t40100_a, t40101_ar)
+end)
+                                                                                        end
+    return t40099_ifr
+end, t40095_ar)
+                                                                                    t40075_md = true
+                                                                                end
                                                                             end
-                                                                            t40038_ifr = t40052_ifr
                                                                         end
+                                                                        if !t40075_md
+                                                                            t40074_m = nothing
+                                                                            t40075_md = true
+                                                                        end
+                                                                        if !t40075_md
+                                                                            throw(Match_failure("smt.ml", 1401, 14))
+                                                                        end
+                                                                        t40071_ifr = t40074_m
+                                                                    end
+                                                                    t40052_ifr = t40071_ifr
+                                                                end
+                                                                t40038_ifr = t40052_ifr
+                                                            end
     return t40038_ifr
 end
-end
-                                                                t40103_ar = rand(l40025_p)
-                                                                t40104_ar = ((t5817_g))(l40025_p)
-                                                                t40105_disc = (((l40102_side))(t40104_ar))(t40103_ar)
-                                                                t40106_ar = ((t5817_g))(l40025_p)
-                                                                t40107_ar = rand(l40025_p)
-                                                                t40022_m = (((l40102_side))(t40107_ar))(t40106_ar)
-                                                                t40023_md = true
+                                                        t40103_ar = rand(l40025_p)
+                                                        t40104_ar = ((t5817_g))(l40025_p)
+                                                        t40105_disc = l40102_side(t40104_ar, t40103_ar)
+                                                        t40106_ar = ((t5817_g))(l40025_p)
+                                                        t40107_ar = rand(l40025_p)
+                                                        t40022_m = l40102_side(t40107_ar, t40106_ar)
+                                                        t40023_md = true
+                                                    end
+                                                end
+                                            end
+                                            if !t40023_md
+                                                l40109_p = nothing
+                                                l40108_rest = nothing
+                                                if ((t40021_scrut) isa PCons)
+                                                    l40109_p = getfield((t40021_scrut), :head)
+                                                    l40108_rest = getfield((t40021_scrut), :tail)
+                                                    t40110_ar = ((t1829_g))(l40109_p)
+                                                    l40111_h = ml_fst(t40110_ar)
+                                                    t40112_tryr = nothing
+                                                    try
+                                                        t40114_ar = t816_g(l40111_h, l40004_env)
+                                                        t40115_ar = ml_array_get(getfield((t39483_a), :f7), t40114_ar)
+                                                        t40116_ar = ((t1829_g))(t40115_ar)
+                                                        t40112_tryr = ml_fst(t40116_ar)
+                                                    catch t40117_exn
+                                                        if !(t40117_exn isa MLException); rethrow(); end
+                                                        t40113_tryd = false
+                                                        if !t40113_tryd
+                                                            if ((t40117_exn) isa HolError)
+                                                                t40112_tryr = l40111_h
+                                                                t40113_tryd = true
                                                             end
                                                         end
+                                                        if !t40113_tryd; rethrow(); end
                                                     end
-                                                    if !t40023_md
-                                                        l40109_p = nothing
-                                                        l40108_rest = nothing
-                                                        if ((t40021_scrut) isa PCons)
-                                                            l40109_p = getfield((t40021_scrut), :head)
-                                                            l40108_rest = getfield((t40021_scrut), :tail)
-                                                            t40110_ar = ((t1829_g))(l40109_p)
-                                                            l40111_h = ml_fst(t40110_ar)
-                                                            t40112_tryr = nothing
-                                                            try
-                                                                t40114_ar = t816_g(l40111_h, l40003_env)
-                                                                t40115_ar = ml_array_get(getfield((t39483_a), :f7), t40114_ar)
-                                                                t40116_ar = ((t1829_g))(t40115_ar)
-                                                                t40112_tryr = ml_fst(t40116_ar)
-                                                            catch t40117_exn
-                                                                if !(t40117_exn isa MLException); rethrow(); end
-                                                                t40113_tryd = false
-                                                                if !t40113_tryd
-                                                                    if ((t40117_exn) isa HolError)
-                                                                        t40112_tryr = l40111_h
-                                                                        t40113_tryd = true
-                                                                    end
-                                                                end
-                                                                if !t40113_tryd; rethrow(); end
+                                                    l40118_h_ = t40112_tryr
+                                                    t40119_scrut = l40118_h_
+                                                    if ((t40119_scrut) isa Constant)
+                                                        l40122_s = getfield((t40119_scrut), :name)
+                                                        t40120_m = l40122_s
+                                                    elseif ((t40119_scrut) isa Variable)
+                                                        l40122_s = getfield((t40119_scrut), :name)
+                                                        t40120_m = l40122_s
+                                                    elseif (true)
+                                                        t40120_m = ""
+                                                    else
+                                                        throw(Match_failure("smt.ml", 1413, 21))
+                                                    end
+                                                    l40123_name = t40120_m
+                                                    l40124_fx = t764_g(l40109_p, l39751_hfix)
+                                                    t40125_tryr = nothing
+                                                    try
+                                                        t40127_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40123_name)
+                                                        t40125_tryr = ml_deref(t40127_ar)
+                                                    catch t40128_exn
+                                                        if !(t40128_exn isa MLException); rethrow(); end
+                                                        t40126_tryd = false
+                                                        if !t40126_tryd
+                                                            if ((t40128_exn) isa Not_found)
+                                                                t40125_tryr = NIL
+                                                                t40126_tryd = true
                                                             end
-                                                            l40118_h_ = t40112_tryr
-                                                            t40119_scrut = l40118_h_
-                                                            t40120_m = nothing
-                                                            t40121_md = false
-                                                            if !t40121_md
-                                                                l40122_s = nothing
-                                                                l40122_s = nothing
-                                                                if ((t40119_scrut) isa Constant)
-                                                                    l40122_s = getfield((t40119_scrut), :name)
-                                                                    t40120_m = l40122_s
-                                                                    t40121_md = true
-                                                                elseif ((t40119_scrut) isa Variable)
-                                                                    l40122_s = getfield((t40119_scrut), :name)
-                                                                    t40120_m = l40122_s
-                                                                    t40121_md = true
-                                                                end
+                                                        end
+                                                        if !t40126_tryd; rethrow(); end
+                                                    end
+                                                    t40129_ar = t40125_tryr
+                                                    t40022_m = ml_list_iter((t40130_a::Int) -> begin
+                                                        l40131_g = ml_array_get(getfield((t39483_a), :f11), t40130_a)
+                                                        t40132_bl = ml_not(l40124_fx)
+                                                        t40133_br = false
+                                                        if t40132_bl
+                                                            t40134_bl = ml_not(t39488_a)
+                                                            t40135_br = false
+                                                            if t40134_bl
+                                                                t40135_br = ml_ge(l40131_g, getfield((t39483_a), :f34))
                                                             end
-                                                            if !t40121_md
-                                                                t40120_m = ""
-                                                                t40121_md = true
-                                                            end
-                                                            if !t40121_md
-                                                                throw(Match_failure("smt.ml", 1413, 21))
-                                                            end
-                                                            l40123_name = t40120_m
-                                                            l40124_fx = t764_g(l40109_p, l39751_hfix)
-                                                            t40125_tryr = nothing
-                                                            try
-                                                                t40127_ar = ml_hashtbl_find(getfield((t39483_a), :f14), l40123_name)
-                                                                t40125_tryr = ml_deref(t40127_ar)
-                                                            catch t40128_exn
-                                                                if !(t40128_exn isa MLException); rethrow(); end
-                                                                t40126_tryd = false
-                                                                if !t40126_tryd
-                                                                    if ((t40128_exn) isa Not_found)
-                                                                        t40125_tryr = NIL
-                                                                        t40126_tryd = true
-                                                                    end
-                                                                end
-                                                                if !t40126_tryd; rethrow(); end
-                                                            end
-                                                            t40129_ar = t40125_tryr
-                                                            t40022_m = ml_list_iter((t40130_a) -> begin
-    @nospecialize t40130_a
-                                                                l40131_g = ml_array_get(getfield((t39483_a), :f11), t40130_a)
-                                                                t40132_bl = ml_not(l40124_fx)
-                                                                t40133_br = false
-                                                                if t40132_bl
-                                                                    t40134_bl = ml_not(t39488_a)
-                                                                    t40135_br = false
-                                                                    if t40134_bl
-                                                                        t40135_br = ml_ge(l40131_g, getfield((t39483_a), :f34))
-                                                                    end
-                                                                    t40133_br = t40135_br
-                                                                end
-                                                                t40136_ifr = nothing
-                                                                if (t40133_br)
-                                                                    setfield!(t39483_a, :f35, true)
-                                                                    t40136_ifr = nothing
-                                                                else
-                                                                    t40137_ar = ml_deref(t37878_g)
-                                                                    t40138_ifr = nothing
-                                                                    if (ml_lt(l40131_g, t40137_ar))
-                                                                        t40138_ifr = (((((t39887_cell[]))(l40109_p))(t40130_a))(l40004_e))((t40139_a) -> begin
+                                                            t40133_br = t40135_br
+                                                        end
+                                                        t40136_ifr = nothing
+                                                        if (t40133_br)
+                                                            setfield!(t39483_a, :f35, true)
+                                                            t40136_ifr = nothing
+                                                        else
+                                                            t40137_ar = ml_deref(t37878_g)
+                                                            t40138_ifr = nothing
+                                                            if (ml_lt(l40131_g, t40137_ar))
+                                                                t40138_ifr = t39887_cell[](l40109_p, t40130_a, l40005_e, (t40139_a::Tuple{PList, PList}) -> begin
     @nospecialize t40139_a
-                                                                            t40140_ifr = nothing
-                                                                            if (l40124_fx)
-                                                                                t40140_ifr = l40131_g
-                                                                            else
-                                                                                t40140_ifr = ml_iadd(l40131_g, 1)
-                                                                            end
-                                                                            t40141_c = t40140_ifr
-                                                                            t40142_ar = PCons(t40141_c, t40005_a)
-    return ((((t40000_cell[]))(l40108_rest))(t40139_a))(t40142_ar)
-end)
+                                                                    t40140_ifr = nothing
+                                                                    if (l40124_fx)
+                                                                        t40140_ifr = l40131_g
+                                                                    else
+                                                                        t40140_ifr = ml_iadd(l40131_g, 1)
                                                                     end
-                                                                    t40136_ifr = t40138_ifr
-                                                                end
+                                                                    t40141_c = t40140_ifr
+                                                                    t40142_ar = PCons(t40141_c, t40003_a)
+    return t40000_cell[](l40108_rest, t40139_a, t40142_ar)
+end)
+                                                            end
+                                                            t40136_ifr = t40138_ifr
+                                                        end
     return t40136_ifr
 end, t40129_ar)
-                                                            t40023_md = true
-                                                        end
-                                                    end
-                                                    if !t40023_md
-                                                        throw(Match_failure("smt.ml", 1376, 6))
-                                                    end
-                                                    t40020_ifr = t40022_m
+                                                    t40023_md = true
                                                 end
-                                                t40019_ifr = t40020_ifr
                                             end
+                                            if !t40023_md
+                                                throw(Match_failure("smt.ml", 1376, 6))
+                                            end
+                                            t40020_ifr = t40022_m
+                                        end
+                                        t40019_ifr = t40020_ifr
+                                    end
     return t40019_ifr
 end
-end
-end
-                                l40146_vs = t640_g((t40143_a) -> begin
+                                l40146_vs = t640_g((t40143_a::Term) -> begin
     @nospecialize t40143_a
                                     t40144_ar = ((ml_curried(vfree_in, 2)))(t40143_a)
                                     t40145_ar = t620_g(t40144_ar, l39751_hfix)
     return ml_not(t40145_ar)
 end, l39670_fixedvs)
                                 t40147_cell = MLRef(nothing)
-                                t40147_cell[] = (t40148_a) -> begin
-    @nospecialize t40148_a
-                                    return (t40149_a) -> begin
-    @nospecialize t40149_a
-                                        l40152_e = t40149_a
-                                        l40150_env = getfield((t40149_a), 1)
-                                        l40151_tyin = getfield((t40149_a), 2)
-                                        return (t40153_a) -> begin
-    @nospecialize t40153_a
-                                            t40154_scrut = t40148_a
-                                            t40155_m = nothing
-                                            t40156_md = false
-                                            if !t40156_md
-                                                if ((t40154_scrut) isa PNil)
-                                                    t40155_m = ml_list_iter((t40157_a) -> begin
+                                t40147_cell[] = (t40148_a::PList, t40149_a::Tuple{PList, PList}, t40150_a::PList) -> begin
+                                @nospecialize t40148_a
+                                @nospecialize t40149_a
+                                @nospecialize t40150_a
+                                    l40153_e = t40149_a
+                                    l40151_env = getfield((t40149_a), 1)
+                                    l40152_tyin = getfield((t40149_a), 2)
+                                    t40154_scrut = t40148_a
+                                    if ((t40154_scrut) isa PNil)
+                                        t40155_m = ml_list_iter((t40157_a::PList) -> begin
     @nospecialize t40157_a
-    return ((((t40000_cell[]))(t40157_a))(l40152_e))(t40153_a)
+    return t40000_cell[](t40157_a, l40153_e, t40150_a)
 end, l39752_triggers)
-                                                    t40156_md = true
-                                                end
-                                            end
-                                            if !t40156_md
-                                                l40159_v = nothing
-                                                l40158_rest = nothing
-                                                if ((t40154_scrut) isa PCons)
-                                                    l40159_v = getfield((t40154_scrut), :head)
-                                                    l40158_rest = getfield((t40154_scrut), :tail)
-                                                    t40160_ar = ((l39608_all_of))(l40159_v)
-                                                    t40155_m = ml_list_iter((t40161_a) -> begin
-    @nospecialize t40161_a
-                                                        t40162_c = ml_array_get(getfield((t39483_a), :f11), t40161_a)
-                                                        t40163_ar = PCons(t40162_c, t40153_a)
-    return ((((t40147_cell[]))(l40158_rest))((PCons((l40159_v, t40161_a), l40150_env), l40151_tyin)))(t40163_ar)
+                                    elseif ((t40154_scrut) isa PCons)
+                                        l40159_v = getfield((t40154_scrut), :head)
+                                        l40158_rest = getfield((t40154_scrut), :tail)
+                                        t40160_ar = ((l39608_all_of))(l40159_v)
+                                        t40155_m = ml_list_iter((t40161_a::Int) -> begin
+                                            t40162_c = ml_array_get(getfield((t39483_a), :f11), t40161_a)
+                                            t40163_ar = PCons(t40162_c, t40150_a)
+    return t40147_cell[](l40158_rest, (PCons((l40159_v, t40161_a), l40151_env), l40152_tyin), t40163_ar)
 end, t40160_ar)
-                                                    t40156_md = true
-                                                end
-                                            end
-                                            if !t40156_md
-                                                throw(Match_failure("smt.ml", 1425, 6))
-                                            end
+                                    else
+                                        throw(Match_failure("smt.ml", 1425, 6))
+                                    end
     return t40155_m
-end
-end
 end
                                 t40164_bl = t39488_a
                                 t40165_br = false
@@ -5747,9 +5045,9 @@ end
                                     t40168_ifr = ml_append_list(l40167_tyseeds, PCons(NIL, NIL))
                                 end
                                 t40169_ar = t40168_ifr
-    return ml_list_iter((t40170_a) -> begin
+    return ml_list_iter((t40170_a::PList) -> begin
     @nospecialize t40170_a
-    return ((((t40147_cell[]))(l40146_vs))((NIL, t40170_a)))(NIL)
+    return t40147_cell[](l40146_vs, (NIL, t40170_a), NIL)
 end, t40169_ar)
 end
 end
@@ -5766,7 +5064,7 @@ const t40171_g = let
     @nospecialize t40173_a
         return (t40174_a) -> begin
     @nospecialize t40174_a
-            return (t40175_a) -> begin
+            return (t40175_a::PList) -> begin
     @nospecialize t40175_a
                 return (t40176_a) -> begin
     @nospecialize t40176_a
@@ -5775,7 +5073,7 @@ const t40171_g = let
                         t40178_ar = concl(getfield((t40177_a), :f2))
                         t40179_ar = t39461_g(t40178_ar)
                         t40180_ar = t708_g(t40179_ar)
-    return t669_g((t40181_a) -> begin
+    return t669_g((t40181_a::Term) -> begin
     @nospecialize t40181_a
                             t40182_ar = t2153_g(t40181_a)
                             l40183_pos = ml_not(t40182_ar)
@@ -5840,7 +5138,7 @@ end
                         t40201_ar = concl(getfield((t40200_a), :f2))
                         t40202_ar = t39461_g(t40201_ar)
                         t40203_ar = t708_g(t40202_ar)
-    return t669_g((t40204_a) -> begin
+    return t669_g((t40204_a::Term) -> begin
     @nospecialize t40204_a
                             t40205_ar = t2161_g(t40204_a)
                             t40206_lv = dest_eq(t40205_ar)
@@ -5874,7 +5172,7 @@ end
 end, t40203_ar)
 end
                     l40218_arbs = ml_ref(NIL)
-                    l40241_arb = (t40219_a) -> begin
+                    l40241_arb = (t40219_a::HolType) -> begin
     @nospecialize t40219_a
                         t40220_tryr = nothing
                         try
@@ -5901,13 +5199,12 @@ end
                                         if !t40225_tryd; rethrow(); end
                                     end
                                     t40228_ar = t40224_tryr
-                                    l40231_l = t640_g((t40229_a) -> begin
-    @nospecialize t40229_a
+                                    l40231_l = t640_g((t40229_a::Int) -> begin
                                         t40230_ar = ml_array_get(getfield((t40173_a), :f11), t40229_a)
-    return ml_eq(t40230_ar, 0)
+    return (t40230_ar === 0)
 end, t40228_ar)
                                     t40232_ifr = nothing
-                                    if (ml_eq(l40231_l, NIL))
+                                    if ((l40231_l === NIL))
                                         l40233_v = t37896_g(t40173_a, t40219_a)
                                         t40234_ar = t37937_g(t40173_a, l40233_v)
                                         t40235_disc = ml_ignore(t40234_ar)
@@ -5928,7 +5225,7 @@ end, t40228_ar)
                         end
     return t40220_tryr
 end
-                    l40247_tid = (t40242_a) -> begin
+                    l40247_tid = (t40242_a::Term) -> begin
     @nospecialize t40242_a
                         l40243_g = getfield((t40173_a), :f17)
                         setfield!(t40173_a, :f17, 1)
@@ -5939,59 +5236,51 @@ end
     return l40245_i
 end
                     l40248_count = ml_ref(0)
-                    l40279_instance = (t40249_a) -> begin
-    @nospecialize t40249_a
-                        l40250_owner = getfield((t40249_a), 1)
-                        l40251_q = getfield((t40249_a), 2)
-                        l40252_fix = getfield((t40249_a), 3)
-                        return (t40253_a) -> begin
-    @nospecialize t40253_a
-                            return (t40254_a) -> begin
-    @nospecialize t40254_a
-                                return (t40255_a) -> begin
-    @nospecialize t40255_a
-                                    l40256_ids = (((t339_g))(l40247_tid))(t40255_a)
-                                    t40257_tp = t918_g(t40253_a)
-                                    l40258_key = (l40250_owner, l40256_ids, t40257_tp)
-                                    t40259_ar = ml_hashtbl_mem(getfield((t40173_a), :f30), l40258_key)
-                                    t40260_bl = ml_not(t40259_ar)
-                                    t40261_br = false
-                                    if t40260_bl
-                                        t40262_ar = ml_deref(l40248_count)
-                                        t40261_br = ml_lt(t40262_ar, 300)
-                                    end
-                                    t40263_ifr = nothing
-                                    if (t40261_br)
-                                        l40264_sub = t842_g(t40255_a, t40254_a)
-                                        t40265_ar = concl(getfield((l40251_q), :f2))
-                                        t40266_ar = inst(t40253_a, t40265_ar)
-                                        t40267_ar = vsubst(l40264_sub, t40266_ar)
-                                        t40268_ar = ((t40174_a))(t40267_ar)
-                                        t40269_ifr = nothing
-                                        if (ml_neq(t40268_ar, 1))
-                                            t40270_disc = ml_hashtbl_add(getfield((t40173_a), :f30), l40258_key, nothing)
-                                            t40271_disc = ml_incr(l40248_count)
-                                            t40272_ar = (((t7437_g))((NIL, l40264_sub, t40253_a)))(getfield((l40251_q), :f2))
-                                            t40273_ar = t6333_g(t39177_g, t40272_ar)
-                                            t40277_ar = t450_g((t40274_a) -> begin
-    @nospecialize t40274_a
-                                                return (t40275_a) -> begin
-    @nospecialize t40275_a
-                                                    t40276_ar = ml_array_get(getfield((t40173_a), :f11), t40274_a)
+                    l40279_instance = (t40249_a::Tuple{Int, Any, Any}, t40250_a::PList, t40251_a::PList, t40252_a::PList) -> begin
+                    @nospecialize t40249_a
+                    @nospecialize t40250_a
+                    @nospecialize t40251_a
+                    @nospecialize t40252_a
+                        l40253_owner = getfield((t40249_a), 1)
+                        l40254_q = getfield((t40249_a), 2)
+                        l40255_fix = getfield((t40249_a), 3)
+                        l40256_ids = (((t339_g))(l40247_tid))(t40252_a)
+                        t40257_tp = t918_g(t40250_a)
+                        l40258_key = (l40253_owner, l40256_ids, t40257_tp)
+                        t40259_ar = ml_hashtbl_mem(getfield((t40173_a), :f30), l40258_key)
+                        t40260_bl = ml_not(t40259_ar)
+                        t40261_br = false
+                        if t40260_bl
+                            t40262_ar = ml_deref(l40248_count)
+                            t40261_br = ml_lt(t40262_ar, 300)
+                        end
+                        t40263_ifr = nothing
+                        if (t40261_br)
+                            l40264_sub = t842_g(t40252_a, t40251_a)
+                            t40265_ar = concl(getfield((l40254_q), :f2))
+                            t40266_ar = inst(t40250_a, t40265_ar)
+                            t40267_ar = vsubst(l40264_sub, t40266_ar)
+                            t40268_ar = ((t40174_a))(t40267_ar)
+                            t40269_ifr = nothing
+                            if ((t40268_ar !== 1))
+                                t40270_disc = ml_hashtbl_add(getfield((t40173_a), :f30), l40258_key, nothing)
+                                t40271_disc = ml_incr(l40248_count)
+                                t40272_ar = (((t7437_g))((NIL, l40264_sub, t40250_a)))(getfield((l40254_q), :f2))
+                                t40273_ar = t6333_g(t39177_g, t40272_ar)
+                                t40277_ar = t450_g((t40274_a::Int) -> begin
+                                    return (t40275_a::Int) -> begin
+                                        t40276_ar = ml_array_get(getfield((t40173_a), :f11), t40274_a)
     return ml_max(t40276_ar, t40275_a)
 end
 end, l40256_ids, 0)
-                                            t40278_ar = ml_iadd(1, t40277_ar)
-                                            t40269_ifr = ((((t40176_a))(l40252_fix))(t40278_ar))(t40273_ar)
-                                        end
-                                        t40263_ifr = t40269_ifr
-                                    end
+                                t40278_ar = ml_iadd(1, t40277_ar)
+                                t40269_ifr = ((((t40176_a))(l40255_fix))(t40278_ar))(t40273_ar)
+                            end
+                            t40263_ifr = t40269_ifr
+                        end
     return t40263_ifr
 end
-end
-end
-end
-                    t40310_ar = (((t339_g))((t40280_a) -> begin
+                    t40310_ar = (((t339_g))((t40280_a::Tuple{Int, Any, Any}) -> begin
     @nospecialize t40280_a
                         l40282_c = t40280_a
                         l40281_q = getfield((t40280_a), 2)
@@ -6004,7 +5293,7 @@ end
                             t40285_ifr = PCons(NIL, NIL)
                         end
                         t40286_ar = t40285_ifr
-    return t669_g((t40287_a) -> begin
+    return t669_g((t40287_a::PList) -> begin
     @nospecialize t40287_a
                             t40288_ar = (((t339_g))(ml_snd))(t40287_a)
                             t40289_ar = concl(getfield((l40281_q), :f2))
@@ -6014,13 +5303,13 @@ end
                             if (ml_not(t40291_ar))
                                 t40292_ifr = t266_g(nothing)
                             else
-                                l40296_tyin_ = t640_g((t40293_a) -> begin
+                                l40296_tyin_ = t640_g((t40293_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t40293_a
                                     l40294_x = getfield((t40293_a), 1)
                                     l40295_y = getfield((t40293_a), 2)
     return ml_neq(l40294_x, l40295_y)
 end, t40287_a)
-                                t40302_tp = (((t339_g))((t40297_a) -> begin
+                                t40302_tp = (((t339_g))((t40297_a::Tuple{Term, Term}) -> begin
     @nospecialize t40297_a
                                     l40298_x = getfield((t40297_a), 1)
                                     l40299_t = getfield((t40297_a), 2)
@@ -6028,7 +5317,7 @@ end, t40287_a)
                                     t40301_tp = inst(l40296_tyin_, l40298_x)
     return (t40301_tp, t40300_tp)
 end))(l40284_eqd)
-                                t40307_tp = (((t339_g))((t40303_a) -> begin
+                                t40307_tp = (((t339_g))((t40303_a::Tuple{Bool, Term}) -> begin
     @nospecialize t40303_a
                                     l40304_p = getfield((t40303_a), 1)
                                     l40305_a = getfield((t40303_a), 2)
@@ -6043,27 +5332,27 @@ end))(l40283_ats)
 end, t40286_ar)
 end))(t40175_a)
                     l40311_cls = t708_g(t40310_ar)
-    return ml_list_iter((t40312_a) -> begin
+    return ml_list_iter((t40312_a::Tuple{Tuple{Int, Any, Any}, PList, PList, PList, PList}) -> begin
     @nospecialize t40312_a
                         l40313_c1 = getfield((t40312_a), 1)
                         l40314_ty1 = getfield((t40312_a), 2)
                         l40315_vs1 = getfield((t40312_a), 3)
                         l40316_as1 = getfield((t40312_a), 4)
                         l40317_eq1 = getfield((t40312_a), 5)
-    return ml_list_iter((t40318_a) -> begin
+    return ml_list_iter((t40318_a::Tuple{Tuple{Int, Any, Any}, PList, PList, PList, PList}) -> begin
     @nospecialize t40318_a
                             l40319_c2 = getfield((t40318_a), 1)
                             l40320_ty2 = getfield((t40318_a), 2)
                             l40321_vs2 = getfield((t40318_a), 3)
                             l40322_as2 = getfield((t40318_a), 4)
                             l40323_eq2 = getfield((t40318_a), 5)
-    return ml_list_iter((t40324_a) -> begin
+    return ml_list_iter((t40324_a::Tuple{Bool, Term}) -> begin
     @nospecialize t40324_a
                                 l40325_p1 = getfield((t40324_a), 1)
                                 l40326_a1 = getfield((t40324_a), 2)
                                 t40327_ifr = nothing
                                 if (l40325_p1)
-                                    t40327_ifr = ml_list_iter((t40328_a) -> begin
+                                    t40327_ifr = ml_list_iter((t40328_a::Tuple{Bool, Term}) -> begin
     @nospecialize t40328_a
                                         l40329_p2 = getfield((t40328_a), 1)
                                         l40330_a2 = getfield((t40328_a), 2)
@@ -6090,7 +5379,7 @@ end))(t40175_a)
                                                 t40344_ar = ml_append_list(l40315_vs1, l40341_vs2_)
                                                 t40345_lv = ((((t7784_g))(t40344_ar))(l40326_a1))(t40343_ar)
                                                 l40346_ins = getfield((t40345_lv), 2)
-                                                t40352_ar = (((t339_g))((t40347_a) -> begin
+                                                t40352_ar = (((t339_g))((t40347_a::Tuple{Term, Term}) -> begin
     @nospecialize t40347_a
                                                     l40348_x = getfield((t40347_a), 1)
                                                     l40349_t = getfield((t40347_a), 2)
@@ -6100,15 +5389,14 @@ end))(t40175_a)
 end))(l40323_eq2)
                                                 l40353_eqd = ml_append_list(l40317_eq1, t40352_ar)
                                                 t40354_cell = MLRef(nothing)
-                                                t40354_cell[] = (t40355_a) -> begin
-    @nospecialize t40355_a
-                                                    return (t40356_a) -> begin
+                                                t40354_cell[] = (t40355_a::Int) -> begin
+                                                    return (t40356_a::Term) -> begin
     @nospecialize t40356_a
                                                         l40357_tm_ = vsubst(l40346_ins, t40356_a)
                                                         t40358_ar = ml_append_list(l40315_vs1, l40341_vs2_)
                                                         t40359_ar = frees(l40357_tm_)
                                                         t40360_ar = t790_g(t40359_ar, t40358_ar)
-                                                        t40370_ar = (((t339_g))((t40361_a) -> begin
+                                                        t40370_ar = (((t339_g))((t40361_a::Term) -> begin
     @nospecialize t40361_a
                                                             t40362_bl = ml_gt(t40355_a, 0)
                                                             t40363_br = false
@@ -6133,10 +5421,10 @@ end
 end
                                                 t40371_ar = ((t40354_cell[]))(3)
                                                 t40372_ar = (((t339_g))(t40371_ar))(l40315_vs1)
-                                                t40373_disc = (((((l40279_instance))(l40313_c1))(l40314_ty1))(l40315_vs1))(t40372_ar)
+                                                t40373_disc = l40279_instance(l40313_c1, l40314_ty1, l40315_vs1, t40372_ar)
                                                 t40374_ar = ((t40354_cell[]))(3)
                                                 t40375_ar = (((t339_g))(t40374_ar))(l40341_vs2_)
-                                                t40337_tryr = (((((l40279_instance))(l40319_c2))(l40320_ty2))(l40321_vs2))(t40375_ar)
+                                                t40337_tryr = l40279_instance(l40319_c2, l40320_ty2, l40321_vs2, t40375_ar)
                                             catch t40376_exn
                                                 if !(t40376_exn isa MLException); rethrow(); end
                                                 t40338_tryd = false
@@ -6167,23 +5455,19 @@ const t40377_g = let
     l40378_neg_tm = t5809_g("(~)")
     (t40379_a) -> begin
     @nospecialize t40379_a
-        return (t40380_a) -> begin
+        return (t40380_a::Tuple{Any, Any}) -> begin
     @nospecialize t40380_a
             return (t40381_a) -> begin
     @nospecialize t40381_a
-                return (t40382_a) -> begin
-    @nospecialize t40382_a
-                    return (t40383_a) -> begin
+                return (t40382_a::Bool) -> begin
+                    return (t40383_a::PList) -> begin
     @nospecialize t40383_a
                         l40384_s = getfield((t40379_a), :f1)
                         l40385_results = ml_ref(NIL)
                         l40386_count = ml_ref(getfield((t40379_a), :f38))
-                        l40397_add = (t40387_a) -> begin
-    @nospecialize t40387_a
-                            return (t40388_a) -> begin
-    @nospecialize t40388_a
-                                return (t40389_a) -> begin
-    @nospecialize t40389_a
+                        l40397_add = (t40387_a::Bool) -> begin
+                            return (t40388_a::Int) -> begin
+                                return (t40389_a::Theorem) -> begin
                                     t40390_disc = ml_incr(l40386_count)
                                     t40391_ar = ml_deref(l40386_count)
                                     t40392_ifr = nothing
@@ -6201,30 +5485,24 @@ end
 end
 end
                         l40398_active = ml_ref(NIL)
-                        l40409_instances = (t40399_a) -> begin
-    @nospecialize t40399_a
-                            return (t40400_a) -> begin
-    @nospecialize t40400_a
-                                return (t40401_a) -> begin
-    @nospecialize t40401_a
-                                    t40402_bl = t40382_a
-                                    t40403_br = false
-                                    if t40402_bl
-                                        t40403_br = getfield((t40400_a), :f6)
-                                    end
-                                    t40404_ifr = nothing
-                                    if (t40403_br)
-                                        t40405_c = ml_deref(l40398_active)
-                                        t40406_ar = PCons((t40399_a, t40400_a, t40401_a), t40405_c)
-                                        t40404_ifr = ml_assign!(l40398_active, t40406_ar)
-                                    end
-                                    t40407_disc = t40404_ifr
-                                    t40408_ar = ((l40397_add))(t40401_a)
+                        l40409_instances = (t40399_a::Int, t40400_a, t40401_a::Bool) -> begin
+                        @nospecialize t40400_a
+                            t40402_bl = t40382_a
+                            t40403_br = false
+                            if t40402_bl
+                                t40403_br = getfield((t40400_a), :f6)
+                            end
+                            t40404_ifr = nothing
+                            if (t40403_br)
+                                t40405_c = ml_deref(l40398_active)
+                                t40406_ar = PCons((t40399_a, t40400_a, t40401_a), t40405_c)
+                                t40404_ifr = ml_assign!(l40398_active, t40406_ar)
+                            end
+                            t40407_disc = t40404_ifr
+                            t40408_ar = ((l40397_add))(t40401_a)
     return ((((((((t39479_g))(t40379_a))(t40380_a))(t40381_a))(t40382_a))(t40399_a))(t40400_a))(t40408_ar)
 end
-end
-end
-                        t40512_disc = ml_list_iter((t40410_a) -> begin
+                        t40512_disc = ml_list_iter((t40410_a::Tuple{Int, Bool}) -> begin
     @nospecialize t40410_a
                             l40411_v = getfield((t40410_a), 1)
                             l40412_b = getfield((t40410_a), 2)
@@ -6238,7 +5516,7 @@ end
                             if (t40415_br)
                                 t40417_ar = ((t2144_g))(l40413_tm)
                                 t40418_ifr = nothing
-                                if (ml_eq(t40417_ar, l40412_b))
+                                if ((t40417_ar === l40412_b))
                                     t40419_tryr = nothing
                                     try
                                         t40419_tryr = ml_hashtbl_find(getfield((t40379_a), :f28), l40411_v)
@@ -6260,8 +5538,7 @@ end
                                                 l40427_th = getfield((t40425_lv), 2)
                                                 t40428_ar = ((t37896_g))(t40379_a)
                                                 t40429_ar = ((((t39217_g))(t40428_ar))(l40426_vs))(l40427_th)
-                                                t40437_disc = ml_list_iter((t40430_a) -> begin
-    @nospecialize t40430_a
+                                                t40437_disc = ml_list_iter((t40430_a::Theorem) -> begin
                                                     t40431_c = ml_deref(l40385_results)
                                                     t40432_tp = hyp(t40430_a)
                                                     t40433_ar = t37937_g(t40379_a, l40413_tm)
@@ -6276,7 +5553,7 @@ end, t40429_ar)
                                                 t40441_lv = ((((t38771_g))(t40440_ar))(l40426_vs))(l40438_th)
                                                 l40442_rules = getfield((t40441_lv), 1)
                                                 l40443_sks = getfield((t40441_lv), 2)
-                                                t40447_disc = ml_list_iter((t40444_a) -> begin
+                                                t40447_disc = ml_list_iter((t40444_a::Tuple{String, Tuple{PList, Theorem}}) -> begin
     @nospecialize t40444_a
                                                     l40445_k = getfield((t40444_a), 1)
                                                     l40446_r = getfield((t40444_a), 2)
@@ -6285,7 +5562,7 @@ end, l40442_rules)
                                                 t40448_sv = ml_append_list(l40443_sks, getfield((t40379_a), :f32))
                                                 setfield!(t40379_a, :f32, t40448_sv)
                                                 t40449_disc = nothing
-                                                t40453_disc = ml_list_iter((t40450_a) -> begin
+                                                t40453_disc = ml_list_iter((t40450_a::Tuple{Term, Theorem}) -> begin
     @nospecialize t40450_a
                                                     l40451_f = getfield((t40450_a), 1)
                                                     t40452_ar = t37938_g(t40379_a, l40451_f)
@@ -6307,7 +5584,7 @@ end, l40443_sks)
                                         if !t40420_tryd; rethrow(); end
                                     end
                                     l40458_q = t40419_tryr
-                                    t40418_ifr = ((((l40409_instances))(l40411_v))(l40458_q))(true)
+                                    t40418_ifr = l40409_instances(l40411_v, l40458_q, true)
                                 else
                                     t40459_ar = ml_hashtbl_mem(getfield((t40379_a), :f30), (l40411_v, NIL, NIL))
                                     t40460_ifr = nothing
@@ -6319,7 +5596,7 @@ end, l40443_sks)
                                             t40465_ar = t38751_g(NIL, l40413_tm)
                                             t40466_ar = ml_hashtbl_find_all(getfield((t40379_a), :f33), t40465_ar)
                                             t40467_ar = ml_append_list(t40466_ar, t40464_ar)
-                                            t40462_tryr = t695_g((t40468_a) -> begin
+                                            t40462_tryr = t695_g((t40468_a::Tuple{PList, Theorem}) -> begin
     @nospecialize t40468_a
                                                 l40469_xs = getfield((t40468_a), 1)
                                                 l40470_eq = getfield((t40468_a), 2)
@@ -6331,7 +5608,7 @@ end, l40443_sks)
                                                 l40477_i = t40475_lv
                                                 l40476_tyin = getfield((t40475_lv), 3)
                                                 t40481_ifr = nothing
-                                                if (t620_g((t40478_a) -> begin
+                                                if (t620_g((t40478_a::Tuple{HolType, HolType}) -> begin
     @nospecialize t40478_a
                                                     l40479_ty = getfield((t40478_a), 1)
                                                     l40480_ty_ = getfield((t40478_a), 2)
@@ -6405,13 +5682,13 @@ end, t40383_a)
     @nospecialize t40514_a
                             t40515_disc = ml_decr(l40513_n)
                             t40516_ar = ml_deref(l40513_n)
-    return ((((l40409_instances))(t40516_ar))(t40514_a))(false)
+    return l40409_instances(t40516_ar, t40514_a, false)
 end, getfield((t40379_a), :f29))
                         t40518_bl = t40382_a
                         t40519_br = false
                         if t40518_bl
                             t40520_ar = ml_deref(l40385_results)
-                            t40519_br = ml_eq(t40520_ar, NIL)
+                            t40519_br = (t40520_ar === NIL)
                         end
                         t40521_ifr = nothing
                         if (t40519_br)
@@ -6428,12 +5705,10 @@ end
 end
 end
 # source smt.ml:1610:0
-function t40525_g(t40526_a, t40527_a)
+function t40525_g(t40526_a, t40527_a::Theorem)
     @nospecialize t40526_a
-    @nospecialize t40527_a
     t40528_cell = MLRef(nothing)
-    t40528_cell[] = (t40529_a) -> begin
-    @nospecialize t40529_a
+    t40528_cell[] = (t40529_a::Theorem) -> begin
         l40530_th_ = ((t6839_g))(t40529_a)
         t40531_ar = concl(l40530_th_)
         t40532_ifr = nothing
@@ -6446,8 +5721,7 @@ function t40525_g(t40526_a, t40527_a)
         end
     return t40532_ifr
 end
-    l40544_quant = (t40535_a) -> begin
-    @nospecialize t40535_a
+    l40544_quant = (t40535_a::Theorem) -> begin
         l40536_th_ = t6921_g(t40535_a)
         t40537_ar = concl(l40536_th_)
         t40538_ar = ((t2146_g))(t40537_ar)
@@ -6459,14 +5733,13 @@ end
     return t38957_g(true, t40543_ar, l40541_vs)
 end
     t40545_ar = ((t40528_cell[]))(t40527_a)
-    t40552_ar = (((t339_g))((t40546_a) -> begin
-    @nospecialize t40546_a
+    t40552_ar = (((t339_g))((t40546_a::Theorem) -> begin
         l40547_q = ((l40544_quant))(t40546_a)
         t40548_ar = ((((t39217_g))(t40526_a))(getfield((l40547_q), :f1)))(getfield((l40547_q), :f2))
         t40549_ar = (((t339_g))(l40544_quant))(t40548_ar)
         t40551_c = t640_g((t40550_a) -> begin
     @nospecialize t40550_a
-    return ml_neq(getfield((t40550_a), :f1), NIL)
+    return (getfield((t40550_a), :f1) !== NIL)
 end, t40549_ar)
     return PCons(l40547_q, t40551_c)
 end))(t40545_ar)
@@ -6474,10 +5747,7 @@ end))(t40545_ar)
 end
 function t40525_g(t40553_a)
     @nospecialize t40553_a
-    return (t40554_a) -> begin
-    @nospecialize t40554_a
-        return t40525_g(t40553_a, t40554_a)
-end
+    return Port._Bound2(t40525_g, t40553_a)
 end
 # source smt.ml:1630:0
 const t40555_g = let
@@ -6488,17 +5758,16 @@ const t40556_g = let
     ml_ref(1)
 end
 # source smt.ml:1634:0
-function t40557_g(t40558_a)
+function t40557_g(t40558_a::PList)
     @nospecialize t40558_a
-    return ml_list_iter((t40559_a) -> begin
-    @nospecialize t40559_a
+    return ml_list_iter((t40559_a::Theorem) -> begin
         t40560_c = concl(t40559_a)
         t40561_ar = PCons(t40560_c, NIL)
         t40562_ar = ((t1690_g))(t40561_ar)
         t40563_ar = ml_deref(t40556_g)
         t40564_ar = ml_max(t40563_ar, t40562_ar)
         l40565_next = ml_ref(t40564_ar)
-        l40570_gv = (t40566_a) -> begin
+        l40570_gv = (t40566_a::HolType) -> begin
     @nospecialize t40566_a
             l40567_n = ml_deref(l40565_next)
             t40568_ar = ml_iadd(l40567_n, 1)
@@ -6522,8 +5791,7 @@ const t40577_g = let
     ml_ref(NIL)
 end
 # source smt.ml:1667:0
-function t40578_g(t40579_a, t40580_a, t40581_a)
-    @nospecialize t40579_a
+function t40578_g(t40579_a::String, t40580_a, t40581_a)
     @nospecialize t40580_a
     @nospecialize t40581_a
     t40582_ar = ml_deref(t37875_g)
@@ -6532,8 +5800,7 @@ function t40578_g(t40579_a, t40580_a, t40581_a)
         t40583_ifr = ((t40580_a))(t40581_a)
     else
         l40584_t0 = ml_sys_time(nothing)
-        l40600_finish = (t40585_a) -> begin
-    @nospecialize t40585_a
+        l40600_finish = (t40585_a::Nothing) -> begin
             t40586_ar = ml_sys_time(nothing)
             l40587_t = ml_fsub(t40586_ar, l40584_t0)
             t40588_tryr = nothing
@@ -6553,7 +5820,7 @@ function t40578_g(t40579_a, t40580_a, t40581_a)
             end
             l40592_t_ = t40588_tryr
             t40593_ar = ml_deref(t40577_g)
-            t40596_c = t640_g((t40594_a) -> begin
+            t40596_c = t640_g((t40594_a::Tuple{String, Float64}) -> begin
     @nospecialize t40594_a
                 l40595_n = getfield((t40594_a), 1)
     return ml_neq(l40595_n, t40579_a)
@@ -6583,32 +5850,24 @@ end
     end
     return t40583_ifr
 end
-function t40578_g(t40608_a)
-    @nospecialize t40608_a
-    return (t40609_a) -> begin
-    @nospecialize t40609_a
-        return (t40610_a) -> begin
-    @nospecialize t40610_a
-        return t40578_g(t40608_a, t40609_a, t40610_a)
-end
-end
+function t40578_g(t40608_a::String)
+    return Port._Bound3(t40578_g, t40608_a)
 end
 # source smt.ml:1677:0
-function t40611_g(t40612_a, t40613_a)
+function t40611_g(t40612_a, t40613_a::Nothing)
     @nospecialize t40612_a
-    @nospecialize t40613_a
     l40614_s = getfield((t40612_a), :f1)
     t40615_sv = ml_iadd(getfield((t40612_a), :f37), 1)
     setfield!(t40612_a, :f37, t40615_sv)
     t40616_disc = nothing
     l40617_vars = t40578_g("relevancy", t38195_g, t40612_a)
-    l40621_atoms = t640_g((t40618_a) -> begin
+    l40621_atoms = t640_g((t40618_a::Tuple{Int, Bool}) -> begin
     @nospecialize t40618_a
         l40619_v = getfield((t40618_a), 1)
         t40620_ar = ml_array_get(getfield((t40612_a), :f22), l40619_v)
-    return ml_eq(t40620_ar, 0)
+    return (t40620_ar === 0)
 end, l40617_vars)
-    l40627_lits = (((t339_g))((t40622_a) -> begin
+    l40627_lits = (((t339_g))((t40622_a::Tuple{Int, Bool}) -> begin
     @nospecialize t40622_a
         l40623_v = getfield((t40622_a), 1)
         l40624_b = getfield((t40622_a), 2)
@@ -6628,13 +5887,11 @@ end))(l40621_atoms)
     l40632_contr = getfield((t40629_lv), 3)
     l40633_open_bools = getfield((t40629_lv), 4)
     l40634_cc = getfield((t40629_lv), 5)
-    l40649_discharge = (t40635_a) -> begin
-    @nospecialize t40635_a
+    l40649_discharge = (t40635_a::Theorem) -> begin
         t40636_ar = hyp(t40635_a)
-    return t450_g((t40637_a) -> begin
+    return t450_g((t40637_a::Term) -> begin
     @nospecialize t40637_a
-            return (t40638_a) -> begin
-    @nospecialize t40638_a
+            return (t40638_a::Theorem) -> begin
                 t40639_bl = t764_g(t40637_a, l40627_lits)
                 t40640_br = true
                 if !(t40639_bl)
@@ -6669,7 +5926,7 @@ end
 end, t40636_ar, t40635_a)
 end
     l40650_gaveup = ml_ref("")
-    l40669_theory = (t40651_a) -> begin
+    l40669_theory = (t40651_a::Tuple{String, Any}) -> begin
     @nospecialize t40651_a
         l40652_name = getfield((t40651_a), 1)
         l40653_solver = getfield((t40651_a), 2)
@@ -6698,11 +5955,10 @@ end
         t40664_ar = ((t38181_g))(t40612_a)
         l40665_ths = t640_g(t40664_ar, t40663_ar)
         t40666_ifr = nothing
-        if (ml_eq(l40665_ths, NIL))
+        if ((l40665_ths === NIL))
             t40666_ifr = t266_g(nothing)
         else
-            t40666_ifr = (((t339_g))((t40667_a) -> begin
-    @nospecialize t40667_a
+            t40666_ifr = (((t339_g))((t40667_a::Theorem) -> begin
                 t40668_tp = hyp(t40667_a)
     return (0, t40668_tp, true, t40667_a)
 end))(l40665_ths)
@@ -6710,7 +5966,7 @@ end))(l40665_ths)
     return t40666_ifr
 end
     l40670_rel = ml_hashtbl_create(100)
-    t40674_disc = ml_list_iter((t40671_a) -> begin
+    t40674_disc = ml_list_iter((t40671_a::Tuple{Int, Bool}) -> begin
     @nospecialize t40671_a
         l40672_v = getfield((t40671_a), 1)
         l40673_b = getfield((t40671_a), 2)
@@ -6719,7 +5975,7 @@ end, l40617_vars)
     l40675_find = ml_fst(l40634_cc)
     t40676_cell = MLRef(nothing)
     t40677_cell = MLRef(nothing)
-    t40676_cell[] = (t40678_a) -> begin
+    t40676_cell[] = (t40678_a::Term) -> begin
     @nospecialize t40678_a
         t40679_scrut = t40678_a
         t40680_m = nothing
@@ -6792,17 +6048,17 @@ end, l40617_vars)
                 if (ml_eq(t40699_ar, bool_ty))
                     l40700_a = ((t40676_cell[]))(l40697_p)
                     l40701_b = ((t40676_cell[]))(l40698_q)
-                    t40702_bl = ml_eq(l40700_a, 0)
+                    t40702_bl = (l40700_a === 0)
                     t40703_br = true
                     if !(t40702_bl)
-                        t40703_br = ml_eq(l40701_b, 0)
+                        t40703_br = (l40701_b === 0)
                     end
                     t40704_ifr = nothing
                     if (t40703_br)
                         t40704_ifr = ((t40677_cell[]))(t40678_a)
                     else
                         t40705_ifr = nothing
-                        if (ml_eq(l40700_a, l40701_b))
+                        if ((l40700_a === l40701_b))
                             t40705_ifr = 1
                         else
                             t40705_ifr = -1
@@ -6823,7 +6079,7 @@ end, l40617_vars)
         end
     return t40680_m
 end
-    t40677_cell[] = (t40706_a) -> begin
+    t40677_cell[] = (t40706_a::Term) -> begin
     @nospecialize t40706_a
         t40707_tryr = nothing
         try
@@ -6842,89 +6098,67 @@ end
             if !t40708_tryd; rethrow(); end
         end
         t40712_scrut = t40707_tryr
-        t40713_m = nothing
-        t40714_md = false
-        if !t40714_md
-            l40715_b = nothing
-            if ((t40712_scrut) isa Some)
-                l40715_b = getfield((t40712_scrut), :value)
-                t40716_ar = t38089_g(t40612_a, t40706_a)
-                t40717_ar = ml_iland(t40716_ar, 1)
-                t40718_ar = ml_eq(t40717_ar, 0)
-                t40719_ifr = nothing
-                if (ml_eq(l40715_b, t40718_ar))
-                    t40719_ifr = 1
-                else
-                    t40719_ifr = -1
-                end
-                t40713_m = t40719_ifr
-                t40714_md = true
+        if ((t40712_scrut) isa Some)
+            l40715_b = getfield((t40712_scrut), :value)
+            t40716_ar = t38089_g(t40612_a, t40706_a)
+            t40717_ar = ml_iland(t40716_ar, 1)
+            t40718_ar = (t40717_ar === 0)
+            t40719_ifr = nothing
+            if ((l40715_b === t40718_ar))
+                t40719_ifr = 1
+            else
+                t40719_ifr = -1
             end
-        end
-        if !t40714_md
-            if ((t40712_scrut) === nothing)
-                t40720_scrut = t40706_a
-                t40721_m = nothing
-                t40722_md = false
-                if !t40722_md
-                    l40723_l = nothing
-                    l40724_r = nothing
-                    if (((t40720_scrut) isa Application) && (((getfield((t40720_scrut), :fn)) isa Application) && (((getfield((getfield((t40720_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t40720_scrut), :fn)), :fn)), :name)), "=")))))
-                        l40723_l = getfield((getfield((t40720_scrut), :fn)), :arg)
-                        l40724_r = getfield((t40720_scrut), :arg)
-                        t40725_tryr = nothing
-                        try
-                            t40727_ar = t38067_g(t40612_a, l40724_r)
-                            t40728_ar = ((l40675_find))(t40727_ar)
-                            t40729_ar = t38067_g(t40612_a, l40723_l)
-                            t40730_ar = ((l40675_find))(t40729_ar)
-                            t40731_ifr = nothing
-                            if (ml_eq(t40730_ar, t40728_ar))
-                                t40731_ifr = 1
-                            else
-                                t40731_ifr = 0
-                            end
-                            t40725_tryr = t40731_ifr
-                        catch t40732_exn
-                            if !(t40732_exn isa MLException); rethrow(); end
-                            t40726_tryd = false
-                            if !t40726_tryd
-                                if ((t40732_exn) isa Not_found)
-                                    t40725_tryr = 0
-                                    t40726_tryd = true
-                                end
-                            end
-                            if !t40726_tryd; rethrow(); end
-                        end
-                        t40721_m = t40725_tryr
-                        t40722_md = true
+            t40713_m = t40719_ifr
+        elseif ((t40712_scrut) === nothing)
+            t40720_scrut = t40706_a
+            if (((t40720_scrut) isa Application) && (((getfield((t40720_scrut), :fn)) isa Application) && (((getfield((getfield((t40720_scrut), :fn)), :fn)) isa Constant) && (ml_equal((getfield((getfield((getfield((t40720_scrut), :fn)), :fn)), :name)), "=")))))
+                l40723_l = getfield((getfield((t40720_scrut), :fn)), :arg)
+                l40724_r = getfield((t40720_scrut), :arg)
+                t40725_tryr = nothing
+                try
+                    t40727_ar = t38067_g(t40612_a, l40724_r)
+                    t40728_ar = ((l40675_find))(t40727_ar)
+                    t40729_ar = t38067_g(t40612_a, l40723_l)
+                    t40730_ar = ((l40675_find))(t40729_ar)
+                    t40731_ifr = nothing
+                    if ((t40730_ar === t40728_ar))
+                        t40731_ifr = 1
+                    else
+                        t40731_ifr = 0
                     end
+                    t40725_tryr = t40731_ifr
+                catch t40732_exn
+                    if !(t40732_exn isa MLException); rethrow(); end
+                    t40726_tryd = false
+                    if !t40726_tryd
+                        if ((t40732_exn) isa Not_found)
+                            t40725_tryr = 0
+                            t40726_tryd = true
+                        end
+                    end
+                    if !t40726_tryd; rethrow(); end
                 end
-                if !t40722_md
-                    t40721_m = 0
-                    t40722_md = true
-                end
-                if !t40722_md
-                    throw(Match_failure("smt.ml", 1719, 8))
-                end
-                t40713_m = t40721_m
-                t40714_md = true
+                t40721_m = t40725_tryr
+            elseif (true)
+                t40721_m = 0
+            else
+                throw(Match_failure("smt.ml", 1719, 8))
             end
-        end
-        if !t40714_md
+            t40713_m = t40721_m
+        else
             throw(Match_failure("smt.ml", 1715, 4))
         end
     return t40713_m
 end
     t40733_cell = MLRef(nothing)
-    t40733_cell[] = (t40734_a) -> begin
-    @nospecialize t40734_a
+    t40733_cell[] = (t40734_a::Nothing) -> begin
         setfield!(t40612_a, :f35, false)
         t40735_disc = nothing
         t40736_ar = (((((t40377_g))(t40612_a))(l40634_cc))(t40676_cell[]))(false)
         l40737_l = t40578_g("quantifiers", t40736_ar, l40621_atoms)
         t40738_ifr = nothing
-        if (ml_neq(l40737_l, NIL))
+        if ((l40737_l !== NIL))
             t40738_ifr = l40737_l
         else
             t40739_bl = getfield((t40612_a), :f35)
@@ -6943,7 +6177,7 @@ end
                 t40745_ar = (((((t40377_g))(t40612_a))(l40634_cc))(t40676_cell[]))(true)
                 l40746_l = t40578_g("enumeration", t40745_ar, l40621_atoms)
                 t40747_ifr = nothing
-                if (ml_neq(l40746_l, NIL))
+                if ((l40746_l !== NIL))
                     t40747_ifr = l40746_l
                 else
                     t40747_ifr = t266_g(nothing)
@@ -6958,15 +6192,14 @@ end
     t40749_tryr = nothing
     try
         t40751_ifr = nothing
-        if (ml_neq(l40632_contr, NIL))
-            t40751_ifr = (((t339_g))((t40752_a) -> begin
-    @nospecialize t40752_a
+        if ((l40632_contr !== NIL))
+            t40751_ifr = (((t339_g))((t40752_a::Theorem) -> begin
                 t40753_tp = hyp(t40752_a)
     return (0, t40753_tp, true, t40752_a)
 end))(l40632_contr)
         else
             t40754_ifr = nothing
-            if (ml_neq(l40748_open_new, NIL))
+            if ((l40748_open_new !== NIL))
                 t40754_ifr = NIL
             else
                 t40755_tryr = nothing
@@ -6997,7 +6230,7 @@ end))(l40632_contr)
         end
         t40763_disc = t40762_ifr
         t40764_disc = t37100_g(l40614_s, 0)
-        t40769_disc = ml_list_iter((t40765_a) -> begin
+        t40769_disc = ml_list_iter((t40765_a::Term) -> begin
     @nospecialize t40765_a
             t40766_c = t38102_g(t40612_a, t40765_a)
             t40767_sv = PCons(t40766_c, getfield((t40612_a), :f19))
@@ -7007,7 +6240,7 @@ end))(l40632_contr)
     return nothing
 end, l40748_open_new)
         t40770_ar = ((t374_g))(l40759_l)
-        t40780_disc = ml_list_iter((t40771_a) -> begin
+        t40780_disc = ml_list_iter((t40771_a::Tuple{Int, PList, Bool, Theorem}) -> begin
     @nospecialize t40771_a
             l40772_g = getfield((t40771_a), 1)
             l40773_gs = getfield((t40771_a), 2)
@@ -7055,7 +6288,7 @@ end, t40770_ar)
                             t40795_ar = ml_string_concat("SMT: no more to do (", t40794_ar)
                             t40796_disc = ml_format_print_string(t40795_ar)
                             t40797_disc = ml_format_print_newline(nothing)
-                            t40793_ifr = ml_list_iter((t40798_a) -> begin
+                            t40793_ifr = ml_list_iter((t40798_a::Term) -> begin
     @nospecialize t40798_a
                                 t40799_disc = ((t4013_g))(t40798_a)
     return ml_format_print_newline(nothing)
@@ -7076,14 +6309,11 @@ end, l40627_lits)
 end
 function t40611_g(t40801_a)
     @nospecialize t40801_a
-    return (t40802_a) -> begin
-    @nospecialize t40802_a
-        return t40611_g(t40801_a, t40802_a)
-end
+    return Port._Bound2(t40611_g, t40801_a)
 end
 # source smt.ml:1770:0
 const t40803_g = let
-    l40808_is_term_cond = (t40804_a) -> begin
+    l40808_is_term_cond = (t40804_a::Term) -> begin
     @nospecialize t40804_a
         t40805_bl = t13944_g(t40804_a)
         t40806_br = false
@@ -7094,7 +6324,7 @@ const t40803_g = let
     return t40806_br
 end
     t40809_cell = MLRef(nothing)
-    t40809_cell[] = (t40810_a) -> begin
+    t40809_cell[] = (t40810_a::Term) -> begin
     @nospecialize t40810_a
         t40811_scrut = t40810_a
         t40812_m = nothing
@@ -7176,7 +6406,7 @@ end
         end
     return t40812_m
 end
-    (t40828_a) -> begin
+    (t40828_a::Term) -> begin
     @nospecialize t40828_a
         l40829_th = t39177_g(t40828_a)
         t40830_ar = concl(l40829_th)
@@ -7195,11 +6425,10 @@ end
 # source smt.ml:1791:0
 const t40835_g = let
     l40836_t_tm = t5809_g("T")
-    (t40837_a) -> begin
-    @nospecialize t40837_a
-        return (t40838_a) -> begin
+    (t40837_a::Int) -> begin
+        return (t40838_a::PList) -> begin
     @nospecialize t40838_a
-            return (t40839_a) -> begin
+            return (t40839_a::Term) -> begin
     @nospecialize t40839_a
                 l40840_st = t37881_g(t40837_a)
                 t40841_sv = ml_deref(t40555_g)
@@ -7208,10 +6437,8 @@ const t40835_g = let
                 t40843_ar = ((t1690_g))(PCons(t40839_a, NIL))
                 t40844_ar = ml_deref(t40556_g)
                 t40845_ar = ml_max(t40844_ar, t40843_ar)
-                t40852_sv = t450_g((t40846_a) -> begin
-    @nospecialize t40846_a
-                    return (t40847_a) -> begin
-    @nospecialize t40847_a
+                t40852_sv = t450_g((t40846_a::Theorem) -> begin
+                    return (t40847_a::Int) -> begin
                         t40848_c = hyp(t40846_a)
                         t40849_c = concl(t40846_a)
                         t40850_ar = PCons(t40849_c, t40848_c)
@@ -7221,8 +6448,7 @@ end
 end, t40838_a, t40845_ar)
                 setfield!(l40840_st, :f36, t40852_sv)
                 t40853_disc = nothing
-                t40876_disc = ml_list_iter((t40854_a) -> begin
-    @nospecialize t40854_a
+                t40876_disc = ml_list_iter((t40854_a::Theorem) -> begin
                     t40855_ar = t6921_g(t40854_a)
                     l40856_th_ = t6333_g(t40803_g, t40855_ar)
                     t40857_ar = concl(l40856_th_)
@@ -7243,11 +6469,11 @@ end, t40838_a, t40845_ar)
                     l40864_th_ = t40863_ifr
                     t40865_ar = concl(l40864_th_)
                     t40866_ar = type_vars_in_term(t40865_ar)
-                    t40867_bl = ml_eq(t40866_ar, NIL)
+                    t40867_bl = (t40866_ar === NIL)
                     t40868_br = true
                     if !(t40867_bl)
                         t40869_ar = hyp(l40864_th_)
-                        t40868_br = ml_neq(t40869_ar, NIL)
+                        t40868_br = (t40869_ar !== NIL)
                     end
                     t40870_ifr = nothing
                     if (t40868_br)
@@ -7270,15 +6496,14 @@ end, t40838_a)
                 t40879_ar = t6333_g(t40803_g, t40878_ar)
                 t40880_disc = (((((t38150_g))(l40840_st))(NIL))(false))(t40879_ar)
                 l40881_s = getfield((l40840_st), :f1)
-                l40893_report = (t40882_a) -> begin
-    @nospecialize t40882_a
+                l40893_report = (t40882_a::Nothing) -> begin
                     t40883_ifr = nothing
                     if (ml_deref(t37875_g))
                         t40884_ar = ml_printf_sprintf_tokens(((:lit, "SMT: "), (:int, :d, 0, -1), (:lit, " variables, "), (:int, :d, 0, -1), (:lit, " clauses, "), (:int, :d, 0, -1), (:lit, " decisions, "), (:int, :d, 0, -1), (:lit, " conflicts, "), (:int, :d, 0, -1), (:lit, " checks, "), (:int, :d, 0, -1), (:lit, " lemmas, "), (:int, :d, 0, -1), (:lit, " terms\n")), (getfield((l40881_s), :f1), getfield((l40881_s), :f16), getfield((l40881_s), :f28), getfield((l40881_s), :f27), getfield((l40840_st), :f37), getfield((l40840_st), :f38), getfield((l40840_st), :f6)))
                         t40885_disc = ml_format_print_string(t40884_ar)
                         t40886_ar = ml_deref(t40577_g)
                         t40887_ar = ((t374_g))(t40886_ar)
-                        t40892_disc = ml_list_iter((t40888_a) -> begin
+                        t40892_disc = ml_list_iter((t40888_a::Tuple{String, Float64}) -> begin
     @nospecialize t40888_a
                             l40889_n = getfield((t40888_a), 1)
                             l40890_t = getfield((t40888_a), 2)
@@ -7344,18 +6569,15 @@ end
 end
 end
 # source smt.ml:1836:0
-function t40917_g(t40918_a, t40919_a)
+function t40917_g(t40918_a::PList, t40919_a::Term)
     @nospecialize t40918_a
     @nospecialize t40919_a
     t40920_ar = ml_deref(t37877_g)
     return ((((t40835_g))(t40920_ar))(t40918_a))(t40919_a)
 end
-function t40917_g(t40921_a)
+function t40917_g(t40921_a::PList)
     @nospecialize t40921_a
-    return (t40922_a) -> begin
-    @nospecialize t40922_a
-        return t40917_g(t40921_a, t40922_a)
-end
+    return Port._Bound2(t40917_g, t40921_a)
 end
 # source smt.ml:1844:0
 const t40923_g = let
@@ -7365,9 +6587,9 @@ const t40923_g = let
     l40927_pth = t9927_g(t40926_ar)
     (t40928_a) -> begin
     @nospecialize t40928_a
-        return (t40929_a) -> begin
+        return (t40929_a::PList) -> begin
     @nospecialize t40929_a
-    return t669_g((t40930_a) -> begin
+    return t669_g((t40930_a::Term) -> begin
     @nospecialize t40930_a
                 t40931_ifr = nothing
                 if (t2153_g(t40930_a))
@@ -7435,7 +6657,7 @@ const t40950_evalres = let
     nothing
 end
 # source smt.ml:1873:0
-function t40967_g(t40968_a, t40969_a)
+function t40967_g(t40968_a::PList, t40969_a::Tuple{PList, Term})
     @nospecialize t40968_a
     @nospecialize t40969_a
     l40970_asl = getfield((t40969_a), 1)
@@ -7443,15 +6665,12 @@ function t40967_g(t40968_a, t40969_a)
     t40972_ar = t40917_g(t40968_a, l40971_w)
     return (((t8859_g))(t40972_ar))((l40970_asl, l40971_w))
 end
-function t40967_g(t40973_a)
+function t40967_g(t40973_a::PList)
     @nospecialize t40973_a
-    return (t40974_a) -> begin
-    @nospecialize t40974_a
-        return t40967_g(t40973_a, t40974_a)
-end
+    return Port._Bound2(t40967_g, t40973_a)
 end
 # source smt.ml:1875:0
-function t40975_g(t40976_a, t40977_a)
+function t40975_g(t40976_a::PList, t40977_a::Tuple{PList, Term})
     @nospecialize t40976_a
     @nospecialize t40977_a
     l40978_asl = getfield((t40977_a), 1)
@@ -7461,11 +6680,8 @@ function t40975_g(t40976_a, t40977_a)
     t40982_ar = t40917_g(t40981_ar, l40979_w)
     return (((t8859_g))(t40982_ar))((l40978_asl, l40979_w))
 end
-function t40975_g(t40983_a)
+function t40975_g(t40983_a::PList)
     @nospecialize t40983_a
-    return (t40984_a) -> begin
-    @nospecialize t40984_a
-        return t40975_g(t40983_a, t40984_a)
-end
+    return Port._Bound2(t40975_g, t40983_a)
 end
 # source smt.ml:1877:0

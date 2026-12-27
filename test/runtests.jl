@@ -2,6 +2,7 @@ using Test
 using HOL
 const Port = HOL.Port
 
+include("generated.jl")
 include("kernel.jl")
 include("proofs.jl")
 include("native.jl")
