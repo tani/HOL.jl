@@ -1,3 +1,10 @@
+HOL.jl — Julia implementation and original contributions
+Copyright (c) 2026 Masaya Taniguchi
+
+These contributions are distributed under the same BSD 2-Clause terms
+and disclaimer set out below. The upstream HOL Light copyright notices
+and any separate licences for individual files continue to apply.
+
             HOL Light copyright notice, licence and disclaimer
 
                      (c) University of Cambridge 1998
