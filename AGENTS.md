@@ -8,6 +8,16 @@ Run commands from the repository root. For writing proofs and using the Julia AP
 - `mise run test` exercises the checked-in port offline. Ordinary Julia use and tests need neither OCaml nor an upstream checkout.
 - `mise run setup` prepares the local opam switch and builds the HOL Light revision in `tools/hol-light.rev`. This is needed for translation, OCaml parity and comparative benchmarks. Keep build artifacts in `.cache/` or `_opam/`; do not commit compiler outputs such as `tools/emit.cm[io]`.
 
+## Julia linting and formatting
+
+Run `mise run devtools` from the checkout after `mise install`. This installs [JETLS.jl](https://github.com/aviatesk/JETLS.jl) and [Runic.jl](https://github.com/fredrikekre/Runic.jl) under `.cache/devtools/`, not as dependencies of `using HOL`. The first installation needs network access and precompiles both tools. Rerun it after clearing the cache or changing the pins in `tools/devtools.sh`.
+
+Use both tools as standalone [Pkg apps](https://pkgdocs.julialang.org/v1/apps/). Keep them out of HOL's `Project.toml`: they are neither library dependencies nor packages imported by the test suite. Pkg manages their isolated manifests; do not edit the root `Manifest.toml` to install tools.
+
+- **Lint:** `mise run lint` runs `jetls check src/HOL.jl`. For a specific file use `mise exec -- jetls check path/to/file.jl`. The package check excludes tests; pass `test/runtests.jl` explicitly to analyze them. Keep the default warning threshold and fix warnings at their source. Static diagnostics do not replace proof tests.
+- **Formatting:** use `mise exec -- runic --check path/to/file.jl` to check a handwritten file, or `mise exec -- runic --inplace path/to/file.jl` to format it. Review the diff. Avoid unrelated formatting changes.
+- **Generated code:** never run a recursive formatter over the checkout. Exclude `src/generated/`, `src/library/` and `src/port/stdmap.jl` from automatic formatting. Changes to translated source or `src/port/stdmap.jl` invalidate the recorded checksums and require regeneration.
+
 ## Where to change code
 
 - `src/port/kernel.jl` owns the single monotonic theory. Only checked inference rules and theory extensions may create theorems. Never import conclusions as facts, add axioms to pass tests, or bypass premise checks.

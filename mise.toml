@@ -10,10 +10,14 @@ platforms.linux-arm64.checksum = "sha256:8b24ef2f3f44a31763f54878454fb52afa1f2db
 [env]
 OPAMROOT = "{{config_root}}/.cache/opam"
 OPAMSWITCH = false
-_.path = ["{{config_root}}/_opam/bin"]
+_.path = ["{{config_root}}/.cache/devtools/bin", "{{config_root}}/_opam/bin"]
 
 [tasks.setup]
 run = "bash tools/setup.sh"
+[tasks.devtools]
+run = "bash tools/devtools.sh"
+[tasks.lint]
+run = "jetls check src/HOL.jl"
 [tasks.generate]
 run = "bash tools/generate.sh"
 [tasks.test]

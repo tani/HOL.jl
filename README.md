@@ -57,6 +57,10 @@ stack through `define.ml`](https://github.com/jrh13/hol-light/tree/2363e2280b480
 with a [Julia kernel](src/port/kernel.jl). The separate Fermat development is
 not bundled or verified by HOL.jl.
 
+## Development
+
+See the [standalone usage manual](SKILL.md) for the proof API and executable definitions. For development, run `mise install` then `mise run devtools`. Use `mise run lint` for JETLS diagnostics and Runic for formatting. The [developer guide](AGENTS.md) covers linting, formatting, translation and testing. These tools are optional for users.
+
 ## License
 
 Julia implementation and original contributions © 2026 Masaya Taniguchi.
