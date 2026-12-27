@@ -121,6 +121,16 @@ end
 # by taking the Cartesian product of all terms of a type.
 function instances(rule::Rule, cc, nodes, facts, charge)
     found = Match[]
+    # A conclusion such as !p:bool. p has no application to trigger on.
+    # The two Boolean constants give a finite set of specializations.
+    if isempty(rule.triggers) && length(rule.variables) == 1
+        v = only(rule.variables)
+        if type_of(v) == Port.bool_ty
+            for t in (Constant("F"), Constant("T"))
+                matches!(found, cc, rule, v, t, Match(), charge)
+            end
+        end
+    end
     for p in rule.triggers, t in nodes
         batch = Match[]
         matches!(batch, cc, rule, p, t, Match(), charge, true)

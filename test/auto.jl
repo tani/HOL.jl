@@ -44,14 +44,16 @@ end
 
     @testset "congruence and instantiation" begin
         checked(raw"!(f:A->A) g a b c. (!x. f (g x) = x) /\ f a = b /\ a = g c ==> b = c")
+        # Both x and y are needed, so matching g y alone cannot suffice.
+        checked(raw"!(h:A->A->A) (g:A->A) a b c d. (!x y. h x (g y) = y) /\ h d a = b /\ a = g c ==> b = c")
         checked(raw"!f:A->B. !x y. x = y ==> ~(f x = f y) ==> F")
         checked(raw"!f:A->A g:A->A. (!x. f (g x) = x) ==> (!x y. g x = g y ==> x = y)")
         checked(raw"!f g:A->B. (!x. f x = g x) ==> (\x. f x) = g")
         checked(raw"!f g:A->B. !x y. f = g /\ y = x /\ P (f x) ==> P (g y)")
         checked(raw"(!x y z:A. R x y /\ R y z ==> R x z) /\ R a b /\ R b c /\ R c d ==> R a d")
-        checked(raw"(!x:A. P x ==> Q (f x)) /\ (!x. Q x ==> U x) /\ P a ==> U (f a)")
+        checked(raw"!f:A->A. (!x:A. P x ==> Q (f x)) /\ (!x. Q x ==> U x) /\ P a ==> U (f a)")
         checked(raw"!x:A. (\y:A. y) x = x")
-        checked(raw"!x:A. !y:A. (\x. x) = (\y. y)")
+        checked(raw"(\x:A. x) = (\y:A. y)")
     end
 
     @testset "induction from equations and key lemmas" begin
@@ -96,6 +98,15 @@ end
         @test_throws AutoFailure auto(parse(Term, "!l:A list. APPEND l [] = l"); definitions = false)
         @test_throws AutoFailure auto(parse(Term, raw"(!x:A. P x ==> P (f x)) /\ P a ==> Q (b:A)"))
         @test_throws AutoFailure auto(parse(Term, "(!x:A. P x) ==> P a"); max_instances = 0)
+        # The first conjunct has no free p, but its underlying hypothesis
+        # does. Opening the quantified variable must leave that p rigid.
+        scoped = (∀(p, p) ∧ p) ⟹ q
+        result = prove(scoped) do g
+            h, _ = destruct(intro!(g))
+            auto!(g, [h])
+        end
+        @test isempty(hypotheses(result))
+        @test alpha_equivalent(conclusion(result), scoped)
         target = p ⟹ (p ∧ p)
         th = prove(target) do g
             h = intro!(g)
