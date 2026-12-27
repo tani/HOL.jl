@@ -86,7 +86,7 @@ function compile!(db, th, schematic, rigid = schematic ? Variable[] : free_varia
     end
 end
 
-function lookup(db, goal)::Union{Theorem, Nothing}
+function lookup(db, goal::Term)::Union{Theorem, Nothing}
     haskey(db.known, goal) && return db.known[goal]
     if Port.is_eq(goal)
         eq = explain(db.cc, Port.dest_eq(goal)...)
@@ -135,9 +135,9 @@ function propagate!(s, db, cursor)
             premise = lookup(db, t.fn.arg)
             isnothing(premise) || add!(db, th(premise))
         end
-        length(db.facts) == n && return cursor
+        length(db.facts) == n && break
     end
-    return
+    return cursor
 end
 
 function saturate!(s, db, goal)

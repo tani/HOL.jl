@@ -22,10 +22,7 @@ terms(cc::Closure) = cc.nodes
 function intern!(cc::Closure, t::Term)::Int
     id = get(cc.index, t, 0)
     id != 0 && return id
-    if t isa Application
-        f = intern!(cc, t.fn)
-        x = intern!(cc, t.arg)
-    end
+    children = t isa Application ? (intern!(cc, t.fn), intern!(cc, t.arg)) : nothing
     id = length(cc.nodes) + 1
     cc.index[t] = id
     push!(cc.nodes, t)
@@ -33,7 +30,8 @@ function intern!(cc::Closure, t::Term)::Int
     push!(cc.classes, [id])
     push!(cc.proof, nothing)
     push!(cc.uses, Int[])
-    if t isa Application
+    if !isnothing(children)
+        f, x = children
         push!(cc.uses[cc.root[f]], id)
         push!(cc.uses[cc.root[x]], id)
         push!(cc.pending, id)
@@ -84,7 +82,7 @@ function Base.merge!(cc::Closure, th::Theorem)
     end
     for k in cc.classes[r]
         cc.root[k] = s
-        cc.proof[k] = k == r ? th : trans(cc.proof[k], th)
+        cc.proof[k] = k == r ? th : trans(cc.proof[k]::Theorem, th)
     end
     append!(cc.classes[s], cc.classes[r])
     empty!(cc.classes[r])
@@ -105,7 +103,10 @@ function close!(cc::Closure)
         j = get!(cc.signatures, key, i)
         cc.root[i] == cc.root[j] && continue
         u = cc.nodes[j]::Application
-        eq = congruence(explain(cc, t.fn, u.fn), explain(cc, t.arg, u.arg))
+        # Equal signatures entail both equations by construction.
+        feq = explain(cc, t.fn, u.fn)::Theorem
+        xeq = explain(cc, t.arg, u.arg)::Theorem
+        eq = congruence(feq, xeq)
         changed |= merge!(cc, eq)
     end
     return changed

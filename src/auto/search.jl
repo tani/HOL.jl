@@ -40,7 +40,7 @@ function schemes(s, ty)
     return unique(out)
 end
 
-function search(s, goal, context, inductions, depth = 0)::Union{Nothing, Theorem}
+function search(s, goal::Term, context, inductions, depth = 0)::Union{Nothing, Theorem}
     s()
     depth > s.depth && return nothing
     key = (goal, length(context), inductions)
@@ -53,7 +53,7 @@ function search(s, goal, context, inductions, depth = 0)::Union{Nothing, Theorem
     end
 end
 
-function attempt(s, goal, context, inductions, depth)
+function attempt(s, goal::Term, context, inductions, depth)
     report(s, "goal", goal)
     for facts in (context, s.hints), h in facts
         alpha_equivalent(conclusion(h), goal) && return h
@@ -62,7 +62,7 @@ function attempt(s, goal, context, inductions, depth)
         return trans(refl(goal.fn.arg), refl(goal.arg))
     end
     if binder(goal, "!")
-        abs = goal.arg
+        abs = goal.arg::Abstraction
         x = fresh(goal, context, abs.binder)
         body = substitute(abs.body, [abs.binder => x])
         th = search(s, body, context, inductions, depth + 1)
@@ -135,9 +135,10 @@ function attempt(s, goal, context, inductions, depth)
     for h in db.facts
         t = conclusion(h)
         binary(t, "==>") || continue
-        equivalent(db.cc, t.arg, goal) || continue
+        eq = explain(db.cc, t.arg, goal)
+        isnothing(eq) && continue
         a = search(s, t.fn.arg, context, inductions, depth + 1)
-        isnothing(a) || return eq_mp(explain(db.cc, t.arg, goal), h(a))
+        isnothing(a) || return eq_mp(eq, h(a))
     end
     if binder(goal, "?")
         th = witnesses(s, db, goal, context, inductions, depth)
@@ -164,7 +165,7 @@ end
 
 function witnesses(s, db, goal, context, inductions, depth)
     v = goal.arg.binder
-    body = goal.arg.body
+    body = (goal.arg::Abstraction).body
     # Include ground subterms of the body, without extracting terms from
     # beneath inner binders. HOL types are inhabited, even with no ground term.
     pool = Closure()

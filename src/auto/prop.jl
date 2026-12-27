@@ -15,7 +15,7 @@ function prop_atoms!(atoms, t::Term)
     op = prop_op(t)
     if op == ""
         push!(atoms, t)
-    elseif op == "~"
+    elseif t isa Application && op == "~"
         prop_atoms!(atoms, t.arg)
     elseif t isa Application
         prop_atoms!(atoms, t.fn.arg)
@@ -52,14 +52,14 @@ prop_refute(t, h) = _port_apply("NOT_INTRO", _port_apply("DISCH", t, h))
 
 function prop_eval(t::Term, env, replay::Bool)::Tuple{Union{Bool, Missing}, Union{Nothing, Term, Theorem}}
     op = prop_op(t)
-    if op == ""
-        known = get(env, t, nothing)
-        isnothing(known) && return (missing, t)
-        return first(known), replay ? last(known) : nothing
-    elseif op == "T"
+    if op == "T"
         return true, replay ? theorem("TRUTH") : nothing
     elseif op == "F"
         return false, replay ? _port_apply("EQF_ELIM", refl(t)) : nothing
+    elseif !(t isa Application) || op == ""
+        known = get(env, t, nothing)
+        isnothing(known) && return (missing, t)
+        return first(known), replay ? last(known) : nothing
     elseif op == "~"
         v, h = prop_eval(t.arg, env, replay)
         (!replay || ismissing(v) || !v) && return (!v, h)
@@ -92,12 +92,15 @@ function prop_eval(t::Term, env, replay::Bool)::Tuple{Union{Bool, Missing}, Unio
             return true, _port_apply("DISCH", a, h)
         end
         return false, prop_refute(t, prop_absurd(hy, assume(t)(hx)))
-    elseif v
-        intro = x ? "EQT_INTRO" : "EQF_INTRO"
+    end
+    # Equality has a definite truth value only when both sides do.
+    left_true = x::Bool
+    if v
+        intro = left_true ? "EQT_INTRO" : "EQF_INTRO"
         return true, trans(_port_apply(intro, hx), sym(_port_apply(intro, hy)))
     else
-        p = x ? eq_mp(assume(t), hx) : eq_mp(sym(assume(t)), hy)
-        return false, prop_refute(t, prop_absurd(x ? hy : hx, p))
+        p = left_true ? eq_mp(assume(t), hx) : eq_mp(sym(assume(t)), hy)
+        return false, prop_refute(t, prop_absurd(left_true ? hy : hx, p))
     end
 end
 
@@ -122,30 +125,33 @@ function prop_proof(target::Term, facts::Vector{Theorem}, charge)::Union{Theorem
     end
 
     ordered = prop_prioritize(target, pending)
-    function branch(depth)::Union{Theorem, Nothing}
-        value, atom = prop_eval(target, env, false)
-        value === true && return last(prop_eval(target, env, true))
-        for h in ordered
-            t = conclusion(h)
-            v, next = prop_eval(t, env, false)
-            if v === false
-                bot = prop_absurd(last(prop_eval(t, env, true)), h)
-                return _port_apply("CONTR", target, bot)
-            end
-            isnothing(atom) && ismissing(v) && (atom = next)
+    return prop_branch(target, ordered, env, charge, 0)
+end
+
+function prop_branch(target::Term, ordered, env, charge, depth)::Union{Theorem, Nothing}
+    value, atom = prop_eval(target, env, false)
+    value === true && return last(prop_eval(target, env, true))
+    for h in ordered
+        t = conclusion(h)
+        v, next = prop_eval(t, env, false)
+        if v === false
+            bot = prop_absurd(last(prop_eval(t, env, true)), h)
+            return _port_apply("CONTR", target, bot)
         end
-        (isnothing(atom) || depth >= 6) && return nothing
-        charge()
-        env[atom] = (true, assume(atom))
-        yes = branch(depth + 1)
-        isnothing(yes) && return nothing
-        env[atom] = (false, assume(¬atom))
-        no = branch(depth + 1)
-        isnothing(no) && return nothing
-        delete!(env, atom)
-        return _port_apply("DISJ_CASES", theorem("EXCLUDED_MIDDLE")(atom), yes, no)
+        isnothing(atom) && ismissing(v) && (atom = next)
     end
-    return branch(0)
+    (isnothing(atom) || depth >= 6) && return nothing
+    # The valuation-only pass returns the next atom, never a proof.
+    atom isa Term || error("expected a propositional decision variable")
+    charge()
+    env[atom] = (true, assume(atom))
+    yes = prop_branch(target, ordered, env, charge, depth + 1)
+    isnothing(yes) && return nothing
+    env[atom] = (false, assume(¬atom))
+    no = prop_branch(target, ordered, env, charge, depth + 1)
+    isnothing(no) && return nothing
+    delete!(env, atom)
+    return _port_apply("DISJ_CASES", theorem("EXCLUDED_MIDDLE")(atom), yes, no)
 end
 
 # Expose Boolean structure discovered by congruence, e.g. a predicate
@@ -159,9 +165,9 @@ function expose(cc, t, seen = Set{Term}(), fuel = Ref(64))
     if op == ""
         for u in members(cc, t)
             (u in seen || prop_op(u) == "") && continue
-            return trans(explain(cc, t, u), expose(cc, u, seen, fuel))
+            return trans(explain(cc, t, u)::Theorem, expose(cc, u, seen, fuel))
         end
-    elseif op == "~"
+    elseif t isa Application && op == "~"
         return congruence(refl(t.fn), expose(cc, t.arg, seen, fuel))
     elseif t isa Application
         a = expose(cc, t.fn.arg, seen, fuel)
