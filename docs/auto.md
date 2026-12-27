@@ -80,7 +80,8 @@ and an accumulator-based reverse.
 ## Lemma discovery
 
 After a direct attempt, the portfolio tries directed rewrites under binders,
-a shorter E-matching run, equality transport and algebraic conjectures.
+a shorter E-matching run, equality transport, transparent definition
+expansion and algebraic conjectures.
 The first direct search also splits conditionals and specializes choice at
 existing terms. A proved intermediate statement survives a failed attempt at
 a later obligation. All attempts share the budget and have independent local
@@ -100,6 +101,40 @@ When given a left inverse, search can also prove an equality equivalent to
 the equality of the two images, then simplify the latter. For example, a
 proof of right cancellation of append can pass through reversal, then use
 left cancellation. See the [development benchmark](auto-candidates.md).
+
+### Definitions and numeral notation
+
+[Unfolding](../src/auto/unfold.jl) uses the kernel's constant definitions,
+instantiating transparent lambda bodies at the types used by the goal.
+Logical connectives stay intact and choice-based recursion is left to
+induction. Beta reduction, elimination of an existential determined by an
+equality, and comparison of lambda bodies all return checked equalities.
+The same conversion applies to outstanding statements. For example,
+
+```julia
+using HOL
+
+goal = parse(Term, "!s t:A->bool. DISJOINT s t <=> DISJOINT t s")
+claim = parse(Term, "!s t:A->bool. s INTER t = t INTER s")
+th = auto(goal, [claim])
+@assert isempty(hypotheses(th)) && alpha_equivalent(conclusion(th), goal)
+```
+
+[Ground numeral exposure](../src/auto/numerals.jl) uses only the defining
+equations `NUMERAL`, `BIT0_DEF` and `BIT1_DEF` to prove that a positive
+binary literal is the successor of its predecessor. For example, reducing
+8 to SUC 7 requires borrowing across three zero digits. Predecessors stay
+in binary notation. The chain is limited by `max_rounds` and the shared
+budget. The literals can occur in a statement, a fact or the defining
+equations reachable from the problem.
+
+Before guessing homomorphisms the discovery pass retries the obligations
+with these ground facts, the discovered base and step laws, and the most
+recently proved associativity law. This avoids flooding the search with
+commutativity and distributivity instances. If bounded matching stalls, it
+also tries directional rewriting. Every supplied statement remains a proof
+obligation. With `discovery=false` the numeral pass is disabled as well.
+Use `definitions=false` to disable both definition-driven passes.
 
 ## Proof enumeration
 
@@ -138,7 +173,7 @@ machine-checked proof of the Julia implementation.
    conclusion the stream remembers any hit modulo alpha equivalence with
    hypotheses contained in the original context. Claims can be inlined,
    so no dependency order is required.
-4. The [scheduler](../src/auto/schedule.jl) runs five finite heuristic
+4. The [scheduler](../src/auto/schedule.jl) runs six finite heuristic
    slices with a persistent enumeration cursor. At the default budget each
    slice is followed by 48 proof codes unless the goal is solved. The
    unbounded mode continues in blocks of 256 when the heuristics are
@@ -167,7 +202,7 @@ is rejected.
 | Keyword | Default | Scope |
 | --- | ---: | --- |
 | `strategy` | `:portfolio` | Use `:direct` for the previous bounded engine or `:enumerate` for primitive enumeration alone |
-| `discovery` | true | Try algebraic conjectures in the portfolio |
+| `discovery` | true | Try algebraic conjectures and numeral exposure in the portfolio |
 | `max_steps` | 200000 | Shared work budget across claims and attempts. One proof code counts as one unit. Use `nothing` for unbounded enumeration |
 | `max_rounds` | 8 | Quantifier instantiation rounds per saturated goal |
 | `max_instances` | 128 | Distinct instantiated formulas per saturated goal |

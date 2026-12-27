@@ -95,10 +95,10 @@ function discover(
         budget[] > 0 || throw(AutoFailure("work budget exhausted"))
         return budget[] -= 1
     end
-    function attempt_proof(t, ctx, hints, limit, rounds)
+    function attempt_proof(t, ctx, hints, limit, rounds, engine = run)
         local_budget = Ref(limit)
         try
-            return run(
+            return engine(
                 t, copy(ctx), hints; max_steps = limit, remaining = local_budget,
                 max_rounds = rounds, definitions, trace, kwargs...
             )
@@ -113,9 +113,53 @@ function discover(
             charge()
             t isa Term && definitions!(equations, t, seen)
         end
+        inputs = Term[target]
+        append!(inputs, (h isa Term ? h : conclusion(h) for h in lemmas))
+        append!(inputs, conclusion.(equations))
+        digits = numeral_rules(inputs, max_rounds, charge)
+        for rule in digits
+            isnothing(trace) || println(trace, "numeral ", conclusion(rule))
+        end
         found = Theorem[]
         kinds = Symbol[]
-        for (kind, candidate) in conjectures(equations, charge)
+        plan = conjectures(equations, charge)
+        # First try the original obligations with the constructor equations
+        # and one principal associativity law. Combining all permutations,
+        # distributivities and reassociations can swamp E-matching before
+        # it ever sees the needed constructor. Retry before guessing maps.
+        function retry_literals()
+            isempty(digits) && return nothing
+            principal = findlast(==(:associate), kinds)
+            hints = Theorem[
+                h for (i, h) in enumerate(found) if
+                    kinds[i] in (:base, :step) || i == principal
+            ]
+            premises = [lemmas...; digits; hints]
+            rounds = min(4, max_rounds)
+            try
+                return attempt_proof(target, context, premises, budget[] ÷ 2, rounds)
+            catch e
+                e isa AutoFailure || rethrow()
+            end
+            # Nested recursion can need more rounds than the short search.
+            # Reduce by oriented equations instead of multiplying triggers.
+            try
+                return attempt_proof(
+                    target, context, [premises; equations],
+                    budget[] ÷ 2, rounds, normalize_search
+                )
+            catch e
+                e isa AutoFailure || rethrow()
+                return nothing
+            end
+        end
+        tried = false
+        for (kind, candidate) in plan
+            if !tried && kind in (:hom, :anti, :inverse)
+                tried = true
+                proof = retry_literals()
+                isnothing(proof) || return proof
+            end
             charge()
             # Deep nested rewrites often need more rounds and fewer triggers.
             inverse = kind == :inverse
@@ -143,6 +187,10 @@ function discover(
             push!(found, proof)
             push!(kinds, kind)
             isnothing(trace) || println(trace, "discovered ", candidate)
+        end
+        if !tried
+            proof = retry_literals()
+            isnothing(proof) || return proof
         end
         isempty(found) && throw(AutoFailure("no auxiliary lemma discovered"))
         return attempt_proof(target, context, [lemmas...; found...], budget[], max_rounds)

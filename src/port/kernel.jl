@@ -940,7 +940,7 @@ struct Theorem
              c2 isa Application && c2.fn isa Application &&
              c2.fn.fn isa Constant && c2.fn.fn.name == "="
         ok || throw(HolError("MK_COMB: not both equations"))
-        l1, r1 = c1.fn.arg, c1.arg
+        l1, r1 = (c1::Application).fn.arg, c1.arg
         l2, r2 = (c2::Application).fn.arg, c2.arg
         rt = type_of(r1)
         if rt isa TypeApplication && rt.name == "fun" && length(rt.args) == 2 &&

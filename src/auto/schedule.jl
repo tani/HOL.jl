@@ -57,7 +57,7 @@ function schedule(
         # Increase without limit as max_steps grows. Each decode costs one
         # work unit, not one machine instruction.
         slice = budget ÷ 4096
-        left = budget - 5slice
+        left = budget - 6slice
         proved = Dict{Term, Theorem}()
         failure = AutoFailure("work budget exhausted")
         short = any(h -> h isa Term, lemmas) ? 2 : 3
@@ -66,6 +66,7 @@ function schedule(
                 (normalize_search, max_rounds, left ÷ 6, true),
                 (run, short, left ÷ 8, max_rounds > short),
                 (prepare_transport, max_rounds, left ÷ 10, !isempty(lemmas)),
+                (unfold_search, max_rounds, left ÷ 32, definitions),
                 (discover, max_rounds, left, discovery),
             )
             remaining = Ref(min(left, limit))

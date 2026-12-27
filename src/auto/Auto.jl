@@ -141,7 +141,9 @@ function run(
 end
 
 include("normalization.jl")
+include("unfold.jl")
 include("transport.jl")
+include("numerals.jl")
 include("discovery.jl")
 include("enumeration.jl")
 include("schedule.jl")
