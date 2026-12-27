@@ -45,6 +45,27 @@ while the package precompiles, without repeating proof search. Each theory's
 review changes with `git diff`. The [notebook](HOL.ipynb)
 walks through proofs, recursive functions and datatypes.
 
+## Experimental proof search
+
+Give `auto` the statement and the lemmas that matter. It discovers defining
+equations, chooses induction variables and constructs a kernel-checked proof.
+For example, the only supplied fact here says how reversal distributes over
+list concatenation.
+
+```julia
+using HOL
+
+goal = parse(Term, "!xs:A list. REVERSE (REVERSE xs) = xs")
+th = auto(goal, theorem("REVERSE_APPEND"))
+@assert isempty(hypotheses(th)) && alpha_equivalent(conclusion(th), goal)
+```
+
+You can also supply a list of **unproved statements**. Each must be proved
+before it can be used. See [the complete example](docs/auto.md) for the same
+proof starting from three intermediate statements in reverse dependency
+order. Use `auto!(g, lemmas...)` in an existing proof. The search is written
+in Julia and has configurable limits.
+
 ## How much mathematics can it express?
 
 HOL.jl uses HOL Light's full higher-order logic: you can quantify over

@@ -133,6 +133,17 @@ id_th = imply(identity, p)
 @assert isempty(hypotheses(swap_direct))
 ```
 
+### Supply just the lemmas
+
+The experimental `auto(target, lemmas...)` returns a checked theorem. Use
+`auto(target, [lemma1, lemma2])` for a vector. A `Theorem` supplies a proved
+premise. A Boolean `Term` adds an obligation that must itself be proved.
+Blocked obligations are retried as others succeed. For example,
+`auto(parse(Term, "!xs:A list. REVERSE (REVERSE xs) = xs"), theorem("REVERSE_APPEND"))`
+uses list induction and the defining equations. Use `trace=stdout` to inspect
+attempts and `max_inductions=0` to disable induction. The [search guide](docs/auto.md)
+covers the limits and how to supply intermediate statements.
+
 ### Refine a local goal
 
 `prove(f, target)` calls `f` with a single-use `ProofGoal`. Julia's do-block form puts the callback first. Refine the handle rather than returning a theorem from the callback. The prover reconstructs the result from the finished branches, rejects leftover hypotheses and checks it against the original target.
@@ -153,6 +164,7 @@ end
 | `intro!(g)` | For `∀`, returns the fresh variable. For implication, returns the assumed theorem. Continue on `g`. |
 | `split!(g)` | Conjunction: returns left and right handles. Close both, in either order. |
 | `exact!(g, th)` | Close with a matching theorem justified by available assumptions. |
+| `auto!(g, lemmas...)` | Try native proof search with local facts and optional lemmas. On `AutoFailure`, the goal stays open. |
 | `refl!(g)` | Close a reflexive equality. |
 | `rewrite!(g, ths...)` | Rewrite using equations. If one goal remains, continue on the same handle. |
 | `simp!(g, ths...)` | Simplify with standard and supplied rules. May also leave one goal. |
