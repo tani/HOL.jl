@@ -23,11 +23,11 @@ end
 
 # Separate a known witness from the remaining existential search:
 # (?x. (x = a \/ P x) /\ Q x) = (Q a \/ ?x. P x /\ Q x).
-function extract_witness(t)
-    abs = t.arg
+function extract_witness(t::Application)
+    abs = t.arg::Abstraction
     x, body = abs.binder, abs.body
     binary(body, "/\\") && binary(body.fn.arg, "\\/") || return nothing
-    d, q = body.fn.arg, body.arg
+    d, q = body.fn.arg, (body::Application).arg
     e, p = d.fn.arg, d.arg
     Port.is_eq(e) && e.fn.arg == x && !Port.vfree_in(x, e.arg) || return nothing
     a = e.arg

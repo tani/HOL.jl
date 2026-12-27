@@ -1,6 +1,7 @@
 # A statement proved in one slice remains available in later slices. Only
 # replace an obligation with the checked proof of that very obligation.
 function prepare_transport(target, context, lemmas; max_steps, remaining, kwargs...)
+    remaining[] = max_steps
     facts = Theorem[h for h in lemmas if h isa Theorem]
     for claim in lemmas
         claim isa Term || continue
@@ -79,8 +80,15 @@ function schedule(
                         max_rounds = rounds, remaining, options..., extra...
                     )
                 catch err
-                    err isa AutoFailure || rethrow()
-                    engine === run && (failure = err)
+                    if err isa AutoFailure
+                        engine === run && (failure = err)
+                    elseif err isa HolError
+                        # A rejected heuristic inference must never stop the
+                        # complete stream. Keep interrupts and bugs visible.
+                        isnothing(trace) || println(trace, "rejected ", engine, " ", err)
+                    else
+                        rethrow()
+                    end
                 end
                 left -= grant - remaining[]
             end
