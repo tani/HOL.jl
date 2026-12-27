@@ -22,11 +22,25 @@ Use both tools as standalone [Pkg apps](https://pkgdocs.julialang.org/v1/apps/).
 
 - `src/port/kernel.jl` owns the single monotonic theory. Only checked inference rules and theory extensions may create theorems. Never import conclusions as facts, add axioms to pass tests, or bypass premise checks.
 - `tools/emit.ml` translates OCaml Typedtree into `src/generated/`. Fix translation problems in the emitter or the handwritten Julia runtime, never by patching numbered files. Preserve upstream order, attribution and licenses.
-- `tools/record.jl` and `tools/record_values.jl` execute the translated scripts at development time. `src/port/serialization.jl` encodes their proof steps and library state as `src/library/*.hol`. Keep the format deterministic, with one instruction per line and theory-local references. Do not hand-edit records.
+- `tools/generate.sh` instruments a private build of the pinned OCaml HOL Light with `tools/trace.ml`. `tools/proof_server.ml` emits kernel steps for requested sequents. `tools/record.jl` checks those steps in Julia and `tools/record_values.jl` captures the translated closures and mutable state. `src/port/serialization.jl` writes both to `src/library/*.hol`. Keep the format deterministic, with one instruction per line and theory-local references. Do not hand-edit records.
 - `src/port/replay.jl` checks primitive steps; `library.jl` restores translated state; `theories.jl` loads stages. Keep startup pure Julia. Preserve user declarations and tactic behavior across `HOL.load!` calls.
 - `src/api/` provides the public Julia interface. Keep macros thin and compile executable functions from checked equations. Julia evaluation is not a proof rule.
 
 ## Regeneration and verification
+
+Run `mise run setup` once before generating records. `mise run generate` uses OCaml for proof search and Julia for checked replay and state capture. Neither process needs the previous `.hol` files. Keep the upstream checkout unmodified so that parity tests use the original prover, not the instrumented build.
+
+If a `prove` request fails, check the goal and the fresh-variable and invented-type counters. Skipping tactic execution in Julia must still advance both counters as it did upstream. A declaration mismatch means the two initializers disagree on the order or content of theory extensions. Do not work around either failure by importing theorem conclusions.
+
+To check reproducibility after a successful generation, run:
+
+```sh
+sha256sum src/library/*.hol > .cache/library.sha256
+mise run generate
+sha256sum -c .cache/library.sha256
+```
+
+### Release checks
 
 1. After changing translation or recording, run `mise run generate`. This reruns proof search and can take several minutes. Review and commit affected generated sources and `.hol` files with their generator changes.
 2. `mise exec -- bash tools/generate.sh --check` compares translated Julia sources only. It does not regenerate proof records.

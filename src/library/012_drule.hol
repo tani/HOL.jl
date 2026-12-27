@@ -1,10 +1,10 @@
-HOL3 c96e0a7e
+HOL3 bf9726d2
 STATE
 term t11.30
 arrow :012_drule.jl 25 :l7317_andtm
 closure f1 1 o1
 bind :t7316_g o2
-term t11.194
+term t11.177
 arrow :012_drule.jl 36 :l7323_ortm
 closure f2 1 o3
 bind :t7322_g o4

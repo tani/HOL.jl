@@ -85,10 +85,11 @@ function value(@nospecialize(x))::Int
     end
     seen[x] = nobjects[] += 1
 end
-function capture(dir,file,mod,checksum)
+function capture(dir,path,mod,checksum)
+    file = basename(path)
     # Only let initializers create state which needs recording. Type and
     # function definitions and projections are retained as Julia code.
-    for ex in Meta.parseall(read(joinpath(P.source,"generated",file),String)).args
+    for ex in Meta.parseall(read(path,String)).args
         Meta.isexpr(ex,:const) || continue
         name, rhs = ex.args[1].args
         Meta.isexpr(rhs,:let) || continue
@@ -107,6 +108,6 @@ function capture(dir,file,mod,checksum)
     open(joinpath(dir,splitext(file)[1]*".hol"),"w") do io
         P.write_library(io,checksum,proofs,state,library_index)
     end
-    println(stderr,"$file: $(attempts[]) primitive calls, $(count[]) retained proofs")
+    println(stderr,"$file: $(length(tape.proofs)) proofs")
     return checksum
 end

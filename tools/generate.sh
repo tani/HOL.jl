@@ -41,14 +41,47 @@ if [[ $check -eq 1 ]]; then
     fi
     diff -ru --exclude='*.orig' src/generated "$stage"
 else
-    rm -rf src/generated
-    mkdir -p src/generated
-    cp -R "$stage"/. src/generated/
-    # Run the translated proof scripts once at development time. Publish only
-    # after the entire recording (including check_axioms) has succeeded.
-    julia --startup-file=no -O0 --project=. tools/record.jl "$stage/library"
-    mkdir -p src/library
+    upstream="$root/.cache/hol-light"
+    build="$stage/recorder"
+    mkdir "$build"
+    # Instrument only a private build of the pinned upstream. The original
+    # hol_lib.cmt and hol_lib.cma remain independent translation/parity inputs.
+    {
+        echo 'let proof_output = Unix.out_channel_of_descr (Unix.dup Unix.stdout);;'
+        echo 'Unix.dup2 Unix.stderr Unix.stdout;;'
+        awk '/^include Hol;;$/ { print; while ((getline line < "tools/trace.ml") > 0) print line; n++; next }
+             /^  let gcounter = ref 1 in$/ { sub("ref 1","Trace.fresh"); g++ }
+             /^  let tyv_num = ref 0 in$/ { sub("ref 0","Trace.invented"); t++ }
+             /^let prove\(t,tac\) =$/ {
+                 print "let prove(t,tac) = Trace.proving t (fun () ->"; p++; next
+             }
+             /failwith "prove: justification generated wrong theorem";;$/ {
+                 sub(";;$",");;"); q++
+             }
+             { print }
+             END { if (n != 1 || g != 1 || t != 1 || p != 1 || q != 1) exit 1 }' "$upstream/hol_lib_inlined.ml"
+    } > "$build/recorded_hol.ml"
+    cp tools/proof_server.ml "$build/"
+    opam exec --switch=. -- ocamlfind ocamlc -package zarith,unix -I "$upstream" \
+        -pp "camlp5r pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $upstream pa_j.cmo" \
+        -c "$build/recorded_hol.ml"
+    opam exec --switch=. -- ocamlfind ocamlc -package zarith,unix -linkpkg \
+        -I "$upstream" -I "$build" bignum.cmo hol_loader.cmo \
+        "$build/recorded_hol.cmo" "$build/proof_server.ml" -o "$build/record.byte"
+    # Keep the checkout intact if either side rejects a proof or a binding.
+    julia --startup-file=no -O0 --project=. tools/record.jl "$stage/library" "$build/record.byte" "$stage"
+    mkdir -p src/generated src/library
+    cp "$stage"/*.jl src/generated/
     cp "$stage"/library/*.hol src/library/
+    # A translation can drop or rename stages when upstream changes.
+    for path in src/generated/[0-9]*.jl src/library/[0-9]*.hol; do
+        if [[ $path == *.hol ]]; then
+            expected="$stage/library/${path##*/}"
+        else
+            expected="$stage/${path##*/}"
+        fi
+        [[ -f $expected ]] || rm -f -- "$path"
+    done
 fi
 if [[ $check -eq 1 ]]; then
     echo "generate: complete (check mode)"

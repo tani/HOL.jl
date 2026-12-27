@@ -39,7 +39,7 @@ double(21)  # 42
 `using HOL` loads the core logic. Load extra theories at top level as needed:
 `:arith` for natural-number arithmetic, `:lists` for lists, `:real` for real
 numbers, or `:all` for the full port. HOL.jl ships the primitive proof steps
-recorded from the translated HOL Light sources. The Julia kernel checks them
+recorded from the upstream OCaml HOL Light prover. The Julia kernel checks them
 as theories load, without repeating proof search. Each theory's [proof
 record](src/library) is plain text, one instruction per line, so you can
 review changes with `git diff`. The [notebook](HOL.ipynb)
@@ -60,6 +60,8 @@ not bundled or verified by HOL.jl.
 ## Development
 
 See the [standalone usage manual](SKILL.md) for the proof API and executable definitions. For development, run `mise install` then `mise run devtools`. Use `mise run lint` for JETLS diagnostics and Runic for formatting. The [developer guide](AGENTS.md) covers linting, formatting, translation and testing. These tools are optional for users.
+
+Only contributors rebuilding the standard library need OCaml. Run `mise run setup` once, then `mise run generate` to rebuild the translated Julia sources and `.hol` files together. `mise run test` runs offline with Julia alone; `mise run parity` compares the result with the unmodified upstream prover.
 
 ## License
 
