@@ -1,0 +1,223 @@
+HOL Light, revision 2363e2280b480f751c65f1f1975070b42eec37a2
+https://github.com/jrh13/hol-light
+
+The following source notices apply to the corresponding translations in
+src/generated/, proof records in src/library/ and handwritten ports in
+src/port/. Both hol_lib segments originate in hol_lib.ml. See LICENSE-HOL-Light.
+
+arith.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2015
+  (c) Copyright, Andrea Gabrielli, Marco Maggesi 2017-2018
+  (c) Copyright, Mario Carneiro 2020
+
+basics.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Andrea Gabrielli, Marco Maggesi 2017-2018
+
+bool.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+calc_int.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+calc_num.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Mario Carneiro 2020
+
+calc_rat.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+canon.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+cart.ml
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Andrea Gabrielli, Marco Maggesi 2017-2018
+
+class.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+compute.ml
+  (c) Copyright Alexey Solovyev 2018
+  (c) Copyright Bruno Barras 2000
+  Distributed under the same license as HOL Light.
+
+define.ml
+  (c) Copyright, John Harrison 1998-2007
+
+drule.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Michael Faerber 2018
+
+equal.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+firstorder.ml
+  (c) Copyright, Michael Faerber and Cezary Kaliszyk, 2014-2018.
+
+fusion.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+grobner.ml
+  (c) Copyright, John Harrison 1998-2007
+
+hol_lib.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2024
+  (c) Copyright, Juneyoung Lee 2024
+
+impconv.ml
+  (c) Copyright, Vincent Aravantinos, 2012-2013
+  Distributed under the same license as HOL Light.
+
+ind_defs.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+ind_types.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+int.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+itab.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+iterate.ml
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Lars Schewe 2007
+
+lib.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+lists.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2014
+
+meson.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+metis.ml
+  (c) Copyright, Joe Hurd, 2001
+  (c) Copyright, Joe Leslie-Hurd, 2004
+  (c) Copyright, Michael Faerber and Cezary Kaliszyk, 2014-2018.
+  Distributed under the same license as HOL Light.
+
+nets.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+normalizer.ml
+  (c) Copyright, John Harrison 1998-2007
+
+nums.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+pair.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2015
+
+parser.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Andrea Gabrielli, Marco Maggesi 2017-2018
+
+preterm.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2012
+  (c) Copyright, Vincent Aravantinos 2012
+
+printer.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2017
+  (c) Copyright, Andrea Gabrielli, Marco Maggesi 2017-2018
+
+quot.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+real.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Valentina Bruno 2010
+
+realarith.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+realax.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+recursion.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+sets.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2016
+  (c) Copyright, Marco Maggesi 2012-2017
+  (c) Copyright, Andrea Gabrielli 2012-2017
+
+simp.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+system.ml
+  (c) Copyright, John Harrison 1998-2014
+
+tactics.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2012
+
+thecops.ml
+  (c) Copyright, Michael Faerber 2018
+  (c) Cezary Kaliszyk 2014
+
+theorems.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+  (c) Copyright, Marco Maggesi 2012
+
+trivia.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+wf.ml
+  (c) Copyright, University of Cambridge 1998
+  (c) Copyright, John Harrison 1998-2007
+
+OCaml 5.5.2 — https://github.com/ocaml/ocaml/tree/5.5.2/stdlib
+
+
+
+The Julia adaptations of format.ml (src/port/format.jl) and map.ml and
+
+set.ml (src/port/stdmap.jl) are modified versions, translated in 2026.
+
+Copyright 1996 Institut National de Recherche en Informatique et en Automatique.
+
+See LICENSE-OCaml for LGPL 2.1 and the OCaml linking exception.
