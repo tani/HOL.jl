@@ -91,6 +91,7 @@ _ocmp_int(a::Int, b::Int) = a < b ? -1 : (a > b ? 1 : 0)
 # Structural compare with OCaml constructor tags: Tyvar < Tyapp and
 # Var < Const < Comb < Abs.
 function _compare_type(a::HolType, b::HolType)::Int
+    a === b && return 0
     ta = a isa TypeVariable ? 0 : 1
     tb = b isa TypeVariable ? 0 : 1
     ta != tb && return _ocmp_int(ta, tb)
@@ -108,6 +109,7 @@ function _compare_type(a::HolType, b::HolType)::Int
 end
 
 function _compare_term(a::Term, b::Term)::Int
+    a === b && return 0
     ta = a isa Variable ? 0 : (a isa Constant ? 1 : (a isa Application ? 2 : 3))
     tb = b isa Variable ? 0 : (b isa Constant ? 1 : (b isa Application ? 2 : 3))
     ta != tb && return _ocmp_int(ta, tb)
@@ -335,15 +337,23 @@ function _type_subst(theta::PList, t::HolType)
     is_exact_type(t) ||
         throw(ArgumentError("type_subst expects concrete kernel types"))
     if t isa TypeApplication
-        changed = false
-        newargs = Vector{HolType}(undef, length(t.args))
-        for i in eachindex(t.args)
-            a = t.args[i]
-            a2 = _type_subst(theta, a)
-            newargs[i] = a2
-            a2 === a || (changed = true)
+        # Most applications are nullary or binary (the function type).
+        args = t.args
+        isempty(args) && return t
+        if length(args) == 2
+            a = _type_subst(theta, args[1])
+            b = _type_subst(theta, args[2])
+            a === args[1] && b === args[2] && return t
+            return _mk_type_raw(t.name, (a, b))
         end
-        return changed ? _mk_type_raw(t.name, Tuple(newargs)) : t
+        newargs = nothing
+        for i in eachindex(args)
+            a = _type_subst(theta, args[i])
+            a === args[i] && continue
+            newargs === nothing && (newargs = HolType[args...])
+            newargs[i] = a
+        end
+        return newargs === nothing ? t : _mk_type_raw(t.name, Tuple(newargs))
     end
     return _rev_assocd(t, theta, t)
 end
@@ -647,6 +657,23 @@ function _validate_vsubst(theta::PList)
     end
 end
 
+# Reuse the substitution unchanged when the binder shadows no target.
+function _without_binder(ilist::PList, v::Variable)
+    l = ilist
+    while l isa PCons
+        if ml_compare(l.head[2], v) == 0
+            kept = Any[]
+            while ilist isa PCons
+                ml_compare(ilist.head[2], v) == 0 || push!(kept, ilist.head)
+                ilist = ilist.tail
+            end
+            return plist(kept)
+        end
+        l = l.tail
+    end
+    return ilist
+end
+
 function _vsubst_inner(ilist::PList, tm::Term)
     is_exact_term(tm) || throw(ArgumentError("vsubst expects a concrete kernel term"))
     if tm isa Variable
@@ -660,19 +687,7 @@ function _vsubst_inner(ilist::PList, tm::Term)
     else
         v = tm.binder
         v isa Variable || throw(HolError("vsubst: malformed abstraction"))
-        filtered = NIL
-        tailacc = Any[]
-        l = ilist
-        while l isa PCons
-            e = l.head
-            if ml_compare(e[2], v) != 0
-                push!(tailacc, e)
-            end
-            l = l.tail
-        end
-        for i in length(tailacc):-1:1
-            filtered = PCons(tailacc[i], filtered)
-        end
+        filtered = _without_binder(ilist, v)
         filtered isa PNil && return tm
         s = tm.body
         s2 = _vsubst_inner(filtered, s)
@@ -829,6 +844,8 @@ alphaorder(t1::Term) = t2 -> _orda(NIL, t1, t2)
 aconv(s::Term, t::Term) = _orda(NIL, s, t) == 0
 
 function _term_union(a::Tuple, b::Tuple)
+    # Hypothesis tuple lengths vary with the proof, not the merge algorithm.
+    @nospecialize a b
     isempty(a) && return b
     isempty(b) && return a
     h1, h2 = a[1], b[1]
@@ -844,6 +861,7 @@ function _term_union(a::Tuple, b::Tuple)
 end
 
 function _term_remove(t::Term, l::Tuple)
+    @nospecialize l
     isempty(l) && return l
     s = l[1]
     ss = Base.tail(l)
@@ -859,6 +877,7 @@ function _term_remove(t::Term, l::Tuple)
 end
 
 function _term_image(f, l::Tuple)
+    @nospecialize l
     if isempty(l)
         return l
     end
