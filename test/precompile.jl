@@ -62,7 +62,6 @@ end
             body = """
                 module $name
                 using HOL
-                HOL.load!(:arith)
                 @define dep_double(n::Nat) = n + n
                 end
                 """

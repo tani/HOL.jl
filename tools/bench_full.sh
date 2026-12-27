@@ -73,7 +73,7 @@ export JULIA_DEPOT_PATH="$work/depot:"
 export JULIA_LOAD_PATH="@:@stdlib"
 export JULIA_PKG_OFFLINE=true
 julia=(julia --startup-file=no --project="$root")
-load='using HOL; HOL.load!(:all); check_axioms()'
+load='using HOL; check_axioms()'
 
 measure julia_cold "${julia[@]}" -e "$load"
 measure julia_warm "${julia[@]}" -e "$load"

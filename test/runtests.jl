@@ -3,10 +3,7 @@ using HOL
 const Port = HOL.Port
 
 include("tape.jl")
-include("lazy.jl")
-HOL.load!(:all)
-@test isempty(Port._pending_names)
-
+include("loading.jl")
 include("generated.jl")
 include("kernel.jl")
 include("proofs.jl")

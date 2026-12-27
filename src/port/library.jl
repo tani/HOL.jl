@@ -98,14 +98,12 @@ mutable struct LibraryState
     tape::ProofTape
     objects::Vector{Any}
     factories::Vector{Arrow}
-    previous::IdDict{MLRef,Any}
+    arrows::Dict{String,Dict{Int,Expr}}
     index::LibraryIndex
     checksum::UInt32
 end
-LibraryState() = LibraryState(ProofTape(), Any[], Arrow[], IdDict{MLRef,Any}(), LibraryIndex(),
+LibraryState() = LibraryState(ProofTape(), Any[], Arrow[], Dict{String,Dict{Int,Expr}}(), LibraryIndex(),
                               Base._crc32c(read(joinpath(@__DIR__, "stdmap.jl"))))
-const _library = Ref{Union{LibraryState,Nothing}}(LibraryState())
-const _arrows = Dict{String,Dict{Int,Expr}}()
 
 function _index_arrows!(index, ex)
     ex isa Expr || return
@@ -118,12 +116,11 @@ function _index_arrows!(index, ex)
     end
 end
 
-function _factory(mod, file, line, fields)
-    file == "stdmap.jl" || file in _files || _tape_corrupt("unknown closure source")
-    index = get!(_arrows, file) do
-        dir = file == "stdmap.jl" ? (@__DIR__) : _GENERATED
+function _factory(arrows, mod, file, line, fields)
+    index = get!(arrows, file) do
+        file == "stdmap.jl" || _tape_corrupt("unknown closure source")
         idx = Dict{Int,Expr}()
-        _index_arrows!(idx, Meta.parseall(read(joinpath(dir,file),String); filename=file))
+        _index_arrows!(idx, Meta.parseall(read(joinpath(@__DIR__,file),String); filename=file))
         idx
     end
     lambda = index[line]
@@ -140,66 +137,6 @@ end
 
 function _arglist(objects, buf)
     Any[_tape_ref(objects,buf) for _ in 1:_tape_count(buf,4)]
-end
-
-# The term nets (nets.ml) that `define_type` extends. `_net_delta` keeps only
-# the entries of `current` that are not (physically) in `old`, so that they can
-# be merged back into the recorded net. Unchanged subtrees are skipped.
-function _net_delta(current, old, empty)
-    current === old && return empty
-    r = current.f1
-    o = old.f1
-    vnet = r.f1 === nothing ? nothing :
-        Some(_net_delta(r.f1.value, o.f1 === nothing ? empty : o.f1.value, empty))
-    cnets = _net_map_delta(r.f2, o.f2, empty)
-    lcnets = _net_map_delta(r.f3, o.f3, empty)
-    lnets = _net_map_delta(r.f4, o.f4, empty)
-    previous = pvector(o.f5)
-    tips = plist(filter(x -> !any(y -> y === x, previous), pvector(r.f5)))
-    return typeof(current)(typeof(r)(vnet, cnets, lcnets, lnets, tips))
-end
-
-function _net_map_delta(m, old, empty)
-    (m === old || m isa StdMapEmpty) && return STD_MAP_EMPTY
-    previous = _std_map_find_node(k -> (k2 -> ml_compare(k, k2)), m.k, old)
-    child = _net_delta(m.v, previous === nothing ? empty : previous.v, empty)
-    return StdMapNode(_net_map_delta(m.l, old, empty), m.k, child,
-                      _net_map_delta(m.r, old, empty), m.h)
-end
-
-# Theory registries live in the kernel, never in the value stream. Translated
-# code also has its own mutable bookkeeping (definition lists, fresh-name
-# counters, etc.). Apply the stage change without undoing intervening additions.
-function _update_cell!(previous, ref::MLRef, value)
-    old = get(previous, ref, nothing)
-    previous[ref] = value
-    current = ref.contents
-    if current !== old
-        if old isa Int && current isa Int && value isa Int
-            value += current - old
-        elseif old isa PList && current isa PList && value isa PList
-            additions = Any[]
-            while current !== old && current isa PCons
-                push!(additions,current.head)
-                current = current.tail
-            end
-            # A persistent registry retains its old tail. MESON instead
-            # resets its search tables, so those entries are not additions.
-            if current === old
-                for entry in Iterators.reverse(additions)
-                    value = PCons(entry,value)
-                end
-            end
-        else
-            empty = get(_BINDINGS, "empty_net", nothing)
-            if empty !== nothing && old isa typeof(empty) &&
-                    current isa typeof(empty) && value isa typeof(empty)
-                value = _BINDINGS["merge_nets"]((_net_delta(current,old,empty),value))
-            end
-        end
-    end
-    ref.contents = value
-    return nothing
 end
 
 # Only the translated datatypes and runtime records occur here. In
@@ -259,7 +196,7 @@ function _object!(s, mod, buf, globals)
     elseif tag == 14
         parse(Float64,_tape_string(buf))
     elseif tag == 15
-        f = _factory(mod,_tape_string(buf),_tape_int(buf),_tape_string(buf))
+        f = _factory(s.arrows,mod,_tape_string(buf),_tape_int(buf),_tape_string(buf))
         push!(s.factories,f)
         return
     elseif tag == 16
@@ -273,7 +210,7 @@ function _object!(s, mod, buf, globals)
         return
     elseif tag == 19
         ref = _tape_ref(objects,buf)::MLRef
-        _update_cell!(s.previous,ref,_tape_ref(objects,buf))
+        ref.contents = _tape_ref(objects,buf)
         return
     elseif tag == 20
         items = _arglist(objects,buf)
@@ -327,13 +264,12 @@ function _segment!(s::LibraryState, file, source, text)
     return buf
 end
 
-function _load_segment!(mod,file)
+function _load_segment!(s,mod,file)
     path = joinpath(_GENERATED,file)
     source = read(path,String)
-    s = _library[]::LibraryState
     buf = _segment!(s,file,source,read(_library_path(file),String))
     ex = Meta.parseall(source;filename=path)
-    index = _arrows[file] = Dict{Int,Expr}()
+    index = s.arrows[file] = Dict{Int,Expr}()
     _index_arrows!(index,ex)
     pending = Expr(:toplevel)
     filter!(ex.args) do node

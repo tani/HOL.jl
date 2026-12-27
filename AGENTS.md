@@ -23,7 +23,7 @@ Use both tools as standalone [Pkg apps](https://pkgdocs.julialang.org/v1/apps/).
 - `src/port/kernel.jl` owns the single monotonic theory. Only checked inference rules and theory extensions may create theorems. Never import conclusions as facts, add axioms to pass tests, or bypass premise checks.
 - `tools/emit.ml` translates OCaml Typedtree into `src/generated/`. Fix translation problems in the emitter or the handwritten Julia runtime, never by patching numbered files. Preserve upstream order, attribution and licenses.
 - `tools/generate.sh` instruments a private build of the pinned OCaml HOL Light with `tools/trace.ml`. `tools/proof_server.ml` emits kernel steps for requested sequents. `tools/record.jl` checks those steps in Julia and `tools/record_values.jl` captures the translated closures and mutable state. `src/port/serialization.jl` writes both to `src/library/*.hol`. Keep the format deterministic, with one instruction per line and theory-local references. Do not hand-edit records.
-- `src/port/replay.jl` checks primitive steps; `library.jl` restores translated state; `theories.jl` loads stages. Keep startup pure Julia. Preserve user declarations and tactic behavior across `HOL.load!` calls.
+- `src/port/replay.jl` checks primitive steps; `library.jl` restores translated state; `theories.jl` loads the whole theory stack eagerly, so `using HOL` makes everything available. Keep startup pure Julia.
 - `src/api/` provides the public Julia interface. Keep macros thin and compile executable functions from checked equations. Julia evaluation is not a proof rule.
 
 ## Regeneration and verification
@@ -44,6 +44,6 @@ sha256sum -c .cache/library.sha256
 
 1. After changing translation or recording, run `mise run generate`. This reruns proof search and can take several minutes. Review and commit affected generated sources and `.hol` files with their generator changes.
 2. `mise exec -- bash tools/generate.sh --check` compares translated Julia sources only. It does not regenerate proof records.
-3. Run `mise run test` for the Julia API, kernel, serialization, lazy loading and dependent precompilation. For loader changes, exercise proofs and user definitions between stages in a fresh process; loading `:all` first can hide regressions.
+3. Run `mise run test` for the Julia API, kernel, serialization and dependent precompilation. For loader changes, run these in a fresh process.
 4. Run `mise run parity` for kernel, translator, runtime or library changes. It compares the complete standalone port against the pinned OCaml prover, including named theorems, declarations, axioms and tactic outcomes. Investigate mismatches rather than removing cases.
-5. For startup changes, run `mise exec -- bash tools/bench_full.sh` without concurrent heavy jobs. The cold measurement includes package precompilation, `HOL.load!(:all)` and `check_axioms()`. Keep it within 110% of the OCaml bytecode time; report warm startup separately.
+5. For startup changes, run `mise exec -- bash tools/bench_full.sh` without concurrent heavy jobs. The cold measurement includes package precompilation, `using HOL` and `check_axioms()`. Keep it within 110% of the OCaml bytecode time; report warm startup separately.

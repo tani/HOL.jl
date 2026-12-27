@@ -2808,8 +2808,7 @@ let () =
       let expr = Option.get (binding_expr_for_index b) in
       let owner = match b with
         | BGen _ | BExpr _ ->
-            (* Loading tests for the identifier to tell whether a deferred
-               theory has defined it. *)
+            (* Generated bindings are looked up directly in Slow. *)
             if not (valid_identifier expr) then
               failwith ("binding is not a generated identifier: " ^ name);
             "S"

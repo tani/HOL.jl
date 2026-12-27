@@ -19,7 +19,6 @@ Pkg.add(url="https://github.com/tani/HOL.jl")
 
 ```julia
 using HOL
-HOL.load!(:arith)
 
 @define double(n::Nat) = n + n
 @variables n::Nat
@@ -36,14 +35,13 @@ double(21)  # 42
 **every natural number**, not just the input `21`. With a Julia integer,
 `double(21)` runs ordinary Julia code without invoking the prover.
 
-`using HOL` loads the core logic. Load extra theories at top level as needed:
-`:arith` for natural-number arithmetic, `:lists` for lists, `:real` for real
-numbers, or `:all` for the full port. HOL.jl ships the primitive proof steps
+`using HOL` loads the whole library: logic, arithmetic, lists, real numbers,
+sets and the rest of the standard stack. HOL.jl ships the primitive proof steps
 recorded from the upstream OCaml HOL Light prover. The Julia kernel checks them
-as theories load, without repeating proof search. Each theory's [proof
-record](src/library) is plain text, one instruction per line, so you can
+while the package precompiles, without repeating proof search. Each theory's
+[proof record](src/library) is plain text, one instruction per line, so you can
 review changes with `git diff`. The [notebook](HOL.ipynb)
-walks through proofs, recursive functions, datatypes and theory loading.
+walks through proofs, recursive functions and datatypes.
 
 ## How much mathematics can it express?
 

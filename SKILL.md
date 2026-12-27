@@ -1,6 +1,6 @@
 ---
 name: hol-jl
-description: Use HOL.jl to construct HOL Light terms, write and check proofs in Julia, find theorems, define executable functions and datatypes, and diagnose loading, typing or tactic failures.
+description: Use HOL.jl to construct HOL Light terms, write and check proofs in Julia, find theorems, define executable functions and datatypes, and diagnose typing or tactic failures.
 ---
 
 # HOL.jl user manual
@@ -22,7 +22,6 @@ Save the remaining Julia blocks, in order, as `proof.jl`. Run `julia --startup-f
 
 ```julia
 using HOL
-HOL.load!(:arith)
 @define double(n::Nat) = n + n
 @variables n::Nat
 target = ∀(n, double(n) ≐ n + n)
@@ -40,21 +39,11 @@ check_axioms()
 
 A theorem is a sequent: `H |- p` says that `p` follows from the hypotheses `H`. For a claim without assumptions, check that `hypotheses(th)` is empty and that `conclusion(th)` matches the intended target. An empty hypothesis list does not mean the conclusion has no free variables. Quantify variables explicitly when that matters.
 
-## 3. Load only the theories you need
+## 3. What is loaded
 
-`using HOL` loads the core through natural-number recursion, including logic, parsing, tactics and pairs. `HOL.load!(:stage)` loads the entire prefix ending at that stage. Call it at **top level**, before using the new bindings. It returns `nothing`; repeated or earlier requests do not unload anything. `HOL.load!(:all)` includes every standard stage, not separate HOL Light developments.
+`using HOL` loads the complete standard library: logic, parsing, tactics, natural, integer and real arithmetic, inductive types, lists, sets, iterated operations, Cartesian products and `define!`. There is nothing else to load. Separate HOL Light developments are not included.
 
-| Stage | Typical use |
-|---|---|
-| `:arith`, `:wf` | Natural arithmetic, then well-founded recursion |
-| `:calc_num`, `:normalizer`, `:grobner` | Numeral computations and polynomial methods |
-| `:ind_types`, `:lists` | Inductive types and then list operations |
-| `:realax`, `:calc_int`, `:realarith`, `:real`, `:calc_rat` | Real foundations, arithmetic and rational calculations |
-| `:int` | Integer theory and `arith!` |
-| `:sets`, `:iterate`, `:cart` | Sets, iterated operations, Cartesian products |
-| `:define` | General symbolic `define!`; final stage |
-
-The first import builds a Julia package image. Later stages replay once per process. The kernel checks recorded primitive inferences; it does not trust a file of theorem conclusions. First use of a tactic can still incur Julia compilation time.
+The first import builds a Julia package image. The kernel checks recorded primitive inferences; it does not trust a file of theorem conclusions. First use of a tactic can still incur Julia compilation time.
 
 ## 4. Types, terms and notation
 
@@ -90,7 +79,7 @@ id_bool = parse(Term, raw"\b:bool. b")
 - Use `parse(Term, text)` for ASCII input or overloaded notation. Use `raw"..."` for backslashes. Strings are HOL syntax, not Julia expressions: there is no automatic substitution of Julia bindings. Annotate ambiguous terms, e.g. `(x:num) + 0`.
 - `==` compares syntax, including binder names. `alpha_equivalent(a,b)` allows consistent renaming of bound variables only. Neither proves an equality. Use `≐` to build an equality goal. Parenthesize mixed operators; Julia and the HOL parser have different precedence rules.
 - `@variables` binds local Julia names to HOL variables. It does not declare constants. `Variable(name, ty)` and `Constant("T")` construct individual terms. A term representing a function is callable: `f(x,y)` builds `f(x)(y)` with domain checks. `lambda` binds a variable; applying a lambda constructs a redex rather than reducing it.
-- With natural-number terms use `+`, `-`, `*`, `^`, `<`, `<=`, `>`, `>=` and nonnegative Julia integer literals. For other numeric domains use the typed HOL parser, e.g. `parse(Term, "(x:real) < &1")` after loading `:real`.
+- With natural-number terms use `+`, `-`, `*`, `^`, `<`, `<=`, `>`, `>=` and nonnegative Julia integer literals. For other numeric domains use the typed HOL parser, e.g. `parse(Term, "(x:real) < &1")`.
 
 ### Inspect the syntax tree
 
@@ -113,7 +102,7 @@ eq_num = Constant("=", [A => type_of(x)])
 
 ## 5. Find and apply theorems
 
-`theorem("NAME")` returns an already loaded theorem by exact, case-sensitive upstream name. Inspect `hypotheses`, `conclusion`, and `type_of` before applying it. `println(th)` is for display, not a reliable equality test.
+`theorem("NAME")` returns a library theorem by exact, case-sensitive upstream name. Inspect `hypotheses`, `conclusion`, and `type_of` before applying it. `println(th)` is for display, not a reliable equality test.
 
 ```julia
 add_sym = theorem("ADD_SYM")
@@ -170,7 +159,7 @@ end
 | `itaut!(g)`, `sat!(g)` | Try intuitionistic logic or propositional SAT respectively. |
 | `meson!`, `metis!`, `leancop!`, `nanocop!` | First-order proof search. Call as `meson!(g, th1, th2)`; theorems are optional. |
 | `smt!(g, ths...)` | Try the translated SMT tactic, for example for equality reasoning. |
-| `arith!(g)` | Close a linear arithmetic goal after `HOL.load!(:int)`. |
+| `arith!(g)` | Close a linear arithmetic goal. |
 | `solve!(g, tac)` | Run a raw port tactic that must leave zero subgoals. |
 
 Pass individual theorems or splat a vector with `rules...`. Do not refine a closed goal again. If simplification already solves the goal, a subsequent tactic will fail. A failed search is not a proof of the negation.
@@ -196,7 +185,6 @@ These operations return `Theorem` values. Hypotheses propagate through rules unl
 reduction = beta_conv(lambda(p, ¬p)(q))
 @assert conclusion(reduction) == (lambda(p, ¬p)(q) ≐ ¬q)
 @assert conclusion(gen(x, refl(x))(y)) == (y ≐ y)
-HOL.load!(:all)
 @assert conclusion(prove(arith!, x < x + 1)) == (x < x + 1)
 ```
 
@@ -204,7 +192,7 @@ HOL.load!(:all)
 
 `@define` and `@datatype` use a single declaration to create a checked HOL definition and ordinary Julia methods or types. `native_function!` only binds Julia code to an existing theorem. Running a function computes a value and proves nothing; reason with `definition(f)` in a proof.
 
-Use all three at module top level, not inside functions, loops or local scopes. Load the needed theory first (`:arith` naturals, `:lists` lists, `:ind_types` datatypes, `:int` integers, or `:all`).
+Use all three at module top level, not inside functions, loops or local scopes.
 
 ### Types and inputs
 
@@ -313,7 +301,7 @@ check_axioms()
 
 ## 9. Symbolic definitions and the upstream interface
 
-Use `define_type!(spec)` to declare a type using HOL Light syntax when you do not need Julia constructors. It returns induction and recursion theorems. `define!(equations)` takes a Boolean **term**, not a string or arbitrary Julia code, and returns a defining theorem. It requires `:define`. These operations extend the logical theory, not the Julia namespace. In particular, do not turn a noncomputable choice into an arbitrary Julia value.
+Use `define_type!(spec)` to declare a type using HOL Light syntax when you do not need Julia constructors. It returns induction and recursion theorems. `define!(equations)` takes a Boolean **term**, not a string or arbitrary Julia code, and returns a defining theorem. These operations extend the logical theory, not the Julia namespace. In particular, do not turn a noncomputable choice into an arbitrary Julia value.
 
 ```julia
 induction, recursion = define_type!("manual_color = Manual_red | Manual_blue")
@@ -342,13 +330,13 @@ Use `axioms()` and `definitions()` to inspect the kernel's declaration logs. `de
 | Symptom | Action |
 |---|---|
 | `Package HOL not found` | Run Julia in the environment where you installed HOL. `Base.active_project()` shows the active project. |
-| `ArgumentError` mentioning `load!` | Load the required stage at top level. Use `:all` when unsure. A `KeyError` instead means the exact binding name is unknown. |
+| `KeyError` from `theorem` or `binding` | The exact, case-sensitive upstream name is unknown. |
 | `theorem: ... is not a theorem` | Inspect `typeof(HOL.Port.binding(name))`. Apply a rule or tactic rather than treating it as a proved fact. |
 | `HolError` while parsing or applying a rule | Check escaping, parentheses, `type_of`, type annotations and premise order. Compare terms with `alpha_equivalent`, not their printed strings. |
 | `unfinished goal` or unexpected subgoal count | Inspect `g.target` before the failing step. Finish both children of `split!`. Use `solve!` only when the tactic closes the goal. |
 | `goal already refined` | Do not reuse a closed handle. Remove any extra step after a successful simplification. |
 | Undischarged hypotheses | Check `hypotheses`. Introduce or discharge assumptions explicitly. `assume(p)` is not an unconditional proof of `p`. |
-| Declaration conflict or partial theory load | Declarations are global to the process even across Julia modules. Restart with a fresh process for incompatible changes; do not reset registries manually. |
+| Declaration conflict | Declarations are global to the process even across Julia modules. Restart with a fresh process for incompatible changes; do not reset registries manually. |
 | Stale proof data | Use source and proof records from the same package revision. Do not edit checksums or bypass replay. |
 
-When building another Julia package, do not call `HOL.load!` or extend the theory during its precompilation. Perform loading at runtime before the code that needs it, or put `__precompile__(false)` **before** the package's `module` declaration if it contains top-level HOL declarations. Keep `@define`, `@datatype` and `native_function!` at module top level so Julia sees their newly installed methods.
+When building another Julia package, do not extend the theory during its precompilation. Make declarations at runtime, or put `__precompile__(false)` **before** the package's `module` declaration if it contains top-level HOL declarations. Keep `@define`, `@datatype` and `native_function!` at module top level so Julia sees their newly installed methods.
