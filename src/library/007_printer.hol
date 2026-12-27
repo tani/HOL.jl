@@ -1,0 +1,479 @@
+HOL3 ac531006
+STATE
+int :16
+int :32
+vector 0 256 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.92 o3.92 o3.90 o3.90 o3.92 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.92 o3.106 o3.90 o3.106 o3.106 o3.106 o3.106 o1 o3.98 o3.98 o3.106 o3.106 o3.94 o3.106 o3.106 o3.106 o2 o2 o2 o2 o2 o2 o2 o2 o2 o2 o3.106 o3.94 o3.106 o3.106 o3.106 o3.106 o3.106 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o3.98 o3.106 o3.98 o3.106 o1 o3.90 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o1 o3.98 o3.106 o3.98 o3.106 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90 o3.90
+record 0 :MLArray 1 o3
+arrow :007_printer.jl 5 :
+closure f1 0
+arrow :007_printer.jl 54 :l2733_ctable,l2718_charcode
+closure f2 2 o4 o5
+arrow :007_printer.jl 59 :l2733_ctable,l2718_charcode
+closure f3 2 o4 o5
+arrow :007_printer.jl 64 :l2733_ctable,l2718_charcode
+closure f4 2 o4 o5
+arrow :007_printer.jl 69 :l2733_ctable,l2718_charcode
+closure f5 2 o4 o5
+arrow :007_printer.jl 74 :l2733_ctable,l2718_charcode
+closure f6 2 o4 o5
+arrow :007_printer.jl 79 :l2733_ctable,l2718_charcode
+closure f7 2 o4 o5
+arrow :007_printer.jl 84 :l2733_ctable,l2718_charcode
+closure f8 2 o4 o5
+tuple 7 o6 o7 o8 o9 o10 o11 o12
+bind :t2715_initres o13
+ref
+arrow :007_printer.jl 109 :l2802_reswords
+closure f9 1 o14
+arrow :007_printer.jl 114 :l2802_reswords
+closure f10 1 o14
+arrow :007_printer.jl 119 :l2802_reswords
+closure f11 1 o14
+arrow :007_printer.jl 122 :l2802_reswords
+closure f12 1 o14
+tuple 4 o15 o16 o17 o18
+bind :t2801_initres o19
+ref
+arrow :007_printer.jl 138 :l2822_binder_list
+closure f13 1 o20
+arrow :007_printer.jl 142 :l2822_binder_list
+closure f14 1 o20
+arrow :007_printer.jl 146 :l2822_binder_list
+closure f15 1 o20
+arrow :007_printer.jl 149 :l2822_binder_list
+closure f16 1 o20
+tuple 4 o21 o22 o23 o24
+bind :t2821_initres o25
+ref
+arrow :007_printer.jl 165 :l2842_prefix_list
+closure f17 1 o26
+arrow :007_printer.jl 169 :l2842_prefix_list
+closure f18 1 o26
+arrow :007_printer.jl 173 :l2842_prefix_list
+closure f19 1 o26
+arrow :007_printer.jl 176 :l2842_prefix_list
+closure f20 1 o26
+tuple 4 o27 o28 o29 o30
+bind :t2841_initres o31
+ref
+arrow :007_printer.jl 230 :l2881_infix_list
+closure f21 1 o32
+arrow :007_printer.jl 191 :
+closure f22 0
+arrow :007_printer.jl 236 :l2881_infix_list,l2880_cmp
+closure f23 2 o32 o34
+arrow :007_printer.jl 247 :l2881_infix_list
+closure f24 1 o32
+arrow :007_printer.jl 250 :l2881_infix_list
+closure f25 1 o32
+tuple 4 o33 o35 o36 o37
+bind :t2861_initres o38
+ref
+bind :t2908_g o39
+ref
+bind :t2909_g o40
+bind :t2910_evalres o5.83
+ref
+bind :t2912_g o41
+ref
+bind :t2913_g o42
+ref
+bind :t2914_g o43
+ref
+bind :t2915_g o44
+ref
+bind :t2916_g o45
+ref
+bind :t2917_g o46
+ref
+bind :t2918_g o47
+ref
+bind :t2926_g o48
+ref
+bind :t2927_g o49
+ref
+bind :t2928_g o50
+ref
+bind :t2929_g o51
+ref
+bind :t2930_g o52
+ref
+bind :t2931_g o53
+ref
+bind :t2932_g o54
+ref
+bind :t2933_g o55
+arrow :007_printer.jl 382 :
+closure f26 0
+arrow :007_printer.jl 388 :
+closure f27 0
+arrow :007_printer.jl 394 :
+closure f28 0
+arrow :007_printer.jl 400 :
+closure f29 0
+arrow :007_printer.jl 406 :
+closure f30 0
+arrow :007_printer.jl 412 :
+closure f31 0
+tuple 6 o56 o57 o58 o59 o60 o61
+bind :t2950_initres o62
+ref
+arrow :007_printer.jl 551 :t2996_cell
+closure f32 1 o63
+arrow :007_printer.jl 558 :t2996_cell
+closure f33 1 o63
+tuple 2 o64 o65
+bind :t2984_initres o66
+ref
+arrow :007_printer.jl 715 :t3081_cell
+closure f34 1 o67
+arrow :007_printer.jl 721 :t3081_cell
+closure f35 1 o67
+tuple 2 o68 o69
+bind :t3056_initres o70
+ref
+arrow :007_printer.jl 740 :l3143_user_printers
+closure f36 1 o71
+ref
+arrow :007_printer.jl 745 :l3144_user_color_printers
+closure f37 1 o73
+arrow :007_printer.jl 750 :l3143_user_printers
+closure f38 1 o71
+arrow :007_printer.jl 759 :l3144_user_color_printers
+closure f39 1 o73
+arrow :007_printer.jl 768 :l3143_user_printers
+closure f40 1 o71
+arrow :007_printer.jl 779 :l3144_user_color_printers
+closure f41 1 o73
+tuple 6 o72 o74 o75 o76 o77 o78
+bind :t3142_initres o79
+atom 2
+arrow :007_printer.jl 1074 :
+closure f42 0
+ref
+arrow :007_printer.jl 934 :
+closure f43 0
+arrow :007_printer.jl 948 :l3247_bool_of_term
+closure f44 1 o83
+ref
+arrow :007_printer.jl 900 :
+closure f45 0
+arrow :007_printer.jl 807 :
+closure f46 0
+arrow :007_printer.jl 848 :l3204_reverse_interface
+closure f47 1 o87
+arrow :007_printer.jl 1090 :t3332_a,l3331_pdest_cond,t3308_cell,l3268_code_of_term,t3234_cell,l3233_ARIGHT,l3227_DEST_BINARY,l3204_reverse_interface
+closure f48 8 o80 o81 o82 o84 o85 o86 o88 o87
+closure f48 8 o3.82 o81 o82 o84 o85 o86 o88 o87
+tuple 2 o89 o90
+bind :t3186_initres o91
+arrow :007_printer.jl 2407 :t3961_a
+closure f49 1 o80
+closure f49 1 o3.82
+tuple 2 o92 o93
+bind :t3960_initres o94
+arrow :007_printer.jl 2436 :t3977_a
+closure f50 1 o80
+closure f50 1 o3.82
+tuple 2 o95 o96
+bind :t3976_initres o97
+arrow :007_printer.jl 553 :t3043_a,t2996_cell
+closure f51 2 o2.2 o63
+bind :t4011_g o98
+arrow :007_printer.jl 560 :t3046_a,t2996_cell
+closure f52 2 o2.2 o63
+bind :t4012_g o99
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+arrow :007_printer.jl 1124 :t3333_a
+closure f53 1 o2.2
+arrow :007_printer.jl 1102 :t3333_a,t3332_a
+closure f54 2 o2.2 o80
+arrow :007_printer.jl 1151 :t3367_a,t3364_cell,t3362_cell,t3361_cell,t3360_cell,t3359_cell,t3358_cell,t3357_cell,t3356_cell,t3355_cell,t3354_cell,t3353_cell,t3352_cell,t3351_cell,t3350_cell,t3349_cell,t3348_cell,l3346_print_numeral,l3342_try_user_printers,l3204_reverse_interface
+closure f55 20 o3.90 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110 o111 o112 o113 o114 o115 o116 o117 o87
+bind :t4013_g o118
+arrow :007_printer.jl 2409 :t3962_a,t3961_a
+closure f56 2 o2.2 o80
+bind :t4014_g o119
+arrow :007_printer.jl 2438 :t3978_a,t3977_a
+closure f57 2 o2.2 o80
+bind :t4015_g o120
+global 0 :ml_format_pp_print_flush
+vector 1 0
+record 0 :MLBuffer 1 o122
+formatter o123
+tuple 1 o124
+record 0 :PartialCall 3 o121 o125 o3.92
+closure f51 2 o124 o63
+arrow :007_printer.jl 2529 :l4024_flush,l4023_print,l4019_fmt,l4018_buf
+closure f58 4 o126 o127 o124 o123
+bind :t4040_g o128
+vector 1 0
+record 0 :MLBuffer 1 o129
+formatter o130
+tuple 1 o131
+record 0 :PartialCall 3 o121 o132 o3.92
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+ref
+closure f53 1 o131
+closure f54 2 o131 o80
+closure f55 20 o3.90 o134 o135 o136 o137 o138 o139 o140 o141 o142 o143 o144 o145 o146 o147 o148 o149 o150 o151 o87
+closure f58 4 o133 o152 o131 o130
+bind :t4041_g o153
+vector 1 0
+record 0 :MLBuffer 1 o154
+formatter o155
+tuple 1 o156
+record 0 :PartialCall 3 o121 o157 o3.92
+closure f57 2 o156 o80
+closure f58 4 o158 o159 o156 o155
+bind :t4042_g o160
+ref
+arrow :007_printer.jl 2605 :t4044_cell
+closure f59 1 o161
+bind :t4043_g o162
+string :(
+string :)
+string :[
+string :]
+string :{
+string :}
+string ::
+string :;
+string :.
+string :|
+string :let
+string :in
+string :and
+string :if
+string :then
+string :else
+string :match
+string :with
+string :function
+string :->
+string :when
+cons o183 o3.64
+cons o182 o184
+cons o181 o185
+cons o180 o186
+cons o179 o187
+cons o178 o188
+cons o177 o189
+cons o176 o190
+cons o175 o191
+cons o174 o192
+cons o173 o193
+cons o172 o194
+cons o171 o195
+cons o170 o196
+cons o169 o197
+cons o168 o198
+cons o167 o199
+cons o166 o200
+cons o165 o201
+cons o164 o202
+cons o163 o203
+set o14 o204
+set o20 o3.64
+set o26 o3.64
+set o32 o3.64
+set o39 o3.64
+set o40 o3.64
+set o41 o3.82
+string :,
+string :..
+string :$
+cons o207 o3.64
+cons o206 o208
+cons o205 o209
+set o42 o210
+cons o5.23 o3.64
+set o43 o211
+set o44 o80
+set o45 o3.82
+set o46 o3.82
+set o47 o3.92
+string :32
+record 0 :Some 1 o212
+set o48 o213
+string :34
+record 0 :Some 1 o214
+set o49 o215
+string :35
+record 0 :Some 1 o216
+set o50 o217
+set o51 o5.83
+set o52 o5.83
+string :36
+record 0 :Some 1 o218
+set o53 o219
+set o54 o215
+string :31
+record 0 :Some 1 o220
+set o55 o221
+arrow :007_printer.jl 442 :
+closure f60 0
+arrow :007_printer.jl 466 :t2996_cell,l2995_soc
+closure f61 2 o63 o222
+set o63 o223
+arrow :007_printer.jl 576 :
+closure f62 0
+arrow :007_printer.jl 581 :l3060_color_print_str
+closure f63 1 o224
+arrow :007_printer.jl 625 :t3081_cell,l3080_soc,l3060_color_print_str
+closure f64 3 o67 o225 o224
+set o67 o226
+set o71 o3.64
+set o73 o3.64
+ref
+arrow :007_printer.jl 1048 :t3308_cell,t3269_cell
+closure f65 2 o82 o227
+set o82 o228
+arrow :007_printer.jl 913 :t3234_cell
+closure f66 1 o85
+set o85 o229
+ref
+arrow :007_printer.jl 1092 :t3332_a
+closure f67 1 o80
+arrow :007_printer.jl 2196 :t3333_a,t3347_cell,l3336_color_switch,l3204_reverse_interface
+closure f68 4 o2.2 o230 o231 o87
+set o100 o232
+arrow :007_printer.jl 2128 :t3333_a,t3347_cell
+closure f69 2 o2.2 o230
+set o101 o233
+arrow :007_printer.jl 2032 :t3333_a,l3336_color_switch,t3332_a
+closure f70 3 o2.2 o231 o80
+set o102 o234
+arrow :007_printer.jl 1945 :t3333_a,t3347_cell,l3336_color_switch,l3233_ARIGHT,l3227_DEST_BINARY
+closure f71 5 o2.2 o230 o231 o86 o88
+set o103 o235
+arrow :007_printer.jl 1921 :t3364_cell
+closure f72 1 o100
+set o104 o236
+arrow :007_printer.jl 1827 :t3333_a,t3347_cell,l3336_color_switch,l3204_reverse_interface
+closure f73 4 o2.2 o230 o231 o87
+set o105 o237
+arrow :007_printer.jl 1750 :t3333_a,t3347_cell,l3336_color_switch,l3331_pdest_cond
+closure f74 4 o2.2 o230 o231 o81
+set o106 o238
+ref
+arrow :007_printer.jl 1714 :t3333_a,t3365_cell,l3336_color_switch,t3308_cell
+closure f75 4 o2.2 o239 o231 o82
+set o107 o240
+arrow :007_printer.jl 1674 :t3333_a,t3365_cell,t3347_cell,l3336_color_switch,t3308_cell
+closure f76 5 o2.2 o239 o230 o231 o82
+set o108 o241
+arrow :007_printer.jl 1633 :t3333_a,t3234_cell
+closure f77 2 o2.2 o85
+set o109 o242
+arrow :007_printer.jl 1588 :t3333_a,t3347_cell,l3336_color_switch
+closure f78 3 o2.2 o230 o231
+set o110 o243
+ref
+arrow :007_printer.jl 1525 :t3333_a,t3363_cell,t3347_cell
+closure f79 3 o2.2 o244 o230
+set o111 o245
+arrow :007_printer.jl 1492 :t3333_a,t3363_cell
+closure f80 2 o2.2 o244
+set o112 o246
+arrow :007_printer.jl 1461 :t3333_a
+closure f81 1 o2.2
+set o113 o247
+arrow :007_printer.jl 1440 :t3333_a
+closure f82 1 o2.2
+set o114 o248
+arrow :007_printer.jl 1395 :t3333_a,t3363_cell,l3268_code_of_term
+closure f83 3 o2.2 o244 o84
+set o115 o249
+ref
+closure f68 4 o131 o250 o231 o87
+set o134 o251
+closure f69 2 o131 o250
+set o135 o252
+closure f70 3 o131 o231 o80
+set o136 o253
+closure f71 5 o131 o250 o231 o86 o88
+set o137 o254
+closure f72 1 o134
+set o138 o255
+closure f73 4 o131 o250 o231 o87
+set o139 o256
+closure f74 4 o131 o250 o231 o81
+set o140 o257
+ref
+closure f75 4 o131 o258 o231 o82
+set o141 o259
+closure f76 5 o131 o258 o250 o231 o82
+set o142 o260
+closure f77 2 o131 o85
+set o143 o261
+closure f78 3 o131 o250 o231
+set o144 o262
+ref
+closure f79 3 o131 o263 o250
+set o145 o264
+closure f80 2 o131 o263
+set o146 o265
+closure f81 1 o131
+set o147 o266
+closure f82 1 o131
+set o148 o267
+closure f83 3 o131 o263 o84
+set o149 o268
+arrow :007_printer.jl 2579 :t4044_cell
+closure f84 1 o161
+set o161 o269
+arrow :007_printer.jl 990 :
+closure f85 0
+set o227 o270
+arrow :007_printer.jl 1150 :t3364_cell,t3362_cell,t3361_cell,t3360_cell,t3359_cell,t3358_cell,t3357_cell,t3356_cell,t3355_cell,t3354_cell,t3353_cell,t3352_cell,t3351_cell,t3350_cell,t3349_cell,t3348_cell,l3346_print_numeral,l3342_try_user_printers,l3204_reverse_interface
+closure f86 19 o100 o101 o102 o103 o104 o105 o106 o107 o108 o109 o110 o111 o112 o113 o114 o115 o116 o117 o87
+set o230 o271
+ref
+arrow :007_printer.jl 2351 :t3333_a,t3366_cell,t3365_cell
+closure f87 3 o2.2 o272 o239
+set o239 o273
+arrow :007_printer.jl 2171 :t3333_a,t3363_cell,t3347_cell
+closure f88 3 o2.2 o244 o230
+set o244 o274
+closure f86 19 o134 o135 o136 o137 o138 o139 o140 o141 o142 o143 o144 o145 o146 o147 o148 o149 o150 o151 o87
+set o250 o275
+ref
+closure f87 3 o131 o276 o258
+set o258 o277
+closure f88 3 o131 o263 o250
+set o263 o278
+arrow :007_printer.jl 2369 :t3333_a,t3347_cell
+closure f89 2 o2.2 o230
+set o272 o279
+closure f89 2 o131 o250
+set o276 o280

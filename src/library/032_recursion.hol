@@ -1,0 +1,22 @@
+HOL3 9d5a622c
+STATE
+arrow :032_recursion.jl 176 :
+closure f1 0
+arrow :032_recursion.jl 120 :
+closure f2 0
+arrow :032_recursion.jl 77 :
+closure f3 0
+arrow :032_recursion.jl 5 :
+closure f4 0
+arrow :032_recursion.jl 101 :l43554_canonize,l43532_prove_raw_recursive_functions_exist
+closure f5 2 o3 o4
+arrow :032_recursion.jl 188 :l43619_scrub_def,l43610_reshuffle,l43572_prove_canon_recursive_functions_exist
+closure f6 3 o1 o2 o5
+bind :t43467_g o6
+arrow :032_recursion.jl 224 :
+closure f7 0
+ref
+arrow :032_recursion.jl 234 :l43656_find_redefinition,l43649_the_recursive_definitions
+closure f8 2 o7 o8
+bind :t43648_g o9
+set o8 o3.64

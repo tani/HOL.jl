@@ -1,0 +1,6 @@
+HOL3 78396db6
+STATE
+global 0 :ml_fsqrt
+bind :t255_g o1
+global 0 :ml_fabs
+bind :t256_g o2

@@ -1,0 +1,279 @@
+HOL3 4d775b01
+VAR :_FALSITY_ y11.1
+COMB t11.1 t1
+COMB t2 t11.87
+DEFINITION t3
+CONST :_FALSITY_ y11.1
+ASSUME t4
+INST p11.159 2 t4 t11.5 t11.87 t11.13
+COMB t11.1 t4
+COMB t5 t11.87
+COMB t11.52 t4
+COMB t7 t11.87
+INST p11.159 2 t6 t11.5 t8 t11.13
+DEDUCT_ANTISYM_RULE p1 p4
+EQ_MP p5 p1
+INST p11.217 2 t4 t11.5 t11.87 t11.13
+EQ_MP p6 p7
+EQ_MP p3 p8
+COMB t11.52 t11.147
+COMB t9 t11.67
+COMB t11.31 t11.72
+COMB t11.52 t11
+COMB t12 t10
+INST p11.145 2 t11 t11.5 t10 t11.13
+INST p11.78 2 t11 t11.5 t10 t11.13
+INST p11.145 2 t11.147 t11.5 t11.67 t11.13
+INST p11.78 2 t11.147 t11.5 t11.67 t11.13
+ASSUME t11
+INST p11.118 2 t11.5 t11.124 t11.72 t11.126
+DEDUCT_ANTISYM_RULE p14 p15
+EQ_MP p16 p14
+DEDUCT_ANTISYM_RULE p17 p11.159
+EQ_MP p18 p17
+EQ_MP p19 p11.151
+DEDUCT_ANTISYM_RULE p20 p11.224
+EQ_MP p21 p20
+INST p11.132 2 t11.5 t11.124 t11.72 t11.126
+DEDUCT_ANTISYM_RULE p14 p23
+EQ_MP p24 p14
+EQ_MP p22 p25
+EQ_MP p13 p26
+COMB t11.156 t11.67
+ASSUME t14
+INST p11.118 2 t11.147 t11.124 t11.67 t11.126
+DEDUCT_ANTISYM_RULE p28 p29
+EQ_MP p30 p28
+DEDUCT_ANTISYM_RULE p27 p31
+EQ_MP p12 p32
+EQ_MP p11 p33
+COMB t11.30 t11
+COMB t15 t10
+ASSUME t16
+INST p11.118 2 t11 t11.124 t10 t11.126
+DEDUCT_ANTISYM_RULE p35 p36
+EQ_MP p37 p35
+DEDUCT_ANTISYM_RULE p34 p38
+EQ_MP p10 p39
+INST p11.159 2 t13 t11.5 t13 t11.13
+DEDUCT_ANTISYM_RULE p40 p41
+EQ_MP p42 p40
+INST p11.145 2 t13 t11.5 t13 t11.13
+INST p11.78 2 t13 t11.5 t13 t11.13
+INST p11.159 2 t11 t11.5 t10 t11.13
+ASSUME t13
+EQ_MP p46 p47
+EQ_MP p11 p48
+DEDUCT_ANTISYM_RULE p49 p38
+EQ_MP p10 p50
+EQ_MP p45 p51
+COMB t11.30 t13
+COMB t17 t13
+ASSUME t18
+INST p11.118 2 t13 t11.124 t13 t11.126
+DEDUCT_ANTISYM_RULE p53 p54
+EQ_MP p55 p53
+DEDUCT_ANTISYM_RULE p52 p56
+EQ_MP p44 p57
+EQ_MP p43 p58
+STATE
+tuple 3 o3.64 o3.64 o3.64
+bind :t8329_g o1
+tuple 2 o3.64 o1
+bind :t8330_g o2
+proof p1
+bind :t8394_g o3
+proof p2
+proof p9
+arrow :013_tactics.jl 123 :l8401_qth,l8399_pth
+closure f1 2 o4 o5
+bind :t8396_g o6
+term t4
+arrow :013_tactics.jl 135 :
+closure f2 0
+arrow :013_tactics.jl 145 :l8416_false_tm,l8415_fake_thm
+closure f3 2 o7 o8
+bind :t8408_g o9
+arrow :013_tactics.jl 283 :
+closure f4 0
+ref
+arrow :013_tactics.jl 206 :
+closure f5 0
+arrow :013_tactics.jl 301 :l8505_justsequence,t8468_cell,l8454_propagate_thm
+closure f6 3 o10 o11 o12
+arrow :013_tactics.jl 327 :l8524_tacsequence
+closure f7 1 o13
+arrow :013_tactics.jl 342 :l8524_tacsequence
+closure f8 1 o13
+arrow :013_tactics.jl 361 :l8541_thenl_
+closure f9 1 o15
+tuple 3 o14 o15 o16
+bind :t8447_initres o17
+global 1 :t8561_g
+string :NO_TAC
+record 0 :_Bound2 2 o18 o19
+bind :t8566_g o20
+ref
+arrow :013_tactics.jl 604 :t8658_cell
+closure f10 1 o21
+bind :t8657_g o22
+global 1 :t282_g
+bind :t8667_g o23
+global 1 :t8681_g
+record 0 :_Bound3 2 o24 o8.15
+bind :t8694_g o25
+arrow :013_tactics.jl 958 :
+closure f11 0
+arrow :013_tactics.jl 932 :
+closure f12 0
+record 0 :_Bound2 2 o9.5 o27
+arrow :013_tactics.jl 973 :l8850_HYP_LIST,l8843_parse_using
+closure f13 2 o26 o28
+bind :t8836_g o29
+arrow :013_tactics.jl 993 :
+closure f14 0
+arrow :013_tactics.jl 1006 :l8863_propagate_thm
+closure f15 1 o30
+bind :t8859_g o31
+term t11.20
+arrow :013_tactics.jl 1026 :l8872_t_tm
+closure f16 1 o32
+bind :t8871_g o33
+global 1 :t8893_g
+global 1 :t8567_g
+cons o35 o3.64
+cons o34 o36
+global 1 :t8937_g
+arrow :013_tactics.jl 346 :t8535_a,t8534_a,l8524_tacsequence
+closure f17 3 o37 o38 o13
+arrow :013_tactics.jl 1210 :l8964_tac
+closure f18 1 o39
+bind :t8963_g o40
+cons o34 o3.64
+cons o35 o41
+closure f17 3 o42 o38 o13
+arrow :013_tactics.jl 1232 :l8970_tac
+closure f19 1 o43
+bind :t8969_g o44
+cons o35 o3.64
+cons o40 o45
+closure f17 3 o46 o38 o13
+arrow :013_tactics.jl 1254 :l8976_tac
+closure f20 1 o47
+bind :t8975_g o48
+arrow :013_tactics.jl 1028 :t8873_a,l8872_t_tm
+closure f21 2 o10.50 o32
+bind :t8989_g o49
+term t11.87
+arrow :013_tactics.jl 1367 :l9021_f_tm
+closure f22 1 o50
+bind :t9020_g o51
+arrow :013_tactics.jl 1606 :
+closure f23 0
+arrow :013_tactics.jl 1625 :l9140_tactic_type_compatibility_check
+closure f24 1 o52
+arrow :013_tactics.jl 1687 :l9140_tactic_type_compatibility_check
+closure f25 1 o52
+arrow :013_tactics.jl 1745 :l9140_tactic_type_compatibility_check
+closure f26 1 o52
+tuple 3 o53 o54 o55
+bind :t9127_initres o56
+arrow :013_tactics.jl 2037 :
+closure f27 0
+arrow :013_tactics.jl 2050 :l9332_propagate_thm
+closure f28 1 o57
+bind :t9328_g o58
+arrow :013_tactics.jl 2077 :
+closure f29 0
+arrow :013_tactics.jl 2090 :l9346_propagate_thm
+closure f30 1 o59
+arrow :013_tactics.jl 2114 :l9356_rawtac
+closure f31 1 o60
+bind :t9342_g o61
+global 1 :t9434_g
+record 0 :_Bound2 2 o10.17 o62
+bind :t9463_g o63
+global 1 :t9464_g
+record 0 :_Bound2 2 o10.17 o64
+bind :t9476_g o65
+global 1 :t9489_g
+arrow :013_tactics.jl 581 :t8645_a,t8644_a
+closure f32 2 o66 o65
+closure f32 2 o67 o63
+bind :t9496_g o68
+global 1 :t8648_g
+arrow :013_tactics.jl 2380 :
+closure f33 0
+arrow :013_tactics.jl 2401 :l9528_DISCARD_TAC
+closure f34 1 o70
+record 0 :_Bound3Pair 3 o69 o68 o71
+bind :t9517_g o72
+arrow :013_tactics.jl 2420 :
+closure f35 0
+record 0 :_Bound3Pair 3 o69 o68 o73
+bind :t9540_g o74
+global 1 :t9267_g
+term t10
+term t13
+proof p59
+record 0 :_Bound3Pair 3 o3.11 o3.15 o5.25
+arrow :012_drule.jl 1680 :l8089_lconsts,l8082_pbod,l8081_bod,l8080_sth,t8078_a,t8049_cell
+closure f36 6 o3.64 o76 o77 o78 o79 o12.31
+arrow :013_tactics.jl 2167 :l9390_match_fun
+closure f37 1 o80
+arrow :013_tactics.jl 331 :t8526_a,t8525_a,l8524_tacsequence
+closure f38 3 o75 o81 o13
+bind :t9693_g o82
+ref
+bind :t9705_g o83
+ref
+arrow :013_tactics.jl 2775 :t9707_a,t9744_cell
+closure f39 2 o7.80 o84
+ref
+closure f39 2 o3.82 o86
+tuple 2 o85 o87
+bind :t9706_initres o88
+arrow :013_tactics.jl 2812 :
+closure f40 0
+arrow :013_tactics.jl 2862 :t9803_a,l9802_print_goalstate
+closure f41 2 o7.80 o89
+closure f41 2 o3.82 o89
+tuple 2 o90 o91
+bind :t9773_initres o92
+arrow :013_tactics.jl 2777 :t9753_a,t9707_a,t9744_cell
+closure f42 3 o2.2 o7.80 o84
+bind :t9831_g o93
+arrow :013_tactics.jl 2864 :t9804_a,t9803_a,l9802_print_goalstate
+closure f43 3 o2.2 o7.80 o89
+bind :t9832_g o94
+arrow :013_tactics.jl 3008 :
+closure f44 0
+arrow :013_tactics.jl 2987 :
+closure f45 0
+arrow :013_tactics.jl 3029 :l9905_rotate_n,l9890_rotate_p
+closure f46 2 o95 o96
+bind :t9875_g o97
+ref
+bind :t9941_g o98
+int :299
+set o8.26 o99
+arrow :013_tactics.jl 219 :
+closure f47 0
+arrow :013_tactics.jl 195 :
+closure f48 0
+arrow :013_tactics.jl 244 :t8468_cell,l8467_compose_justs,l8450_propagate_empty
+closure f49 3 o11 o100 o101
+set o11 o102
+set o21 o22
+set o83 o5.83
+arrow :013_tactics.jl 2698 :
+closure f50 0
+arrow :013_tactics.jl 2715 :t9707_a,l9713_string_of_int3
+closure f51 2 o7.80 o103
+arrow :013_tactics.jl 2760 :t9744_cell,l9743_print_hyp
+closure f52 2 o84 o104
+set o84 o105
+closure f51 2 o3.82 o103
+closure f52 2 o86 o106
+set o86 o107
+set o98 o3.64

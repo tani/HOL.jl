@@ -1,0 +1,27 @@
+HOL3 8c585c00
+STATE
+ref
+arrow :014_itab.jl 247 :t10200_cell
+closure f1 1 o1
+bind :t10103_g o2
+ref
+arrow :014_itab.jl 231 :t10200_cell,t10135_cell
+closure f2 2 o1 o3
+set o1 o4
+arrow :014_itab.jl 115 :
+closure f3 0
+arrow :014_itab.jl 105 :
+closure f4 0
+arrow :014_itab.jl 123 :l10115_IMPLICATE,l10110_CONJUNCTS_THEN_
+closure f5 2 o5 o6
+global 1 :t8585_g
+global 1 :t9225_g
+global 1 :t9062_g
+cons o10 o3.64
+cons o13.51 o11
+cons o9 o12
+cons o13.75 o13
+record 0 :_Bound2 2 o8 o14
+arrow :014_itab.jl 148 :t10135_cell,l10134_LEFT_REVERSIBLE_TAC,l10116_RIGHT_REVERSIBLE_TAC
+closure f6 3 o3 o7 o15
+set o3 o16

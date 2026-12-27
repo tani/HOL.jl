@@ -1,0 +1,174 @@
+HOL3 c0978a83
+STATE
+ref
+arrow :005_basics.jl 6 :l1675_gcounter
+closure f1 1 o1
+bind :t1674_g o2
+ref
+arrow :005_basics.jl 135 :t1723_cell
+closure f2 1 o3
+bind :t1690_g o4
+ref
+arrow :003_lib.jl 589 :t538_cell
+closure f3 1 o5
+bind :t1829_g o6
+global 1 :t522_g
+global 0 :dest_abs
+record 0 :_Bound2 2 o7 o8
+bind :t1830_g o9
+ref
+arrow :005_basics.jl 475 :t1873_cell
+closure f4 1 o10
+bind :t1872_g o11
+ref
+arrow :005_basics.jl 545 :t1895_cell
+closure f5 1 o12
+bind :t1894_g o13
+ref
+arrow :005_basics.jl 858 :t2063_a,t2062_cell
+closure f6 2 o3.64 o14
+bind :t2061_g o15
+global 1 :t1831_g
+string :/\
+record 0 :_Bound2 2 o16 o17
+bind :t2139_g o18
+global 1 :t1840_g
+record 0 :_Bound2 2 o19 o17
+bind :t2140_g o20
+ref
+arrow :003_lib.jl 621 :t550_cell
+closure f7 1 o21
+bind :t2141_g o22
+string :==>
+record 0 :_Bound2 2 o16 o23
+bind :t2142_g o24
+record 0 :_Bound2 2 o19 o23
+bind :t2143_g o25
+global 1 :t2074_g
+string :!
+record 0 :_Bound2 2 o26 o27
+bind :t2144_g o28
+global 1 :t2083_g
+record 0 :_Bound2 2 o29 o27
+bind :t2145_g o30
+record 0 :_Bound2 2 o7 o30
+bind :t2146_g o31
+string :?
+record 0 :_Bound2 2 o26 o32
+bind :t2147_g o33
+record 0 :_Bound2 2 o29 o32
+bind :t2148_g o34
+record 0 :_Bound2 2 o7 o34
+bind :t2149_g o35
+string :\/
+record 0 :_Bound2 2 o16 o36
+bind :t2150_g o37
+record 0 :_Bound2 2 o19 o36
+bind :t2151_g o38
+ref
+closure f7 1 o39
+bind :t2152_g o40
+string :?!
+record 0 :_Bound2 2 o26 o41
+bind :t2172_g o42
+record 0 :_Bound2 2 o29 o41
+bind :t2173_g o43
+string :CONS
+record 0 :_Bound2 2 o19 o44
+bind :t2174_g o45
+record 0 :_Bound2 2 o16 o44
+bind :t2175_g o46
+global 1 :t416_g
+global 1 :t2176_g
+record 0 :_Bound2 2 o47 o48
+bind :t2187_g o49
+ref
+arrow :005_basics.jl 1241 :t2189_cell
+closure f8 1 o50
+bind :t2188_g o51
+string :GEQ
+record 0 :_Bound2 2 o19 o52
+arrow :005_basics.jl 1274 :l2217_dest_geq
+closure f9 1 o53
+bind :t2216_g o54
+record 0 :_Bound2 2 o47 o54
+bind :t2237_g o55
+ref
+arrow :005_basics.jl 1325 :l2239_consts
+closure f10 1 o56
+arrow :005_basics.jl 1342 :l2250_get_consts
+closure f11 1 o57
+bind :t2238_g o58
+record 0 :_Bound2 2 o7 o54
+bind :t2303_g o59
+global 1 :t2304_g
+record 0 :_Bound2 2 o47 o60
+bind :t2327_g o61
+ref
+arrow :005_basics.jl 1513 :t2349_cell
+closure f12 1 o62
+bind :t2348_g o63
+ref
+arrow :005_basics.jl 1574 :t2374_cell
+closure f13 1 o64
+bind :t2373_g o65
+ref
+arrow :005_basics.jl 1635 :t2399_cell
+closure f14 1 o66
+bind :t2398_g o67
+ref
+arrow :005_basics.jl 1670 :t2417_cell
+closure f15 1 o68
+bind :t2416_g o69
+ref
+arrow :005_basics.jl 1715 :t2433_cell
+closure f16 1 o70
+bind :t2432_g o71
+set o1 o3.92
+ref
+arrow :005_basics.jl 63 :t1691_cell
+closure f17 1 o72
+arrow :005_basics.jl 99 :t1723_cell,l1722_index
+closure f18 2 o3 o73
+set o3 o74
+global 0 :dest_comb
+arrow :003_lib.jl 567 :t537_a,t538_cell
+closure f19 2 o75 o5
+set o5 o76
+arrow :005_basics.jl 435 :t1873_cell
+closure f20 1 o10
+set o10 o77
+arrow :005_basics.jl 484 :t1895_cell
+closure f21 1 o12
+set o12 o78
+arrow :005_basics.jl 856 :t2062_cell
+closure f22 1 o14
+set o14 o79
+arrow :003_lib.jl 598 :t549_a,t550_cell
+closure f23 2 o20 o21
+set o21 o80
+closure f23 2 o38 o39
+set o39 o81
+arrow :005_basics.jl 1196 :t2189_cell
+closure f24 1 o50
+set o50 o82
+atom 0
+set o56 o83
+arrow :005_basics.jl 1491 :t2349_cell
+closure f25 1 o62
+set o62 o84
+arrow :005_basics.jl 1554 :t2374_cell
+closure f26 1 o64
+set o64 o85
+arrow :005_basics.jl 1598 :t2399_cell
+closure f27 1 o66
+set o66 o86
+arrow :005_basics.jl 1647 :t2417_cell
+closure f28 1 o68
+set o68 o87
+arrow :005_basics.jl 1681 :t2433_cell
+closure f29 1 o70
+set o70 o88
+arrow :005_basics.jl 30 :t1691_cell
+closure f30 1 o72
+set o72 o89

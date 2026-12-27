@@ -1,0 +1,36 @@
+HOL3 dc81f70b
+STATE
+ref
+bind :t17462_g o1
+global 0 :ml_list_fold_left
+global 0 :ml_fadd
+record 0 :CurriedCall 2 o3 o3.94
+float :0.0
+tuple 2 o4 o5
+record 0 :PartialCall 3 o2 o6 o3.92
+bind :t17590_g o7
+ref
+ref
+arrow :022_firstorder.jl 491 :l17699_vcounter,l17698_vstore
+closure f1 2 o8 o9
+arrow :022_firstorder.jl 485 :l17699_vcounter
+closure f2 1 o8
+arrow :022_firstorder.jl 495 :l17704_inc_vcounter,l17698_vstore
+closure f3 2 o11 o9
+tuple 2 o10 o12
+bind :t17697_initres o13
+bind :t17753_initres o21.27
+ref
+arrow :022_firstorder.jl 860 :t17899_cell
+closure f4 1 o14
+arrow :022_firstorder.jl 813 :
+closure f5 0
+arrow :022_firstorder.jl 883 :l17930_fol_of_hol_clause,l17898_eqt
+closure f6 2 o15 o16
+bind :t17885_g o17
+set o1 o7.80
+set o8 o3.90
+set o9 o3.64
+arrow :022_firstorder.jl 837 :t17899_cell
+closure f7 1 o14
+set o14 o18

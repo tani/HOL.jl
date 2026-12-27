@@ -1,0 +1,303 @@
+HOL3 2c3c0179
+STATE
+bind :t4738_evalres o5.83
+bind :t4913_evalres o5.83
+ref
+bind :t4915_g o1
+global 1 :t4777_g
+global 1 :t4750_g
+ref
+global 1 :t4763_g
+global 1 :t4882_g
+record 0 :_Bound2 2 o6 o7.6
+record 0 :_Bound2 2 o5 o7
+global 1 :t4740_g
+string :"
+arrow :009_parser.jl 309 :t4893_a
+closure f1 1 o10
+record 0 :_Bound2 2 o6 o11
+arrow :009_parser.jl 528 :
+closure f2 0
+record 0 :_Bound2 2 o6 o13
+string :\
+closure f1 1 o15
+record 0 :_Bound2 2 o6 o16
+arrow :009_parser.jl 409 :
+closure f3 0
+record 0 :_Bound3Pair 3 o3 o17 o18
+record 0 :_Bound3Pair 3 o2 o19 o3.15
+record 0 :_Bound3Pair 3 o9 o14 o20
+record 0 :_Bound2 2 o5 o21
+record 0 :_Bound3Pair 3 o3 o12 o22
+record 0 :_Bound3Pair 3 o3 o23 o12
+arrow :009_parser.jl 542 :
+closure f4 0
+record 0 :_Bound3Pair 3 o2 o24 o25
+record 0 :_Bound2 2 o6 o7.8
+record 0 :_Bound3Pair 3 o9 o26 o27
+global 1 :t4895_g
+record 0 :_Bound2 2 o6 o7.7
+record 0 :_Bound3Pair 3 o29 o3.92 o30
+global 1 :t476_g
+global 0 :ml_string_concat
+record 0 :CurriedCall 2 o33 o3.94
+record 0 :_Bound2 2 o32 o34
+record 0 :_Bound3Pair 3 o2 o31 o35
+record 0 :_Bound3Pair 3 o9 o28 o36
+string :_
+closure f1 1 o38
+record 0 :_Bound2 2 o6 o39
+record 0 :_Bound3Pair 3 o29 o3.92 o40
+record 0 :_Bound3Pair 3 o2 o41 o35
+global 1 :t4871_g
+record 0 :_Bound2 2 o6 o7.12
+record 0 :_Bound3Pair 3 o29 o3.92 o44
+record 0 :_Bound3Pair 3 o2 o45 o35
+record 0 :_Bound2 2 o6 o7.9
+record 0 :_Bound3Pair 3 o29 o3.92 o47
+record 0 :_Bound3Pair 3 o2 o48 o35
+record 0 :_Bound3Pair 3 o9 o46 o49
+record 0 :_Bound2 2 o43 o50
+record 0 :_Bound3Pair 3 o3 o42 o51
+arrow :009_parser.jl 361 :
+closure f5 0
+record 0 :_Bound3Pair 3 o2 o52 o53
+record 0 :_Bound3Pair 3 o9 o54 o50
+record 0 :_Bound2 2 o5 o54
+record 0 :_Bound3Pair 3 o3 o55 o56
+record 0 :_Bound3Pair 3 o2 o57 o53
+record 0 :_Bound3Pair 3 o9 o37 o58
+arrow :009_parser.jl 553 :
+closure f6 0
+record 0 :_Bound3Pair 3 o2 o59 o60
+record 0 :_Bound3Pair 3 o3 o8 o61
+arrow :009_parser.jl 367 :
+closure f7 0
+record 0 :_Bound3Pair 3 o3.11 o63 o3.15
+record 0 :_Bound3Pair 3 o2 o62 o64
+arrow :009_parser.jl 562 :t5008_cell,l5007_simptoken
+closure f8 2 o4 o65
+record 0 :_Bound3Pair 3 o3 o66 o8
+global 1 :t4910_g
+record 0 :_Bound3Pair 3 o3 o67 o68
+record 0 :_Bound3Pair 3 o3.11 o3.12 o3.12
+record 0 :_Bound3Pair 3 o2 o69 o70
+record 0 :_Bound3Pair 3 o3.11 o3.12 o71
+bind :t4916_g o72
+ref
+arrow :009_parser.jl 659 :
+closure f9 0
+arrow :009_parser.jl 796 :t5098_cell,l5055_btyop
+closure f10 2 o73 o74
+bind :t5035_g o75
+ref
+arrow :009_parser.jl 881 :l5142_parser_list
+closure f11 1 o76
+arrow :009_parser.jl 886 :l5142_parser_list
+closure f12 1 o76
+arrow :009_parser.jl 909 :l5142_parser_list
+closure f13 1 o76
+ref
+arrow :009_parser.jl 911 :l5142_parser_list,t5133_cell
+closure f14 2 o76 o80
+tuple 4 o77 o78 o79 o81
+bind :t5132_initres o82
+ref
+arrow :009_parser.jl 1844 :
+closure f15 0
+arrow :009_parser.jl 1858 :t5745_a,t5744_a,t5743_cell,l5742_is_pvar
+closure f16 4 o3.90 o3.64 o83 o84
+ref
+arrow :009_parser.jl 1989 :l5782_canonicalize,t5478_cell
+closure f17 2 o85 o86
+bind :t5167_g o87
+string ://
+cons o88 o3.64
+cons o7.183 o89
+cons o7.182 o90
+cons o7.181 o91
+cons o7.180 o92
+cons o7.179 o93
+cons o7.178 o94
+cons o7.177 o95
+cons o7.176 o96
+cons o7.175 o97
+cons o7.174 o98
+cons o7.173 o99
+cons o7.172 o100
+cons o7.171 o101
+cons o7.170 o102
+cons o7.169 o103
+cons o7.168 o104
+cons o7.167 o105
+cons o7.166 o106
+cons o7.165 o107
+cons o7.164 o108
+cons o7.163 o109
+set o7.14 o110
+string :right
+tuple 2 o3.126 o111
+tuple 2 o7.205 o112
+cons o113 o3.64
+set o7.32 o114
+record 1 :_C25 1 o88
+set o1 o115
+set o4 o66
+ref
+arrow :009_parser.jl 802 :t5099_cell,l5055_btyop
+closure f18 2 o116 o74
+set o73 o117
+set o76 o3.64
+arrow :009_parser.jl 853 :t5133_cell
+closure f19 1 o80
+set o80 o118
+arrow :009_parser.jl 1855 :t5743_cell,l5742_is_pvar
+closure f20 2 o83 o84
+set o83 o119
+ref
+ref
+arrow :009_parser.jl 1515 :t5480_cell,t5309_cell
+closure f21 2 o120 o121
+set o86 o122
+ref
+arrow :009_parser.jl 808 :t5100_cell,l5055_btyop
+closure f22 2 o123 o74
+set o116 o124
+ref
+arrow :009_parser.jl 1344 :
+closure f23 0
+arrow :009_parser.jl 1530 :t5481_cell,l5398_lmk_typed,l5365_pretype
+closure f24 3 o125 o126 o75
+set o120 o127
+arrow :009_parser.jl 1193 :t5309_cell
+closure f25 1 o121
+set o121 o128
+ref
+arrow :009_parser.jl 814 :t5101_cell,l5055_btyop
+closure f26 2 o129 o74
+set o123 o130
+ref
+arrow :009_parser.jl 1486 :
+closure f27 0
+arrow :009_parser.jl 1539 :t5482_cell,t5481_cell,l5477_pre_fix
+closure f28 3 o131 o125 o132
+set o125 o133
+ref
+arrow :009_parser.jl 754 :
+closure f29 0
+arrow :009_parser.jl 671 :
+closure f30 0
+arrow :009_parser.jl 820 :t5102_cell,l5096_type_constructor,l5062_mk_apptype
+closure f31 3 o134 o135 o136
+set o129 o137
+ref
+ref
+arrow :009_parser.jl 1467 :
+closure f32 0
+arrow :009_parser.jl 1064 :
+closure f33 0
+arrow :009_parser.jl 1077 :l5238_pmk_vbinder
+closure f34 1 o141
+arrow :009_parser.jl 1366 :l5245_pmk_binder
+closure f35 1 o142
+arrow :009_parser.jl 1012 :
+closure f36 0
+ref
+ref
+arrow :009_parser.jl 1027 :l5209_pdest_eq,t5179_cell,t5168_cell
+closure f37 3 o144 o145 o146
+arrow :009_parser.jl 1360 :l5232_pmk_let
+closure f38 1 o147
+arrow :009_parser.jl 1333 :
+closure f39 0
+arrow :009_parser.jl 1565 :t5484_cell,t5483_cell,t5478_cell,l5470_binder,l5408_lmk_binder,l5402_lmk_let,l5386_singleton1
+closure f40 7 o138 o139 o86 o140 o143 o148 o149
+set o131 o150
+ref
+ref
+arrow :009_parser.jl 643 :t5036_cell
+closure f41 1 o152
+arrow :009_parser.jl 687 :l5050_mk_prefinty
+closure f42 1 o153
+arrow :009_parser.jl 829 :t5103_cell,l5084_type_atom
+closure f43 2 o151 o154
+set o134 o155
+ref
+ref
+arrow :009_parser.jl 1438 :
+closure f44 0
+arrow :009_parser.jl 1425 :
+closure f45 0
+arrow :009_parser.jl 1420 :
+closure f46 0
+arrow :009_parser.jl 1394 :
+closure f47 0
+arrow :009_parser.jl 1105 :
+closure f48 0
+arrow :009_parser.jl 1100 :
+closure f49 0
+arrow :009_parser.jl 1160 :l5257_pmk_exists,l5253_pgenvar
+closure f50 2 o162 o163
+arrow :009_parser.jl 1385 :l5296_pmk_setcompr,t5179_cell
+closure f51 2 o164 o145
+arrow :009_parser.jl 1171 :l5296_pmk_setcompr,t5179_cell
+closure f52 2 o164 o145
+arrow :009_parser.jl 1379 :l5308_pmk_setabs
+closure f53 1 o166
+arrow :009_parser.jl 1090 :
+closure f54 0
+arrow :009_parser.jl 1374 :l5249_pmk_set_enum
+closure f55 1 o168
+arrow :009_parser.jl 1337 :
+closure f56 0
+arrow :009_parser.jl 1289 :
+closure f57 0
+record 1 :_C17 2 o3.132 o8.16
+string :T
+record 1 :_C17 2 o173 o8.16
+arrow :009_parser.jl 1123 :l5263_ff,l5262_tt
+closure f58 2 o172 o174
+arrow :009_parser.jl 1132 :l5266_pmk_bool
+closure f59 1 o175
+arrow :009_parser.jl 1111 :
+closure f60 0
+arrow :009_parser.jl 1149 :l5277_pmk_char,l5261_pmk_list
+closure f61 2 o176 o177
+arrow :009_parser.jl 1596 :t5487_cell,t5479_cell,t5478_cell,l5463_identifier,l5452_any_identifier,l5446_lmk_univ,l5443_lmk_decimal,l5424_lmk_setcompr,l5416_lmk_setabs,l5411_lmk_setenum,l5391_lmk_ite,l5384_string,l5365_pretype,l5286_pmk_string,l5261_pmk_list
+closure f62 15 o156 o157 o86 o158 o159 o160 o161 o165 o167 o169 o170 o171 o75 o178 o177
+set o138 o179
+arrow :009_parser.jl 1587 :t5484_cell,l5398_lmk_typed,l5365_pretype
+closure f63 3 o138 o126 o75
+set o139 o180
+arrow :009_parser.jl 951 :t5179_cell
+closure f64 1 o145
+set o145 o181
+arrow :009_parser.jl 929 :t5168_cell
+closure f65 1 o146
+set o146 o182
+ref
+arrow :009_parser.jl 843 :t5097_cell
+closure f66 1 o183
+set o151 o184
+arrow :009_parser.jl 622 :t5036_cell
+closure f67 1 o152
+set o152 o185
+ref
+arrow :009_parser.jl 1827 :t5486_cell
+closure f68 1 o186
+set o156 o187
+arrow :009_parser.jl 1520 :t5480_cell,t5309_cell
+closure f69 2 o120 o121
+set o157 o188
+set o183 o75
+ref
+arrow :009_parser.jl 1251 :
+closure f70 0
+arrow :009_parser.jl 1256 :l5338_pmk_geq,l5257_pmk_exists,l5253_pgenvar,t5179_cell
+closure f71 4 o190 o162 o163 o145
+arrow :009_parser.jl 1815 :t5485_cell,t5478_cell,l5364_pmk_pattern
+closure f72 3 o189 o86 o191
+set o186 o192
+arrow :009_parser.jl 1807 :t5478_cell
+closure f73 1 o86
+set o189 o193

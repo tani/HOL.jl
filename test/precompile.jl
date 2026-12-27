@@ -68,6 +68,22 @@ end
                 """
             log = joinpath(tmp, "julia.log")
 
+            # Lowering a translated parser while building a consumer's image
+            # must not attempt to add methods to the closed HOL module.
+            write(source, """
+                module $name
+                using HOL
+                const parsed = parse(Term, "p:bool")
+                end
+                """)
+            code, output = _run_dependent(pkgs, log, """
+                pushfirst!(LOAD_PATH, ARGS[1])
+                using $name, HOL
+                $name.parsed == parse(Term, "p:bool") && println("PARSE_OK")
+                """)
+            @test code == 0
+            @test occursin("PARSE_OK", output)
+
             write(source, body)
             code, output = _run_dependent(pkgs, log, """
                 pushfirst!(LOAD_PATH, ARGS[1])

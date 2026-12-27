@@ -38,8 +38,11 @@ double(21)  # 42
 
 `using HOL` loads the core logic. Load extra theories at top level as needed:
 `:arith` for natural-number arithmetic, `:lists` for lists, `:real` for real
-numbers, or `:all` for the full port. Later theories replay their proofs once
-per Julia process and can take several minutes. The [notebook](HOL.ipynb)
+numbers, or `:all` for the full port. HOL.jl ships the primitive proof steps
+recorded from the translated HOL Light sources. The Julia kernel checks them
+as theories load, without repeating proof search. Each theory's [proof
+record](src/library) is plain text, one instruction per line, so you can
+review changes with `git diff`. The [notebook](HOL.ipynb)
 walks through proofs, recursive functions, datatypes and theory loading.
 
 ## How much mathematics can it express?

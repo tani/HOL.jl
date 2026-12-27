@@ -1,0 +1,3 @@
+src/library/*.hol text eol=lf diff linguist-generated=true
+src/generated/*.jl text eol=lf
+src/port/stdmap.jl text eol=lf

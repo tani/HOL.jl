@@ -1,0 +1,443 @@
+HOL3 177e21b4
+TYVAR :?327
+TYPE :fun 2 y1 y11.1
+TYPE :fun 2 y2 y11.1
+CONST :! y3
+VAR :x y1
+VAR :P y2
+COMB t3 t2
+COMB t11.52 t4
+COMB t5 t11.126
+LAMBDA t2 t6
+COMB t1 t7
+COMB t11.1 t8
+CONST :? y3
+LAMBDA t2 t4
+COMB t10 t11
+COMB t11.52 t12
+COMB t13 t11.126
+COMB t9 t14
+INST p11.199 2 t8 t11.5 t14 t11.13
+INST p11.145 2 t8 t11.5 t14 t11.13
+INST p11.78 2 t8 t11.5 t14 t11.13
+INST p11.145 2 t12 t11.5 t11.126 t11.13
+INST p11.78 2 t12 t11.5 t11.126 t11.13
+ASSUME t12
+INST p11.159 2 t12 t11.5 t11.126 t11.13
+DEDUCT_ANTISYM_RULE p6 p7
+EQ_MP p8 p6
+INST_TYPE p11.282 1 y1 y11.10
+COMB t11 t2
+COMB t11.52 t16
+COMB t17 t11.126
+LAMBDA t2 t18
+INST p10 1 t19 t3
+INST p11.25 1 t18 t11.112
+INST p11.145 2 t16 t11.5 t11.126 t11.13
+INST p11.78 2 t16 t11.5 t11.126 t11.13
+BETA t16
+ASSUME t16
+EQ_MP p15 p16
+INST p11.159 2 t4 t11.5 t11.126 t11.13
+DEDUCT_ANTISYM_RULE p17 p18
+EQ_MP p19 p17
+INST p11.145 2 t4 t11.5 t11.126 t11.13
+INST p11.78 2 t4 t11.5 t11.126 t11.13
+ASSUME t4
+VAR :_v8 y1
+COMB t3 t20
+INST p11.145 2 t21 t11.5 t11.126 t11.13
+INST p11.78 2 t21 t11.5 t11.126 t11.13
+INST p11.159 2 t21 t11.5 t11.126 t11.13
+COMB t7 t2
+BETA t22
+INST p27 1 t20 t2
+ASSUME t8
+COMB t7 t20
+INST p11.159 2 t8 t11.5 t23 t11.13
+DEDUCT_ANTISYM_RULE p29 p30
+EQ_MP p31 p29
+INST_TYPE p11.275 1 y1 y11.10
+INST p33 2 t7 t3 t20 t2
+EQ_MP p32 p34
+EQ_MP p28 p35
+EQ_MP p26 p36
+EQ_MP p25 p37
+COMB t11.30 t21
+COMB t24 t11.126
+ASSUME t25
+INST p11.118 2 t21 t11.124 t11.126 t11.126
+DEDUCT_ANTISYM_RULE p39 p40
+EQ_MP p41 p39
+DEDUCT_ANTISYM_RULE p38 p42
+EQ_MP p24 p43
+INST p44 1 t2 t20
+EQ_MP p18 p45
+DEDUCT_ANTISYM_RULE p23 p46
+EQ_MP p47 p23
+EQ_MP p22 p48
+COMB t11.30 t4
+COMB t26 t11.126
+ASSUME t27
+INST p11.118 2 t4 t11.124 t11.126 t11.126
+DEDUCT_ANTISYM_RULE p50 p51
+EQ_MP p52 p50
+DEDUCT_ANTISYM_RULE p49 p53
+EQ_MP p21 p54
+EQ_MP p20 p55
+EQ_MP p14 p56
+COMB t11.30 t16
+COMB t28 t11.126
+ASSUME t29
+INST p11.118 2 t16 t11.124 t11.126 t11.126
+DEDUCT_ANTISYM_RULE p58 p59
+EQ_MP p60 p58
+DEDUCT_ANTISYM_RULE p57 p61
+EQ_MP p13 p62
+EQ_MP p12 p63
+ABS t2 p64
+EQ_MP p11 p65
+COMB t1 t19
+INST p11.159 2 t30 t11.5 t14 t11.13
+DEDUCT_ANTISYM_RULE p66 p67
+EQ_MP p68 p66
+INST_TYPE p11.356 1 y1 y11.10
+INST p70 2 t11 t3 t11.126 t11.126
+EQ_MP p69 p71
+EQ_MP p9 p72
+EQ_MP p5 p73
+COMB t11.30 t12
+COMB t31 t11.126
+ASSUME t32
+INST p11.118 2 t12 t11.124 t11.126 t11.126
+DEDUCT_ANTISYM_RULE p75 p76
+EQ_MP p77 p75
+DEDUCT_ANTISYM_RULE p74 p78
+EQ_MP p4 p79
+EQ_MP p3 p80
+COMB t11.30 t8
+COMB t33 t14
+ASSUME t34
+INST p11.118 2 t8 t11.124 t14 t11.126
+DEDUCT_ANTISYM_RULE p82 p83
+EQ_MP p84 p82
+DEDUCT_ANTISYM_RULE p81 p85
+EQ_MP p2 p86
+COMB t11.52 t8
+COMB t35 t14
+COMB t11.52 t14
+COMB t37 t8
+INST p11.78 2 t36 t11.5 t38 t11.13
+DEDUCT_ANTISYM_RULE p87 p88
+EQ_MP p89 p87
+INST p11.145 2 t14 t11.5 t8 t11.13
+INST p11.78 2 t14 t11.5 t8 t11.13
+REFL t1
+REFL t7
+TRANS p94 p94
+MK_COMB p93 p95
+INST p10 1 t7 t3
+INST p11.25 1 t6 t11.112
+MK_COMB p11.10 p15
+REFL t16
+MK_COMB p99 p100
+EQ_MP p101 p100
+EQ_MP p102 p23
+INST_TYPE p11.320 1 y1 y11.10
+INST p104 2 t11 t3 t2 t2
+DEDUCT_ANTISYM_RULE p103 p105
+EQ_MP p106 p103
+ASSUME t14
+EQ_MP p9 p108
+DEDUCT_ANTISYM_RULE p107 p109
+EQ_MP p110 p107
+EQ_MP p22 p111
+DEDUCT_ANTISYM_RULE p112 p53
+EQ_MP p21 p113
+EQ_MP p98 p114
+ABS t2 p115
+EQ_MP p97 p116
+EQ_MP p96 p117
+EQ_MP p92 p118
+COMB t11.30 t14
+COMB t39 t8
+ASSUME t40
+INST p11.118 2 t14 t11.124 t8 t11.126
+DEDUCT_ANTISYM_RULE p120 p121
+EQ_MP p122 p120
+DEDUCT_ANTISYM_RULE p119 p123
+EQ_MP p91 p124
+EQ_MP p90 p125
+EQ_MP p1 p126
+COMB t11.68 t11.72
+COMB t11.1 t41
+COMB t11.52 t11.32
+COMB t43 t11.67
+COMB t42 t44
+INST p11.199 2 t41 t11.5 t44 t11.13
+INST p11.145 2 t41 t11.5 t44 t11.13
+INST p11.78 2 t41 t11.5 t44 t11.13
+INST p11.145 2 t11.32 t11.5 t11.67 t11.13
+INST p11.78 2 t11.32 t11.5 t11.67 t11.13
+INST p11.159 2 t11.5 t11.5 t11.72 t11.13
+ASSUME t41
+EQ_MP p133 p134
+EQ_MP p11.224 p135
+DEDUCT_ANTISYM_RULE p11.62 p136
+EQ_MP p137 p11.62
+DEDUCT_ANTISYM_RULE p11.148 p138
+EQ_MP p139 p11.148
+EQ_MP p132 p140
+COMB t11.30 t11.32
+COMB t46 t11.67
+ASSUME t47
+INST p11.118 2 t11.32 t11.124 t11.67 t11.126
+DEDUCT_ANTISYM_RULE p142 p143
+EQ_MP p144 p142
+DEDUCT_ANTISYM_RULE p141 p145
+EQ_MP p131 p146
+EQ_MP p130 p147
+COMB t11.30 t41
+COMB t48 t44
+ASSUME t49
+INST p11.118 2 t41 t11.124 t44 t11.126
+DEDUCT_ANTISYM_RULE p149 p150
+EQ_MP p151 p149
+DEDUCT_ANTISYM_RULE p148 p152
+EQ_MP p129 p153
+COMB t11.52 t41
+COMB t50 t44
+COMB t11.52 t44
+COMB t52 t41
+INST p11.78 2 t51 t11.5 t53 t11.13
+DEDUCT_ANTISYM_RULE p154 p155
+EQ_MP p156 p154
+INST p11.145 2 t44 t11.5 t41 t11.13
+INST p11.78 2 t44 t11.5 t41 t11.13
+INST p11.145 2 t11.5 t11.5 t11.72 t11.13
+INST p11.78 2 t11.5 t11.5 t11.72 t11.13
+INST p11.145 2 t11.13 t11.5 t11.67 t11.13
+INST p11.78 2 t11.13 t11.5 t11.67 t11.13
+INST p11.159 2 t11.32 t11.5 t11.67 t11.13
+ASSUME t44
+EQ_MP p164 p165
+DEDUCT_ANTISYM_RULE p11.77 p166
+EQ_MP p167 p11.77
+EQ_MP p163 p168
+COMB t11.153 t11.67
+ASSUME t54
+INST p11.118 2 t11.13 t11.124 t11.67 t11.126
+DEDUCT_ANTISYM_RULE p170 p171
+EQ_MP p172 p170
+DEDUCT_ANTISYM_RULE p169 p173
+EQ_MP p162 p174
+EQ_MP p161 p175
+DEDUCT_ANTISYM_RULE p176 p13.17
+EQ_MP p160 p177
+EQ_MP p159 p178
+COMB t11.30 t44
+COMB t55 t41
+ASSUME t56
+INST p11.118 2 t44 t11.124 t41 t11.126
+DEDUCT_ANTISYM_RULE p180 p181
+EQ_MP p182 p180
+DEDUCT_ANTISYM_RULE p179 p183
+EQ_MP p158 p184
+EQ_MP p157 p185
+EQ_MP p128 p186
+STATE
+arrow :012_drule.jl 1664 :t8078_a,t8049_cell
+closure f1 2 o10.5 o12.31
+bind :t10225_g o1
+record 0 :_Bound3Pair 3 o3.11 o10.5 o3.15
+record 0 :_Bound3Pair 3 o3.11 o2 o5.25
+closure f1 2 o3 o12.31
+bind :t10226_g o4
+term t11.20
+ref
+ref
+arrow :015_simp.jl 122 :t10272_a,t10271_cell,t10257_cell
+closure f2 3 o5 o6 o7
+bind :t10256_g o8
+ref
+arrow :015_simp.jl 489 :t10423_cell
+closure f3 1 o9
+bind :t10394_g o10
+arrow :015_simp.jl 716 :
+closure f4 0
+record 0 :LazyVal 5 o11 o7.80 o7.80 o5.83 o5.83
+ref
+ref
+arrow :015_simp.jl 692 :t10542_a,t10532_cell,t10503_cell
+closure f5 3 o12 o13 o14
+ref
+arrow :015_simp.jl 720 :t10490_cell
+closure f6 1 o16
+ref
+arrow :015_simp.jl 537 :t10469_a,t10467_a,t10468_cell
+closure f7 3 o12 o17 o18
+record 1 :_C27 2 o15 o19
+bind :t10488_g o20
+ref
+arrow :015_simp.jl 790 :
+closure f8 0
+arrow :015_simp.jl 839 :t10631_cell,l10630_EXISTS_INSTANCE
+closure f9 2 o21 o22
+bind :t10601_g o23
+ref
+ref
+arrow :015_simp.jl 1315 :
+closure f10 0
+arrow :015_simp.jl 1341 :l10856_dest_antecedent
+closure f11 1 o26
+ref
+arrow :015_simp.jl 1120 :l10739_frames
+closure f12 1 o28
+arrow :015_simp.jl 1095 :l10739_frames
+closure f13 1 o28
+arrow :015_simp.jl 1467 :t10873_cell,l10872_safe_antecedents,l10778_commit,l10752_within
+closure f14 4 o25 o27 o29 o30
+arrow :015_simp.jl 1176 :
+closure f15 0
+tuple 3 o3.64 o3.64 o3.82
+arrow :015_simp.jl 1205 :l10797_nonlooping,l10778_commit,l10753_barrier,l10752_within
+closure f16 4 o32 o29 o33 o30
+arrow :015_simp.jl 1649 :t11009_cell,l11008_GEN_SUB_CONV,l10843_IMP_REWRITES_CONV
+closure f17 3 o24 o31 o34
+arrow :015_simp.jl 2005 :t11136_a,l10753_barrier,l10752_within
+closure f18 3 o35 o33 o30
+ref
+arrow :015_simp.jl 1688 :t11022_cell,l11008_GEN_SUB_CONV,l10843_IMP_REWRITES_CONV
+closure f19 3 o37 o31 o34
+closure f18 3 o38 o33 o30
+ref
+arrow :015_simp.jl 1746 :t11043_cell,l11008_GEN_SUB_CONV,l10843_IMP_REWRITES_CONV
+closure f20 3 o40 o31 o34
+closure f18 3 o41 o33 o30
+ref
+arrow :015_simp.jl 1822 :t11071_cell,l11008_GEN_SUB_CONV,l10843_IMP_REWRITES_CONV
+closure f21 3 o43 o31 o34
+closure f18 3 o44 o33 o30
+ref
+arrow :015_simp.jl 1947 :t11116_cell,l11008_GEN_SUB_CONV,l10843_IMP_REWRITES_CONV
+closure f22 3 o46 o31 o34
+closure f18 3 o47 o33 o30
+tuple 5 o36 o39 o42 o45 o48
+bind :t10738_initres o49
+ref
+ref
+ref
+arrow :015_simp.jl 2039 :l11161_conv_net,l11160_conversions,l11159_rewrites
+closure f23 3 o50 o51 o52
+arrow :015_simp.jl 2052 :l11171_rehash_convnet,l11159_rewrites
+closure f24 2 o53 o52
+arrow :015_simp.jl 2059 :l11171_rehash_convnet,l11159_rewrites
+closure f25 2 o53 o52
+arrow :015_simp.jl 2068 :l11159_rewrites
+closure f26 1 o52
+arrow :015_simp.jl 2071 :l11171_rehash_convnet,l11160_conversions
+closure f27 2 o53 o51
+arrow :015_simp.jl 2076 :l11171_rehash_convnet,l11160_conversions
+closure f28 2 o53 o51
+arrow :015_simp.jl 2090 :l11160_conversions
+closure f29 1 o51
+arrow :015_simp.jl 2093 :l11161_conv_net
+closure f30 1 o50
+tuple 7 o54 o55 o56 o57 o58 o59 o60
+bind :t11158_initres o61
+ref
+arrow :015_simp.jl 2116 :l11219_congs
+closure f31 1 o62
+arrow :015_simp.jl 2119 :l11219_congs
+closure f32 1 o62
+arrow :015_simp.jl 2124 :l11219_congs
+closure f33 1 o62
+tuple 3 o63 o64 o65
+bind :t11218_initres o66
+global 1 :t8824_g
+global 1 :t11317_g
+record 0 :_Bound3 2 o67 o68
+bind :t11329_g o69
+global 1 :t11320_g
+record 0 :_Bound3 2 o67 o70
+bind :t11330_g o71
+global 1 :t11323_g
+record 0 :_Bound3 2 o67 o72
+bind :t11331_g o73
+global 1 :t11326_g
+record 0 :_Bound3 2 o67 o74
+bind :t11332_g o75
+cons o20 o3.64
+arrow :015_simp.jl 490 :t10450_a,t10423_cell
+closure f34 2 o3.82 o9
+record 1 :_C28 4 o6.3 o23 o76 o77
+bind :t11348_g o78
+ref
+arrow :015_simp.jl 2365 :l11352_memo
+closure f35 1 o79
+arrow :015_simp.jl 2387 :l11365_cong_net,l11351_rewmaker
+closure f36 2 o80 o77
+bind :t11350_g o81
+global 1 :t11388_g
+record 0 :_Bound3 2 o67 o82
+bind :t11397_g o83
+global 1 :t11391_g
+record 0 :_Bound3 2 o67 o84
+bind :t11398_g o85
+global 1 :t11394_g
+record 0 :_Bound3 2 o67 o86
+bind :t11399_g o87
+int :329
+set o8.26 o88
+arrow :015_simp.jl 120 :t10271_cell,t10257_cell
+closure f37 2 o6 o7
+set o6 o89
+arrow :015_simp.jl 87 :t10257_cell
+closure f38 1 o7
+set o7 o90
+term t8
+term t15
+proof p127
+closure f13.36 6 o3.64 o91 o92 o93 o10.5 o12.31
+arrow :015_simp.jl 392 :l10400_cnv
+closure f39 1 o94
+term t41
+term t45
+proof p187
+closure f13.36 6 o3.64 o96 o97 o98 o10.5 o12.31
+arrow :015_simp.jl 399 :l10404_IMP_EXISTS_RULE,l10397_IMP_CONJ_CONV
+closure f40 2 o95 o99
+arrow :015_simp.jl 424 :t10423_cell,l10422_collect_condition
+closure f41 2 o9 o100
+set o9 o101
+arrow :015_simp.jl 672 :t10532_cell
+closure f42 1 o13
+set o13 o102
+arrow :015_simp.jl 627 :t10503_cell
+closure f43 1 o14
+set o14 o103
+term t11.20
+arrow :015_simp.jl 592 :t10490_cell,l10489_t_tm
+closure f44 2 o16 o104
+set o16 o105
+arrow :015_simp.jl 690 :t10532_cell,t10503_cell
+closure f45 2 o13 o14
+arrow :015_simp.jl 534 :t10466_a,t10467_a,t10468_cell
+closure f46 3 o106 o17 o18
+set o18 o107
+set o21 o23
+set o24 o35
+arrow :015_simp.jl 1369 :t10873_cell,l10856_dest_antecedent,l10752_within
+closure f47 3 o25 o26 o30
+set o25 o108
+set o28 o3.64
+set o37 o38
+set o40 o41
+set o43 o44
+set o46 o47
+set o50 o6.3
+set o51 o3.64
+set o52 o3.64
+set o62 o3.64
+tuple 3 o3.64 o6.3 o6.3
+set o79 o109

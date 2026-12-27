@@ -1,0 +1,695 @@
+HOL3 50c337ac
+COMB t18.728 t18.781
+COMB t1 t18.753
+COMB t18.728 t18.787
+COMB t3 t18.769
+INST p11.78 2 t2 t11.5 t4 t11.13
+DEDUCT_ANTISYM_RULE p18.2548 p1
+EQ_MP p2 p18.2548
+EQ_MP p3 p18.2608
+INST p11.78 2 t18.327 t11.5 t18.346 t11.13
+DEDUCT_ANTISYM_RULE p18.1058 p5
+EQ_MP p6 p18.1058
+EQ_MP p7 p16.2217
+INST_TYPE p18.11 2 y11.1 y11.10 y11.1 y16.1
+VAR :t y11.2
+INST p9 1 t16.430 t5
+MK_COMB p29.2279 p10
+LAMBDA t11.112 t11.112
+REFL t6
+MK_COMB p11 p12
+ABS t11.112 p16.2252
+EQ_MP p13 p14
+COMB t11.4 t16.430
+COMB t7 t6
+COMB t11.4 t11.244
+LAMBDA t11.112 t11.87
+COMB t9 t10
+COMB t11.30 t11
+COMB t12 t16.503
+COMB t16.493 t13
+INST p11.78 2 t8 t11.5 t14 t11.13
+DEDUCT_ANTISYM_RULE p15 p16
+EQ_MP p17 p15
+INST p11.78 2 t16.492 t11.5 t13 t11.13
+DEDUCT_ANTISYM_RULE p16.1913 p19
+EQ_MP p20 p16.1913
+INST p9 1 t11.244 t5
+MK_COMB p29.2279 p22
+REFL t10
+MK_COMB p23 p24
+ABS t11.112 p16.2033
+EQ_MP p25 p26
+INST p11.78 2 t11 t11.5 t16.503 t11.13
+DEDUCT_ANTISYM_RULE p27 p28
+EQ_MP p29 p27
+EQ_MP p30 p16.2325
+EQ_MP p21 p31
+EQ_MP p18 p32
+INST p9 1 t16.526 t5
+MK_COMB p29.2279 p34
+LAMBDA t11.112 t11.20
+REFL t15
+MK_COMB p35 p36
+ABS t11.112 p16.2362
+EQ_MP p37 p38
+COMB t11.4 t16.526
+COMB t16 t15
+COMB t11.4 t16.536
+COMB t18 t6
+COMB t11.30 t19
+COMB t20 t16.548
+COMB t16.535 t21
+INST p11.78 2 t17 t11.5 t22 t11.13
+DEDUCT_ANTISYM_RULE p39 p40
+EQ_MP p41 p39
+INST p11.78 2 t16.534 t11.5 t21 t11.13
+DEDUCT_ANTISYM_RULE p16.2390 p43
+EQ_MP p44 p16.2390
+INST p9 1 t16.536 t5
+MK_COMB p29.2279 p46
+MK_COMB p47 p12
+ABS t11.112 p16.2428
+EQ_MP p48 p49
+INST p11.78 2 t19 t11.5 t16.548 t11.13
+DEDUCT_ANTISYM_RULE p50 p51
+EQ_MP p52 p50
+EQ_MP p53 p16.2499
+EQ_MP p45 p54
+EQ_MP p42 p55
+INST p9 1 t16.416 t5
+MK_COMB p29.2279 p57
+MK_COMB p58 p12
+ABS t11.112 p16.2526
+EQ_MP p59 p60
+COMB t11.4 t16.416
+COMB t23 t6
+COMB t11.4 t11.240
+COMB t25 t15
+COMB t11.30 t26
+COMB t27 t16.598
+COMB t16.588 t28
+INST p11.78 2 t24 t11.5 t29 t11.13
+DEDUCT_ANTISYM_RULE p61 p62
+EQ_MP p63 p61
+INST p11.78 2 t16.587 t11.5 t28 t11.13
+DEDUCT_ANTISYM_RULE p16.2557 p65
+EQ_MP p66 p16.2557
+INST p9 1 t11.240 t5
+MK_COMB p29.2279 p68
+MK_COMB p69 p36
+ABS t11.112 p16.2584
+EQ_MP p70 p71
+INST p11.78 2 t26 t11.5 t16.598 t11.13
+DEDUCT_ANTISYM_RULE p72 p73
+EQ_MP p74 p72
+EQ_MP p75 p16.2615
+EQ_MP p67 p76
+EQ_MP p64 p77
+INST p9 1 t16.395 t5
+MK_COMB p29.2279 p79
+MK_COMB p80 p12
+ABS t11.112 p16.1925
+EQ_MP p81 p82
+COMB t11.4 t16.395
+COMB t30 t6
+COMB t11.4 t16.403
+LAMBDA t11.112 t16.406
+COMB t32 t33
+COMB t11.30 t34
+COMB t35 t16.411
+COMB t16.402 t36
+INST p11.78 2 t31 t11.5 t37 t11.13
+DEDUCT_ANTISYM_RULE p83 p84
+EQ_MP p85 p83
+INST p11.78 2 t16.401 t11.5 t36 t11.13
+DEDUCT_ANTISYM_RULE p16.1952 p87
+EQ_MP p88 p16.1952
+INST p9 1 t16.403 t5
+MK_COMB p29.2279 p90
+REFL t33
+MK_COMB p91 p92
+ABS t11.112 p16.2059
+EQ_MP p93 p94
+INST p11.78 2 t34 t11.5 t16.411 t11.13
+DEDUCT_ANTISYM_RULE p95 p96
+EQ_MP p97 p95
+EQ_MP p98 p16.2133
+EQ_MP p89 p99
+EQ_MP p86 p100
+LAMBDA t11.112 t16.411
+INST p11.292 1 t38 t11.181
+INST p11.25 1 t16.411 t11.112
+EQ_MP p103 p16.2133
+ABS t11.112 p104
+EQ_MP p102 p105
+LAMBDA t11.112 t16.401
+INST p11.292 1 t39 t11.181
+INST p11.25 1 t16.401 t11.112
+EQ_MP p108 p16.1952
+ABS t11.112 p109
+EQ_MP p107 p110
+LAMBDA t16.36 t29.245
+COMB t16.35 t40
+LAMBDA t11.44 t41
+INST p11.282 1 t42 t11.41
+INST p11.25 1 t41 t11.112
+INST p16.138 1 t40 t16.47
+ABS t16.36 p29.162
+EQ_MP p114 p115
+EQ_MP p113 p116
+ABS t11.44 p117
+EQ_MP p112 p118
+LAMBDA t11.112 t16.597
+INST p11.292 1 t43 t11.181
+INST p11.25 1 t16.597 t11.112
+EQ_MP p121 p16.1959
+ABS t11.112 p122
+EQ_MP p120 p123
+LAMBDA t11.112 t16.594
+INST p11.292 1 t44 t11.181
+INST p11.25 1 t16.594 t11.112
+EQ_MP p126 p16.2611
+ABS t11.112 p127
+EQ_MP p125 p128
+LAMBDA t11.112 t16.587
+INST p11.292 1 t45 t11.181
+INST p11.25 1 t16.587 t11.112
+EQ_MP p131 p16.2557
+ABS t11.112 p132
+EQ_MP p130 p133
+LAMBDA t11.112 t16.502
+INST p11.292 1 t46 t11.181
+INST p11.25 1 t16.502 t11.112
+EQ_MP p136 p16.2324
+ABS t11.112 p137
+EQ_MP p135 p138
+LAMBDA t11.112 t16.498
+INST p11.292 1 t47 t11.181
+INST p11.25 1 t16.498 t11.112
+EQ_MP p141 p16.2291
+ABS t11.112 p142
+EQ_MP p140 p143
+LAMBDA t11.112 t16.492
+INST p11.292 1 t48 t11.181
+INST p11.25 1 t16.492 t11.112
+EQ_MP p146 p16.1913
+ABS t11.112 p147
+EQ_MP p145 p148
+LAMBDA t11.112 t16.547
+INST p11.292 1 t49 t11.181
+INST p11.25 1 t16.547 t11.112
+EQ_MP p151 p16.2498
+ABS t11.112 p152
+EQ_MP p150 p153
+LAMBDA t11.112 t16.543
+INST p11.292 1 t50 t11.181
+INST p11.25 1 t16.543 t11.112
+EQ_MP p156 p16.2464
+ABS t11.112 p157
+EQ_MP p155 p158
+LAMBDA t11.112 t16.534
+INST p11.292 1 t51 t11.181
+INST p11.25 1 t16.534 t11.112
+EQ_MP p161 p16.2390
+ABS t11.112 p162
+EQ_MP p160 p163
+LAMBDA t16.379 t18.848
+COMB t11.51 t52
+LAMBDA t17.1 t53
+INST p11.282 1 t54 t11.41
+INST p11.25 1 t53 t11.112
+INST p11.292 1 t52 t11.181
+ABS t16.379 p18.2844
+EQ_MP p167 p168
+EQ_MP p166 p169
+ABS t17.1 p170
+EQ_MP p165 p171
+STATE
+record 0 :_Bound3Pair 3 o3.11 o10.1 o23.3250
+bind :t41932_g o1
+bind :t41933_g o10.9
+global 0 :TRANS
+record 0 :CurriedCall 2 o2 o3.94
+bind :t41934_g o3
+global 1 :t41882_g
+bind :t41935_g o4
+global 1 :t42015_g
+global 1 :t41987_g
+record 0 :_Bound2 2 o5 o6
+bind :t42028_g o7
+global 1 :t42000_g
+record 0 :_Bound2 2 o5 o8
+bind :t42029_g o9
+ref
+bind :t42556_g o10
+ref
+bind :t42557_g o11
+ref
+bind :t42610_g o12
+global 1 :t42321_g
+bind :t42611_g o13
+global 1 :t42371_g
+bind :t42612_g o14
+proof p4
+proof p18.2843
+proof p8
+proof p33
+proof p56
+proof p78
+proof p101
+cons o21 o3.64
+cons o20 o22
+cons o19 o23
+cons o18 o24
+cons o17 o25
+cons o16 o26
+cons o15 o27
+cons o29.583 o28
+bind :t42829_g o29
+ref
+tuple 2 o11.142 o30
+ref
+tuple 2 o3.132 o32
+ref
+tuple 2 o9.173 o34
+ref
+tuple 2 o11.131 o36
+ref
+tuple 2 o29.579 o38
+ref
+tuple 2 o5.23 o40
+ref
+tuple 2 o5.17 o42
+ref
+tuple 2 o5.36 o44
+ref
+tuple 2 o18.423 o46
+table 9 o31 o33 o35 o37 o39 o41 o43 o45 o47
+record 1 :_C233 1 o48
+bind :t42863_g o49
+global 1 :t289_g
+global 1 :t42299_g
+record 0 :_Bound3Pair 3 o50 o51 o49
+bind :t42864_g o52
+global 0 :ml_list_iter
+global 1 :t42807_g
+record 0 :_Bound3Pair 3 o50 o54 o49
+tuple 1 o55
+record 0 :PartialCall 3 o53 o56 o3.92
+bind :t42865_g o57
+global 1 :t42213_g
+record 0 :_Bound2 2 o58 o49
+tuple 1 o59
+record 0 :PartialCall 3 o53 o60 o3.92
+bind :t42867_g o61
+global 1 :t42325_g
+record 0 :_Bound3Pair 3 o50 o62 o49
+bind :t42869_g o63
+global 1 :t41936_g
+global 1 :t42714_g
+record 0 :_Bound3Pair 3 o3.11 o64 o65
+global 1 :t42645_g
+record 0 :_Bound3Pair 3 o3.11 o66 o67
+global 1 :t42635_g
+record 0 :_Bound2 2 o69 o49
+record 0 :_Bound3Pair 3 o3.11 o68 o70
+bind :t42870_g o71
+record 0 :_Bound2 2 o10.48 o71
+bind :t42871_g o72
+closure f13.21 2 o71 o13.32
+bind :t42872_g o73
+global 1 :t42892_g
+record 0 :_Bound3Pair 3 o3.11 o13.33 o74
+bind :t42897_g o75
+record 0 :_Bound3Pair 3 o3.11 o10.48 o74
+bind :t42898_g o76
+set o8.19 o3.64
+int :6641
+set o8.26 o77
+set o10 o5.83
+set o11 o5.83
+set o12 o3.82
+term t11.1
+term t11.1
+term t11.87
+record 1 :_C211 2 o80 o3.64
+cons o81 o3.64
+term t11.233
+record 1 :_C221 2 o83 o36
+record 1 :_C218 1 o3.90
+cons o85 o3.64
+record 1 :_C222 2 o84 o86
+record 1 :_C223 1 o87
+proof p95
+record 1 :_R231 5 o79 o82 o3.90 o88 o89
+record 1 :_C232 1 o90
+term t11.20
+record 1 :_C211 2 o92 o3.64
+cons o93 o3.64
+record 1 :_C218 1 o3.90
+record 1 :_C223 1 o95
+proof p83
+record 1 :_R231 5 o78 o94 o3.90 o96 o97
+record 1 :_C232 1 o98
+cons o99 o3.64
+cons o91 o100
+record 1 :_C224 1 o101
+term t11.101
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.90
+cons o105 o3.64
+cons o104 o106
+term t11.20
+record 1 :_C221 2 o108 o34
+proof p16.19
+record 1 :_R231 5 o103 o107 o3.92 o109 o110
+record 1 :_C232 1 o111
+cons o112 o3.64
+record 1 :_C224 1 o113
+term t11.1
+term t11.1
+term t11.87
+record 1 :_C211 2 o117 o3.64
+record 1 :_C210 1 o3.90
+cons o119 o3.64
+cons o118 o120
+record 1 :_C221 2 o83 o36
+record 1 :_C218 1 o3.90
+cons o123 o3.64
+record 1 :_C222 2 o122 o124
+proof p106
+record 1 :_R231 5 o116 o121 o3.92 o125 o126
+record 1 :_C232 1 o127
+term t11.20
+record 1 :_C211 2 o129 o3.64
+record 1 :_C210 1 o3.90
+cons o131 o3.64
+cons o130 o132
+record 1 :_C218 1 o3.90
+proof p111
+record 1 :_R231 5 o115 o133 o3.92 o134 o135
+record 1 :_C232 1 o136
+cons o137 o3.64
+cons o128 o138
+record 1 :_C224 1 o139
+record 1 :_C227 0
+record 1 :_R226 3 o115 o140 o141
+record 1 :_C229 1 o142
+record 1 :_R226 3 o103 o114 o143
+record 1 :_C229 1 o144
+record 1 :_C230 1 o145
+record 1 :_R226 3 o78 o102 o146
+record 1 :_C229 1 o147
+record 1 :_C230 1 o148
+tuple 2 o149 o5.83
+set o30 o150
+tuple 2 o141 o5.83
+set o32 o151
+set o34 o151
+term t11.233
+term t11.233
+term t11.87
+record 1 :_C211 2 o154 o3.64
+cons o155 o3.64
+record 1 :_C221 2 o129 o34
+record 1 :_R231 5 o153 o156 o3.90 o157 o20.216
+record 1 :_C232 1 o158
+term t11.233
+term t11.20
+record 1 :_C211 2 o161 o3.64
+cons o162 o3.64
+record 1 :_C221 2 o117 o32
+record 1 :_R231 5 o160 o163 o3.90 o164 o20.224
+record 1 :_C232 1 o165
+term t11.233
+record 1 :_C210 1 o3.90
+cons o168 o3.64
+record 1 :_C211 2 o167 o169
+cons o170 o3.64
+record 1 :_C218 1 o3.90
+proof p18.1062
+record 1 :_R231 5 o152 o171 o3.92 o172 o173
+record 1 :_C232 1 o174
+cons o175 o3.64
+cons o166 o176
+cons o159 o177
+record 1 :_C224 1 o178
+record 1 :_R226 3 o152 o179 o141
+record 1 :_C229 1 o180
+record 1 :_C230 1 o181
+tuple 2 o182 o5.83
+set o36 o183
+term t29.241
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.92
+cons o186 o3.64
+cons o185 o187
+record 1 :_C218 1 o3.90
+record 1 :_C218 1 o3.92
+cons o190 o3.64
+record 1 :_C222 2 o189 o191
+proof p119
+record 1 :_R231 5 o184 o188 o3.94 o192 o193
+record 1 :_C232 1 o194
+cons o195 o3.64
+record 1 :_C224 1 o196
+record 1 :_R226 3 o184 o197 o141
+record 1 :_C229 1 o198
+record 1 :_C230 1 o199
+record 1 :_C230 1 o200
+tuple 2 o201 o5.83
+set o38 o202
+term t11.52
+term t11.52
+term t11.87
+record 1 :_C211 2 o205 o3.64
+cons o206 o3.64
+record 1 :_C221 2 o108 o34
+record 1 :_C223 1 o208
+proof p72
+record 1 :_R231 5 o204 o207 o3.90 o209 o210
+record 1 :_C232 1 o211
+term t11.20
+record 1 :_C211 2 o213 o3.64
+cons o214 o3.64
+record 1 :_C218 1 o3.90
+record 1 :_C223 1 o216
+proof p61
+record 1 :_R231 5 o203 o215 o3.90 o217 o218
+record 1 :_C232 1 o219
+cons o220 o3.64
+cons o212 o221
+record 1 :_C224 1 o222
+term t11.52
+term t11.52
+term t11.87
+record 1 :_C211 2 o226 o3.64
+record 1 :_C210 1 o3.90
+cons o228 o3.64
+cons o227 o229
+record 1 :_C221 2 o83 o36
+record 1 :_C218 1 o3.90
+cons o232 o3.64
+record 1 :_C222 2 o231 o233
+proof p124
+record 1 :_R231 5 o225 o230 o3.92 o234 o235
+record 1 :_C232 1 o236
+term t11.52
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.90
+cons o240 o3.64
+cons o239 o241
+record 1 :_C221 2 o108 o34
+proof p129
+record 1 :_R231 5 o238 o242 o3.92 o243 o244
+record 1 :_C232 1 o245
+term t11.20
+record 1 :_C211 2 o247 o3.64
+record 1 :_C210 1 o3.90
+cons o249 o3.64
+cons o248 o250
+record 1 :_C221 2 o108 o34
+proof p134
+record 1 :_R231 5 o224 o251 o3.92 o252 o253
+record 1 :_C232 1 o254
+cons o255 o3.64
+cons o246 o256
+cons o237 o257
+record 1 :_C224 1 o258
+record 1 :_R226 3 o224 o259 o141
+record 1 :_C229 1 o260
+record 1 :_C230 1 o261
+record 1 :_R226 3 o203 o223 o262
+record 1 :_C229 1 o263
+record 1 :_C230 1 o264
+tuple 2 o265 o5.83
+set o40 o266
+term t11.30
+term t11.30
+term t11.87
+record 1 :_C211 2 o269 o3.64
+cons o270 o3.64
+record 1 :_C221 2 o269 o32
+record 1 :_C223 1 o272
+proof p27
+record 1 :_R231 5 o268 o271 o3.90 o273 o274
+record 1 :_C232 1 o275
+term t11.20
+record 1 :_C211 2 o277 o3.64
+cons o278 o3.64
+record 1 :_C218 1 o3.90
+record 1 :_C223 1 o280
+proof p15
+record 1 :_R231 5 o267 o279 o3.90 o281 o282
+record 1 :_C232 1 o283
+cons o284 o3.64
+cons o276 o285
+record 1 :_C224 1 o286
+term t11.30
+term t11.30
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.90
+cons o291 o3.64
+cons o290 o292
+record 1 :_C218 1 o3.90
+proof p139
+record 1 :_R231 5 o289 o293 o3.92 o294 o295
+record 1 :_C232 1 o296
+term t11.30
+term t11.87
+record 1 :_C211 2 o299 o3.64
+record 1 :_C210 1 o3.90
+cons o301 o3.64
+cons o300 o302
+record 1 :_C221 2 o299 o32
+proof p144
+record 1 :_R231 5 o298 o303 o3.92 o304 o305
+record 1 :_C232 1 o306
+term t11.20
+record 1 :_C211 2 o308 o3.64
+record 1 :_C210 1 o3.90
+cons o310 o3.64
+cons o309 o311
+record 1 :_C218 1 o3.90
+proof p149
+record 1 :_R231 5 o288 o312 o3.92 o313 o314
+record 1 :_C232 1 o315
+cons o316 o3.64
+cons o307 o317
+cons o297 o318
+record 1 :_C224 1 o319
+record 1 :_R226 3 o288 o320 o141
+record 1 :_C229 1 o321
+record 1 :_C230 1 o322
+record 1 :_R226 3 o267 o287 o323
+record 1 :_C229 1 o324
+record 1 :_C230 1 o325
+tuple 2 o326 o5.83
+set o42 o327
+term t11.194
+term t11.194
+term t11.87
+record 1 :_C211 2 o330 o3.64
+cons o331 o3.64
+record 1 :_C218 1 o3.90
+record 1 :_C223 1 o333
+proof p50
+record 1 :_R231 5 o329 o332 o3.90 o334 o335
+record 1 :_C232 1 o336
+term t11.20
+record 1 :_C211 2 o338 o3.64
+cons o339 o3.64
+record 1 :_C221 2 o108 o34
+record 1 :_C223 1 o341
+proof p39
+record 1 :_R231 5 o328 o340 o3.90 o342 o343
+record 1 :_C232 1 o344
+cons o345 o3.64
+cons o337 o346
+record 1 :_C224 1 o347
+term t11.194
+term t11.194
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.90
+cons o352 o3.64
+cons o351 o353
+record 1 :_C218 1 o3.90
+proof p154
+record 1 :_R231 5 o350 o354 o3.92 o355 o356
+record 1 :_C232 1 o357
+term t11.194
+term t11.87
+record 1 :_C211 2 o360 o3.64
+record 1 :_C210 1 o3.90
+cons o362 o3.64
+cons o361 o363
+record 1 :_C218 1 o3.90
+proof p159
+record 1 :_R231 5 o359 o364 o3.92 o365 o366
+record 1 :_C232 1 o367
+term t11.20
+record 1 :_C211 2 o369 o3.64
+record 1 :_C210 1 o3.90
+cons o371 o3.64
+cons o370 o372
+record 1 :_C221 2 o108 o34
+proof p164
+record 1 :_R231 5 o349 o373 o3.92 o374 o375
+record 1 :_C232 1 o376
+cons o377 o3.64
+cons o368 o378
+cons o358 o379
+record 1 :_C224 1 o380
+record 1 :_R226 3 o349 o381 o141
+record 1 :_C229 1 o382
+record 1 :_C230 1 o383
+record 1 :_R226 3 o328 o348 o384
+record 1 :_C229 1 o385
+record 1 :_C230 1 o386
+tuple 2 o387 o5.83
+set o44 o388
+term t18.780
+term t11.87
+record 1 :_C211 2 o390 o3.64
+cons o391 o3.64
+record 1 :_C218 1 o3.90
+record 1 :_C223 1 o393
+record 1 :_C223 1 o394
+proof p18.2608
+record 1 :_R231 5 o389 o392 o3.90 o395 o396
+record 1 :_C232 1 o397
+term t11.20
+record 1 :_C211 2 o399 o3.64
+cons o400 o3.64
+record 1 :_C218 1 o3.92
+record 1 :_C223 1 o402
+record 1 :_C223 1 o403
+proof p18.2548
+record 1 :_R231 5 o389 o401 o3.90 o404 o405
+record 1 :_C232 1 o406
+cons o407 o3.64
+cons o398 o408
+record 1 :_C224 1 o409
+term t18.780
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.90
+record 1 :_C210 1 o3.92
+cons o414 o3.64
+cons o413 o415
+cons o412 o416
+record 1 :_C218 1 o3.92
+proof p172
+record 1 :_R231 5 o411 o417 o3.94 o418 o419
+record 1 :_C232 1 o420
+cons o421 o3.64
+record 1 :_C224 1 o422
+record 1 :_R226 3 o411 o423 o141
+record 1 :_C229 1 o424
+record 1 :_C230 1 o425
+record 1 :_C230 1 o426
+record 1 :_R226 3 o389 o410 o427
+record 1 :_C229 1 o428
+record 1 :_C230 1 o429
+tuple 2 o430 o5.83
+set o46 o431

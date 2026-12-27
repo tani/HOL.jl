@@ -1,0 +1,223 @@
+HOL3 1fd54057
+STATE
+ref
+arrow :003_lib.jl 249 :t375_cell
+closure f1 1 o1
+bind :t374_g o2
+ref
+arrow :003_lib.jl 777 :t633_cell
+closure f2 1 o3
+bind :t632_g o4
+ref
+arrow :003_lib.jl 1435 :t938_cell
+closure f3 1 o5
+bind :t937_g o6
+rational :0 :1
+bind :t948_g o7
+rational :1 :1
+bind :t949_g o8
+rational :2 :1
+bind :t950_g o9
+rational :10 :1
+bind :t951_g o10
+global 1 :t301_g
+global 0 :ml_fst
+global 0 :bn_numdom
+record 0 :_Bound3Pair 3 o11 o12 o13
+bind :t958_g o14
+global 0 :ml_snd
+record 0 :_Bound3Pair 3 o11 o15 o13
+bind :t959_g o16
+ref
+arrow :003_lib.jl 1523 :t973_cell
+closure f4 1 o17
+bind :t971_g o18
+ref
+bind :t1014_g o19
+ref
+bind :t1015_g o20
+record 1 :_C3 0
+bind :t1152_g o21
+ref
+ref
+arrow :003_lib.jl 1889 :t1171_cell,t1159_cell
+closure f5 2 o22 o23
+bind :t1158_g o24
+ref
+ref
+arrow :003_lib.jl 1939 :t1198_cell,t1187_cell
+closure f6 2 o25 o26
+bind :t1186_g o27
+ref
+ref
+arrow :003_lib.jl 1990 :t1224_cell,t1213_cell
+closure f7 2 o28 o29
+bind :t1212_g o30
+ref
+arrow :003_lib.jl 2097 :t1257_cell
+closure f8 1 o31
+bind :t1256_g o32
+ref
+arrow :003_lib.jl 2250 :t1312_cell
+closure f9 1 o33
+bind :t1311_g o34
+ref
+arrow :003_lib.jl 2353 :
+closure f10 0
+arrow :003_lib.jl 2454 :t1370_cell,l1369_newbranch
+closure f11 2 o35 o36
+ref
+ref
+arrow :003_lib.jl 2508 :t1435_cell,t1371_cell,l1369_newbranch
+closure f12 3 o38 o39 o36
+tuple 2 o37 o40
+bind :t1357_initres o41
+ref
+rational :16 :1
+arrow :003_lib.jl 2920 :t1620_cell,l1619_sixteen,l1618_ten,l1617_two
+closure f13 4 o42 o43 o10 o9
+bind :t1609_g o44
+arrow :003_lib.jl 234 :t375_cell
+closure f14 1 o1
+set o1 o45
+arrow :003_lib.jl 765 :t633_cell
+closure f15 1 o3
+set o3 o46
+arrow :003_lib.jl 1425 :t938_cell
+closure f16 1 o5
+set o5 o47
+string :0
+string :1
+string :2
+string :3
+string :4
+string :5
+string :6
+string :7
+string :8
+string :9
+string :a
+string :b
+string :c
+string :d
+string :e
+string :f
+atom 3
+cons o63 o64
+cons o62 o65
+cons o61 o66
+cons o60 o67
+cons o59 o68
+cons o58 o69
+cons o57 o70
+cons o56 o71
+cons o55 o72
+cons o54 o73
+cons o53 o74
+cons o52 o75
+cons o51 o76
+cons o50 o77
+cons o49 o78
+cons o48 o79
+arrow :003_lib.jl 1507 :t973_cell,l972_digits
+closure f17 2 o17 o80
+set o17 o81
+atom 1
+set o19 o82
+set o20 o82
+set o22 o24
+arrow :003_lib.jl 1869 :t1159_cell
+closure f18 1 o23
+set o23 o83
+set o25 o27
+arrow :003_lib.jl 1920 :t1187_cell
+closure f19 1 o26
+set o26 o84
+set o28 o30
+arrow :003_lib.jl 1971 :t1213_cell
+closure f20 1 o29
+set o29 o85
+arrow :003_lib.jl 2067 :t1257_cell
+closure f21 1 o31
+set o31 o86
+arrow :003_lib.jl 2213 :t1312_cell
+closure f22 1 o33
+set o33 o87
+arrow :003_lib.jl 2372 :t1370_cell
+closure f23 1 o35
+set o35 o88
+set o38 o40
+arrow :003_lib.jl 2406 :t1371_cell
+closure f24 1 o39
+set o39 o89
+int :0
+tuple 2 o48 o90
+int :1
+tuple 2 o49 o92
+int :2
+tuple 2 o50 o94
+int :3
+tuple 2 o51 o96
+int :4
+tuple 2 o52 o98
+int :5
+tuple 2 o53 o100
+int :6
+tuple 2 o54 o102
+int :7
+tuple 2 o55 o104
+int :8
+tuple 2 o56 o106
+int :9
+tuple 2 o57 o108
+int :10
+tuple 2 o58 o110
+string :A
+tuple 2 o112 o110
+int :11
+tuple 2 o59 o114
+string :B
+tuple 2 o116 o114
+int :12
+tuple 2 o60 o118
+string :C
+tuple 2 o120 o118
+int :13
+tuple 2 o61 o122
+string :D
+tuple 2 o124 o122
+int :14
+tuple 2 o62 o126
+string :E
+tuple 2 o128 o126
+int :15
+tuple 2 o63 o130
+string :F
+tuple 2 o132 o130
+cons o133 o64
+cons o131 o134
+cons o129 o135
+cons o127 o136
+cons o125 o137
+cons o123 o138
+cons o121 o139
+cons o119 o140
+cons o117 o141
+cons o115 o142
+cons o113 o143
+cons o111 o144
+cons o109 o145
+cons o107 o146
+cons o105 o147
+cons o103 o148
+cons o101 o149
+cons o99 o150
+cons o97 o151
+cons o95 o152
+cons o93 o153
+cons o91 o154
+arrow :003_lib.jl 2883 :l1610_values
+closure f25 1 o155
+arrow :003_lib.jl 2899 :t1620_cell,l1616_valof
+closure f26 2 o42 o156
+set o42 o157

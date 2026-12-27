@@ -26,7 +26,7 @@ for expected in load.jl 001_hol_lib_prologue.jl 004_fusion.jl 049_define.jl 050_
         exit 1
     fi
 done
-if ! grep -q 'const _BINDINGS' "$stage/load.jl"; then
+if ! grep -q 'const _BINDING_TABLE' "$stage/load.jl"; then
     echo "Generated binding index missing" >&2
     exit 1
 fi
@@ -44,6 +44,11 @@ else
     rm -rf src/generated
     mkdir -p src/generated
     cp -R "$stage"/. src/generated/
+    # Run the translated proof scripts once at development time. Publish only
+    # after the entire recording (including check_axioms) has succeeded.
+    julia --startup-file=no -O0 --project=. tools/record.jl "$stage/library"
+    mkdir -p src/library
+    cp "$stage"/library/*.hol src/library/
 fi
 if [[ $check -eq 1 ]]; then
     echo "generate: complete (check mode)"

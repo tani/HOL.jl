@@ -1,0 +1,140 @@
+HOL3 66bb57a9
+STATE
+ref
+bind :t4062_g o1
+ref
+bind :t4063_g o2
+ref
+bind :t4064_g o3
+ref
+bind :t4065_g o4
+ref
+arrow :008_preterm.jl 252 :l4156_the_type_abbreviations
+closure f1 1 o5
+arrow :008_preterm.jl 261 :l4162_remove_type_abbrev,l4156_the_type_abbreviations
+closure f2 2 o6 o5
+arrow :008_preterm.jl 270 :l4156_the_type_abbreviations
+closure f3 1 o5
+tuple 3 o7 o6 o8
+bind :t4155_initres o9
+ref
+arrow :008_preterm.jl 285 :l4180_hcs
+closure f4 1 o10
+arrow :008_preterm.jl 290 :l4180_hcs
+closure f5 1 o10
+arrow :008_preterm.jl 295 :l4180_hcs
+closure f6 1 o10
+tuple 3 o11 o12 o13
+bind :t4179_initres o14
+string :
+record 1 :_C15 2 o15 o3.64
+bind :t4199_g o16
+ref
+arrow :008_preterm.jl 1240 :t4629_cell
+closure f7 1 o17
+ref
+arrow :008_preterm.jl 1321 :l4651_stvs_translated_terms
+closure f8 1 o19
+ref
+arrow :008_preterm.jl 1339 :l4707_report_type_invention,t4652_cell,l4651_stvs_translated_terms
+closure f9 3 o20 o21 o19
+ref
+ref
+ref
+ref
+arrow :008_preterm.jl 399 :l4239_tyv_num
+closure f10 1 o26
+arrow :008_preterm.jl 1346 :t4595_cell,t4571_cell,t4481_cell,l4244_new_type_var
+closure f11 4 o23 o24 o25 o27
+tuple 3 o18 o22 o28
+bind :t4238_initres o29
+set o1 o3.82
+set o2 o3.82
+set o3 o7.80
+set o4 o3.64
+set o5 o3.64
+set o10 o3.64
+arrow :008_preterm.jl 1212 :t4629_cell
+closure f12 1 o17
+set o17 o30
+set o19 o3.64
+arrow :008_preterm.jl 1247 :t4652_cell,l4651_stvs_translated_terms,t4629_cell
+closure f13 3 o21 o19 o17
+set o21 o31
+ref
+ref
+arrow :008_preterm.jl 592 :t4338_cell
+closure f14 1 o33
+record 0 :_Bound3Pair 3 o3.11 o7.153 o34
+arrow :008_preterm.jl 554 :
+closure f15 0
+global 1 :t918_g
+ref
+arrow :008_preterm.jl 537 :t4312_cell
+closure f16 1 o38
+record 0 :_Bound3Pair 3 o3.11 o37 o39
+ref
+arrow :008_preterm.jl 628 :l4360_string_of_preterm,l4337_string_of_pretype,l4319_free_stvs,t4299_cell
+closure f17 4 o35 o36 o40 o41
+arrow :008_preterm.jl 738 :t4396_cell,l4395_string_of_ty_error
+closure f18 2 o32 o42
+ref
+arrow :008_preterm.jl 471 :t4266_cell,l4244_new_type_var
+closure f19 2 o44 o27
+arrow :008_preterm.jl 405 :
+closure f20 0
+arrow :008_preterm.jl 1150 :t4595_cell,l4465_unify,t4299_cell,l4284_pretype_instance,l4249_pmk_cv
+closure f21 5 o23 o43 o41 o45 o46
+set o23 o47
+arrow :008_preterm.jl 1101 :t4571_cell,l4465_unify,l4284_pretype_instance
+closure f22 3 o24 o43 o45
+set o24 o48
+ref
+arrow :008_preterm.jl 502 :
+closure f23 0
+arrow :008_preterm.jl 483 :
+closure f24 0
+ref
+string :NUMERAL
+string :fun
+string :num
+record 1 :_C15 2 o55 o3.64
+cons o56 o3.64
+cons o56 o57
+record 1 :_C15 2 o54 o58
+record 1 :_C18 2 o53 o59
+arrow :008_preterm.jl 443 :t4255_cell,l4251_NUMERAL
+closure f25 2 o52 o60
+arrow :008_preterm.jl 925 :t4481_cell,t4466_cell,l4465_unify,l4298_get_var_type,l4295_get_generic_type,l4284_pretype_instance,l4265_pmk_numeral,l4244_new_type_var
+closure f26 8 o25 o49 o43 o50 o51 o45 o61 o27
+set o25 o62
+set o26 o3.90
+arrow :008_preterm.jl 679 :t4396_cell,l4395_string_of_ty_error
+closure f27 2 o32 o42
+set o32 o63
+set o33 o34
+set o38 o39
+arrow :008_preterm.jl 507 :t4299_cell
+closure f28 1 o41
+set o41 o64
+arrow :008_preterm.jl 449 :t4266_cell
+closure f29 1 o44
+set o44 o65
+arrow :008_preterm.jl 890 :t4466_cell,l4295_get_generic_type
+closure f30 2 o49 o51
+set o49 o66
+string :_0
+record 1 :_C18 2 o67 o56
+string :BIT1
+cons o56 o3.64
+cons o56 o70
+record 1 :_C15 2 o54 o71
+record 1 :_C18 2 o69 o72
+string :BIT0
+cons o56 o3.64
+cons o56 o75
+record 1 :_C15 2 o54 o76
+record 1 :_C18 2 o74 o77
+arrow :008_preterm.jl 423 :t4255_cell,l4254_t_0,l4253_BIT1,l4252_BIT0
+closure f31 4 o52 o68 o73 o78
+set o52 o79

@@ -1,0 +1,130 @@
+HOL3 3b557219
+STATE
+term t11.30
+arrow :012_drule.jl 25 :l7317_andtm
+closure f1 1 o1
+bind :t7316_g o2
+term t11.194
+arrow :012_drule.jl 36 :l7323_ortm
+closure f2 1 o3
+bind :t7322_g o4
+term t11.53
+arrow :012_drule.jl 47 :l7329_atm
+closure f3 1 o5
+bind :t7328_g o6
+term t11.93
+arrow :012_drule.jl 62 :l7338_atm
+closure f4 1 o7
+bind :t7337_g o8
+ref
+arrow :012_drule.jl 245 :t7384_cell
+closure f5 1 o9
+bind :t7366_g o10
+ref
+arrow :012_drule.jl 408 :t7446_cell
+closure f6 1 o11
+bind :t7437_g o12
+ref
+arrow :012_drule.jl 734 :
+closure f7 0
+arrow :012_drule.jl 565 :
+closure f8 0
+arrow :012_drule.jl 746 :l7648_get_type_insts,l7567_safe_insert
+closure f9 2 o14 o15
+ref
+arrow :012_drule.jl 990 :t7682_cell,l7681_separate_insts,l7648_get_type_insts,t7570_cell
+closure f10 4 o13 o16 o14 o17
+bind :t7544_g o18
+ref
+arrow :012_drule.jl 1142 :t7808_cell
+closure f11 1 o19
+bind :t7784_g o20
+ref
+arrow :012_drule.jl 1156 :
+closure f12 0
+arrow :012_drule.jl 1178 :l7857_augment1
+closure f13 1 o22
+arrow :012_drule.jl 1185 :l7862_raw_augment_insts
+closure f14 1 o23
+arrow :012_drule.jl 1206 :t7871_cell,l7870_augment_insts
+closure f15 2 o21 o24
+bind :t7847_g o25
+ref
+arrow :012_drule.jl 1461 :t7946_cell
+closure f16 1 o26
+bind :t7893_g o27
+ref
+arrow :012_drule.jl 1480 :
+closure f17 0
+arrow :012_drule.jl 1516 :t8009_cell,l8008_tryalpha
+closure f18 2 o28 o29
+bind :t7997_g o30
+ref
+arrow :012_drule.jl 1662 :t8049_cell
+closure f19 1 o31
+arrow :012_drule.jl 1732 :t8049_cell
+closure f20 1 o31
+tuple 2 o32 o33
+bind :t8048_initres o34
+arrow :012_drule.jl 1975 :
+closure f21 0
+ref
+ref
+arrow :012_drule.jl 1901 :t8201_cell,t8194_cell
+closure f22 2 o36 o37
+arrow :012_drule.jl 1989 :l8241_GINST,l8228_BETA_VAR
+closure f23 2 o35 o38
+bind :t8193_g o39
+int :283
+set o8.26 o40
+arrow :012_drule.jl 121 :
+closure f24 0
+arrow :012_drule.jl 146 :t7384_cell,l7383_betas
+closure f25 2 o9 o41
+set o9 o42
+ref
+arrow :012_drule.jl 310 :t7446_cell,t7438_cell
+closure f26 2 o11 o43
+set o11 o44
+arrow :012_drule.jl 536 :
+closure f27 0
+arrow :012_drule.jl 809 :t7682_cell,l7648_get_type_insts,t7570_cell,l7567_safe_insert,l7555_safe_inserta
+closure f28 5 o13 o14 o17 o15 o45
+set o13 o46
+arrow :012_drule.jl 595 :
+closure f29 0
+arrow :012_drule.jl 600 :t7570_cell,l7569_mk_dummy,l7567_safe_insert,l7555_safe_inserta
+closure f30 4 o17 o47 o15 o45
+set o17 o48
+arrow :012_drule.jl 1007 :
+closure f31 0
+arrow :012_drule.jl 1029 :l7794_augment1
+closure f32 1 o49
+arrow :012_drule.jl 1036 :l7799_raw_augment_insts
+closure f33 1 o50
+arrow :012_drule.jl 1057 :t7808_cell,l7807_augment_insts
+closure f34 2 o19 o51
+set o19 o52
+set o21 o25
+arrow :012_drule.jl 1299 :
+closure f35 0
+arrow :012_drule.jl 1321 :l7918_augment1
+closure f36 1 o53
+arrow :012_drule.jl 1331 :l7926_raw_augment_insts
+closure f37 1 o54
+arrow :012_drule.jl 1280 :
+closure f38 0
+arrow :012_drule.jl 1365 :t7946_cell,l7945_augment_insts,l7908_augment_tyinsts
+closure f39 3 o26 o55 o56
+set o26 o57
+set o28 o30
+arrow :012_drule.jl 1604 :t8049_cell
+closure f40 1 o31
+set o31 o58
+set o36 o38
+arrow :012_drule.jl 1887 :t8194_cell
+closure f41 1 o37
+set o37 o59
+arrow :012_drule.jl 293 :t7438_cell
+closure f42 1 o43
+set o43 o60
